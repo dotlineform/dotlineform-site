@@ -17,7 +17,7 @@ Put `[[links|]]` on its own line. **Directives → Insert related links** insert
 
 Each exact destination appears once. Entries sort by case-folded title or label, then destination identity. The first occurrence naming a Gallery supplies its row label, including a paired image or hidden link. A Work association gives the Work’s Catalogue document an incoming backlink. On the referring page, **Related Links only** adds the entry with the first such reference’s label. Explicit links to the entry and links back from it can also qualify the same destination. A Catalogue search URL keeps its query in the original authored link. A direct link to the Catalogue report is a document relationship. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
 
-The reader adds **Pin related links** to non-empty sections, including heading-free sections. It captures the already loaded title, optional summary and same list. Gallery buttons open Media View from the document displayed at activation. HTML Export retains the list and displays Gallery labels as text. [Info Panel](Info_Panel.md)
+In the document body, spacing and a thin divider set off the section, and link rows use the viewer's small text size. The reader adds **Pin related links** to non-empty sections, including heading-free sections. It captures the already loaded title, optional summary and same list. Gallery buttons open Media View from the document displayed at activation. HTML Export retains the list and displays Gallery labels as text. [Info Panel](Info_Panel.md)
 
 ## Selected Icons And Collection Configuration
 
