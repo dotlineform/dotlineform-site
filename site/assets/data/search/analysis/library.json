@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-208a0a88f24bbc08b90d9477ed66b56d",
-    "generated_at_utc": "2026-11-28T20:04:35Z",
+    "version": "blake2b-5c2eebe813364c1b4f1d19c7092a2056",
+    "generated_at_utc": "2026-11-28T20:49:25Z",
     "count": 433
   },
   "fields": [
@@ -7104,11 +7104,6 @@
         28,
         32,
         341
-      ]
-    },
-    "con": {
-      "summary": [
-        154
       ]
     },
     "concept": {
@@ -20939,7 +20934,6 @@
         238,
         289,
         323,
-        339,
         340,
         421
       ]
