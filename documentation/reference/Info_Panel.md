@@ -9,7 +9,7 @@ parent_id: d-20260424-000000-50b63f
 ---
 # Info Panel
 
-A reader opens Info with **Pin related links** beside a non-empty generated [Related Links](Related_Links.md) section. The panel shows a linked title, the optional builder-rendered summary and a detached copy of the list. The summary preserves line and paragraph breaks and supports restricted inline emphasis. Other Markdown and token syntax displays as literal text. [Summary generation](Builder.md#summary-block)
+A reader opens Info with **Pin related links** beside a non-empty generated [Related Links](Related_Links.md) section. The panel shows a linked title, the optional builder-rendered summary and a detached copy of the list. The summary preserves line and paragraph breaks and supports restricted inline emphasis. Other Markdown and token syntax displays as literal text. [Summary generation](Builder.md#document-summary)
 
 ## Reader workflow
 

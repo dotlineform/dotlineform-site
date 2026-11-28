@@ -32,7 +32,7 @@ class PayloadBuilderMixin:
         entry = self.by_id_metadata_entry(doc, docs_by_id)
         if summary_html:
             entry["summary_html"] = summary_html
-        entry["content_html"] = self.document_content_html(doc, docs_by_id, summary_html=summary_html, toc_html=toc_html)
+        entry["content_html"] = self.document_content_html(doc, docs_by_id, toc_html=toc_html)
         if self.catalogue_references:
             entry["catalogue"] = self.catalogue_reference_envelope()
         return entry
@@ -42,13 +42,12 @@ class PayloadBuilderMixin:
 
     def document_content_html(
         self, doc: DocRecord, docs_by_id: Mapping[str, DocumentIdentity],
-        *, summary_html: str, toc_html: Callable[[], str] | None = None,
+        *, toc_html: Callable[[], str] | None = None,
     ) -> str:
         """Render the body through its report, token, Links and URL owners.
 
         Package content consumes HTML without constructing unused by-ID metadata.
         Normal document generation projects that metadata through item_entry.
-        Both callers supply their prepared Summary, preserving package flattening.
         """
         collection = getattr(self, "collection_id", "")
         try:
@@ -64,7 +63,6 @@ class PayloadBuilderMixin:
             rendered = self.inline_icons.render_markdown(
                 resolved,
                 related_links=lambda heading: render_related_links(self, doc, heading, self.related_galleries),
-                summary_html=summary_html,
                 date_text=doc.date_display or doc.date,
                 toc_html=toc_html,
                 page_breaks=collection in PAGE_BREAK_COLLECTIONS,

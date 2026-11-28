@@ -42,7 +42,6 @@ from docs_builder.page_break_directive import (  # noqa: E402
 )
 from docs_builder.source_tokens import replace_source_tokens  # noqa: E402
 from docs_builder.source import DocRecord  # noqa: E402
-from docs_builder.summary_directive import SUMMARY_DIRECTIVE, SUMMARY_TOKEN, install_summary_rule  # noqa: E402
 from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_title_rule  # noqa: E402
 from docs_workspace_config import (  # noqa: E402
     DocsCollectionConfig,
@@ -96,18 +95,14 @@ SEARCH_V2_CONTENT_HASH = re.compile(r"^[0-9a-f]{64}$")
 
 
 def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives: bool = False) -> str:
-    """Omit markers whose content is already indexed, preserving literal examples."""
-    has_summary = SUMMARY_DIRECTIVE in markdown
+    """Omit page break and title directives while preserving literal examples."""
     has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
     has_title = title_directives and TITLE_DIRECTIVE in markdown
-    if not (has_summary or has_page_break or has_title):
+    if not (has_page_break or has_title):
         return markdown
     normalized = normalize_markdown_blank_lines(markdown)
     renderer = build_markdown_renderer()
     directives = {}
-    if has_summary:
-        install_summary_rule(renderer, summary_html="")
-        directives[SUMMARY_TOKEN] = SUMMARY_DIRECTIVE
     if has_page_break:
         install_page_break_rule(renderer)
         directives[PAGE_BREAK_TOKEN] = PAGE_BREAK_DIRECTIVE

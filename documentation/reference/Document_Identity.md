@@ -51,7 +51,7 @@ Ordinary organisation comes from `index-order.json`. Collection membership comes
 
 The shared renderer uses CommonMark with its built-in table rule and no external plugins. It permits raw authored HTML and does not sanitize it; imported/untrusted HTML passes through the explicit import sanitizer. Summary renderers use the separate `zero` preset with emphasis/escape only; document Summary adds newline/break handling. They render inline without raw HTML, links, images, code or nested semantic directives. Image Summary retains its existing newline representation. [Summary implementation](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Import sanitization](HTML_Import_Mapping.md)
 
-Put `[[summary]]`, `[[links|Further reading]]` and `[[toc]]` on their own lines. `[[date]]` emits `date_display` or `date`. Directive-like examples in literal code and comments remain examples. Token-specific syntax and context rules belong to their parser. Restricted Summary emphasis is rendered separately and does not expand nested directives. [Summary and Date](Builder.md#source-contract) · [Supported references](Document_And_Catalogue_References.md) · [Report source](Reports.md#source-contract)
+Put `[[links|Further reading]]` and `[[toc]]` on their own lines. `[[date]]` emits `date_display` or `date`. Directive-like examples in literal code and comments remain examples. Token-specific syntax and context rules belong to their parser. [Date authoring](Builder.md#document-date) · [Supported references](Document_And_Catalogue_References.md) · [Report source](Reports.md#source-contract)
 
 ## Document Links
 

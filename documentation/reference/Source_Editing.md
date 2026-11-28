@@ -54,13 +54,15 @@ The menu captures the current adapter, selection and revision before moving focu
 | **Insert doc link** | Insert the selected exact document route and escaped literal title. [Picker request](#get-docsdocument-link-targets) |
 | **Table options** | Edit the selected table’s column widths, rules, header row, shading, text size and detail view. [Table options](#table-options) |
 | **Image detail** | Insert the comment before the selected standalone image. [Image detail](Document_Image_Detail.md) |
-| **Insert related links**, **Insert icon**, **Summary** | Insert `[[links|]]`, an editable icon stem, or a standalone `[[summary]]`. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) · [Summary](Builder.md#summary-block) |
+| **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
 | **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |
 
 [Directives owner](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js)
 
 Place the caret between top-level Markdown blocks before choosing **Page break**. When typing `[[pagebreak]]` by hand, put it on its own line with a blank line on either side. Keep code examples in a code block to display the directive literally.
+
+Edit a document’s optional `summary` field in front matter and write its opening in the Markdown body. [Document summary](Builder.md#document-summary)
 
 ### Title
 

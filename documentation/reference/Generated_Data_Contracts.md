@@ -62,7 +62,7 @@ Ordinary navigation is nested `docs` under `generated_at` and `schema`. Nodes ca
 
 ## By-ID payload contract
 
-The by-ID payload represents one document and its rendered body. It carries exact timestamps and authored `summary` where supplied. `summary_html` contains the completed restricted-emphasis paragraphs for the Summary block and Info panel. An eligible ordinary or non-Catalogue by-ID document retains `draft: false`. Catalogue omits that field. A host's `report` descriptor carries its `id`, with `collection` only for `docs_collection`. The Index carries the smaller `report_id` field. [Summary](Builder.md#summary-block) · [Reports](Reports.md#build-and-payload-flow)
+The by-ID payload represents one document and its rendered body. It carries exact timestamps and authored `summary` where supplied. `summary_html` contains the prepared summary paragraphs with restricted emphasis for the Info panel. An eligible ordinary or non-Catalogue by-ID document retains `draft: false`. Catalogue omits that field. A host's `report` descriptor carries its `id`, with `collection` only for `docs_collection`. The Index carries the smaller `report_id` field. [Document summary](Builder.md#document-summary) · [Reports](Reports.md#build-and-payload-flow)
 
 ## Search contract
 

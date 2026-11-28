@@ -86,8 +86,10 @@ Use Source **Add date** or edit the front matter. `[[date]]` displays `date_disp
 
 Place `[[toc]]` on its own line in the configured Book host. The host owns its surrounding prose while Book placement and the web edition select the list. Exact generation updates the host when entries or reading order change. [Book placement and provenance](Source_Organisation.md#book-source-and-provenance) · [TOC renderer](../../docs-viewer/services/docs_book_toc.py)
 
-### Summary Block
+### Document Summary
 
-Place `[[summary]]` on its own line, or insert it from Source **Directives → Summary**. Front matter accepts a single scalar, quoted newline escapes or an indented literal block using `|` or `|-`. Use spaces and leave blank lines between paragraphs. Build trims outer whitespace, normalizes line endings and preserves internal breaks. Restricted inline emphasis and escapes render into `summary_html`; HTML, links, images and other syntax stay literal. The directive and a pinned Info panel reuse that completed fragment. Empty Summary emits neither optional field nor block. [Info Panel](Info_Panel.md) · [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py)
+Write the opening as ordinary Markdown in the document body. Use the optional front-matter `summary` for a separately editable description. It supplies the Summary field in Search and the text shown in a pinned Info panel. [Info Panel](Info_Panel.md)
+
+Front matter accepts a single scalar, quoted newline escapes or an indented literal block using `|` or `|-`. Use spaces and leave blank lines between paragraphs. Build trims outer whitespace, normalizes line endings and preserves internal breaks. For Info, Build renders restricted inline emphasis and escapes into `summary_html`. HTML, links, images and other syntax display literally. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py)
 
 [Design rationale](../design/Working_Generation_And_Publication.md) · [Delivery evidence](../deliveries/Single_Publish_Delivery.md#later-workflow-boundary)

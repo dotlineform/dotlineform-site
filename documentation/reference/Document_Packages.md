@@ -31,7 +31,7 @@ Neither profile currently sets a package-wide count or character limit. The Cata
 
 The producer renders selected Markdown through the document builder before the format transform. It uses the shared static Catalogue preparer for content-bearing output, carrying adopted Work titles, captions, Entry and public media URLs into the transform. The package can preserve rendered prose, headings and links. Source-only Markdown constructs, exact formatting, reference tokens and media bytes do not round-trip through that rendering. Plain text and truncation lose more information. Keep `content` absent to preserve the canonical body.
 
-The package flattens Summary whitespace into one paragraph for `current_summary`, `summary` and expanded Summary body text. Metadata retains authored emphasis markers as text. `current_summary` is comparison context. Applying the prepared `summary` can remove canonical line breaks. A returned multiline Summary is stored as multiline front matter. [Summary authoring](Builder.md#summary-block)
+The package flattens Summary whitespace into one paragraph for `current_summary` and `summary`. Metadata retains authored emphasis markers as text. `current_summary` is comparison context. Applying the prepared `summary` can remove canonical line breaks. A returned multiline Summary is stored as multiline front matter. [Summary authoring](Builder.md#document-summary)
 
 ## Package Provenance
 

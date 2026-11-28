@@ -51,13 +51,6 @@ export const DIRECTIVE_ACTIONS = Object.freeze([
     source: "[[title]]"
   }),
   Object.freeze({
-    artwork: "docsViewer__icon--summary",
-    id: "insert-summary",
-    label: "Summary",
-    source: "[[summary]]",
-    blankLines: true
-  }),
-  Object.freeze({
     artwork: "docsViewer__icon--between-horizontal-start",
     id: "insert-page-break",
     label: "Page break",

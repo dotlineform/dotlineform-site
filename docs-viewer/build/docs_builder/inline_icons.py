@@ -17,7 +17,6 @@ from .page_break_directive import PAGE_BREAK_DIRECTIVE, install_page_break_rule
 from .related_links_directive import RELATED_LINKS_PREFIX, install_related_links_rule
 from .standalone_directive import install_standalone_directive
 from .title_directive import TITLE_DIRECTIVE, install_title_rule
-from .summary_directive import SUMMARY_DIRECTIVE, install_summary_rule
 from markdown_renderer import normalize_markdown_blank_lines
 from docs_inline_icon_artwork import InlineIconArtwork
 
@@ -77,7 +76,7 @@ class InlineIconRenderer(InlineIconArtwork):
 
     def render_markdown(
         self, markdown: str, *, related_links: Callable[[str], str] | None = None,
-        summary_html: str = "", date_text: str = "", toc_html: Callable[[], str] | None = None,
+        date_text: str = "", toc_html: Callable[[], str] | None = None,
         page_breaks: bool = False, title: str | None = None, subtitle: str = "",
     ) -> str:
         """Render Docs Markdown with math, inline icons and document fields.
@@ -92,13 +91,11 @@ class InlineIconRenderer(InlineIconArtwork):
         if title is not None and TITLE_DIRECTIVE in markdown:
             install_title_rule(renderer, title, subtitle)
         if not has_date and not has_toc and not has_page_break and all(
-            marker not in markdown for marker in (ICON_TOKEN_PREFIX, RELATED_LINKS_PREFIX, SUMMARY_DIRECTIVE)
+            marker not in markdown for marker in (ICON_TOKEN_PREFIX, RELATED_LINKS_PREFIX)
         ):
             return renderer.render(normalize_markdown_blank_lines(markdown))
         if has_date:
             install_date_rule(renderer, date_text)
-        if SUMMARY_DIRECTIVE in markdown:
-            install_summary_rule(renderer, summary_html=summary_html)
         if has_toc:
             install_standalone_directive(renderer, TOC_DIRECTIVE, "docs_toc", toc_html)
         if has_page_break:
