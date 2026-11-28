@@ -73,7 +73,7 @@ The proposed compact annotation goes immediately above a Markdown `h2`.
 
 The document renderer would attach the compact style to that heading. Shared reader CSS could use the current `h3` type and spacing and omit the `h2` divider. The heading retains its text and `h2` level, and the comment follows the existing table option pattern. Use ordinary `##` for main headings while the annotation is a proposal. [Table options syntax](../../reference/Source_Editing.md#table-options)
 
-Try the subtitle treatment with a few long titles before choosing its source form. The [H3 cleanup list](Library_Editorial_Review.md#compact-heading-candidates-from-the-h3-cleanup) and [section scan](Library_Editorial_Review.md#h2-section-scan) give examples to review for compact styling.
+The subtitle pilots, proposed source form and collection and styling decisions are recorded in [Docs Viewer Subtitles](../Docs_Viewer_Subtitles.md). The [H3 cleanup list](Library_Editorial_Review.md#compact-heading-candidates-from-the-h3-cleanup) and [section scan](Library_Editorial_Review.md#h2-section-scan) give examples to review for compact styling.
 
 ## Inline Labels and Keywords
 
