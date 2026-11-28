@@ -18,7 +18,8 @@ from docs_selected_documents import read_selected, selected_path
 from docs_workspace_config import load_docs_workspace_config, location_child, require_document_authoring, select_workspace_stage
 
 
-THUMBNAIL_MAX_EDGE = 96
+THUMBNAIL_MAX_SHORT_EDGE = 128
+THUMBNAIL_MAX_LONG_EDGE = 800
 
 
 def _document_image_thumbnail(png: str) -> bytes:
@@ -30,8 +31,12 @@ def _document_image_thumbnail(png: str) -> bytes:
     try:
         data = base64.b64decode(png, validate=True)
         with Image.open(BytesIO(data), formats=("PNG",)) as image:
-            if max(image.size) > THUMBNAIL_MAX_EDGE:
-                raise ValueError("Document image thumbnail must fit within 96 × 96 pixels")
+            short_edge, long_edge = sorted(image.size)
+            if short_edge > THUMBNAIL_MAX_SHORT_EDGE or long_edge > THUMBNAIL_MAX_LONG_EDGE:
+                raise ValueError(
+                    f"Document image thumbnail must fit within {THUMBNAIL_MAX_SHORT_EDGE} × "
+                    f"{THUMBNAIL_MAX_LONG_EDGE} pixels in either orientation"
+                )
             output = BytesIO()
             image.save(output, "WEBP", quality=85)
             return output.getvalue()

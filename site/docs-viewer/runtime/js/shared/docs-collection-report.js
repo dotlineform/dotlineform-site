@@ -1124,7 +1124,8 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
   var readGallerySearch = collectionIdValue === "catalogue" && typeof context.openMediaTarget === "function"
     && context.collectionProvider.readCatalogueGalleryReportSearch;
   var readCollectionManifest = contributionCallback(contribution, "readManifest")
-    || (collectionIdValue === "works" && context.collectionProvider.readContextManifest);
+    || (context.collectionProvider.readCollectionManifest
+      ? function () { return context.collectionProvider.readCollectionManifest(collection); } : null);
   var state = {
     root: root,
     openDocument: context.openDocument,

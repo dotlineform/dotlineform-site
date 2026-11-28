@@ -5,7 +5,8 @@ import { createCatalogueTargetPickerList } from "./source-editor/catalogue-targe
 import { collectCatalogueMediaTargetMatches, loadCatalogueMediaTargets } from "./source-editor/catalogue-media-targets.js";
 import { requestUrl } from "../shared/docs-viewer-asset-url.js";
 
-const THUMBNAIL_MAX_EDGE = 96;
+const THUMBNAIL_MAX_SHORT_EDGE = 128;
+const THUMBNAIL_MAX_LONG_EDGE = 800;
 const DOCUMENT_IMAGE_PATH = /^(?:workspace|collections\/[^/]+)\/(?:img|svg)\//;
 const CATALOGUE_SELECTION_HINT = "Choose a Work to copy its current thumbnail.";
 
@@ -34,10 +35,15 @@ async function thumbnailPixels(image) {
   try {
     image.loading = "eager";
     await image.decode();
-    const scale = Math.min(1, THUMBNAIL_MAX_EDGE / Math.max(image.naturalWidth, image.naturalHeight));
+    const { naturalWidth: width, naturalHeight: height } = image;
+    const scale = Math.min(
+      1,
+      THUMBNAIL_MAX_SHORT_EDGE / Math.min(width, height),
+      THUMBNAIL_MAX_LONG_EDGE / Math.max(width, height)
+    );
     const canvas = image.ownerDocument.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
     const context = canvas.getContext("2d");
     context.imageSmoothingQuality = "high";
     context.drawImage(image, 0, 0, canvas.width, canvas.height);

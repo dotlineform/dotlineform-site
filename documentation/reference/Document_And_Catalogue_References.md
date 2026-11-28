@@ -9,13 +9,14 @@ parent_id: d-20260424-000000-50b63f
 ---
 # Document and Catalogue References
 
-Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an ordinary Markdown document link, **Add Catalogue reference** for a Work image, text opener or hidden Work/Gallery association and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
+Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an ordinary Markdown document link, **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
 
 ## Supported Source Forms
 
 ```text
 [[catalogue:media:work:00638|3 symbols]]
 [[catalogue:media:work:00638:visible=false|3 symbols]]
+[[catalogue:media:work:00638:related=entry|3 symbols]]
 [[catalogue:media:gallery:179|details]]
 [[catalogue:media:gallery:179:visible=false|details]]
 [[catalogue:image:work:00638|use_work_title_caption=true&placement=left&fill_width=true]]
@@ -27,6 +28,10 @@ Source stores exact targets and the author's presentation choices. Use **Insert 
 ```
 
 Use a five-digit Work ID. A Gallery ID has three digits or at least four digits with no leading zero. The required Media View label is literal single-line text. The serializer escapes backslash, pipe and closing bracket. Append `:gallery:<id>` to a Work identity to select the Gallery that opens. Media links are visible by default. **Hidden** adds `:visible=false` after the complete identity and retains every selected association. Direct Gallery links also accept their existing `:visible=true` spelling. Gallery images, Series and Detail targets, Concept tokens and the old three-part Catalogue text form are retired. Document Subjects and **Use document subject** are retired. [Subject retirement](../deliveries/Subject_Retirement.md)
+
+For a Work, **Display → Inline link** with **Opens → Catalogue entry** writes an ordinary Markdown link such as `[3 symbols](</docs/?collection=catalogue&doc=00638>)`. It uses the entered **Link text**. Applying it while editing a Catalogue token replaces that token with the Markdown link. To pair a visible entry link with a Work Media View backlink, retain a separate hidden Work reference. [Media View backlinks](Catalogue_Media_View.md#what-links-appear)
+
+**Display → Related Links only** fixes the destination to **Catalogue entry** and writes `:related=entry` on the Work reference. The entered **Link text** labels its row wherever the source has a `[[links|]]` directive. This display choice retains the Work association and omits the inline control. [Related Links](Related_Links.md#authoring-decision)
 
 ## Catalogue Image
 
@@ -60,7 +65,7 @@ Regenerate owns the identity-only Entry. Build permits one Entry in the matching
 
 ## Catalogue Identity and Document Associations
 
-Catalogue owns Work and Gallery identities. Work occurrences can link to exact Catalogue documents. Gallery occurrences can open Media View, contribute Gallery rows and supply Context manifest IDs. Projects follows typed Catalogue references to explicit Series and project-folder associations. These uses keep media identity and document relationships distinct. [Related Links](Related_Links.md) · [Media View link sources](Catalogue_Media_View.md#what-links-appear) · [Projects inputs](../deliveries/Subject_Retirement.md#existing-reference-inputs-for-projects)
+Catalogue owns Work and Gallery identities. Work occurrences can link to exact Catalogue documents. Gallery occurrences can open Media View and contribute Gallery rows to Related Links. Work and Gallery references supply backlink target IDs in the Context and Texts manifests. Projects follows typed Catalogue references to explicit Series and project-folder associations. These uses keep media identity and document relationships distinct. [Related Links](Related_Links.md) · [Media View link sources](Catalogue_Media_View.md#what-links-appear) · [Projects inputs](../deliveries/Subject_Retirement.md#existing-reference-inputs-for-projects)
 
 ## Document Relationships and Audit
 

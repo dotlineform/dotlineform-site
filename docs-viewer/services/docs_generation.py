@@ -37,7 +37,7 @@ def generate_documents(
     required sources here. Media-write selections distinguish Save's known
     effects (including an empty map) from deliberate Build/Import selection.
     """
-    from docs_builder.collection_metadata import CollectionDocumentSummary, merge_collection_manifest, project_context_catalogue_targets
+    from docs_builder.collection_metadata import CollectionDocumentSummary, merge_collection_manifest, project_catalogue_targets
     from docs_builder.common import monotonic_time
     from docs_builder.inline_icons import TOC_DIRECTIVE
     from docs_builder.links_builder import build_document_links, prepare_document_links
@@ -151,13 +151,13 @@ def generate_documents(
     if collection:
         started_at = monotonic_time()
         builder.related_documents = related_documents
-        context_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection == "works" else None
+        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"works", "texts"} else None
         item_payloads = {}
         for doc in selected_docs:
             item_payloads[doc.doc_id] = builder.item_entry(doc, identities)
-            if context_rows is not None:
-                project_context_catalogue_targets(
-                    context_rows[doc.doc_id], builder.related_works, builder.related_galleries,
+            if backlink_rows is not None:
+                project_catalogue_targets(
+                    backlink_rows[doc.doc_id], builder.related_works, builder.related_galleries,
                 )
 
     if publication is not None:

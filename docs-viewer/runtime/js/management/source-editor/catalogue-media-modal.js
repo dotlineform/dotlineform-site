@@ -3,6 +3,7 @@ import { catalogueWorkThumbnail } from "../../shared/docs-viewer-catalogue-media
 import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
 import { selectedTextForCatalogueTitle } from "./catalogue-token-contract.js";
 import { collectCatalogueMediaTargetMatches, loadCatalogueMediaTargets } from "./catalogue-media-targets.js";
+import { documentLinkMarkdown } from "./document-link.js";
 import { serializeCatalogueImageToken, serializeCatalogueMediaToken } from "./source-token-parser.js";
 import { createCatalogueTargetPickerList } from "./catalogue-target-picker.js";
 import {
@@ -13,6 +14,7 @@ import {
 const SEARCH_INPUT_ID = "docsViewerCatalogueImageSearch";
 const RESULTS_ID = "docsViewerCatalogueImageResults";
 const CATALOGUE_ENTRY = "catalogue-entry";
+const RELATED_LINKS_ONLY = "related-links-only";
 
 function modalBody(searchQuery) {
   return `<div class="docsViewerCatalogueTokenModal docsViewerCatalogueImageModal">
@@ -33,6 +35,9 @@ function modalBody(searchQuery) {
         </label>
         <label class="docsViewer__field docsViewer__field--checkbox">
           <input class="docsViewer__checkboxInput" type="radio" name="catalogueDisplay" value="media"><span class="docsViewer__fieldLabel">Inline link</span>
+        </label>
+        <label class="docsViewer__field docsViewer__field--checkbox" hidden>
+          <input class="docsViewer__checkboxInput" type="radio" name="catalogueDisplay" value="${RELATED_LINKS_ONLY}" disabled><span class="docsViewer__fieldLabel">Related Links only</span>
         </label>
         <label class="docsViewer__field docsViewer__field--checkbox">
           <input class="docsViewer__checkboxInput" type="radio" name="catalogueDisplay" value="hidden"><span class="docsViewer__fieldLabel">Hidden</span>
@@ -79,6 +84,7 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
       const display = role("display");
       const displayOptions = destination.form.elements.namedItem("catalogueDisplay");
       const imageOption = display.querySelector('input[value="image"]');
+      const relatedLinksOption = display.querySelector('input[value="' + RELATED_LINKS_ONLY + '"]');
       const imageOptions = role("image-options");
       const linkText = role("link-text");
       const galleries = new Map();
@@ -99,13 +105,16 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
         status.classList.toggle("is-error", error);
       }
       function showControls() {
-        destination.closest("label").hidden = target?.targetType !== "work";
+        const workSelected = target?.targetType === "work";
+        destination.closest("label").hidden = !workSelected;
         display.hidden = !target;
+        relatedLinksOption.closest("label").hidden = !workSelected;
+        relatedLinksOption.disabled = !workSelected;
         const imageSelected = imageOption.checked;
-        entryOption.hidden = !imageSelected;
-        entryOption.disabled = !imageSelected;
-        if (!imageSelected && destination.value === CATALOGUE_ENTRY) destination.value = "";
         const hidden = displayOptions.value === "hidden";
+        entryOption.hidden = hidden;
+        entryOption.disabled = hidden;
+        destination.disabled = relatedLinksOption.checked;
         destinationLabel.textContent = hidden ? "Associate with" : "Opens";
         workOption.text = hidden ? "This Work" : "This Work in Media View";
         imageOptions.hidden = !target || !imageSelected;
@@ -140,13 +149,23 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
             destination.add(option);
             message("The saved Gallery is no longer a direct membership. Keep it or choose another destination.");
           }
-          destination.value = saved?.openEntry ? CATALOGUE_ENTRY : saved?.galleryId || "";
+          destination.value = saved?.openEntry || saved?.relatedEntry ? CATALOGUE_ENTRY : saved?.galleryId || "";
         }
-        displayOptions.value = saved ? (saved.visible ? saved.presentation : "hidden") : next.targetType === "work" ? "image" : "media";
+        const defaultDisplay = next.targetType === "work" ? "image" : "media";
+        displayOptions.value = saved ? (saved.visible ? saved.presentation : "hidden") : defaultDisplay;
+        if (saved?.relatedEntry) displayOptions.value = RELATED_LINKS_ONLY;
         applyDestination(saved);
       }
       destination.addEventListener("change", () => { applyDestination(); message(""); });
-      display.addEventListener("change", showControls);
+      display.addEventListener("change", () => {
+        const previous = destination.value;
+        if (displayOptions.value === RELATED_LINKS_ONLY) destination.value = CATALOGUE_ENTRY;
+        if (displayOptions.value === "hidden" && previous === CATALOGUE_ENTRY) destination.value = "";
+        if (destination.value !== previous) {
+          applyDestination();
+          message("");
+        } else showControls();
+      });
       linkText.addEventListener("input", () => { authoredLabel = true; showControls(); });
       function updateMatches() {
         if (!choices) return;
@@ -210,9 +229,15 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
       const fields = { targetType: target.targetType, targetId: target.targetId,
         galleryId: openEntry ? "" : destination };
       const display = api.host.querySelector('input[name="catalogueDisplay"]:checked').value;
-      const source = display === "image"
-        ? serializeCatalogueImageToken({ ...fields, openEntry, galleryLabel, ...readCatalogueImagePresentation(api.host) })
-        : serializeCatalogueMediaToken({ ...fields, title: api.host.querySelector('[data-role="link-text"]').value, visible: display !== "hidden" });
+      let source;
+      if (display === "image") {
+        source = serializeCatalogueImageToken({ ...fields, openEntry, galleryLabel, ...readCatalogueImagePresentation(api.host) });
+      } else {
+        const title = api.host.querySelector('[data-role="link-text"]').value;
+        source = display === "media" && openEntry
+          ? documentLinkMarkdown({ title, href: adapter.documentHref({ collection: "catalogue", doc_id: target.targetId }) })
+          : serializeCatalogueMediaToken({ ...fields, title, visible: display === "media", relatedEntry: display === RELATED_LINKS_ONLY });
+      }
       if (!source) { api.setStatus("Enter the required fields for this Catalogue reference."); return false; }
       if (!adapter.replaceCapturedSelection(capture, source)) {
         api.setStatus("Markdown source changed while this modal was open. Cancel and try again.");

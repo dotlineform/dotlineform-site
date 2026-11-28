@@ -22,6 +22,7 @@ CATALOGUE_TARGET_ID_PATTERNS = {
     "work": WORK_ID_PATTERN,
     "gallery": re.compile(r"(?:[0-9]{3}|[1-9][0-9]{3,})"),
 }
+RELATED_ENTRY_MODIFIER = "related=entry"
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,7 @@ class SourceTokenOccurrence:
     end: int
     presentation: str
     visible: bool = True
+    related_entry: bool = False
     gallery_id: str = ""
     gallery_label: str = ""
     open_entry: bool = False
@@ -214,7 +216,8 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
             raw=raw, family=family, target_type=target_type, target_id=target_id, title="",
             start=0, end=len(raw), presentation=presentation,
         )
-    visible = parts[-1] != "visible=false"
+    related_entry = presentation == "media" and target_type == "work" and len(parts) == 5 and parts[4] == RELATED_ENTRY_MODIFIER
+    visible = not related_entry and parts[-1] != "visible=false"
     if presentation == "media" and (not visible or (target_type == "gallery" and parts[-1] == "visible=true")):
         parts.pop()
     gallery_id = ""
@@ -246,7 +249,8 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
         start=0,
         end=len(raw),
         presentation=presentation,
-        visible=visible, gallery_id=gallery_id, gallery_label=image_fields["gallery_label"] if image_fields else "",
+        visible=visible, related_entry=related_entry,
+        gallery_id=gallery_id, gallery_label=image_fields["gallery_label"] if image_fields else "",
         open_entry=image_fields["open_entry"] if image_fields else False,
         use_work_title_caption=image_fields["use_work_title_caption"] if image_fields else None,
         summary=image_fields["summary"] if image_fields else "",
@@ -358,6 +362,7 @@ class SourceTokensMixin:
         self.catalogue_references: list[dict[str, Any]] = []
         self.related_galleries: dict[str, str] = {}
         self.related_works: set[str] = set()
+        self.related_catalogue_entries: dict[str, str] = {}
         entry_seen = False
 
         def replace(token: SourceTokenOccurrence) -> str:
@@ -373,6 +378,8 @@ class SourceTokensMixin:
             else:
                 if token.target_type == "work":
                     self.related_works.add(token.target_id)
+                    if token.related_entry:
+                        self.related_catalogue_entries.setdefault(token.target_id, token.title)
                     if token.gallery_id:
                         self.related_galleries.setdefault(token.gallery_id, token.gallery_label or token.title)
                 else:

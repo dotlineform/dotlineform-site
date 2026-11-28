@@ -32,7 +32,7 @@ A Work title or thumbnail opens its Catalogue document. **Previous** and **Next*
 
 ## Open and leave Media View
 
-Select a Gallery search result, follow a Media View link or linked Work image in a document, or use **Open selection in Media View** in the unfiltered Catalogue List. Media View opens in the main pane over the current page. A Gallery opens a paged thumbnail grid. Select a Work to see its larger image, catalogue number, Gallery links and available Context links. [Gallery presentations](../reference/Catalogue_Media_View.md#gallery-presentations) · [Catalogue discovery grid](../reference/Catalogue_Media_View.md#discovery-grid)
+Select a Gallery search result, follow a Media View link or linked Work image in a document, or use **Open selection in Media View** in the unfiltered Catalogue List. Media View opens in the main pane over the current page. A Gallery opens a paged thumbnail grid. Select a Work to see its larger image, catalogue number and Gallery links. Work and Gallery views show backlinks to Context and Texts documents with matching references. [Media View links](../reference/Catalogue_Media_View.md#what-links-appear) · [Catalogue discovery grid](../reference/Catalogue_Media_View.md#discovery-grid)
 
 For the Work's full Related Links list, select its **cat.** number to open the Catalogue document. If you expected a Context link in the image view, check how the referring document names the Work. [Which links appear](../reference/Catalogue_Media_View.md#what-links-appear)
 

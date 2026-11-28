@@ -2,6 +2,7 @@ import { IMAGE_PLACEMENTS } from "./image-placement.js";
 
 var IMAGE_FIELDS = new Set(["use_work_title_caption", "summary", "placement", "fill_width", "left_size", "gallery_label", "open_entry"]);
 var CATALOGUE_TARGET_ID_PATTERNS = { work: /^[0-9]{5}$/, gallery: /^(?:[0-9]{3}|[1-9][0-9]{3,})$/ };
+const RELATED_ENTRY_MODIFIER = "related=entry";
 
 function cleanString(value) {
   return String(value == null ? "" : value).trim();
@@ -74,13 +75,17 @@ export function serializeCatalogueMediaToken(options = {}) {
   var targetType = cleanString(options.targetType);
   var targetId = cleanString(options.targetId);
   var title = cleanString(options.title);
-  var hidden = options.visible === false;
   if (!title || /[\r\n]/.test(title)) return "";
   if (!isCatalogueTargetId(targetType, targetId)) return "";
   var gallery = options.galleryId;
   if (gallery && (targetType !== "work" || !isCatalogueTargetId("gallery", gallery))) return "";
+  var modifier = options.visible === false ? ":visible=false" : "";
+  if (options.relatedEntry) {
+    if (targetType !== "work" || gallery) return "";
+    modifier = ":" + RELATED_ENTRY_MODIFIER;
+  }
   return "[[catalogue:media:" + targetType + ":" + targetId + (gallery ? ":gallery:" + gallery : "")
-    + (hidden ? ":visible=false" : "") + "|" + escapedTitle(title) + "]]";
+    + modifier + "|" + escapedTitle(title) + "]]";
 }
 
 /** Serialize a Work image's presentation and optional Catalogue entry destination. */
@@ -177,7 +182,9 @@ export function parseCatalogueToken(raw, options = {}) {
   var separator = body.indexOf("|");
   if (separator < 0) return null;
   var identity = body.slice(0, separator).split(":");
-  var visible = identity.at(-1) !== "visible=false";
+  var relatedEntry = identity[1] === "media" && identity[2] === "work"
+    && identity.length === 5 && identity[4] === RELATED_ENTRY_MODIFIER;
+  var visible = !relatedEntry && identity.at(-1) !== "visible=false";
   if (identity[1] === "media" && (!visible || (identity[2] === "gallery" && identity.at(-1) === "visible=true"))) identity.pop();
   var paired = identity.length === 6 && identity[2] === "work" && identity[4] === "gallery" && isCatalogueTargetId("gallery", identity[5]);
   if (identity.length !== 4 && !paired) return null;
@@ -210,6 +217,7 @@ export function parseCatalogueToken(raw, options = {}) {
     end: start + source.length,
     presentation: imagePresentation ? "image" : "media",
     visible: visible,
+    relatedEntry: relatedEntry,
     galleryId: galleryId,
     galleryLabel: imageFields ? imageFields.galleryLabel : "",
     openEntry: imageFields?.openEntry === true,

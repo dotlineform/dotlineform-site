@@ -3,7 +3,7 @@ import {
   normalizeDocsViewerMediaPresentation,
   normalizeDocsViewerCatalogueGroupTarget
 } from "./docs-viewer-media-presentation.js";
-import { catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
+import { CATALOGUE_MEDIA_BACKLINK_COLLECTIONS, catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
 import { mountCatalogueDocument } from "./docs-viewer-catalogue-rendering.js";
 import { mountCatalogueVideo } from "./docs-viewer-catalogue-video.js";
 import { mountDocsViewerResponsiveImage } from "./docs-viewer-responsive-image.js";
@@ -527,8 +527,8 @@ export function createDocsViewerMediaDetailAdapter() {
     var galleryPage = 0;
     var failedImage = null;
     var mediaCleanups = [];
-    var contextManifestRead;
-    var contextMatches = new WeakMap();
+    var backlinkManifestReads;
+    var backlinkMatches = new WeakMap();
     var feedback = documentRef.createElement("p");
     feedback.setAttribute("role", "status");
     feedback.hidden = true;
@@ -703,7 +703,7 @@ export function createDocsViewerMediaDetailAdapter() {
       }
       appendGalleryLinks(caption, groups.filter(function (entry) { return entry.relation !== "series"; })
         .concat(groups.filter(function (entry) { return entry.relation === "series"; })));
-      appendContextLinks(caption, work);
+      appendDocumentBacklinks(caption, work);
       if (work.videoUrl) appendWorkVideo(mediaPane, work);
       else mediaPane.appendChild(imageElement(work.image, "docsViewer__mediaDetailImage"));
       if (supplied.gallery) {
@@ -748,7 +748,7 @@ export function createDocsViewerMediaDetailAdapter() {
       var information = documentRef.createElement("div");
       information.className = "docsViewer__mediaDetailCaption docsViewer__mediaDetailCaption--simple";
       information.appendChild(titleElement(gallery.label));
-      if (groupTarget(gallery.target)) appendContextLinks(information, gallery);
+      if (groupTarget(gallery.target)) appendDocumentBacklinks(information, gallery);
       if (page.pageCount > 1) {
         var pagination = navigationControls("page", page.pageIndex + 1, page.pageCount,
           function () { selectGalleryPage(page.pageIndex - 1); },
@@ -759,43 +759,52 @@ export function createDocsViewerMediaDetailAdapter() {
       return container;
     }
 
-    function matchingContextDocuments(docs, selection) {
-      if (contextMatches.has(selection)) return contextMatches.get(selection);
+    function matchingBacklinkDocuments(collections, selection) {
+      if (backlinkMatches.has(selection)) return backlinkMatches.get(selection);
       var gallery = groupTarget(selection.target);
       var workIds = new Set(gallery ? selection.members.map(function (member) { return member.target.id; })
         : [selection.target.id]);
-      var matches = docs.filter(function (doc) {
-        var targets = doc.catalogue_targets;
-        return targets && ((gallery && targets.gallery_ids.includes(selection.target.id))
-          || targets.work_ids.some(function (id) { return workIds.has(id); }));
+      var matches = collections.flatMap(function ({ collection, manifest }) {
+        if (!manifest) return [];
+        return manifest.docs.filter(function (doc) {
+          var targets = doc.catalogue_targets;
+          return targets && ((gallery && targets.gallery_ids.includes(selection.target.id))
+            || targets.work_ids.some(function (id) { return workIds.has(id); }));
+        }).map(function (doc) { return { collection, doc }; });
       });
-      contextMatches.set(selection, matches);
+      backlinkMatches.set(selection, matches);
       return matches;
     }
 
-    async function appendContextLinks(information, selection) {
-      if (!contextManifestRead) {
-        contextManifestRead = state.collectionProvider.readContextManifest().catch(function () { return null; });
+    async function appendDocumentBacklinks(information, selection) {
+      if (!backlinkManifestReads) {
+        var configuredCollections = CATALOGUE_MEDIA_BACKLINK_COLLECTIONS.map(function (id) {
+          return state.viewerConfig.collectionsById.get(id);
+        }).filter(Boolean);
+        backlinkManifestReads = Promise.all(configuredCollections.map(async function (collection) {
+          var manifest = await state.collectionProvider.readCollectionManifest(collection).catch(function () { return null; });
+          return { collection, manifest };
+        }));
       }
-      var manifest = await contextManifestRead;
+      var collections = await backlinkManifestReads;
       if (!isCurrent() || !viewport.contains(information)) return;
-      if (!manifest) {
+      var unavailable = collections.filter(function ({ manifest }) { return !manifest; });
+      if (unavailable.length) {
         var status = documentRef.createElement("p");
         status.setAttribute("role", "status");
-        status.textContent = "Context links are unavailable.";
+        status.textContent = unavailable.map(function ({ collection }) { return collection.title; }).join(" and ")
+          + " links are unavailable.";
         information.appendChild(status);
-        return;
       }
-      var docs = matchingContextDocuments(manifest.docs, selection);
-      if (!docs.length) return;
-      var iconUrl = state.viewerConfig.collectionsById.get("works").iconUrl;
+      var matches = matchingBacklinkDocuments(collections, selection);
+      if (!matches.length) return;
       var links = documentRef.createElement("ul");
       links.className = "docsViewer__mediaDetailGalleryLinks";
-      docs.forEach(function (doc) {
+      matches.forEach(function ({ collection, doc }) {
         var link = documentRef.createElement("a");
-        link.href = state.collectionProvider.documentHref({ collection: "works", doc_id: doc.doc_id });
+        link.href = state.collectionProvider.documentHref({ collection: collection.collection, doc_id: doc.doc_id });
         link.textContent = doc.title;
-        appendLinkRow(links, link, iconUrl);
+        appendLinkRow(links, link, collection.iconUrl);
       });
       information.appendChild(links);
     }

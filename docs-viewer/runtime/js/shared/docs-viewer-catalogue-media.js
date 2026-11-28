@@ -3,6 +3,8 @@ import { catalogueThumbnailSettings } from "./docs-viewer-catalogue-media-policy
 
 const WORK_TITLE_ORDER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
+export const CATALOGUE_MEDIA_BACKLINK_COLLECTIONS = Object.freeze(["works", "texts"]);
+
 /** Work image targets use only the exact five-digit Catalogue Work identity. */
 export function catalogueMediaTarget(workId) {
   if (typeof workId !== "string" || !/^\d{5}$/.test(workId)) {

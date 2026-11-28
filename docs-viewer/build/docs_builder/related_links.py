@@ -6,7 +6,7 @@ import html
 import json
 from typing import TYPE_CHECKING
 
-from .links_model import DocumentLinks, DocumentTarget
+from .links_model import DocumentLinks, DocumentSummary, DocumentTarget
 from .links_schema import read_relationship_payload
 from .related_links_directive import RELATED_LINKS_PREFIX
 from .source import DocRecord
@@ -52,15 +52,18 @@ def prepare_related_links(
 
 
 def render_related_links(
-    builder: DocsDataBuilder, doc: DocRecord, heading: str, galleries: dict[str, str],
+    builder: DocsDataBuilder, doc: DocRecord, heading: str, galleries: dict[str, str], catalogue_entries: dict[str, str],
 ) -> str:
-    """Render document relationships and exact authored Gallery targets together."""
+    """Render document relationships and authored Catalogue destinations together."""
     target = DocumentTarget(getattr(builder, "collection_id", ""), doc.doc_id)
     record = builder.related_documents.get(target)
     entries = {}
     if record is not None:
         entries.update(record.incoming)
         entries.update((key, edge) for key, edge in record.outgoing.items() if edge.explicit_doc_link)
+    for work_id, label in catalogue_entries.items():
+        destination = DocumentTarget("catalogue", work_id)
+        entries[destination] = DocumentSummary(destination, label)
     entries.pop(target, None)
     owners = {owner.collection: owner for owner in builder.config.collections}
     catalogue = owners.get("catalogue")

@@ -62,7 +62,9 @@ class PayloadBuilderMixin:
             )
             rendered = self.inline_icons.render_markdown(
                 resolved,
-                related_links=lambda heading: render_related_links(self, doc, heading, self.related_galleries),
+                related_links=lambda heading: render_related_links(
+                    self, doc, heading, self.related_galleries, self.related_catalogue_entries,
+                ),
                 date_text=doc.date_display or doc.date,
                 toc_html=toc_html,
                 page_breaks=collection in PAGE_BREAK_COLLECTIONS,

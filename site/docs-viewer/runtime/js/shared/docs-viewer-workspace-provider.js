@@ -1,4 +1,5 @@
 import {
+  CATALOGUE_MEDIA_BACKLINK_COLLECTIONS,
   readPublicCatalogueGallery,
   catalogueGalleryMediaPresentation,
   catalogueAssetUrl,
@@ -81,20 +82,26 @@ export function createDocsViewerWorkspaceProvider(options) {
     readSearch: readSearch
   };
 
-  var publicContextManifestRead = null;
-  provider.readContextManifest = async function () {
-    if (publicContextManifestRead) return publicContextManifestRead;
-    var url = collectionConfig().collectionsById.get("works")?.manifestUrl;
-    if (!url) throw new Error("Context manifest is not configured.");
+  var publicBacklinkManifestReads = new Map();
+  /**
+   * Read a resolved collection manifest, sharing public backlink inputs across reports and Media View.
+   * @param {{collection: string, manifestUrl: string}} collection Configured collection identity and URL.
+   */
+  provider.readCollectionManifest = async function (collection) {
+    var url = collection.manifestUrl;
+    var cacheRead = routeContext().routeConfig?.appKind === "public"
+      && CATALOGUE_MEDIA_BACKLINK_COLLECTIONS.includes(collection.collection);
+    if (cacheRead && publicBacklinkManifestReads.has(url)) return publicBacklinkManifestReads.get(url);
     var manifestRead = fetchDocsCollectionManifest(url, function (target, optionsForFetch) {
       return settings.window.fetch(target, optionsForFetch);
     });
-    if (routeContext().routeConfig?.appKind !== "public") return manifestRead;
-    publicContextManifestRead = manifestRead.catch(function (error) {
-      publicContextManifestRead = null;
+    if (!cacheRead) return manifestRead;
+    var cachedRead = manifestRead.catch(function (error) {
+      publicBacklinkManifestReads.delete(url);
       throw error;
     });
-    return publicContextManifestRead;
+    publicBacklinkManifestReads.set(url, cachedRead);
+    return cachedRead;
   };
 
   if (source) {

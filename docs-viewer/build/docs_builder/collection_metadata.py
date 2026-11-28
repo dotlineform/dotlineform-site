@@ -39,9 +39,9 @@ def merge_collection_manifest(
     }
 
 
-def project_context_catalogue_targets(
+def project_catalogue_targets(
     row: dict[str, Any], work_ids: set[str], galleries: dict[str, str],
 ) -> None:
-    """Attach one rendered Context document's Catalogue target IDs to its new row."""
+    """Attach one rendered document's Catalogue target IDs to its new row."""
     if work_ids or galleries:
         row["catalogue_targets"] = {"work_ids": sorted(work_ids), "gallery_ids": sorted(galleries)}
