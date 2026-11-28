@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-e439705fd0ebdb324c0f46d842a60de9",
-    "generated_at_utc": "2026-11-28T00:08:47Z",
+    "version": "blake2b-208a0a88f24bbc08b90d9477ed66b56d",
+    "generated_at_utc": "2026-11-28T20:04:35Z",
     "count": 433
   },
   "fields": [
@@ -22,11 +22,13 @@
     {
       "id": "d-20260809-130120-3054b0",
       "title": "Entropy & Evolution Under Two Cosmologies",
-      "last_updated": "2026-08-09",
-      "display_meta": "2026-08-09 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Closed vs. Open/Cyclic",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20260809-130120-44384d",
@@ -40,8 +42,8 @@
     {
       "id": "d-20260809-130120-461754",
       "title": "Abstract Thought and Physical Processes",
-      "last_updated": "2026-10-17",
-      "display_meta": "2026-10-17 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -102,9 +104,9 @@
     },
     {
       "id": "d-20260809-130120-e6793d",
-      "title": "Defining \"Information\" for Cross‑Boundary Comparisons",
-      "last_updated": "2026-08-09",
-      "display_meta": "2026-08-09 • Library",
+      "title": "Defining Information for Cross‑Boundary Comparisons",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -193,8 +195,8 @@
     {
       "id": "d-20261017-182310-3b3ecb",
       "title": "Are Information and Entropy Consciously Accessible",
-      "last_updated": "2026-10-17",
-      "display_meta": "2026-10-17 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -247,11 +249,12 @@
     {
       "id": "d-20261017-231122-eeaf16",
       "title": "Biological vs Non‑Organic Memory",
-      "last_updated": "2026-10-18",
-      "display_meta": "2026-10-18 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "A Conceptual Bridge"
     },
     {
       "id": "d-20261017-231636-6bdc1b",
@@ -283,11 +286,12 @@
     {
       "id": "d-20261017-233803-9f11b8",
       "title": "Neuromorphic Computing",
-      "last_updated": "2026-10-17",
-      "display_meta": "2026-10-17 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Building Brain‑Like Machines"
     },
     {
       "id": "d-20261018-101404-0c91f3",
@@ -301,8 +305,8 @@
     {
       "id": "d-20261018-103357-e62ff8",
       "title": "Problems SpiNNaker is used to Solve",
-      "last_updated": "2026-10-18",
-      "display_meta": "2026-10-18 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -310,8 +314,8 @@
     {
       "id": "d-20261018-104047-10bc42",
       "title": "SpiNNaker State & Outputs",
-      "last_updated": "2026-10-18",
-      "display_meta": "2026-10-18 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -346,8 +350,8 @@
     {
       "id": "d-20261018-122554-80436e",
       "title": "Brain Diagrams",
-      "last_updated": "2026-10-18",
-      "display_meta": "2026-10-18 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -462,9 +466,9 @@
     },
     {
       "id": "d-20261018-174758-928481",
-      "title": "Complexity ↔ Simplicity — Cycle",
-      "last_updated": "2026-10-18",
-      "display_meta": "2026-10-18 • Library",
+      "title": "Complexity ↔ Simplicity",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -543,12 +547,13 @@
     },
     {
       "id": "d-20261018-191608-b3e36d",
-      "title": "Continuity Without Memory — Neuroscience × Buddhism",
-      "last_updated": "2026-10-18",
-      "display_meta": "2026-10-18 • Library",
+      "title": "Continuity Without Memory",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Neuroscience × Buddhism"
     },
     {
       "id": "d-20261018-192639-058475",
@@ -706,17 +711,17 @@
     {
       "id": "d-20261025-084054-bb270a",
       "title": "Direct Realism & Enactivism",
-      "last_updated": "2026-10-25",
-      "display_meta": "2026-10-25 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
     },
     {
       "id": "d-20261025-084538-13135e",
-      "title": "Dissipative Structures, Boundary Conditions, and Memory",
-      "last_updated": "2026-10-25",
-      "display_meta": "2026-10-25 • Library",
+      "title": "Dissipative Structures, Boundary Conditions and Memory",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -732,12 +737,13 @@
     },
     {
       "id": "d-20261025-090028-00ed95",
-      "title": "Distributed Self‑Organization - A Universal Principle",
-      "last_updated": "2026-10-25",
-      "display_meta": "2026-10-25 • Library",
+      "title": "Distributed Self‑Organization",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "A Universal Principle"
     },
     {
       "id": "d-20261025-090826-bc4afb",
@@ -760,11 +766,12 @@
     {
       "id": "d-20261025-093413-c0852e",
       "title": "Dream within a Dream",
-      "last_updated": "2026-10-25",
-      "display_meta": "2026-10-25 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "A Nested View of Experience"
     },
     {
       "id": "d-20261025-094254-4845ef",
@@ -813,12 +820,13 @@
     },
     {
       "id": "d-20261025-101228-14ce32",
-      "title": "Ecosystem Beyond Plants and Animals — Microbes, Fungi, Abiotic Forces",
-      "last_updated": "2026-10-25",
-      "display_meta": "2026-10-25 • Library",
+      "title": "Ecosystem Beyond Plants and Animals",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Microbes, Fungi, Abiotic Forces"
     },
     {
       "id": "d-20261025-103952-912d31",
@@ -1011,12 +1019,13 @@
     },
     {
       "id": "d-20261027-151035-c079c8",
-      "title": "Episodic ↔ Semantic Metaphor — Wetland Pools → River System",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "title": "Episodic ↔ Semantic Metaphor",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Wetland Pools → River System"
     },
     {
       "id": "d-20261027-151507-580a1a",
@@ -1038,12 +1047,14 @@
     },
     {
       "id": "d-20261027-152430-c069d8",
-      "title": "Event Boundaries (Memory) vs Event Horizon (Black Holes)",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "title": "Event Boundaries vs Event Horizon",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Memory vs Black Holes",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20261027-153249-cef53e",
@@ -1111,8 +1122,8 @@
     {
       "id": "d-20261027-161334-5f5cfe",
       "title": "When Evolutionary Traits Become Dysfunctional",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -1137,39 +1148,44 @@
     },
     {
       "id": "d-20261027-164704-fa606f",
-      "title": "Fast Minds, Slow Earth — Temporal Mismatch & Integration",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "title": "Fast Minds, Slow Earth",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Temporal Mismatch between Memory/Mind and Ecology",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20261027-165149-c32c62",
-      "title": "Feedback and Correction: Evolution’s Long Arc of Honesty",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "title": "Feedback and Correction",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Evolution’s Long Arc of Honesty"
     },
     {
       "id": "d-20261027-165633-1b8015",
-      "title": "Feedback Loops — Mathematical Form vs. Neurological Implementation",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "title": "Feedback Loops",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Mathematical Form vs. Neurological Implementation"
     },
     {
       "id": "d-20261027-165837-39cc63",
-      "title": "Feedback Loops — Balancing Expansion and Refinement in the Translation Membrane",
-      "last_updated": "2026-10-27",
-      "display_meta": "2026-10-27 • Library",
+      "title": "Feedback Loops",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Balancing Expansion and Refinement in the Translation Membrane"
     },
     {
       "id": "d-20261027-170452-a2652c",
@@ -1254,12 +1270,13 @@
     },
     {
       "id": "d-20261028-121736-67f1ea",
-      "title": "Free Energy Principle (FEP) - Perception–action loop",
-      "last_updated": "2026-10-28",
-      "display_meta": "2026-10-28 • Library",
+      "title": "Free Energy Principle (FEP)",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Perception–action loop"
     },
     {
       "id": "d-20261028-122252-edeac1",
@@ -1299,12 +1316,13 @@
     },
     {
       "id": "d-20261028-130039-134421",
-      "title": "Future Memories — Anticipation, Intention, and the Art of Remembering Forward",
-      "last_updated": "2026-10-28",
-      "display_meta": "2026-10-28 • Library",
+      "title": "Future Memories",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Anticipation, Intention, and the Art of Remembering Forward"
     },
     {
       "id": "d-20261114-134541-0b8636",
@@ -1353,18 +1371,19 @@
     },
     {
       "id": "d-20261114-163925-f409a3",
-      "title": "Gödel — Why & How",
-      "last_updated": "2026-11-14",
-      "display_meta": "2026-11-14 • Library",
+      "title": "Gödel",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Why & How He Formulated the Incompleteness Theorems"
     },
     {
       "id": "d-20261114-164459-f7cdec",
       "title": "Grouping the 100 words by a subset",
-      "last_updated": "2026-11-14",
-      "display_meta": "2026-11-14 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -1398,12 +1417,13 @@
     },
     {
       "id": "d-20261121-140451-3ed0c8",
-      "title": "Hierarchies of Consistency Strength (From Gödel to Feferman)",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "Hierarchies of Consistency Strength",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "From Gödel to Feferman"
     },
     {
       "id": "d-20261121-142007-cb09d2",
@@ -1421,7 +1441,8 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Collisions, Cycles, and Cosmology"
     },
     {
       "id": "d-20261121-143341-b868f3",
@@ -1434,9 +1455,9 @@
     },
     {
       "id": "d-20261121-145512-2d06c7",
-      "title": "Homunculus Problem",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "The Homunculus Problem",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -1453,8 +1474,8 @@
     {
       "id": "d-20261121-155503-59b88f",
       "title": "How Many Neurons/Synapses for One Memory?",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -1466,7 +1487,8 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "(The ‘Mystical’ Answer)"
     },
     {
       "id": "d-20261121-160859-105931",
@@ -1475,7 +1497,8 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Membranes, Invisibility, and Artistic Choice"
     },
     {
       "id": "d-20261121-165405-e6dc68",
@@ -1484,7 +1507,8 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Agency, Essence, and Spirit across Traditions"
     },
     {
       "id": "d-20261121-165922-8c6edf",
@@ -1493,16 +1517,18 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Stability × Variation across Memory, Culture, Nature"
     },
     {
       "id": "d-20261121-170837-99943d",
-      "title": "Impossibility And Incompleteness (Ink Engine)",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "Impossibility And Incompleteness",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Ink Engine"
     },
     {
       "id": "d-20261121-171505-93851e",
@@ -1556,16 +1582,18 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Oscillations, Networks, Coherence"
     },
     {
       "id": "d-20261121-181059-c8d6f5",
-      "title": "Integrated Epistemology Model — Buddhism, Kant, Science",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "Integrated Epistemology Model",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Buddhism, Kant, Science"
     },
     {
       "id": "d-20261121-182223-81fbfc",
@@ -1583,13 +1611,14 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "When Secrecy Turns Dysfunctional"
     },
     {
       "id": "d-20261121-184044-1dbf14",
-      "title": "Irrational Geometry of Reality",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "The Irrational Geometry of Reality",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -1623,12 +1652,13 @@
     },
     {
       "id": "d-20261121-190054-070cca",
-      "title": "Jung × I Ching — Synchronicity & Archetypes over Select · Change · Reconstruct",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "Jung × I Ching",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Synchronicity & Archetypes over Select · Change · Reconstruct"
     },
     {
       "id": "d-20261121-190847-3c362b",
@@ -1637,7 +1667,8 @@
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "From personal recollection to archetypal resonance and synchronicity"
     },
     {
       "id": "d-20261121-191112-f67e79",
@@ -1705,8 +1736,8 @@
     {
       "id": "d-20261121-201815-847613",
       "title": "Linguistic analysis — Reflection Lexicon (Cantonese)",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -1731,12 +1762,13 @@
     },
     {
       "id": "d-20261121-204231-f5f326",
-      "title": "Living with an Evolved Brain: Possible Solutions to Mismatch Problems",
+      "title": "Living with an Evolved Brain",
       "last_updated": "2026-11-21",
       "display_meta": "2026-11-21 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Possible Solutions to Mismatch Problems"
     },
     {
       "id": "d-20261121-205617-9e0ca4",
@@ -1785,12 +1817,13 @@
     },
     {
       "id": "d-20261121-224841-1ecb90",
-      "title": "Philosophies of Mathematics — Platonism · Formalism · Nominalism · Structuralism (One‑Pager + Bios)",
-      "last_updated": "2026-11-21",
-      "display_meta": "2026-11-21 • Library",
+      "title": "Philosophies of Mathematics",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Platonism · Formalism · Nominalism · Structuralism"
     },
     {
       "id": "d-20261121-230030-a29586",
@@ -1821,12 +1854,13 @@
     },
     {
       "id": "d-20261122-181849-9a6b48",
-      "title": "Mathematics After Gödel — From Foundations to Living Systems",
+      "title": "Mathematics After Gödel",
       "last_updated": "2026-11-22",
       "display_meta": "2026-11-22 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "From Foundations to Living Systems"
     },
     {
       "id": "d-20261122-183333-69b294",
@@ -1979,7 +2013,8 @@
       "display_meta": "2026-11-22 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "How neural design shapes remembering"
     },
     {
       "id": "d-20261122-202033-146000",
@@ -2010,12 +2045,13 @@
     },
     {
       "id": "d-20261122-204728-0b2d10",
-      "title": "Memory ↔ Consciousness — Scale, Timeline, and Theory Matrix",
-      "last_updated": "2026-11-22",
-      "display_meta": "2026-11-22 • Library",
+      "title": "Memory ↔ Consciousness",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Scale, Timeline and Theory Matrix"
     },
     {
       "id": "d-20261122-205345-f6e046",
@@ -2069,7 +2105,8 @@
       "display_meta": "2026-11-22 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Stabilising Illusions"
     },
     {
       "id": "d-20261122-213035-677c5c",
@@ -2154,9 +2191,9 @@
     },
     {
       "id": "d-20261123-082407-5166f1",
-      "title": "Metamemory: How can the brain observe itself?\"",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Metamemory: How can the brain observe itself?",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -2173,11 +2210,13 @@
     {
       "id": "d-20261123-082803-4a7f7d",
       "title": "Memory — Metaphysical Gaps",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Five Vignettes",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20261123-083236-26b64a",
@@ -2267,7 +2306,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Logical and Physical Inseparability"
     },
     {
       "id": "d-20261123-090546-80a55b",
@@ -2289,12 +2329,13 @@
     },
     {
       "id": "d-20261123-091426-2cd5ec",
-      "title": "Mind & Memory - Field Map",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Mind & Memory",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Field Map"
     },
     {
       "id": "d-20261123-091819-3f1bc0",
@@ -2316,9 +2357,9 @@
     },
     {
       "id": "d-20261123-092452-0b08b6",
-      "title": "Minimal Pairs — Clarity↔opacity; Reflection↔refraction",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Minimal Pairs — Clarity ↔ opacity, Reflection ↔ refraction",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -2353,11 +2394,12 @@
     {
       "id": "d-20261123-101328-1077d5",
       "title": "From Molecules to Mind",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "How Chemistry Becomes Memory"
     },
     {
       "id": "d-20261123-101546-3e728f",
@@ -2438,7 +2480,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "How Interconnected Are Neurons?"
     },
     {
       "id": "d-20261123-104408-64356b",
@@ -2456,7 +2499,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "If Neurons Had a Programming Language"
     },
     {
       "id": "d-20261123-104945-8a6262",
@@ -2546,7 +2590,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Elephants & Whales, Language, and Abstraction"
     },
     {
       "id": "d-20261123-113600-3d1a6b",
@@ -2600,7 +2645,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Escaping Compulsion, Not Becoming"
     },
     {
       "id": "d-20261123-115916-a22765",
@@ -2645,13 +2691,14 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Dissipation, Flow, and Form"
     },
     {
       "id": "d-20261123-130558-2e13fd",
       "title": "Overlapping Groupings With A Fold",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -2663,13 +2710,14 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Nested Adaptive Cycles, Cross‑Scale Memory, and Transformation"
     },
     {
       "id": "d-20261123-131321-2e6952",
-      "title": "Panpsychism vs. Cosmopsychism",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Panpsychism vs Cosmopsychism",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -2686,8 +2734,8 @@
     {
       "id": "d-20261123-132546-1ff6d5",
       "title": "Participating Presences",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -2699,7 +2747,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Wheeler, Memory, and Ecosystem Parallels"
     },
     {
       "id": "d-20261123-133139-67217d",
@@ -2744,7 +2793,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Difference as the Rule (Memory × Culture × Nature)"
     },
     {
       "id": "d-20261123-134746-2ff1f6",
@@ -2771,7 +2821,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Reconciling Vivid, Stable Memories with Science"
     },
     {
       "id": "d-20261123-140131-2fd460",
@@ -2789,7 +2840,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Index → Reconstruction → Interpretation → Emergent Meaning"
     },
     {
       "id": "d-20261123-140902-0bfafe",
@@ -2802,12 +2854,13 @@
     },
     {
       "id": "d-20261123-141123-6f0e74",
-      "title": "Physics of Information — Entropy, Energy, and Computation",
+      "title": "Physics of Information",
       "last_updated": "2026-11-23",
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Entropy, Energy, and Computation"
     },
     {
       "id": "d-20261123-141418-ede210",
@@ -2838,9 +2891,9 @@
     },
     {
       "id": "d-20261123-143215-5468ab",
-      "title": "Plasticity → Memory Cycle — Export",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Plasticity → Memory Cycle",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -2865,12 +2918,13 @@
     },
     {
       "id": "d-20261123-144215-f86948",
-      "title": "Shared Neural Architecture — Perception vs Conceptual Thought",
+      "title": "Shared Neural Architecture",
       "last_updated": "2026-11-23",
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Perception vs Conceptual Thought"
     },
     {
       "id": "d-20261123-144659-1f5f6b",
@@ -2915,7 +2969,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Microscale → Coding/Representation → Systems/Dynamics"
     },
     {
       "id": "d-20261123-150154-e347c2",
@@ -2928,21 +2983,25 @@
     },
     {
       "id": "d-20261123-150612-7a869c",
-      "title": "Probabilistic Memory × Select – Change – Reconstruct",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Probabilistic Memory",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Select – Change – Reconstruct",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20261123-150952-e58db4",
       "title": "Probabilistic Synaptic Release",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Memory as Select – Change – Reconstruct",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20261123-153231-aeb838",
@@ -2960,7 +3019,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "From Text to Response in a Transformer LLM"
     },
     {
       "id": "d-20261123-154243-7cdac5",
@@ -2987,7 +3047,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "How Meaning Arises from the Collapse of Potential"
     },
     {
       "id": "d-20261123-155148-260753",
@@ -3059,7 +3120,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Mapping to Select–Change–Reconstruct"
     },
     {
       "id": "d-20261123-181223-65c87e",
@@ -3077,16 +3139,18 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Binary Trigrams, Qubit Superpositions, and Yin–Yang Isomorphism"
     },
     {
       "id": "d-20261123-181906-d80cf5",
-      "title": "Quantum Memory: Parallels Between Mind and Matter",
+      "title": "Quantum Memory",
       "last_updated": "2026-11-23",
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Parallels Between Mind and Matter"
     },
     {
       "id": "d-20261123-182214-eaef38",
@@ -3113,7 +3177,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Embodied → Electronic → Quantum"
     },
     {
       "id": "d-20261123-184632-eff28b",
@@ -3126,12 +3191,13 @@
     },
     {
       "id": "d-20261123-184749-9d5c51",
-      "title": "Reality as Mathematics? — Comparative Theories",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Reality as Mathematics?",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Comparative Theories"
     },
     {
       "id": "d-20261123-185039-9eb50d",
@@ -3140,7 +3206,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Mind, Self, and Memory"
     },
     {
       "id": "d-20261123-185651-8ba903",
@@ -3149,7 +3216,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "The Relational/Co‑Arising View"
     },
     {
       "id": "d-20261123-190028-dde272",
@@ -3180,12 +3248,13 @@
     },
     {
       "id": "d-20261123-191213-950fbe",
-      "title": "Why Memory Is Reconstructive — Evolutionary Factors and Benefits",
+      "title": "Why Memory Is Reconstructive",
       "last_updated": "2026-11-23",
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Evolutionary Factors and Benefits"
     },
     {
       "id": "d-20261123-191539-9e4e12",
@@ -3194,7 +3263,8 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Humans vs. Elephants & Whales"
     },
     {
       "id": "d-20261123-192937-24c3b4",
@@ -3216,45 +3286,49 @@
     },
     {
       "id": "d-20261123-200812-ca901a",
-      "title": "Reflexive origins — how an organic brain builds abstract concepts",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Reflexive Origins",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "How an organic brain builds abstract concepts"
     },
     {
       "id": "d-20261123-201501-81489a",
-      "title": "Relational Reality Map — Mathematics × Buddhism × Memory × Consciousness",
+      "title": "Relational Reality Map",
       "last_updated": "2026-11-23",
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Mathematics × Buddhism × Memory × Consciousness"
     },
     {
       "id": "d-20261123-202735-2e7850",
-      "title": "Relational Reality — Mathematical Structuralism × Buddhist Emptiness",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Relational Reality",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Mathematical Structuralism × Buddhist Emptiness"
     },
     {
       "id": "d-20261123-203334-147776",
-      "title": "REM Eyes ↔ Brain Feedback — PGO, Dream Gaze & Memory",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "REM Eyes ↔ Brain Feedback",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "PGO, Dream Gaze & Memory"
     },
     {
       "id": "d-20261123-204140-0ae9a0",
       "title": "REM vs NREM in Dreaming & Memory",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -3270,21 +3344,24 @@
     },
     {
       "id": "d-20261123-204701-622c91",
-      "title": "Repetition in Memory Reconstruction, Reconsolidation & Distortion",
+      "title": "Repetition in Memory",
       "last_updated": "2026-11-23",
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Reconstruction, Reconsolidation & Distortion"
     },
     {
       "id": "d-20261123-205154-9f39a8",
-      "title": "Repetition — Role and Consequences (Memory × Culture × Nature)",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "Repetition — Role and Consequences",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Memory × Culture × Nature",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "id": "d-20261123-205651-1b5d3f",
@@ -3306,9 +3383,9 @@
     },
     {
       "id": "d-20261123-210200-add626",
-      "title": "From Retina to Reconstructed Recall — A Diagram of Memory",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "title": "From Retina to Reconstructed Recall",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -3401,13 +3478,14 @@
       "display_meta": "2026-11-23 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "An Evolutionary-Psychology View"
     },
     {
       "id": "d-20261123-215951-e53b4c",
       "title": "Sexual Attraction",
-      "last_updated": "2026-11-23",
-      "display_meta": "2026-11-23 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -3450,21 +3528,23 @@
     },
     {
       "id": "d-20261124-111833-a2d79e",
-      "title": "Spatial–Conceptual Mapping (Rooms & Colours)",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "title": "Spatial–Conceptual Mapping",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Rooms & Colours"
     },
     {
       "id": "d-20261124-112456-1fbdc7",
-      "title": "Why did the concept of ‘spiritual’ evolve? — Cognitive, Emotional, and Social Pathways",
+      "title": "Why did the concept of ‘spiritual’ evolve?",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Cognitive, Emotional, and Social Pathways"
     },
     {
       "id": "d-20261124-113605-b33e0f",
@@ -3477,48 +3557,53 @@
     },
     {
       "id": "d-20261124-113752-12d7ed",
-      "title": "Spirituality: A Double‑Edged Adaptation — Cohesion vs. Conflict",
+      "title": "Spirituality: A Double‑Edged Adaptation",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Cohesion vs. Conflict"
     },
     {
       "id": "d-20261124-114306-809f3a",
-      "title": "Spontaneous Recall Seems Random — Context → Noise → Threshold",
+      "title": "Spontaneous Recall Seems Random",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Context → Noise → Threshold"
     },
     {
       "id": "d-20261124-134035-68e613",
-      "title": "Structured Instability — Why Life & Memory Are Alive",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "title": "Structured Instability",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Why Life & Memory Are Alive"
     },
     {
       "id": "d-20261124-140507-c3fcf9",
-      "title": "Subconscious vs. Conscious Functions — Roles, Interactions, and Memory",
+      "title": "Subconscious vs. Conscious Functions",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Roles, Interactions, and Memory"
     },
     {
       "id": "d-20261124-154430-75ca91",
-      "title": "Symmetry & Geometry — Laws, Breaking, and Brains",
+      "title": "Symmetry & Geometry",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Laws, Breaking, and Brains"
     },
     {
       "id": "d-20261124-160757-e3764b",
@@ -3531,12 +3616,13 @@
     },
     {
       "id": "d-20261124-161019-c2fbb1",
-      "title": "Synchronicity and Dependent Origination — Practical Truths",
+      "title": "Synchronicity and Dependent Origination",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Practical Truths"
     },
     {
       "id": "d-20261124-172731-72f34a",
@@ -3545,7 +3631,8 @@
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Bias Checks + Mutual‑Information Cheat‑Sheet"
     },
     {
       "id": "d-20261124-173116-4b3ff3",
@@ -3576,12 +3663,13 @@
     },
     {
       "id": "d-20261124-175924-d2087f",
-      "title": "Tao in the West - Interpretive Divergences",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "title": "Tao in the West",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Interpretive Divergences"
     },
     {
       "id": "d-20261124-180605-39d7c4",
@@ -3649,8 +3737,8 @@
     {
       "id": "d-20261124-185909-09ba64",
       "title": "Temporal Empathy",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -3680,7 +3768,8 @@
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Evolutionary ↔ Cognitive ↔ Metaphysical"
     },
     {
       "id": "d-20261124-194813-e10711",
@@ -3702,12 +3791,13 @@
     },
     {
       "id": "d-20261124-200544-35c161",
-      "title": "Tokens ↔ Neurons ↔ Memory — Attention as Selective Synchrony",
+      "title": "Tokens ↔ Neurons ↔ Memory",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Attention as Selective Synchrony"
     },
     {
       "id": "d-20261124-200840-c7e987",
@@ -3721,8 +3811,8 @@
     {
       "id": "d-20261124-201653-00e7f6",
       "title": "Tracebility Of Memory",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
@@ -3734,7 +3824,8 @@
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Encoding, Attention, Reconstruction, Context, Prediction"
     },
     {
       "id": "d-20261124-203832-724e36",
@@ -3765,21 +3856,23 @@
     },
     {
       "id": "d-20261124-205215-a57f90",
-      "title": "Universe as Memory Substrate — Information Conservation & Black Holes",
+      "title": "Universe as Memory Substrate",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Information Conservation & Black Holes"
     },
     {
       "id": "d-20261124-205536-a3a567",
-      "title": "Unknowability — Origins & Rationale",
+      "title": "Unknowability",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Origins & Rationale"
     },
     {
       "id": "d-20261124-205908-f6c968",
@@ -3792,12 +3885,13 @@
     },
     {
       "id": "d-20261124-211320-8bb46b",
-      "title": "Untraceability of Memory — Neuroscience × Physics × Buddhism",
+      "title": "Untraceability of Memory",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Neuroscience × Physics × Buddhism"
     },
     {
       "id": "d-20261124-212917-2cf593",
@@ -3819,12 +3913,13 @@
     },
     {
       "id": "d-20261124-230128-d5c281",
-      "title": "Why Cleavage Is Attractive: Evolutionary and Cultural Explanations",
+      "title": "Why Cleavage Is Attractive",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Evolutionary and Cultural Explanations"
     },
     {
       "id": "d-20261124-230422-899409",
@@ -3837,21 +3932,23 @@
     },
     {
       "id": "d-20261124-230714-bf9e0f",
-      "title": "Why Is the Brain This Size? Quantitative Constraints & Evolutionary Trade-offs",
+      "title": "Why Is the Brain This Size?",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Quantitative Constraints & Evolutionary Trade-offs"
     },
     {
       "id": "d-20261124-231149-e1063d",
-      "title": "Why Pursue Abstraction? The Purpose and Meaning of Set Theory (Essay + Citations)",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "title": "Why Pursue Abstraction?",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "The Purpose and Meaning of Set Theory"
     },
     {
       "id": "d-20261124-231629-58c150",
@@ -3864,12 +3961,13 @@
     },
     {
       "id": "d-20261124-231857-d1b143",
-      "title": "Why We Photograph — External Record × Internal Expression × Relational/Empty Process",
+      "title": "Why We Photograph",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "External Record × Internal Expression × Relational/Empty Process"
     },
     {
       "id": "d-20261124-232652-e1d85c",
@@ -3887,16 +3985,18 @@
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "Architecture & Capacity"
     },
     {
       "id": "d-20261124-233138-c84c6c",
-      "title": "ZFC — The Baseline Foundation of Modern Mathematics",
+      "title": "ZFC",
       "last_updated": "2026-11-24",
       "display_meta": "2026-11-24 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
-      "collection_title": "Library"
+      "collection_title": "Library",
+      "subtitle": "The Baseline Foundation of Modern Mathematics"
     },
     {
       "id": "d-20261124-234621-de204d",
@@ -4032,6 +4132,7 @@
     },
     "abstraction": {
       "title": [
+        281,
         426
       ],
       "summary": [
@@ -4112,6 +4213,8 @@
       "title": [
         57,
         71,
+        163,
+        164,
         251,
         353
       ],
@@ -4247,6 +4350,9 @@
       ]
     },
     "adaptive": {
+      "title": [
+        294
+      ],
       "summary": [
         38,
         58,
@@ -4327,6 +4433,9 @@
       ]
     },
     "agency": {
+      "title": [
+        163
+      ],
       "summary": [
         18,
         140,
@@ -4605,6 +4714,11 @@
         60
       ]
     },
+    "answer": {
+      "title": [
+        161
+      ]
+    },
     "anthropic": {
       "summary": [
         266
@@ -4729,7 +4843,8 @@
     },
     "archetypal": {
       "title": [
-        19
+        19,
+        180
       ]
     },
     "archetype": {
@@ -4761,7 +4876,8 @@
         218,
         223,
         317,
-        429
+        429,
+        430
       ],
       "summary": [
         28,
@@ -4819,6 +4935,9 @@
       ]
     },
     "arises": {
+      "title": [
+        330
+      ],
       "summary": [
         8,
         9,
@@ -4863,7 +4982,8 @@
     },
     "artistic": {
       "title": [
-        70
+        70,
+        162
       ],
       "summary": [
         143
@@ -4944,7 +5064,8 @@
     },
     "attention": {
       "title": [
-        410
+        410,
+        413
       ],
       "summary": [
         39,
@@ -5216,10 +5337,18 @@
       ]
     },
     "becomes": {
+      "title": [
+        260
+      ],
       "summary": [
         113,
         330,
         420
+      ]
+    },
+    "becoming": {
+      "title": [
+        287
       ]
     },
     "bedau": {
@@ -5335,6 +5464,7 @@
     },
     "between": {
       "title": [
+        125,
         341
       ],
       "summary": [
@@ -5366,6 +5496,9 @@
       ]
     },
     "bias": {
+      "title": [
+        392
+      ],
       "summary": [
         63,
         370,
@@ -5401,7 +5534,8 @@
     },
     "binary": {
       "title": [
-        277
+        277,
+        340
       ],
       "summary": [
         277,
@@ -5461,11 +5595,6 @@
     "biophysics": {
       "summary": [
         322
-      ]
-    },
-    "bios": {
-      "title": [
-        197
       ]
     },
     "biotic": {
@@ -5628,6 +5757,7 @@
       "title": [
         9,
         27,
+        30,
         34,
         35,
         36,
@@ -5779,6 +5909,9 @@
       ]
     },
     "bridge": {
+      "title": [
+        26
+      ],
       "summary": [
         26,
         47
@@ -5874,6 +6007,11 @@
         27,
         30,
         382
+      ]
+    },
+    "building": {
+      "title": [
+        30
       ]
     },
     "builds": {
@@ -6069,6 +6207,9 @@
       ]
     },
     "capacity": {
+      "title": [
+        430
+      ],
       "summary": [
         100,
         280,
@@ -6268,6 +6409,8 @@
         179,
         287,
         324,
+        325,
+        338,
         395
       ],
       "summary": [
@@ -6352,6 +6495,16 @@
         268
       ]
     },
+    "cheat": {
+      "title": [
+        392
+      ]
+    },
+    "checks": {
+      "title": [
+        392
+      ]
+    },
     "chemical": {
       "summary": [
         3,
@@ -6365,6 +6518,9 @@
       ]
     },
     "chemistry": {
+      "title": [
+        260
+      ],
       "summary": [
         97
       ]
@@ -6399,6 +6555,9 @@
       ]
     },
     "choice": {
+      "title": [
+        162
+      ],
       "summary": [
         371,
         431
@@ -6443,11 +6602,6 @@
     "circular": {
       "summary": [
         39
-      ]
-    },
-    "citations": {
-      "title": [
-        426
       ]
     },
     "claim": {
@@ -6501,6 +6655,7 @@
     },
     "closed": {
       "title": [
+        1,
         292
       ],
       "summary": [
@@ -6594,6 +6749,9 @@
       ]
     },
     "coding": {
+      "title": [
+        322
+      ],
       "summary": [
         138,
         274,
@@ -6618,7 +6776,8 @@
     },
     "cognitive": {
       "title": [
-        383
+        383,
+        407
       ],
       "summary": [
         32,
@@ -6633,6 +6792,7 @@
     },
     "coherence": {
       "title": [
+        171,
         288
       ],
       "summary": [
@@ -6676,7 +6836,8 @@
     },
     "collapse": {
       "title": [
-        140
+        140,
+        330
       ],
       "summary": [
         338
@@ -6697,6 +6858,11 @@
         194,
         371,
         374
+      ]
+    },
+    "collisions": {
+      "title": [
+        156
       ]
     },
     "colours": {
@@ -6866,6 +7032,11 @@
         266
       ]
     },
+    "compulsion": {
+      "title": [
+        287
+      ]
+    },
     "computation": {
       "title": [
         124,
@@ -6973,6 +7144,7 @@
     },
     "conceptual": {
       "title": [
+        26,
         52,
         53,
         96,
@@ -7404,7 +7576,8 @@
       "title": [
         102,
         386,
-        403
+        403,
+        413
       ],
       "summary": [
         18,
@@ -7672,6 +7845,9 @@
       ]
     },
     "cosmology": {
+      "title": [
+        156
+      ],
       "summary": [
         62,
         266
@@ -7785,7 +7961,8 @@
       "title": [
         10,
         63,
-        170
+        170,
+        294
       ],
       "summary": [
         10,
@@ -7884,6 +8061,8 @@
     },
     "culture": {
       "title": [
+        164,
+        303,
         363
       ],
       "summary": [
@@ -7921,7 +8100,6 @@
     },
     "cycle": {
       "title": [
-        50,
         314
       ],
       "summary": [
@@ -7934,7 +8112,9 @@
     },
     "cycles": {
       "title": [
-        251
+        156,
+        251,
+        294
       ],
       "summary": [
         294
@@ -8243,6 +8423,9 @@
       ]
     },
     "design": {
+      "title": [
+        218
+      ],
       "summary": [
         191,
         350
@@ -8333,11 +8516,6 @@
         175
       ]
     },
-    "diagram": {
-      "title": [
-        366
-      ]
-    },
     "diagrams": {
       "title": [
         37
@@ -8359,6 +8537,9 @@
       ]
     },
     "difference": {
+      "title": [
+        303
+      ],
       "summary": [
         40,
         203,
@@ -8540,6 +8721,9 @@
       ]
     },
     "dissipation": {
+      "title": [
+        292
+      ],
       "summary": [
         288
       ]
@@ -8905,7 +9089,8 @@
     },
     "dysfunctional": {
       "title": [
-        122
+        122,
+        174
       ],
       "summary": [
         174
@@ -9014,6 +9199,7 @@
     "ecology": {
       "title": [
         88,
+        125,
         213
       ],
       "summary": [
@@ -9031,7 +9217,8 @@
         90,
         91,
         246,
-        248
+        248,
+        298
       ],
       "summary": [
         89,
@@ -9111,12 +9298,21 @@
         34
       ]
     },
+    "electronic": {
+      "title": [
+        344
+      ]
+    },
     "elements": {
       "summary": [
         249
       ]
     },
     "elephants": {
+      "title": [
+        281,
+        353
+      ],
       "summary": [
         281,
         353
@@ -9167,7 +9363,8 @@
     "embodied": {
       "title": [
         95,
-        96
+        96,
+        344
       ],
       "summary": [
         32,
@@ -9222,7 +9419,8 @@
       "title": [
         100,
         247,
-        249
+        249,
+        308
       ],
       "summary": [
         39,
@@ -9371,6 +9569,9 @@
       ]
     },
     "encoding": {
+      "title": [
+        413
+      ],
       "summary": [
         55,
         306,
@@ -9661,6 +9862,11 @@
         153
       ]
     },
+    "escaping": {
+      "title": [
+        287
+      ]
+    },
     "escapism": {
       "summary": [
         426
@@ -9672,9 +9878,6 @@
       ]
     },
     "essay": {
-      "title": [
-        426
-      ],
       "summary": [
         50,
         223
@@ -9683,6 +9886,7 @@
     "essence": {
       "title": [
         98,
+        163,
         394,
         397
       ],
@@ -9895,7 +10099,9 @@
         122,
         224,
         352,
+        376,
         384,
+        407,
         423,
         425
       ],
@@ -9909,6 +10115,9 @@
       ]
     },
     "evolutionary-psychology": {
+      "title": [
+        376
+      ],
       "summary": [
         121
       ]
@@ -10027,6 +10236,7 @@
     },
     "experience": {
       "title": [
+        83,
         398
       ],
       "summary": [
@@ -10150,11 +10360,6 @@
     "exponent": {
       "summary": [
         320
-      ]
-    },
-    "export": {
-      "title": [
-        314
       ]
     },
     "express": {
@@ -10517,7 +10722,8 @@
     },
     "five": {
       "title": [
-        136
+        136,
+        240
       ],
       "summary": [
         105,
@@ -10558,6 +10764,9 @@
       ]
     },
     "flow": {
+      "title": [
+        292
+      ],
       "summary": [
         78,
         271
@@ -10643,7 +10852,8 @@
     "form": {
       "title": [
         127,
-        255
+        255,
+        292
       ],
       "summary": [
         21,
@@ -10718,6 +10928,9 @@
       ]
     },
     "formulated": {
+      "title": [
+        149
+      ],
       "summary": [
         73
       ]
@@ -11324,6 +11537,11 @@
         388
       ]
     },
+    "had": {
+      "title": [
+        271
+      ]
+    },
     "halting": {
       "title": [
         151
@@ -11404,6 +11622,11 @@
         185,
         201,
         415
+      ]
+    },
+    "he": {
+      "title": [
+        149
       ]
     },
     "healing": {
@@ -11647,9 +11870,13 @@
         160,
         161,
         184,
+        218,
         232,
         238,
+        260,
+        269,
         278,
+        330,
         356
       ],
       "summary": [
@@ -11719,6 +11946,9 @@
       ]
     },
     "humans": {
+      "title": [
+        353
+      ],
       "summary": [
         20,
         89,
@@ -11818,6 +12048,9 @@
       ]
     },
     "if": {
+      "title": [
+        271
+      ],
       "summary": [
         17,
         30,
@@ -11849,6 +12082,11 @@
     "illusion": {
       "title": [
         200
+      ]
+    },
+    "illusions": {
+      "title": [
+        228
       ]
     },
     "illusory": {
@@ -12067,6 +12305,7 @@
     },
     "incompleteness": {
       "title": [
+        149,
         165,
         166
       ],
@@ -12136,6 +12375,9 @@
       ]
     },
     "index": {
+      "title": [
+        308
+      ],
       "summary": [
         308,
         320,
@@ -12251,6 +12493,7 @@
         170,
         309,
         310,
+        392,
         417
       ],
       "summary": [
@@ -12373,6 +12616,11 @@
         171
       ]
     },
+    "inseparability": {
+      "title": [
+        250
+      ]
+    },
     "inside": {
       "title": [
         42
@@ -12465,9 +12713,6 @@
       ]
     },
     "integration": {
-      "title": [
-        125
-      ],
       "summary": [
         9,
         259,
@@ -12535,6 +12780,9 @@
       ]
     },
     "interconnected": {
+      "title": [
+        269
+      ],
       "summary": [
         269
       ]
@@ -12594,6 +12842,7 @@
     },
     "interpretation": {
       "title": [
+        308,
         398,
         400
       ],
@@ -12712,6 +12961,11 @@
         63
       ]
     },
+    "invisibility": {
+      "title": [
+        162
+      ]
+    },
     "invisible": {
       "summary": [
         162
@@ -12774,7 +13028,8 @@
     },
     "isomorphism": {
       "title": [
-        339
+        339,
+        340
       ],
       "summary": [
         339,
@@ -13043,6 +13298,7 @@
         215,
         271,
         272,
+        281,
         415
       ],
       "summary": [
@@ -13337,6 +13593,9 @@
       ]
     },
     "like": {
+      "title": [
+        30
+      ],
       "summary": [
         3,
         27,
@@ -13503,7 +13762,8 @@
     },
     "llm": {
       "title": [
-        192
+        192,
+        327
       ],
       "summary": [
         192
@@ -13533,7 +13793,8 @@
     },
     "logical": {
       "title": [
-        193
+        193,
+        250
       ],
       "summary": [
         145,
@@ -13663,6 +13924,7 @@
     "machines": {
       "title": [
         27,
+        30,
         168
       ],
       "summary": [
@@ -13844,6 +14106,7 @@
     },
     "mapping": {
       "title": [
+        338,
         382
       ],
       "summary": [
@@ -13996,6 +14259,7 @@
         185,
         203,
         308,
+        330,
         426
       ],
       "summary": [
@@ -14137,6 +14401,11 @@
         162
       ]
     },
+    "membranes": {
+      "title": [
+        162
+      ]
+    },
     "memories": {
       "title": [
         25,
@@ -14146,6 +14415,7 @@
         204,
         232,
         233,
+        306,
         378,
         379
       ],
@@ -14196,9 +14466,11 @@
         117,
         119,
         120,
+        125,
         135,
         136,
         160,
+        164,
         169,
         178,
         180,
@@ -14242,9 +14514,13 @@
         253,
         257,
         258,
+        260,
         261,
         267,
         273,
+        294,
+        298,
+        303,
         305,
         306,
         307,
@@ -14252,7 +14528,9 @@
         314,
         319,
         324,
+        325,
         341,
+        347,
         349,
         350,
         352,
@@ -14263,7 +14541,6 @@
         360,
         362,
         363,
-        366,
         371,
         375,
         387,
@@ -14459,7 +14736,8 @@
     "metaphysical": {
       "title": [
         240,
-        241
+        241,
+        407
       ],
       "summary": [
         240,
@@ -14497,6 +14775,11 @@
     "microcircuits": {
       "summary": [
         269
+      ]
+    },
+    "microscale": {
+      "title": [
+        322
       ]
     },
     "microscopes": {
@@ -14577,6 +14860,7 @@
         323,
         326,
         341,
+        347,
         407
       ],
       "summary": [
@@ -14933,6 +15217,9 @@
       ]
     },
     "mutual": {
+      "title": [
+        392
+      ],
       "summary": [
         283
       ]
@@ -14940,6 +15227,11 @@
     "myelinated": {
       "summary": [
         278
+      ]
+    },
+    "mystical": {
+      "title": [
+        161
       ]
     },
     "mysticism": {
@@ -15018,6 +15310,8 @@
     },
     "nature": {
       "title": [
+        164,
+        303,
         363,
         394,
         397,
@@ -15119,6 +15413,10 @@
       ]
     },
     "nested": {
+      "title": [
+        83,
+        294
+      ],
       "summary": [
         294
       ]
@@ -15155,6 +15453,7 @@
     "networks": {
       "title": [
         23,
+        171,
         249,
         268
       ],
@@ -15172,6 +15471,7 @@
     },
     "neural": {
       "title": [
+        218,
         269,
         270,
         271,
@@ -15271,6 +15571,8 @@
       "title": [
         160,
         249,
+        269,
+        271,
         277,
         278,
         279,
@@ -15506,6 +15808,9 @@
       ]
     },
     "not": {
+      "title": [
+        287
+      ],
       "summary": [
         9,
         15,
@@ -15770,8 +16075,7 @@
     },
     "one": {
       "title": [
-        160,
-        197
+        160
       ],
       "summary": [
         60,
@@ -15842,6 +16146,7 @@
     },
     "open": {
       "title": [
+        1,
         292
       ],
       "summary": [
@@ -16042,6 +16347,7 @@
     },
     "oscillations": {
       "title": [
+        171,
         270
       ]
     },
@@ -16213,11 +16519,6 @@
         136
       ]
     },
-    "pager": {
-      "title": [
-        197
-      ]
-    },
     "painting": {
       "summary": [
         162
@@ -16275,6 +16576,7 @@
     },
     "parallels": {
       "title": [
+        298,
         341
       ],
       "summary": [
@@ -16575,6 +16877,7 @@
     },
     "personal": {
       "title": [
+        180,
         398
       ],
       "summary": [
@@ -16706,6 +17009,7 @@
         3,
         25,
         193,
+        250,
         255
       ],
       "summary": [
@@ -16977,6 +17281,9 @@
       ]
     },
     "potential": {
+      "title": [
+        330
+      ],
       "summary": [
         107,
         113,
@@ -17087,6 +17394,9 @@
       ]
     },
     "prediction": {
+      "title": [
+        413
+      ],
       "summary": [
         20,
         60,
@@ -17619,7 +17929,8 @@
         85,
         93,
         120,
-        121
+        121,
+        376
       ],
       "summary": [
         65,
@@ -17753,7 +18064,8 @@
         338,
         339,
         340,
-        341
+        341,
+        344
       ],
       "summary": [
         56,
@@ -17778,6 +18090,7 @@
     },
     "qubit": {
       "title": [
+        340,
         342,
         421
       ],
@@ -18096,6 +18409,7 @@
     },
     "recollection": {
       "title": [
+        180,
         368
       ],
       "summary": [
@@ -18135,6 +18449,7 @@
     },
     "reconciling": {
       "title": [
+        306,
         347,
         348
       ]
@@ -18156,6 +18471,8 @@
         112,
         179,
         324,
+        325,
+        338,
         395
       ],
       "summary": [
@@ -18180,11 +18497,13 @@
     "reconstruction": {
       "title": [
         231,
+        308,
         349,
         350,
         351,
         362,
-        374
+        374,
+        413
       ],
       "summary": [
         41,
@@ -18523,6 +18842,7 @@
     "relational": {
       "title": [
         203,
+        348,
         357,
         358,
         428
@@ -18636,7 +18956,8 @@
     "remembering": {
       "title": [
         72,
-        143
+        143,
+        218
       ],
       "summary": [
         13,
@@ -18876,6 +19197,9 @@
       ]
     },
     "resonance": {
+      "title": [
+        180
+      ],
       "summary": [
         135,
         386
@@ -18892,6 +19216,9 @@
       ]
     },
     "response": {
+      "title": [
+        327
+      ],
       "summary": [
         18,
         95
@@ -19146,6 +19473,9 @@
       ]
     },
     "rule": {
+      "title": [
+        303
+      ],
       "summary": [
         329
       ]
@@ -19288,6 +19618,7 @@
     "scale": {
       "title": [
         222,
+        294,
         301,
         302
       ],
@@ -19361,7 +19692,8 @@
     "science": {
       "title": [
         45,
-        172
+        172,
+        306
       ],
       "summary": [
         95,
@@ -19407,6 +19739,7 @@
     },
     "secrecy": {
       "title": [
+        174,
         371,
         372
       ],
@@ -19469,6 +19802,8 @@
         112,
         179,
         324,
+        325,
+        338,
         395
       ],
       "summary": [
@@ -19516,7 +19851,8 @@
     "self": {
       "title": [
         79,
-        80
+        80,
+        347
       ],
       "summary": [
         9,
@@ -19734,6 +20070,9 @@
       ]
     },
     "shapes": {
+      "title": [
+        218
+      ],
       "summary": [
         42,
         190,
@@ -19771,6 +20110,11 @@
     "sheer": {
       "summary": [
         61
+      ]
+    },
+    "sheet": {
+      "title": [
+        392
       ]
     },
     "sheldrake": {
@@ -20395,6 +20739,9 @@
       ]
     },
     "spirit": {
+      "title": [
+        163
+      ],
       "summary": [
         163
       ]
@@ -20478,7 +20825,15 @@
         363
       ]
     },
+    "stabilising": {
+      "title": [
+        228
+      ]
+    },
     "stability": {
+      "title": [
+        164
+      ],
       "summary": [
         57,
         326
@@ -20496,6 +20851,9 @@
       ]
     },
     "stable": {
+      "title": [
+        306
+      ],
       "summary": [
         22,
         187,
@@ -20951,6 +21309,11 @@
         421
       ]
     },
+    "superpositions": {
+      "title": [
+        340
+      ]
+    },
     "supplied": {
       "summary": [
         108
@@ -21128,6 +21491,7 @@
     "synchronicity": {
       "title": [
         179,
+        180,
         379,
         391,
         392
@@ -21199,7 +21563,8 @@
       "title": [
         44,
         201,
-        292
+        292,
+        322
       ],
       "summary": [
         29,
@@ -21429,7 +21794,8 @@
     },
     "text": {
       "title": [
-        192
+        192,
+        327
       ]
     },
     "texts": {
@@ -21508,6 +21874,7 @@
     },
     "theorems": {
       "title": [
+        149,
         166
       ],
       "summary": [
@@ -22034,6 +22401,9 @@
       ]
     },
     "traditions": {
+      "title": [
+        163
+      ],
       "summary": [
         163,
         347,
@@ -22084,6 +22454,9 @@
       ]
     },
     "transformation": {
+      "title": [
+        294
+      ],
       "summary": [
         178,
         339,
@@ -22097,6 +22470,7 @@
     },
     "transformer": {
       "title": [
+        327,
         413
       ],
       "summary": [
@@ -22218,6 +22592,9 @@
       ]
     },
     "trigrams": {
+      "title": [
+        340
+      ],
       "summary": [
         340,
         395
@@ -22293,6 +22670,11 @@
       "summary": [
         323,
         343
+      ]
+    },
+    "turns": {
+      "title": [
+        174
       ]
     },
     "two": {
@@ -22742,6 +23124,9 @@
       ]
     },
     "variation": {
+      "title": [
+        164
+      ],
       "summary": [
         164
       ]
@@ -22829,6 +23214,11 @@
       ]
     },
     "view": {
+      "title": [
+        83,
+        348,
+        376
+      ],
       "summary": [
         135,
         348,
@@ -22859,6 +23249,7 @@
     },
     "vignettes": {
       "title": [
+        240,
         241
       ]
     },
@@ -22880,6 +23271,9 @@
       ]
     },
     "vivid": {
+      "title": [
+        306
+      ],
       "summary": [
         47,
         194,
@@ -22914,6 +23308,7 @@
     },
     "vs": {
       "title": [
+        1,
         2,
         17,
         26,
@@ -22935,6 +23330,7 @@
         299,
         300,
         317,
+        353,
         360,
         373,
         380,
@@ -23141,6 +23537,10 @@
       ]
     },
     "whales": {
+      "title": [
+        281,
+        353
+      ],
       "summary": [
         353
       ]
@@ -23178,13 +23578,17 @@
       ]
     },
     "wheeler": {
+      "title": [
+        298
+      ],
       "summary": [
         298
       ]
     },
     "when": {
       "title": [
-        122
+        122,
+        174
       ],
       "summary": [
         8,
@@ -23483,6 +23887,9 @@
       ]
     },
     "yang": {
+      "title": [
+        340
+      ],
       "summary": [
         340
       ]
@@ -23537,6 +23944,9 @@
       ]
     },
     "yin": {
+      "title": [
+        340
+      ],
       "summary": [
         330,
         340,

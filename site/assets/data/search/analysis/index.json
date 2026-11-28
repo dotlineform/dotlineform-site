@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-097efd7f1bd90cb5c5df0d6ee73d92bb",
-    "generated_at_utc": "2026-11-28T11:14:43Z",
+    "version": "blake2b-e5791ebf470620f6aa10e8bbdc0d6c89",
+    "generated_at_utc": "2026-11-28T20:04:34Z",
     "count": 309
   },
   "fields": [
@@ -987,8 +987,8 @@
     {
       "id": "d-20260215-000000-02a1a4",
       "title": "13 moments in october",
-      "last_updated": "2026-10-20",
-      "display_meta": "2026-10-20 • Moments",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Moments",
       "collection": "moments",
       "report_doc_id": "d-20260907-180859-c425b2",
       "collection_title": "Moments"
@@ -1840,9 +1840,9 @@
     },
     {
       "id": "d-20261113-101744-c4dd8f",
-      "title": "catalogue randomness",
-      "last_updated": "2026-11-14",
-      "display_meta": "2026-11-14 • Context",
+      "title": "Catalogue Randomness",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Context",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -1853,9 +1853,9 @@
     },
     {
       "id": "d-20261127-100053-b77c4f",
-      "title": "Nerve",
-      "last_updated": "2026-11-27",
-      "display_meta": "2026-11-27 • Texts",
+      "title": "nerve",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Texts",
       "collection": "texts",
       "report_doc_id": "d-20261126-214901-86fa12",
       "collection_title": "Texts"

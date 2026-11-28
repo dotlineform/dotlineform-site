@@ -1,7 +1,7 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-11-28T00:08:46Z",
+  "generated_at": "2026-11-28T20:04:34Z",
   "docs": [
     {
       "doc_id": "d-20261128-000355-3e656f",
@@ -111,7 +111,7 @@
     },
     {
       "doc_id": "d-20261113-101744-c4dd8f",
-      "title": "catalogue randomness",
+      "title": "Catalogue Randomness",
       "timestamp": "2026-11-13",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",

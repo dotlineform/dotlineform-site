@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-038044b2243f68c90d541bd2cecfb1be",
-    "generated_at_utc": "2026-11-17T10:44:03Z",
+    "version": "blake2b-1dc9c84a9ee67df6e53b791ce92f2f08",
+    "generated_at_utc": "2026-11-28T20:04:34Z",
     "count": 61
   },
   "fields": [
@@ -16,8 +16,8 @@
     {
       "id": "d-20260215-000000-02a1a4",
       "title": "13 moments in october",
-      "last_updated": "2026-10-20",
-      "display_meta": "2026-10-20 • Moments",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Moments",
       "collection": "moments",
       "report_doc_id": "d-20260907-180859-c425b2",
       "collection_title": "Moments"

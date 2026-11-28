@@ -28,7 +28,7 @@
       "doc_id": "d-20260809-130120-461754",
       "title": "Abstract Thought and Physical Processes",
       "added_date": "2026-08-09",
-      "last_updated": "2026-10-17"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261017-162603-c45f6b",
@@ -52,7 +52,7 @@
       "doc_id": "d-20261017-182310-3b3ecb",
       "title": "Are Information and Entropy Consciously Accessible",
       "added_date": "2026-10-17",
-      "last_updated": "2026-10-17"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261122-220131-abb771",
@@ -118,7 +118,8 @@
       "doc_id": "d-20261017-231122-eeaf16",
       "title": "Biological vs Non‑Organic Memory",
       "added_date": "2026-10-17",
-      "last_updated": "2026-10-18"
+      "last_updated": "2026-11-28",
+      "subtitle": "A Conceptual Bridge"
     },
     {
       "doc_id": "d-20261123-210857-73ba87",
@@ -136,7 +137,7 @@
       "doc_id": "d-20261018-122554-80436e",
       "title": "Brain Diagrams",
       "added_date": "2026-10-18",
-      "last_updated": "2026-10-18"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261017-231636-6bdc1b",
@@ -242,9 +243,9 @@
     },
     {
       "doc_id": "d-20261018-174758-928481",
-      "title": "Complexity ↔ Simplicity — Cycle",
+      "title": "Complexity ↔ Simplicity",
       "added_date": "2026-10-18",
-      "last_updated": "2026-10-18"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261122-191521-c2cebe",
@@ -308,9 +309,10 @@
     },
     {
       "doc_id": "d-20261018-191608-b3e36d",
-      "title": "Continuity Without Memory — Neuroscience × Buddhism",
+      "title": "Continuity Without Memory",
       "added_date": "2026-10-18",
-      "last_updated": "2026-10-18"
+      "last_updated": "2026-11-28",
+      "subtitle": "Neuroscience × Buddhism"
     },
     {
       "doc_id": "d-20261018-205254-c83306",
@@ -356,9 +358,9 @@
     },
     {
       "doc_id": "d-20260809-130120-e6793d",
-      "title": "Defining \"Information\" for Cross‑Boundary Comparisons",
+      "title": "Defining Information for Cross‑Boundary Comparisons",
       "added_date": "2026-08-09",
-      "last_updated": "2026-08-09"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261121-175957-a3cd0f",
@@ -400,13 +402,13 @@
       "doc_id": "d-20261025-084054-bb270a",
       "title": "Direct Realism & Enactivism",
       "added_date": "2026-10-25",
-      "last_updated": "2026-10-25"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261025-084538-13135e",
-      "title": "Dissipative Structures, Boundary Conditions, and Memory",
+      "title": "Dissipative Structures, Boundary Conditions and Memory",
       "added_date": "2026-10-25",
-      "last_updated": "2026-10-25"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261025-085427-904a56",
@@ -416,9 +418,10 @@
     },
     {
       "doc_id": "d-20261025-090028-00ed95",
-      "title": "Distributed Self‑Organization - A Universal Principle",
+      "title": "Distributed Self‑Organization",
       "added_date": "2026-10-25",
-      "last_updated": "2026-10-25"
+      "last_updated": "2026-11-28",
+      "subtitle": "A Universal Principle"
     },
     {
       "doc_id": "d-20261025-090826-bc4afb",
@@ -454,7 +457,8 @@
       "doc_id": "d-20261025-093413-c0852e",
       "title": "Dream within a Dream",
       "added_date": "2026-10-25",
-      "last_updated": "2026-10-25"
+      "last_updated": "2026-11-28",
+      "subtitle": "A Nested View of Experience"
     },
     {
       "doc_id": "d-20261025-094254-4845ef",
@@ -500,9 +504,10 @@
     },
     {
       "doc_id": "d-20261025-101228-14ce32",
-      "title": "Ecosystem Beyond Plants and Animals — Microbes, Fungi, Abiotic Forces",
+      "title": "Ecosystem Beyond Plants and Animals",
       "added_date": "2026-10-25",
-      "last_updated": "2026-10-25"
+      "last_updated": "2026-11-28",
+      "subtitle": "Microbes, Fungi, Abiotic Forces"
     },
     {
       "doc_id": "d-20261025-103952-912d31",
@@ -616,7 +621,9 @@
       "doc_id": "d-20260809-130120-3054b0",
       "title": "Entropy & Evolution Under Two Cosmologies",
       "added_date": "2026-08-09",
-      "last_updated": "2026-08-09"
+      "last_updated": "2026-11-28",
+      "subtitle": "Closed vs. Open/Cyclic",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261027-143050-6a9898",
@@ -638,9 +645,10 @@
     },
     {
       "doc_id": "d-20261027-151035-c079c8",
-      "title": "Episodic ↔ Semantic Metaphor — Wetland Pools → River System",
+      "title": "Episodic ↔ Semantic Metaphor",
       "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
+      "last_updated": "2026-11-28",
+      "subtitle": "Wetland Pools → River System"
     },
     {
       "doc_id": "d-20261027-152100-e54ca6",
@@ -649,16 +657,18 @@
       "last_updated": "2026-10-27"
     },
     {
-      "doc_id": "d-20261027-152430-c069d8",
-      "title": "Event Boundaries (Memory) vs Event Horizon (Black Holes)",
-      "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
-    },
-    {
       "doc_id": "d-20261027-153249-cef53e",
       "title": "Event Boundaries as Temporal Cuts",
       "added_date": "2026-10-27",
       "last_updated": "2026-10-27"
+    },
+    {
+      "doc_id": "d-20261027-152430-c069d8",
+      "title": "Event Boundaries vs Event Horizon",
+      "added_date": "2026-10-27",
+      "last_updated": "2026-11-28",
+      "subtitle": "Memory vs Black Holes",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261027-153445-340fd4",
@@ -746,27 +756,32 @@
     },
     {
       "doc_id": "d-20261027-164704-fa606f",
-      "title": "Fast Minds, Slow Earth — Temporal Mismatch & Integration",
+      "title": "Fast Minds, Slow Earth",
       "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
+      "last_updated": "2026-11-28",
+      "subtitle": "Temporal Mismatch between Memory/Mind and Ecology",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261027-165149-c32c62",
-      "title": "Feedback and Correction: Evolution’s Long Arc of Honesty",
+      "title": "Feedback and Correction",
       "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
-    },
-    {
-      "doc_id": "d-20261027-165837-39cc63",
-      "title": "Feedback Loops — Balancing Expansion and Refinement in the Translation Membrane",
-      "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
+      "last_updated": "2026-11-28",
+      "subtitle": "Evolution’s Long Arc of Honesty"
     },
     {
       "doc_id": "d-20261027-165633-1b8015",
-      "title": "Feedback Loops — Mathematical Form vs. Neurological Implementation",
+      "title": "Feedback Loops",
       "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
+      "last_updated": "2026-11-28",
+      "subtitle": "Mathematical Form vs. Neurological Implementation"
+    },
+    {
+      "doc_id": "d-20261027-165837-39cc63",
+      "title": "Feedback Loops",
+      "added_date": "2026-10-27",
+      "last_updated": "2026-11-28",
+      "subtitle": "Balancing Expansion and Refinement in the Translation Membrane"
     },
     {
       "doc_id": "d-20261027-170452-a2652c",
@@ -812,9 +827,10 @@
     },
     {
       "doc_id": "d-20261028-121736-67f1ea",
-      "title": "Free Energy Principle (FEP) - Perception–action loop",
+      "title": "Free Energy Principle (FEP)",
       "added_date": "2026-10-28",
-      "last_updated": "2026-10-28"
+      "last_updated": "2026-11-28",
+      "subtitle": "Perception–action loop"
     },
     {
       "doc_id": "d-20261028-123246-8fd28b",
@@ -838,7 +854,8 @@
       "doc_id": "d-20261123-101328-1077d5",
       "title": "From Molecules to Mind",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "How Chemistry Becomes Memory"
     },
     {
       "doc_id": "d-20261123-101058-594e31",
@@ -860,9 +877,9 @@
     },
     {
       "doc_id": "d-20261123-210200-add626",
-      "title": "From Retina to Reconstructed Recall — A Diagram of Memory",
+      "title": "From Retina to Reconstructed Recall",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261028-125921-12ce13",
@@ -872,9 +889,10 @@
     },
     {
       "doc_id": "d-20261028-130039-134421",
-      "title": "Future Memories — Anticipation, Intention, and the Art of Remembering Forward",
+      "title": "Future Memories",
       "added_date": "2026-10-28",
-      "last_updated": "2026-10-28"
+      "last_updated": "2026-11-28",
+      "subtitle": "Anticipation, Intention, and the Art of Remembering Forward"
     },
     {
       "doc_id": "d-20261114-134541-0b8636",
@@ -886,7 +904,14 @@
       "doc_id": "d-20261114-164459-f7cdec",
       "title": "Grouping the 100 words by a subset",
       "added_date": "2026-11-14",
-      "last_updated": "2026-11-14"
+      "last_updated": "2026-11-28"
+    },
+    {
+      "doc_id": "d-20261114-163925-f409a3",
+      "title": "Gödel",
+      "added_date": "2026-11-14",
+      "last_updated": "2026-11-28",
+      "subtitle": "Why & How He Formulated the Incompleteness Theorems"
     },
     {
       "doc_id": "d-20261114-162155-29c4b1",
@@ -907,12 +932,6 @@
       "last_updated": "2026-11-14"
     },
     {
-      "doc_id": "d-20261114-163925-f409a3",
-      "title": "Gödel — Why & How",
-      "added_date": "2026-11-14",
-      "last_updated": "2026-11-14"
-    },
-    {
       "doc_id": "d-20261121-135838-136dde",
       "title": "Heuristics",
       "added_date": "2026-11-21",
@@ -920,9 +939,10 @@
     },
     {
       "doc_id": "d-20261121-140451-3ed0c8",
-      "title": "Hierarchies of Consistency Strength (From Gödel to Feferman)",
+      "title": "Hierarchies of Consistency Strength",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28",
+      "subtitle": "From Gödel to Feferman"
     },
     {
       "doc_id": "d-20261121-142007-cb09d2",
@@ -934,7 +954,8 @@
       "doc_id": "d-20261121-143121-a7b71d",
       "title": "Higher‑Dimensional Brane Interactions",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "Collisions, Cycles, and Cosmology"
     },
     {
       "doc_id": "d-20261121-143341-b868f3",
@@ -947,12 +968,6 @@
       "title": "Homeostasis vs Entropy",
       "added_date": "2026-11-23",
       "last_updated": "2026-11-23"
-    },
-    {
-      "doc_id": "d-20261121-145512-2d06c7",
-      "title": "Homunculus Problem",
-      "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
     },
     {
       "doc_id": "d-20261017-221439-845822",
@@ -982,7 +997,7 @@
       "doc_id": "d-20261121-155503-59b88f",
       "title": "How Many Neurons/Synapses for One Memory?",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261121-145945-589f50",
@@ -1000,7 +1015,8 @@
       "doc_id": "d-20261121-155948-49d8d2",
       "title": "How Mind Knows Itself",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "(The ‘Mystical’ Answer)"
     },
     {
       "doc_id": "d-20261123-112541-583637",
@@ -1018,25 +1034,29 @@
       "doc_id": "d-20261121-160859-105931",
       "title": "Image-Making as Translation",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "Membranes, Invisibility, and Artistic Choice"
     },
     {
       "doc_id": "d-20261121-165405-e6dc68",
       "title": "Images as Participating Presences",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "Agency, Essence, and Spirit across Traditions"
     },
     {
       "doc_id": "d-20261121-165922-8c6edf",
       "title": "Imperfect Repetition Is the Condition for Growth",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "Stability × Variation across Memory, Culture, Nature"
     },
     {
       "doc_id": "d-20261121-170837-99943d",
-      "title": "Impossibility And Incompleteness (Ink Engine)",
+      "title": "Impossibility And Incompleteness",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28",
+      "subtitle": "Ink Engine"
     },
     {
       "doc_id": "d-20261121-171505-93851e",
@@ -1066,23 +1086,19 @@
       "doc_id": "d-20261121-180540-e2e0f7",
       "title": "Insect Swarm Brain",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "Oscillations, Networks, Coherence"
     },
     {
       "doc_id": "d-20261121-181059-c8d6f5",
-      "title": "Integrated Epistemology Model — Buddhism, Kant, Science",
+      "title": "Integrated Epistemology Model",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28",
+      "subtitle": "Buddhism, Kant, Science"
     },
     {
       "doc_id": "d-20261121-182223-81fbfc",
       "title": "Intention as Probabilistic Autonomy",
-      "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
-    },
-    {
-      "doc_id": "d-20261121-184044-1dbf14",
-      "title": "Irrational Geometry of Reality",
       "added_date": "2026-11-21",
       "last_updated": "2026-11-21"
     },
@@ -1114,13 +1130,15 @@
       "doc_id": "d-20261121-190847-3c362b",
       "title": "Jung on Memory",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "From personal recollection to archetypal resonance and synchronicity"
     },
     {
       "doc_id": "d-20261121-190054-070cca",
-      "title": "Jung × I Ching — Synchronicity & Archetypes over Select · Change · Reconstruct",
+      "title": "Jung × I Ching",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28",
+      "subtitle": "Synchronicity & Archetypes over Select · Change · Reconstruct"
     },
     {
       "doc_id": "d-20261121-185036-ebf486",
@@ -1174,7 +1192,7 @@
       "doc_id": "d-20261121-201815-847613",
       "title": "Linguistic analysis — Reflection Lexicon (Cantonese)",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261121-204022-c53dfd",
@@ -1184,9 +1202,10 @@
     },
     {
       "doc_id": "d-20261121-204231-f5f326",
-      "title": "Living with an Evolved Brain: Possible Solutions to Mismatch Problems",
+      "title": "Living with an Evolved Brain",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "Possible Solutions to Mismatch Problems"
     },
     {
       "doc_id": "d-20261121-205617-9e0ca4",
@@ -1238,9 +1257,10 @@
     },
     {
       "doc_id": "d-20261122-181849-9a6b48",
-      "title": "Mathematics After Gödel — From Foundations to Living Systems",
+      "title": "Mathematics After Gödel",
       "added_date": "2026-11-22",
-      "last_updated": "2026-11-22"
+      "last_updated": "2026-11-22",
+      "subtitle": "From Foundations to Living Systems"
     },
     {
       "doc_id": "d-20261121-230830-ba12a6",
@@ -1264,7 +1284,8 @@
       "doc_id": "d-20261123-140508-b905b7",
       "title": "Meaning in Photographs",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Index → Reconstruction → Interpretation → Emergent Meaning"
     },
     {
       "doc_id": "d-20261122-183657-6b06a9",
@@ -1318,7 +1339,8 @@
       "doc_id": "d-20261122-201559-b6f5e1",
       "title": "Memory as Architecture",
       "added_date": "2026-11-22",
-      "last_updated": "2026-11-22"
+      "last_updated": "2026-11-22",
+      "subtitle": "How neural design shapes remembering"
     },
     {
       "doc_id": "d-20261122-205345-f6e046",
@@ -1408,7 +1430,8 @@
       "doc_id": "d-20261122-212641-56f7cf",
       "title": "Memory × Mathematics × Consciousness",
       "added_date": "2026-11-22",
-      "last_updated": "2026-11-22"
+      "last_updated": "2026-11-22",
+      "subtitle": "Stabilising Illusions"
     },
     {
       "doc_id": "d-20261122-184643-14a8e9",
@@ -1432,7 +1455,9 @@
       "doc_id": "d-20261123-082803-4a7f7d",
       "title": "Memory — Metaphysical Gaps",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Five Vignettes",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261123-083236-26b64a",
@@ -1441,14 +1466,15 @@
       "last_updated": "2026-11-23"
     },
     {
-      "doc_id": "d-20261122-203024-f72167",
-      "title": "Memory ↔ Consciousness — Acceleration",
+      "doc_id": "d-20261122-204728-0b2d10",
+      "title": "Memory ↔ Consciousness",
       "added_date": "2026-11-22",
-      "last_updated": "2026-11-22"
+      "last_updated": "2026-11-28",
+      "subtitle": "Scale, Timeline and Theory Matrix"
     },
     {
-      "doc_id": "d-20261122-204728-0b2d10",
-      "title": "Memory ↔ Consciousness — Scale, Timeline, and Theory Matrix",
+      "doc_id": "d-20261122-203024-f72167",
+      "title": "Memory ↔ Consciousness — Acceleration",
       "added_date": "2026-11-22",
       "last_updated": "2026-11-22"
     },
@@ -1478,9 +1504,9 @@
     },
     {
       "doc_id": "d-20261123-082407-5166f1",
-      "title": "Metamemory: How can the brain observe itself?\"",
+      "title": "Metamemory: How can the brain observe itself?",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-084011-332c90",
@@ -1496,15 +1522,17 @@
     },
     {
       "doc_id": "d-20261123-091426-2cd5ec",
-      "title": "Mind & Memory - Field Map",
+      "title": "Mind & Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Field Map"
     },
     {
       "doc_id": "d-20261123-085355-7aef67",
       "title": "Mind / Brain & Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Logical and Physical Inseparability"
     },
     {
       "doc_id": "d-20261123-084131-225c26",
@@ -1556,9 +1584,9 @@
     },
     {
       "doc_id": "d-20261123-092452-0b08b6",
-      "title": "Minimal Pairs — Clarity↔opacity; Reflection↔refraction",
+      "title": "Minimal Pairs — Clarity ↔ opacity, Reflection ↔ refraction",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-093017-2bf75a",
@@ -1600,7 +1628,8 @@
       "doc_id": "d-20261123-104113-daf14f",
       "title": "Neural Connectivity",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "How Interconnected Are Neurons?"
     },
     {
       "doc_id": "d-20261123-104408-64356b",
@@ -1624,13 +1653,15 @@
       "doc_id": "d-20261123-104617-ea176d",
       "title": "Neural “Programming Language” - Spike-Code Stack",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "If Neurons Had a Programming Language"
     },
     {
       "doc_id": "d-20261017-233803-9f11b8",
       "title": "Neuromorphic Computing",
       "added_date": "2026-10-17",
-      "last_updated": "2026-10-17"
+      "last_updated": "2026-11-28",
+      "subtitle": "Building Brain‑Like Machines"
     },
     {
       "doc_id": "d-20261018-101404-0c91f3",
@@ -1672,7 +1703,8 @@
       "doc_id": "d-20261123-113253-25c5c9",
       "title": "Neurons vs. Mind",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Elephants & Whales, Language, and Abstraction"
     },
     {
       "doc_id": "d-20261123-113855-2b18f2",
@@ -1708,7 +1740,8 @@
       "doc_id": "d-20261123-115527-cab93d",
       "title": "Nirvāṇa, Change, and Growth",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Escaping Compulsion, Not Becoming"
     },
     {
       "doc_id": "d-20261123-115916-a22765",
@@ -1732,25 +1765,27 @@
       "doc_id": "d-20261123-125939-b61b90",
       "title": "Open Systems within a Closed Universe",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Dissipation, Flow, and Form"
     },
     {
       "doc_id": "d-20261123-130558-2e13fd",
       "title": "Overlapping Groupings With A Fold",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-130844-bb24f5",
       "title": "Panarchy",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Nested Adaptive Cycles, Cross‑Scale Memory, and Transformation"
     },
     {
       "doc_id": "d-20261123-131321-2e6952",
-      "title": "Panpsychism vs. Cosmopsychism",
+      "title": "Panpsychism vs Cosmopsychism",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-131934-e57b96",
@@ -1762,7 +1797,7 @@
       "doc_id": "d-20261123-132546-1ff6d5",
       "title": "Participating Presences",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-133139-67217d",
@@ -1792,7 +1827,8 @@
       "doc_id": "d-20261123-134154-4e3a32",
       "title": "Perfect Repetition Is Impossible",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Difference as the Rule (Memory × Culture × Nature)"
     },
     {
       "doc_id": "d-20261123-134746-2ff1f6",
@@ -1808,9 +1844,10 @@
     },
     {
       "doc_id": "d-20261121-224841-1ecb90",
-      "title": "Philosophies of Mathematics — Platonism · Formalism · Nominalism · Structuralism (One‑Pager + Bios)",
+      "title": "Philosophies of Mathematics",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-28",
+      "subtitle": "Platonism · Formalism · Nominalism · Structuralism"
     },
     {
       "doc_id": "d-20261123-135642-e7ad87",
@@ -1822,7 +1859,8 @@
       "doc_id": "d-20261123-135714-9b81e2",
       "title": "Photographic Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Reconciling Vivid, Stable Memories with Science"
     },
     {
       "doc_id": "d-20261123-140131-2fd460",
@@ -1838,9 +1876,10 @@
     },
     {
       "doc_id": "d-20261123-141123-6f0e74",
-      "title": "Physics of Information — Entropy, Energy, and Computation",
+      "title": "Physics of Information",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Entropy, Energy, and Computation"
     },
     {
       "doc_id": "d-20261123-142830-3b25e0",
@@ -1856,9 +1895,9 @@
     },
     {
       "doc_id": "d-20261123-143215-5468ab",
-      "title": "Plasticity → Memory Cycle — Export",
+      "title": "Plasticity → Memory Cycle",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-144057-3a5254",
@@ -1886,27 +1925,32 @@
     },
     {
       "doc_id": "d-20261123-150612-7a869c",
-      "title": "Probabilistic Memory × Select – Change – Reconstruct",
+      "title": "Probabilistic Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Select – Change – Reconstruct",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261123-150952-e58db4",
       "title": "Probabilistic Synaptic Release",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Memory as Select – Change – Reconstruct",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261018-103357-e62ff8",
       "title": "Problems SpiNNaker is used to Solve",
       "added_date": "2026-10-18",
-      "last_updated": "2026-10-18"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-153657-922e9a",
       "title": "Prompt Analysis Pipeline",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "From Text to Response in a Transformer LLM"
     },
     {
       "doc_id": "d-20261123-154243-7cdac5",
@@ -1930,7 +1974,8 @@
       "doc_id": "d-20261123-154751-c8b4a4",
       "title": "QRNG × I Ching",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "How Meaning Arises from the Collapse of Potential"
     },
     {
       "doc_id": "d-20261123-155148-260753",
@@ -1948,7 +1993,8 @@
       "doc_id": "d-20261123-180657-316895",
       "title": "Quantum Brain Proposals",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Mapping to Select–Change–Reconstruct"
     },
     {
       "doc_id": "d-20261123-161550-28ebb5",
@@ -1966,7 +2012,8 @@
       "doc_id": "d-20261123-181515-984e38",
       "title": "Quantum I Ching",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Binary Trigrams, Qubit Superpositions, and Yin–Yang Isomorphism"
     },
     {
       "doc_id": "d-20261123-181223-65c87e",
@@ -1988,9 +2035,10 @@
     },
     {
       "doc_id": "d-20261123-181906-d80cf5",
-      "title": "Quantum Memory: Parallels Between Mind and Matter",
+      "title": "Quantum Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Parallels Between Mind and Matter"
     },
     {
       "doc_id": "d-20261123-180213-755bef",
@@ -2014,7 +2062,8 @@
       "doc_id": "d-20261123-184208-20a03b",
       "title": "Randomness for Divination",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Embodied → Electronic → Quantum"
     },
     {
       "doc_id": "d-20261123-184632-eff28b",
@@ -2024,9 +2073,10 @@
     },
     {
       "doc_id": "d-20261123-184749-9d5c51",
-      "title": "Reality as Mathematics? — Comparative Theories",
+      "title": "Reality as Mathematics?",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Comparative Theories"
     },
     {
       "doc_id": "d-20261017-112923-e02f33",
@@ -2038,13 +2088,15 @@
       "doc_id": "d-20261123-185039-9eb50d",
       "title": "Reconciling Buddhism and Neuroscience",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Mind, Self, and Memory"
     },
     {
       "doc_id": "d-20261123-185651-8ba903",
       "title": "Reconciling External and Internal",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "The Relational/Co‑Arising View"
     },
     {
       "doc_id": "d-20261123-190823-106f18",
@@ -2068,7 +2120,8 @@
       "doc_id": "d-20261123-191539-9e4e12",
       "title": "Reconstructive Memory Across Species",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Humans vs. Elephants & Whales"
     },
     {
       "doc_id": "d-20261123-192937-24c3b4",
@@ -2090,33 +2143,37 @@
     },
     {
       "doc_id": "d-20261123-200812-ca901a",
-      "title": "Reflexive origins — how an organic brain builds abstract concepts",
+      "title": "Reflexive Origins",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
-    },
-    {
-      "doc_id": "d-20261123-201501-81489a",
-      "title": "Relational Reality Map — Mathematics × Buddhism × Memory × Consciousness",
-      "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "How an organic brain builds abstract concepts"
     },
     {
       "doc_id": "d-20261123-202735-2e7850",
-      "title": "Relational Reality — Mathematical Structuralism × Buddhist Emptiness",
+      "title": "Relational Reality",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Mathematical Structuralism × Buddhist Emptiness"
+    },
+    {
+      "doc_id": "d-20261123-201501-81489a",
+      "title": "Relational Reality Map",
+      "added_date": "2026-11-23",
+      "last_updated": "2026-11-23",
+      "subtitle": "Mathematics × Buddhism × Memory × Consciousness"
     },
     {
       "doc_id": "d-20261123-203334-147776",
-      "title": "REM Eyes ↔ Brain Feedback — PGO, Dream Gaze & Memory",
+      "title": "REM Eyes ↔ Brain Feedback",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "PGO, Dream Gaze & Memory"
     },
     {
       "doc_id": "d-20261123-204140-0ae9a0",
       "title": "REM vs NREM in Dreaming & Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-205651-1b5d3f",
@@ -2126,9 +2183,10 @@
     },
     {
       "doc_id": "d-20261123-204701-622c91",
-      "title": "Repetition in Memory Reconstruction, Reconsolidation & Distortion",
+      "title": "Repetition in Memory",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Reconstruction, Reconsolidation & Distortion"
     },
     {
       "doc_id": "d-20261123-204429-00f030",
@@ -2138,9 +2196,11 @@
     },
     {
       "doc_id": "d-20261123-205154-9f39a8",
-      "title": "Repetition — Role and Consequences (Memory × Culture × Nature)",
+      "title": "Repetition — Role and Consequences",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28",
+      "subtitle": "Memory × Culture × Nature",
+      "subtitle_list_style": "no-subtitle"
     },
     {
       "doc_id": "d-20261123-205738-008517",
@@ -2194,13 +2254,14 @@
       "doc_id": "d-20261123-215744-60c74b",
       "title": "Sex, Pleasure, and Abstract Thought",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "An Evolutionary-Psychology View"
     },
     {
       "doc_id": "d-20261123-215951-e53b4c",
       "title": "Sexual Attraction",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-220702-7c651c",
@@ -2216,9 +2277,10 @@
     },
     {
       "doc_id": "d-20261123-144215-f86948",
-      "title": "Shared Neural Architecture — Perception vs Conceptual Thought",
+      "title": "Shared Neural Architecture",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Perception vs Conceptual Thought"
     },
     {
       "doc_id": "d-20261123-222111-cb499c",
@@ -2234,9 +2296,10 @@
     },
     {
       "doc_id": "d-20261124-111833-a2d79e",
-      "title": "Spatial–Conceptual Mapping (Rooms & Colours)",
+      "title": "Spatial–Conceptual Mapping",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-28",
+      "subtitle": "Rooms & Colours"
     },
     {
       "doc_id": "d-20261017-232312-733b50",
@@ -2248,7 +2311,7 @@
       "doc_id": "d-20261018-104047-10bc42",
       "title": "SpiNNaker State & Outputs",
       "added_date": "2026-10-18",
-      "last_updated": "2026-10-18"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261124-113605-b33e0f",
@@ -2258,15 +2321,17 @@
     },
     {
       "doc_id": "d-20261124-113752-12d7ed",
-      "title": "Spirituality: A Double‑Edged Adaptation — Cohesion vs. Conflict",
+      "title": "Spirituality: A Double‑Edged Adaptation",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Cohesion vs. Conflict"
     },
     {
       "doc_id": "d-20261124-114306-809f3a",
-      "title": "Spontaneous Recall Seems Random — Context → Noise → Threshold",
+      "title": "Spontaneous Recall Seems Random",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Context → Noise → Threshold"
     },
     {
       "doc_id": "d-20261028-114705-4d73dc",
@@ -2276,21 +2341,24 @@
     },
     {
       "doc_id": "d-20261124-134035-68e613",
-      "title": "Structured Instability — Why Life & Memory Are Alive",
+      "title": "Structured Instability",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-28",
+      "subtitle": "Why Life & Memory Are Alive"
     },
     {
       "doc_id": "d-20261124-140507-c3fcf9",
-      "title": "Subconscious vs. Conscious Functions — Roles, Interactions, and Memory",
+      "title": "Subconscious vs. Conscious Functions",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Roles, Interactions, and Memory"
     },
     {
       "doc_id": "d-20261124-154430-75ca91",
-      "title": "Symmetry & Geometry — Laws, Breaking, and Brains",
+      "title": "Symmetry & Geometry",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Laws, Breaking, and Brains"
     },
     {
       "doc_id": "d-20261124-160757-e3764b",
@@ -2300,15 +2368,17 @@
     },
     {
       "doc_id": "d-20261124-161019-c2fbb1",
-      "title": "Synchronicity and Dependent Origination — Practical Truths",
+      "title": "Synchronicity and Dependent Origination",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Practical Truths"
     },
     {
       "doc_id": "d-20261124-172731-72f34a",
       "title": "Synchronicity Field‑Notes Template",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Bias Checks + Mutual‑Information Cheat‑Sheet"
     },
     {
       "doc_id": "d-20261124-182224-50ae84",
@@ -2330,9 +2400,10 @@
     },
     {
       "doc_id": "d-20261124-175924-d2087f",
-      "title": "Tao in the West - Interpretive Divergences",
+      "title": "Tao in the West",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-28",
+      "subtitle": "Interpretive Divergences"
     },
     {
       "doc_id": "d-20261124-175356-253018",
@@ -2374,7 +2445,7 @@
       "doc_id": "d-20261124-185909-09ba64",
       "title": "Temporal Empathy",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261117-221004-d9269a",
@@ -2383,22 +2454,37 @@
       "last_updated": "2026-11-20"
     },
     {
+      "doc_id": "d-20261121-145512-2d06c7",
+      "title": "The Homunculus Problem",
+      "added_date": "2026-11-21",
+      "last_updated": "2026-11-28"
+    },
+    {
       "doc_id": "d-20261121-183434-7f149a",
       "title": "The Inversion of Adaptation",
       "added_date": "2026-11-21",
-      "last_updated": "2026-11-21"
+      "last_updated": "2026-11-21",
+      "subtitle": "When Secrecy Turns Dysfunctional"
+    },
+    {
+      "doc_id": "d-20261121-184044-1dbf14",
+      "title": "The Irrational Geometry of Reality",
+      "added_date": "2026-11-21",
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261123-132724-f4111e",
       "title": "The Observational Participatory Universe",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Wheeler, Memory, and Ecosystem Parallels"
     },
     {
       "doc_id": "d-20261123-145854-d95d2d",
       "title": "The Probabilistic Brain",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Microscale → Coding/Representation → Systems/Dynamics"
     },
     {
       "doc_id": "d-20261124-190410-0cd998",
@@ -2416,7 +2502,8 @@
       "doc_id": "d-20261124-191255-34c4fd",
       "title": "Three Grounds of Mind",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Evolutionary ↔ Cognitive ↔ Metaphysical"
     },
     {
       "doc_id": "d-20261124-194813-e10711",
@@ -2431,14 +2518,15 @@
       "last_updated": "2026-11-24"
     },
     {
-      "doc_id": "d-20261124-200840-c7e987",
-      "title": "Tokens ↔ Neurons ↔ Memory Processes",
+      "doc_id": "d-20261124-200544-35c161",
+      "title": "Tokens ↔ Neurons ↔ Memory",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Attention as Selective Synchrony"
     },
     {
-      "doc_id": "d-20261124-200544-35c161",
-      "title": "Tokens ↔ Neurons ↔ Memory — Attention as Selective Synchrony",
+      "doc_id": "d-20261124-200840-c7e987",
+      "title": "Tokens ↔ Neurons ↔ Memory Processes",
       "added_date": "2026-11-24",
       "last_updated": "2026-11-24"
     },
@@ -2446,13 +2534,14 @@
       "doc_id": "d-20261124-201653-00e7f6",
       "title": "Tracebility Of Memory",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261124-202155-9748d1",
       "title": "Transformer Processing ↔ Human Memory",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Encoding, Attention, Reconstruction, Context, Prediction"
     },
     {
       "doc_id": "d-20261124-203832-724e36",
@@ -2462,9 +2551,10 @@
     },
     {
       "doc_id": "d-20261124-205215-a57f90",
-      "title": "Universe as Memory Substrate — Information Conservation & Black Holes",
+      "title": "Universe as Memory Substrate",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Information Conservation & Black Holes"
     },
     {
       "doc_id": "d-20261124-204920-3cdc5b",
@@ -2474,9 +2564,10 @@
     },
     {
       "doc_id": "d-20261124-205536-a3a567",
-      "title": "Unknowability — Origins & Rationale",
+      "title": "Unknowability",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Origins & Rationale"
     },
     {
       "doc_id": "d-20261123-173232-24adf6",
@@ -2492,9 +2583,10 @@
     },
     {
       "doc_id": "d-20261124-211320-8bb46b",
-      "title": "Untraceability of Memory — Neuroscience × Physics × Buddhism",
+      "title": "Untraceability of Memory",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Neuroscience × Physics × Buddhism"
     },
     {
       "doc_id": "d-20261027-171439-913752",
@@ -2512,7 +2604,7 @@
       "doc_id": "d-20261027-161334-5f5cfe",
       "title": "When Evolutionary Traits Become Dysfunctional",
       "added_date": "2026-10-27",
-      "last_updated": "2026-10-27"
+      "last_updated": "2026-11-28"
     },
     {
       "doc_id": "d-20261124-225322-afd9a5",
@@ -2528,15 +2620,17 @@
     },
     {
       "doc_id": "d-20261124-230128-d5c281",
-      "title": "Why Cleavage Is Attractive: Evolutionary and Cultural Explanations",
+      "title": "Why Cleavage Is Attractive",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Evolutionary and Cultural Explanations"
     },
     {
       "doc_id": "d-20261124-112456-1fbdc7",
-      "title": "Why did the concept of ‘spiritual’ evolve? — Cognitive, Emotional, and Social Pathways",
+      "title": "Why did the concept of ‘spiritual’ evolve?",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Cognitive, Emotional, and Social Pathways"
     },
     {
       "doc_id": "d-20261124-230422-899409",
@@ -2552,21 +2646,24 @@
     },
     {
       "doc_id": "d-20261124-230714-bf9e0f",
-      "title": "Why Is the Brain This Size? Quantitative Constraints & Evolutionary Trade-offs",
+      "title": "Why Is the Brain This Size?",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Quantitative Constraints & Evolutionary Trade-offs"
     },
     {
       "doc_id": "d-20261123-191213-950fbe",
-      "title": "Why Memory Is Reconstructive — Evolutionary Factors and Benefits",
+      "title": "Why Memory Is Reconstructive",
       "added_date": "2026-11-23",
-      "last_updated": "2026-11-23"
+      "last_updated": "2026-11-23",
+      "subtitle": "Evolutionary Factors and Benefits"
     },
     {
       "doc_id": "d-20261124-231149-e1063d",
-      "title": "Why Pursue Abstraction? The Purpose and Meaning of Set Theory (Essay + Citations)",
+      "title": "Why Pursue Abstraction?",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-28",
+      "subtitle": "The Purpose and Meaning of Set Theory"
     },
     {
       "doc_id": "d-20261123-150154-e347c2",
@@ -2576,15 +2673,17 @@
     },
     {
       "doc_id": "d-20261124-231857-d1b143",
-      "title": "Why We Photograph — External Record × Internal Expression × Relational/Empty Process",
+      "title": "Why We Photograph",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "External Record × Internal Expression × Relational/Empty Process"
     },
     {
       "doc_id": "d-20261124-232815-333df9",
       "title": "Working Memory",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "Architecture & Capacity"
     },
     {
       "doc_id": "d-20261124-232652-e1d85c",
@@ -2594,9 +2693,10 @@
     },
     {
       "doc_id": "d-20261124-233138-c84c6c",
-      "title": "ZFC — The Baseline Foundation of Modern Mathematics",
+      "title": "ZFC",
       "added_date": "2026-11-24",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-11-24",
+      "subtitle": "The Baseline Foundation of Modern Mathematics"
     }
   ]
 }
