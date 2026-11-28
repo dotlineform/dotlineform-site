@@ -40,8 +40,9 @@ import {
   resolveDocsViewerAction
 } from "./docs-viewer-action-definitions.js";
 import { SOURCE_BOLD_CONTROL_ID } from "./source-editor/source-editor-bold.js";
+import { SOURCE_TITLE_CONTROL_ID } from "./source-editor/directive-actions.js";
 
-const SOURCE_ACTION_CONTROL_IDS = ["source-directives", SOURCE_BOLD_CONTROL_ID, "source-add-date"];
+const SOURCE_ACTION_CONTROL_IDS = ["source-directives", SOURCE_BOLD_CONTROL_ID, "source-add-date", SOURCE_TITLE_CONTROL_ID];
 
 export function createDocsViewerManagementActionContext(options = {}) {
   var selectedDocument = options.selectedDocument || {};

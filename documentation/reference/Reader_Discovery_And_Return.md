@@ -34,13 +34,15 @@ The field names the active scope, and the adjacent icon names the destination of
 
 | Scope | File | Fields and coverage |
 | --- | --- | --- |
-| Portfolio | `index.json` | Titles of eligible ordinary pages and portfolio hosts, documents in Context, Concepts, Moments and Texts, and Catalogue Galleries. Reference collection hosts stay with their own scope. |
-| Context, Concepts, Moments | `works.json`, `concepts.json`, `moments.json` | Title, heading, summary, body and code in the selected collection. |
-| Library, Living Memory | `library.json`, `book.json` | Titles and summaries. Living Memory uses its web edition. |
+| Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, and Catalogue Galleries, and titles and subtitles of documents in Context, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
+| Context, Concepts, Moments | `works.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
+| Library, Living Memory | `library.json`, `book.json` | Titles, subtitles and summaries. Living Memory uses its web edition. |
 
 Discovery projects ordinary eligibility by pruning Draft and publication-excluded branches. Collection rows require an eligible host and the selected collection's readiness or edition rules. Gallery titles come from prepared Gallery search data when the Catalogue host is eligible. Individual Works are found with Catalogue's dedicated search. Recent uses its own coverage and exact exclusions. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
 
 ## Index Results And Navigation
+
+An indexed subtitle uses the same label treatment as the collection list. Living Memory result labels use the main title. Subtitle terms can match in each applicable scope. [Collection subtitles](Collections_And_Books.md#collection-subtitles)
 
 Search loads one index per visited scope and reuses it for queries in the mounted reader. **More** reveals another batch of 50. Down from the search field applies a pending query and focuses the first result. Arrow keys move within results, Enter opens the focused item, and Escape or Up from the first result returns to the field. Recent replaces the tree and clears the active query. Typing a query switches back to Search. Known Manage deletions are suppressed in the visible saved results.
 

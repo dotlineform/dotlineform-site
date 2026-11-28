@@ -2,7 +2,7 @@ import {
   DOCS_VIEWER_ACTION_IDS
 } from "./docs-viewer-action-definitions.js";
 import {
-  directiveActionsControlDefinition
+  directiveActionsControlDefinition, SOURCE_TITLE_CONTROL_ID
 } from "./source-editor/directive-actions.js";
 import { SOURCE_BOLD_CONTROL_ID } from "./source-editor/source-editor-bold.js";
 
@@ -137,6 +137,17 @@ export function createDocsViewerManagementViewDefinitions() {
         appKinds: ["manage"],
         features: ["source-editing"],
         renderer: "source-add-date"
+      },
+      {
+        id: SOURCE_TITLE_CONTROL_ID,
+        label: "Title",
+        ownerType: "view",
+        ownerViewId: "rendered-document",
+        modeIds: ["markdown-source"],
+        surfaceId: "main-view",
+        appKinds: ["manage"],
+        features: ["source-editing"],
+        renderer: SOURCE_TITLE_CONTROL_ID
       }
     ]
   };

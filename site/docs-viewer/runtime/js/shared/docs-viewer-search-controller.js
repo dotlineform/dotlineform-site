@@ -187,6 +187,7 @@ export function initDocsViewerSearchController(context) {
     var iconUrl = collectionId ? collection.iconUrl : collection ? collection.iconUrl : "";
     return renderResultEntry({
       docId: docId, title: entry.title, collection: collectionId,
+      subtitle: entry.subtitle, subtitleStyle: entry.subtitle_list_style,
       iconUrl: iconUrl, href: resultHref(docId, collectionId)
     });
   }
@@ -298,7 +299,7 @@ export function initDocsViewerSearchController(context) {
     if (changedQuery) {
       searchMatches = collectSearchMatches(index, query).flatMap(function ({ entry }) {
         if (entry.kind === "catalogue-gallery") return [entry];
-        var row = { doc_id: entry.id, title: entry.title };
+        var row = { doc_id: entry.id, title: entry.title, subtitle: entry.subtitle, subtitle_list_style: entry.subtitle_list_style };
         if (entry.collection) row.collection = entry.collection;
         return deletedResults.has(documentTargetKey(row)) ? [] : [row];
       });

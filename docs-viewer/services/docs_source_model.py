@@ -237,6 +237,7 @@ def format_source(front_matter: Dict[str, Any], body: str, *, collection: str | 
     preferred_order = [
         "doc_id",
         "title",
+        "subtitle",
         "collection",
         "date",
         "date_display",

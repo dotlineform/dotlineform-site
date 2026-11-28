@@ -153,6 +153,10 @@
   mask-image: url("../icons/globe.svg");
 }
 
+.docsViewer__icon--heading-1{
+  mask-image: url("../icons/heading-1.svg");
+}
+
 .docsViewer__icon--image{
   mask-image: url("../icons/image.svg");
 }

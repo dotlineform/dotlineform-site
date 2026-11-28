@@ -163,7 +163,7 @@ def copy_to_book(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
         new = new_book_document(origin["title"], source.body)
         adopted, media = prepare_source_media_adoption(repo_root, book, new.body, [], doc_id=new.doc_id)
         metadata = {**new.front_matter, "copied_from_library": origin}
-        for field in ("summary", "date", "date_display"):
+        for field in ("summary", "date", "date_display", "subtitle"):
             if field in source.front_matter:
                 metadata[field] = source.front_matter[field]
         new_documents.append(replace(new, body=adopted, front_matter=metadata, source_text=format_source(metadata, adopted)))

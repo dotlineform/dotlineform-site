@@ -66,7 +66,10 @@ export function createManagedCollectionBrowsingData(options) {
         return { membershipChanged: true };
       }
       if (old.title !== next.title) presentation.clearOrders();
-      else if (old.added !== next.added) presentation.clearOrders(COLLECTION_ADDED_SORT);
+      else {
+        if (old.added !== next.added) presentation.clearOrders(COLLECTION_ADDED_SORT);
+        if (old.searchTitle !== next.searchTitle) presentation.clearFilter();
+      }
       thumbnailCount += Number(next.hasThumbnail) - Number(old.hasThumbnail);
       Object.assign(old, next);
       prepareThumbnail(old);

@@ -6,6 +6,8 @@ import { IMAGE_DETAIL_COMMENT } from "./image-detail-directive.js";
 import { captureMediaTokenActions } from "./media-token-contribution.js";
 
 export const DIRECTIVE_ACTIONS_CONTROL_ID = "source-directives";
+export const SOURCE_TITLE_CONTROL_ID = "source-title";
+export const SOURCE_TITLE_ARTWORK = "docsViewer__icon--heading-1";
 
 const ICON_DIRECTIVE_SOURCE = "[[icon:refresh-cw]]";
 const LINKS_DIRECTIVE_SOURCE = "[[links|]]";
@@ -41,6 +43,12 @@ export const DIRECTIVE_ACTIONS = Object.freeze([
     source: ICON_DIRECTIVE_SOURCE,
     inline: true,
     placeholder: Object.freeze({ start: "[[icon:".length, end: ICON_DIRECTIVE_SOURCE.length - 2 })
+  }),
+  Object.freeze({
+    artwork: SOURCE_TITLE_ARTWORK,
+    id: "title",
+    label: "Title",
+    source: "[[title]]"
   }),
   Object.freeze({
     artwork: "docsViewer__icon--summary",
@@ -156,6 +164,7 @@ function createController(root, button, menu) {
     menu: menu,
     observer: null,
     pageBreakItem: menu.querySelector('[data-docs-viewer-directive-action="insert-page-break"]'),
+    titleItem: menu.querySelector('[data-docs-viewer-directive-action="title"]'),
     root: root
   };
   controller.onDocumentClick = function (event) {
@@ -285,6 +294,20 @@ function enabledMenuItems(controller) {
   return Array.from(controller.menu.querySelectorAll('[role="menuitem"]:not(:disabled):not([hidden])'));
 }
 
+function openTitleEditor(context, adapter, capture) {
+  if (!adapter?.supportsTitleDirective || !adapter.isCurrent()) return false;
+  const selection = capture || adapter.captureSelection();
+  import("./title.js").then(function ({ openTitleModal }) {
+    if (adapter.isCurrent()) return openTitleModal(context.root, adapter, selection, directiveById("title").source);
+  }).catch(function (error) {
+    if (adapter.isCurrent()) {
+      adapter.setStatus(error.message || "Title could not open.", true);
+      focusEditor(adapter);
+    }
+  });
+  return true;
+}
+
 function runSourceAction(context, controller, actionId) {
   var adapter = controller.adapter;
   var capture = controller.capture;
@@ -339,6 +362,9 @@ function applyDirective(context, controller, directiveId) {
     });
     return true;
   }
+  if (directiveId === "title") {
+    return openTitleEditor(context, adapter, capture);
+  }
   var plan = createDirectiveInsertionPlan({
     capture: capture,
     directiveId: directiveId,
@@ -364,6 +390,11 @@ function applyDirective(context, controller, directiveId) {
 
 export function createDirectiveActionsMainViewControlHandlers() {
   return {
+    [SOURCE_TITLE_CONTROL_ID]: function (context) {
+      const detail = context.detail;
+      if (detail.eventType !== "click" || detail.target.disabled || detail.target.hidden) return false;
+      return openTitleEditor(context, activeAdapter(context));
+    },
     [DIRECTIVE_ACTIONS_CONTROL_ID]: function (context) {
       var detail = context.detail || {};
       if (detail.eventType !== "click") return false;
@@ -393,6 +424,7 @@ export function createDirectiveActionsMainViewControlHandlers() {
       setMenuItemLabel(controller.imageItem, controller.mediaActions.image.label);
       setMenuItemLabel(controller.catalogueItem, controller.mediaActions.catalogue.label);
       controller.pageBreakItem.hidden = !adapter.supportsPageBreaks;
+      controller.titleItem.hidden = !adapter.supportsTitleDirective;
       controller.menu.hidden = false;
       controller.button.setAttribute("aria-expanded", "true");
       enabledMenuItems(controller)[0]?.focus({ preventScroll: true });

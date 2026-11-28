@@ -5,6 +5,7 @@ import { registerCollectionNavigationLink } from "./docs-viewer-collection-navig
 import { createDocsCollectionReportState } from "./docs-collection-report-state.js";
 import { fetchDocsCollectionManifest, fetchSelectedDocumentRows } from "./docs-viewer-data.js";
 import { normalizeDocsCollectionFilterValue } from "./docs-collection-report-filter.js";
+import { renderDocumentLabel } from "./docs-viewer-render.js";
 import {
   CATALOGUE_DISCOVERY_SIZE,
   COLLECTION_ADDED_SORT,
@@ -127,7 +128,7 @@ function collectionSequenceForRow(state, docId) {
 }
 
 function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoading) {
-  var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading);
+  var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, state.collection.collectionType !== "curated-book");
   registerCollectionNavigationLink(item.link, function () { return collectionSequenceForRow(state, doc.docId); });
   if (catalogueDiscoveryActive(state)) rememberDiscoveryLinkFocus(item.link);
   contributeDocRow(state, item, doc);
@@ -143,7 +144,7 @@ function rememberDiscoveryLinkFocus(link) {
   });
 }
 
-function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading) {
+function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle) {
   var docId = doc.docId;
   var row = document.createElement("li");
   row.className = "docsViewerReport__row";
@@ -165,7 +166,11 @@ function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading) {
 
   var titleText = document.createElement("span");
   titleText.className = "docsViewerReport__title";
-  titleText.textContent = doc.title;
+  if (showSubtitle && doc.record.subtitle) {
+    titleText.innerHTML = renderDocumentLabel(doc.title, doc.record.subtitle, doc.record.subtitle_list_style);
+  } else {
+    titleText.textContent = doc.title;
+  }
 
   var trailingHost = document.createElement("span");
   trailingHost.className = "docsViewerReport__rowContribution docsViewerReport__rowContribution--trailing";

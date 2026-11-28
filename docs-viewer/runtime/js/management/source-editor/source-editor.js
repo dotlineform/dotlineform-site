@@ -8,6 +8,7 @@ import {
 import { localFolderPasteReplacement } from "./local-folder-links.js";
 import { sourceBodyStart, sourceTitleError } from "./source-buffer.js";
 import { SOURCE_BOLD_CONTROL_ID } from "./source-editor-bold.js";
+import { SOURCE_TITLE_CONTROL_ID } from "./directive-actions.js";
 import { createPendingSourceMedia } from "./source-editor-pending-media.js";
 
 function cleanString(value) {
@@ -120,6 +121,7 @@ function projectDirty(state) {
     });
     (state.sourceActionControlIds || []).forEach(function (controlId) {
       state.projectMainViewControlState(controlId, {
+        hidden: controlId === SOURCE_TITLE_CONTROL_ID && !state.sourceEditorAdapter?.supportsTitleDirective,
         busy: state.busy,
         disabled: state.busy || !state.loaded
       });
@@ -182,6 +184,7 @@ function createSourceEditorContextAdapter(context, state) {
   var adapter = {
     isCurrent: isCurrent,
     supportsPageBreaks: false,
+    supportsTitleDirective: false,
     captureSelection: function () {
       return Object.assign(sourceSelection(state), { revision: state.bufferRevision });
     },
@@ -269,6 +272,7 @@ function loadSource(context, state) {
       state.lastCleanSource = normalizeSource(payload.source_text);
       state.mediaOptions = payload.media_options;
       adapter.supportsPageBreaks = payload.supports_page_breaks;
+      adapter.supportsTitleDirective = payload.supports_title_directive;
       state.loaded = true;
       if (state.textarea) {
         state.textarea.value = state.lastCleanSource;

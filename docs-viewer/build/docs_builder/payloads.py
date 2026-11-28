@@ -18,6 +18,7 @@ from docs_discovery_selection import read_discovery_galleries, select_collection
 from docs_recent_exclusions import read_recent_exclusions
 from docs_recent_payload import RECENT_COLLECTIONS, build_recent_payload
 from docs_report_source import project_report_markdown
+from docs_subtitles import SUBTITLE_COLLECTIONS
 
 
 class PayloadBuilderMixin:
@@ -67,6 +68,8 @@ class PayloadBuilderMixin:
                 date_text=doc.date_display or doc.date,
                 toc_html=toc_html,
                 page_breaks=collection in PAGE_BREAK_COLLECTIONS,
+                title=doc.title if collection in SUBTITLE_COLLECTIONS else None,
+                subtitle=doc.front_matter.get("subtitle", ""),
             )
         except ValueError as exc:
             owner = f"collection {collection}" if collection else "ordinary documents"

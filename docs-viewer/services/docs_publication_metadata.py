@@ -8,6 +8,7 @@ from typing import Any
 
 from docs_book_toc import edition_rows
 from docs_publication_paths import confined, shared_path, working_owner
+from docs_subtitles import SUBTITLE_FIELDS
 from docs_workspace_config import generated_documents_path, is_curated_book, select_workspace_stage
 
 
@@ -109,16 +110,14 @@ class PublicMetadata:
 
         rows = []
         if host_eligible:
+            fields = ("doc_id", "title", "added_date", "last_updated", "has_thumbnail", "catalogue_targets")
             if is_curated_book(owner):
                 eligible = (edition_rows(manifest, "web") if book_rows is None else book_rows).values()
             else:
                 eligible = (row for row in manifest["docs"] if collection == "catalogue" or not row["draft"])
+                fields += SUBTITLE_FIELDS
             for row in eligible:
-                public = {
-                    key: row[key] for key in ("doc_id", "title", "added_date", "last_updated", "has_thumbnail", "catalogue_targets")
-                    if key in row
-                }
-                rows.append(public)
+                rows.append({key: row[key] for key in fields if key in row})
         self._complete(collection, {"docs": rows}, {row["doc_id"] for row in rows})
 
     def changes(self) -> list[tuple[str, Path, dict[str, Any]]]:

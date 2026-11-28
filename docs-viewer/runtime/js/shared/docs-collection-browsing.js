@@ -165,7 +165,7 @@ export function createCollectionPresentation(options) {
   let projection = null;
 
   function prepareRecord(record, href) {
-    const searchTitle = normalizeDocsCollectionFilterValue(record.title);
+    const searchTitle = normalizeDocsCollectionFilterValue(record.subtitle ? `${record.title} ${record.subtitle}` : record.title);
     const authoredThumbnail = !catalogue && record.has_thumbnail === true;
     const workId = catalogue ? record.doc_id : "";
     const thumbnailWorkId = workId;
@@ -202,6 +202,7 @@ export function createCollectionPresentation(options) {
       if (sortMode) orders.delete(sortMode);
       else orders.clear();
     },
+    clearFilter() { projection = null; },
     project(rows, query, sortMode, shuffleSeed) {
       let ordered = orders.get(sortMode);
       if (!ordered) {

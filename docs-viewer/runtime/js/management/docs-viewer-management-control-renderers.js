@@ -1,6 +1,7 @@
 import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.js";
 import { renderDocsViewerEditMenu } from "./docs-viewer-management-edit-menu.js";
 import { SOURCE_BOLD_CONTROL_ID } from "./source-editor/source-editor-bold.js";
+import { SOURCE_TITLE_ARTWORK, SOURCE_TITLE_CONTROL_ID } from "./source-editor/directive-actions.js";
 
 function renderDocumentActionButton(context, options) {
   var settings = options || {};
@@ -57,6 +58,11 @@ export function createDocsViewerManagementControlRenderers() {
       var button = renderDocumentActionButton(context, {
         artwork: "docsViewer__icon--calendar"
       });
+      button.setAttribute("aria-haspopup", "dialog");
+      return button;
+    },
+    [SOURCE_TITLE_CONTROL_ID]: function (context) {
+      const button = renderDocumentActionButton(context, { artwork: SOURCE_TITLE_ARTWORK });
       button.setAttribute("aria-haspopup", "dialog");
       return button;
     }

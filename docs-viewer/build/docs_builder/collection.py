@@ -22,6 +22,7 @@ from .rendering_inputs import RenderingInputs
 from .source import DocRecord, DocumentIdentity
 from .write_plan import ItemProjection
 from docs_document_identity import doc_updated_date
+from docs_subtitles import subtitle_fields
 from docs_workspace_config import DocsWorkspaceConfig, is_curated_book
 
 
@@ -77,6 +78,7 @@ class CollectionDocsBuilder(DocsDataBuilder):
             "doc_id": doc.doc_id, "title": doc.title,
             "added_date": doc_updated_date(doc.front_matter.get("added_date")),
             "last_updated": doc_updated_date(doc.last_updated),
+            **subtitle_fields(doc.front_matter, self.collection_id),
         }
         if doc.has_thumbnail:
             row["has_thumbnail"] = True

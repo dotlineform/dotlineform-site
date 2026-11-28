@@ -43,6 +43,7 @@ from docs_builder.page_break_directive import (  # noqa: E402
 from docs_builder.source_tokens import replace_source_tokens  # noqa: E402
 from docs_builder.source import DocRecord  # noqa: E402
 from docs_builder.summary_directive import SUMMARY_DIRECTIVE, SUMMARY_TOKEN, install_summary_rule  # noqa: E402
+from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_title_rule  # noqa: E402
 from docs_workspace_config import (  # noqa: E402
     DocsCollectionConfig,
     DocsStageConfig,
@@ -70,6 +71,7 @@ from docs_source_model import (  # noqa: E402
     write_text_atomic,
 )
 from docs_front_matter import FRONT_MATTER_PATTERN, read_front_matter_fields  # noqa: E402
+from docs_subtitles import SUBTITLE_COLLECTIONS, SUBTITLE_FIELDS  # noqa: E402
 from docs_management_document_target import confined_document_path  # noqa: E402
 from markdown_renderer import build_markdown_renderer, extract_markdown_search_fields, normalize_markdown_blank_lines  # noqa: E402
 
@@ -93,11 +95,12 @@ SEARCH_V2_CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z
 SEARCH_V2_CONTENT_HASH = re.compile(r"^[0-9a-f]{64}$")
 
 
-def omit_search_directives(markdown: str, *, page_breaks: bool) -> str:
-    """Omit authored boundaries and duplicate Summary text while keeping literal examples."""
+def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives: bool = False) -> str:
+    """Omit markers whose content is already indexed, preserving literal examples."""
     has_summary = SUMMARY_DIRECTIVE in markdown
     has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
-    if not has_summary and not has_page_break:
+    has_title = title_directives and TITLE_DIRECTIVE in markdown
+    if not (has_summary or has_page_break or has_title):
         return markdown
     normalized = normalize_markdown_blank_lines(markdown)
     renderer = build_markdown_renderer()
@@ -108,6 +111,9 @@ def omit_search_directives(markdown: str, *, page_breaks: bool) -> str:
     if has_page_break:
         install_page_break_rule(renderer)
         directives[PAGE_BREAK_TOKEN] = PAGE_BREAK_DIRECTIVE
+    if has_title:
+        install_title_rule(renderer, "")
+        directives[TITLE_TOKEN] = TITLE_DIRECTIVE
     lines = normalized.splitlines(keepends=True)
     for token in renderer.parse(normalized):
         if directive := directives.get(token.type):
@@ -164,7 +170,10 @@ def tokenize_search_value_v2(value: Any, *, include_numbers: bool = False) -> li
 
 def search_field_values_v2(document: Mapping[str, Any], field: str) -> list[Any]:
     value = document.get("id") if field == "identity" else document.get(field)
-    return list(value) if isinstance(value, (list, tuple)) else [value]
+    values = list(value) if isinstance(value, (list, tuple)) else [value]
+    if field == "title" and (subtitle := document.get("subtitle")):
+        values.append(subtitle)
+    return values
 
 
 def build_search_index(
@@ -186,6 +195,7 @@ def build_search_index(
         "report_doc_id",
         "collection_title",
     )
+    collection_doc_fields = doc_fields + SUBTITLE_FIELDS
     ordered_documents = sorted(
         documents,
         key=lambda document: (
@@ -195,7 +205,11 @@ def build_search_index(
         ),
     )
     docs = [
-        {key: document[key] for key in doc_fields if key in document and (document[key] or key == "title")}
+        {
+            key: document[key]
+            for key in (doc_fields if document.get("collection") == "book" else collection_doc_fields)
+            if key in document and (document[key] or key == "title")
+        }
         for document in ordered_documents
     ]
 
@@ -326,6 +340,7 @@ class DocsViewerSearchDataBuilder:
             "id": doc_id, "title": row["title"], "collection": owner.collection,
             "report_doc_id": owner.report_host_doc_id, "collection_title": owner.title,
             "last_updated": row["last_updated"], "display_meta": compact_join(row["last_updated"], owner.title),
+            **{key: row[key] for key in SUBTITLE_FIELDS if key in row},
         }
 
     def source_fields(self, root: Path, doc_id: str) -> tuple[str, dict[str, Any], str]:
@@ -349,6 +364,7 @@ class DocsViewerSearchDataBuilder:
     ) -> list[dict[str, Any]]:
         needs_body = not SEARCH_V2_CONTENT_FIELDS.isdisjoint(fields)
         page_breaks = owner.collection in PAGE_BREAK_COLLECTIONS
+        title_directives = owner.collection in SUBTITLE_COLLECTIONS
         by_id = None if documents is None else {doc.doc_id: doc for doc in documents[owner.collection]}
         root = document_source_path(owner).resolve() if by_id is None else None
         report_contract = None
@@ -369,19 +385,21 @@ class DocsViewerSearchDataBuilder:
                         report = parse_document_report(source, metadata, body, source_name=f"{doc_id}.md", contract=report_contract)
             record["summary"] = metadata.get("summary", "")
             if needs_body:
-                markdown = self.searchable_markdown(body, report, page_breaks=page_breaks)
+                markdown = self.searchable_markdown(body, report, page_breaks=page_breaks, title_directives=title_directives)
                 content = extract_markdown_search_fields(markdown, title=row["title"])
                 record.update(heading=content.headings, body=content.body, code=content.code)
             rows.append(record)
         return rows
 
-    def searchable_markdown(self, body: str, report: ReportDescriptor | None, *, page_breaks: bool) -> str:
+    def searchable_markdown(
+        self, body: str, report: ReportDescriptor | None, *, page_breaks: bool, title_directives: bool,
+    ) -> str:
         markdown = project_report_markdown(
             body,
             report,
             include_host=False,
         )
-        markdown = omit_search_directives(markdown, page_breaks=page_breaks)
+        markdown = omit_search_directives(markdown, page_breaks=page_breaks, title_directives=title_directives)
         markdown = replace_source_tokens(
             markdown,
             replacer=lambda token: " " if token.family == "image" or not token.visible else html.escape(token.title),

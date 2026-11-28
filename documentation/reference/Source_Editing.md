@@ -26,7 +26,7 @@ Open **Source editor** from the displayed document's controls. In Manage, Option
 
 ## `GET /docs/source`
 
-Use `doc_id` and add `collection` only for a named document. The response carries `ok`, the target, complete `source_text`, a display-safe `path`, `media_options` for image/file suffixes and upload limits, and `supports_page_breaks` for the Directives menu.
+Use `doc_id` and add `collection` only for a named document. The response carries `ok`, the target, complete `source_text`, a display-safe `path`, `media_options` for image/file suffixes and upload limits, and `supports_page_breaks` and `supports_title_directive` for the Directives menu.
 
 Working resolves the exact owner, confines the direct-child Markdown path and checks the immutable front-matter ID against the request. For ordinary documents it also checks membership and parentage in `index-order.json`. Saved Draft and report rules are validated on Save, so an exactly identified source with a readiness or report problem can still be opened for correction. From the exact source the editor loads its own metadata and body together. [Target resolver](../../docs-viewer/services/docs_management_document_target.py)
 
@@ -55,11 +55,18 @@ The menu captures the current adapter, selection and revision before moving focu
 | **Table options** | Edit the selected table’s column widths, rules, header row, shading, text size and detail view. [Table options](#table-options) |
 | **Image detail** | Insert the comment before the selected standalone image. [Image detail](Document_Image_Detail.md) |
 | **Insert related links**, **Insert icon**, **Summary** | Insert `[[links|]]`, an editable icon stem, or a standalone `[[summary]]`. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) · [Summary](Builder.md#summary-block) |
+| **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
 | **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |
 
 [Directives owner](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js)
 
 Place the caret between top-level Markdown blocks before choosing **Page break**. When typing `[[pagebreak]]` by hand, put it on its own line with a blank line on either side. Keep code examples in a code block to display the directive literally.
+
+### Title
+
+In Library, Texts, Context, Concepts, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar, or use **Directives → Title**. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
+
+The **List title** preview in Living Memory shows the main title only, matching its flat list. Move the standalone `[[title]]` in Source if a piece opens with content before the heading. To convert an existing Markdown heading and subtitle in place, replace them with a standalone `[[title]]`. A handwritten Markdown heading remains available when the reading-page wording or formatting is authored independently.
 
 ### Table options
 

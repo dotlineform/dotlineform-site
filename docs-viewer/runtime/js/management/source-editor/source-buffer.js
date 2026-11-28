@@ -7,26 +7,34 @@ export function sourceBodyStart(source) {
   return closing ? opening[0].length + closing.index + closing[0].length : text.length;
 }
 
-/** Read scalar field positions without interpreting literal Summary content as fields. */
+/** Read top-level field positions, skipping the contents of Summary and Book source blocks. */
 export function sourceHeaderPairs(lines) {
   var fields = [];
-  var summaryIndent = null;
+  var blockIndent = null;
   lines.forEach(function (line, index) {
     var trimmed = line.trim();
     var indent = line.length - line.trimStart().length;
-    if (summaryIndent !== null) {
-      if (!trimmed || indent > summaryIndent) return;
-      summaryIndent = null;
+    if (blockIndent !== null) {
+      if (!trimmed || indent > blockIndent) return;
+      blockIndent = null;
     }
     if (!trimmed || trimmed.startsWith("#")) return;
     var pair = /^([^:]+):([\s\S]*)$/.exec(trimmed);
     if (!pair) return;
     var key = pair[1].trim();
     var raw = pair[2].trim();
-    if (key === "summary" && /^[|>]/.test(raw)) summaryIndent = indent;
+    if ((key === "summary" && /^[|>]/.test(raw))
+      || (!raw && (key === "copied_from_library" || key === "library_sources"))) blockIndent = indent;
     fields.push({ key: key, raw: raw, index: index });
   });
   return fields;
+}
+
+export function sourceFieldText(field) {
+  const raw = field?.raw || "";
+  if (raw.startsWith('"')) return JSON.parse(raw);
+  if (raw.startsWith("'") && raw.endsWith("'")) return raw.slice(1, -1).replace(/\\'/g, "'");
+  return raw;
 }
 
 /** Give Title authoring feedback locally; the service owns complete header syntax. */

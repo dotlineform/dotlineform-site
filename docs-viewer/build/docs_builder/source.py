@@ -16,6 +16,7 @@ from docs_document_images import has_document_thumbnail
 from docs_front_matter import normalize_summary, read_front_matter_fields
 from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_report_source import ReportDescriptor, ReportSourceContractRequired
+from docs_subtitles import validate_subtitle_fields
 from docs_source_model import (
     parse_document_report,
     report_source_contract_for_collection,
@@ -169,6 +170,7 @@ class SourceLoadingMixin:
                     collection_config=document_config,
                     source_name=relative_path,
                 )
+                validate_subtitle_fields(front_matter, getattr(document_config, "collection", ""), relative_path)
             except ValueError as exc:
                 raise FrontMatterSyntaxError(str(exc)) from exc
             report = self.document_report(

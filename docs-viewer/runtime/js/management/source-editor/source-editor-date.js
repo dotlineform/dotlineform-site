@@ -1,5 +1,5 @@
 import { openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
-import { sourceHeaderPairs } from "./source-buffer.js";
+import { sourceFieldText, sourceHeaderPairs } from "./source-buffer.js";
 
 const DATE_TOKEN = "[[date]]";
 const DATE_MARKUP = '<small class="muted">' + DATE_TOKEN + "</small>";
@@ -14,13 +14,6 @@ function insertionPointInDate(source, bodyStart, selection) {
     return start >= 0 && point < start + markup.length
       && (start < point || selection.end > selection.start);
   });
-}
-
-function readDateField(field) {
-  var raw = field?.raw || "";
-  if (raw.startsWith('"')) return JSON.parse(raw);
-  if (raw.startsWith("'") && raw.endsWith("'")) return raw.slice(1, -1).replace(/\\'/g, "'");
-  return raw;
 }
 
 function suggestDisplayDate(label, date) {
@@ -66,8 +59,8 @@ export function handleSourceAddDateControl(context) {
   var dateValue;
   var displayValue;
   try {
-    dateValue = readDateField(dateField);
-    displayValue = readDateField(displayField);
+    dateValue = sourceFieldText(dateField);
+    displayValue = sourceFieldText(displayField);
   } catch (_error) {
     adapter.setStatus("Correct the quoted date fields in front matter before using Add date.", true);
     adapter.focus();

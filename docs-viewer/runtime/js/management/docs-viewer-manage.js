@@ -50,6 +50,7 @@ import {
 } from "./docs-viewer-management-document-links.js";
 import {
   DIRECTIVE_ACTIONS_CONTROL_ID,
+  SOURCE_TITLE_CONTROL_ID,
   createDirectiveActionsMainViewControlHandlers,
   directiveActionsControlRenderer
 } from "./source-editor/directive-actions.js";
@@ -127,6 +128,6 @@ startDocsViewerManageApp({
   openSavedResults: openSavedResults,
   mountDocumentExtras: mountDocsViewerManageExtras,
   reportPresentationAdapter: reportPresentationAdapter,
-  sourceEditorActionControlIds: [DIRECTIVE_ACTIONS_CONTROL_ID, "source-add-date"],
+  sourceEditorActionControlIds: [DIRECTIVE_ACTIONS_CONTROL_ID, "source-add-date", SOURCE_TITLE_CONTROL_ID],
   tableDetailAdapter: managedTableDetailAdapter
 });

@@ -103,23 +103,34 @@ export function createDocsViewerModalLifecycle(options = {}) {
   var restoreFocusTimer = null;
   var restoreFocus = null;
   var scrollRoots = [];
+  var pointerDownTarget = null;
 
   function requestClose(reason, event) {
     if (!active || typeof options.onRequestClose !== "function") return false;
     return options.onRequestClose({ event: event, reason: reason }) !== false;
   }
 
+  function onModalPointerDown(event) {
+    pointerDownTarget = event.target;
+  }
+
+  function onModalPointerUp(event) {
+    if (event.target !== pointerDownTarget) pointerDownTarget = null;
+  }
+
   function onCancelClick(event) {
-    requestClose(
-      event.currentTarget && event.currentTarget.classList.contains("docsViewer__modalBackdrop")
-        ? "backdrop"
-        : "cancel",
-      event
-    );
+    if (event.currentTarget.classList.contains("docsViewer__modalBackdrop")) {
+      if (pointerDownTarget === event.currentTarget) requestClose("backdrop", event);
+      return;
+    }
+    requestClose("cancel", event);
   }
 
   function onModalClick(event) {
-    if (event.target === modal) requestClose("backdrop", event);
+    // A drag between the card and backdrop can dispatch its click on the modal wrapper.
+    var clickedWrapper = event.target === modal && pointerDownTarget === modal;
+    pointerDownTarget = null;
+    if (clickedWrapper) requestClose("backdrop", event);
   }
 
   function onKeydown(event) {
@@ -134,6 +145,8 @@ export function createDocsViewerModalLifecycle(options = {}) {
 
   function addListeners() {
     documentRef.addEventListener("keydown", onKeydown);
+    modal.addEventListener("pointerdown", onModalPointerDown, true);
+    modal.addEventListener("pointerup", onModalPointerUp, true);
     modal.addEventListener("click", onModalClick);
     cancelElements.forEach(function (node) {
       node.addEventListener("click", onCancelClick);
@@ -142,10 +155,13 @@ export function createDocsViewerModalLifecycle(options = {}) {
 
   function removeListeners() {
     documentRef.removeEventListener("keydown", onKeydown);
+    modal.removeEventListener("pointerdown", onModalPointerDown, true);
+    modal.removeEventListener("pointerup", onModalPointerUp, true);
     modal.removeEventListener("click", onModalClick);
     cancelElements.forEach(function (node) {
       node.removeEventListener("click", onCancelClick);
     });
+    pointerDownTarget = null;
   }
 
   function lockScroll() {

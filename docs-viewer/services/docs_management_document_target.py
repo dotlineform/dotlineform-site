@@ -9,6 +9,7 @@ from typing import Any, Mapping
 
 import docs_source_model as source_model
 from docs_document_images import has_document_thumbnail
+from docs_subtitles import subtitle_fields
 from docs_document_identity import doc_updated_date, is_document_id
 from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_workspace_config import (
@@ -327,6 +328,7 @@ def committed_document_record(
         "date_display": str(front_matter.get("date_display") or "").strip(),
         "added_date": doc_updated_date(front_matter.get("added_date")),
         "last_updated": doc_updated_date(front_matter.get("last_updated")),
+        **subtitle_fields(front_matter, collection),
     }
     if collection and collection != "catalogue":
         record["has_thumbnail"] = has_document_thumbnail(document_config, doc_id) if thumbnail is None else thumbnail

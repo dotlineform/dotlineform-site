@@ -27,6 +27,12 @@ The shared `docs_collection` report owns the list, while the configured provider
 
 In selection mode, **Save results** saves the checked documents in report order to a named JSON file in `working/source/saved-searches/`. The report retains the checked rows. The file gives analysis a list of exact Working documents and can also be loaded from the Index's **Saved results** picker. With pagination off, the checkboxes cover the current full report list. [Saved results format and reader workflow](Reader_Discovery_And_Return.md#saved-results-in-manage)
 
+## Collection subtitles
+
+Library, Texts, Context, Concepts and Moments show an optional subtitle within the title link in the collection list. The default label is `Title — Subtitle`. A document with `subtitle_list_style: inline-italic` uses a space followed by the subtitle in italics. `subtitle_list_style: no-subtitle` gives the document a title-only label in the collection list and Search. A–Z sorts by the main title, and the filter and Search can find words in the subtitle with any list style. Use `[[title]]` to display the heading and optional small subtitle line on the reading page. [Title authoring](Source_Editing.md#title)
+
+Living Memory chapters support the same `[[title]]` directive. Copy to Book carries the Library subtitle wording with the body. The Living Memory List, Tree and TOC use the main title alone.
+
 ## Texts
 
 **Texts** (`texts`) owns standalone web editions of written works. Its ordinary Index host sits next to Catalogue. Manage uses the standard collection actions and offers both **A–Z** and **Last added**. The public collection report lists editions by title in **A–Z** order. Each edition has its own document ID and can link to the corresponding Catalogue Work. [Text edition workflow](../deliveries/Publish_A_Text_Edition.md)
