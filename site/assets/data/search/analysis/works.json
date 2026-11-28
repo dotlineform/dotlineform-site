@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-a77bc69754dd9f238857f94296114328",
-    "generated_at_utc": "2026-11-28T20:04:34Z",
+    "version": "blake2b-ffce3333ac318ad155dae36ac5466062",
+    "generated_at_utc": "2026-11-28T21:36:33Z",
     "count": 5
   },
   "fields": [
@@ -100,6 +100,9 @@
     },
     "about": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -228,6 +231,9 @@
     },
     "anatomy": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -527,6 +533,9 @@
     "brain": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "breaking": {
@@ -551,6 +560,9 @@
     },
     "buddhism": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -678,6 +690,9 @@
     },
     "ching": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -860,6 +875,9 @@
     },
     "connect": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -1182,6 +1200,7 @@
         2
       ],
       "body": [
+        2,
         3,
         4
       ]
@@ -1274,6 +1293,9 @@
     },
     "estimated": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -1799,6 +1821,9 @@
     "human": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "humanity": {
@@ -2066,6 +2091,9 @@
     "lao": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "laptop": {
@@ -2298,6 +2326,7 @@
         2
       ],
       "body": [
+        2,
         3
       ]
     },
@@ -2511,6 +2540,9 @@
     "neuron": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "new": {
@@ -2656,6 +2688,7 @@
         2
       ],
       "body": [
+        2,
         3
       ]
     },
@@ -2829,10 +2862,16 @@
     "phenomenal": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "philosophy": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -3922,10 +3961,16 @@
     "tao": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "te": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -3934,11 +3979,15 @@
         2
       ],
       "body": [
+        2,
         4
       ]
     },
     "term": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -4075,6 +4124,9 @@
     },
     "thousand": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     },
@@ -4453,6 +4505,9 @@
     "writes": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "yates": {
@@ -4468,10 +4523,16 @@
     "zen": {
       "summary": [
         2
+      ],
+      "body": [
+        2
       ]
     },
     "zi": {
       "summary": [
+        2
+      ],
+      "body": [
         2
       ]
     }
