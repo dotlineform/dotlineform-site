@@ -30,4 +30,4 @@ Safari initially kept the ordinary document width after returning to the retaine
 
 ## Release And Follow-ons
 
-The shared runtime is projected into the tracked site snapshot for local preview. **Deploy Public** is a separate release step. The proposals for tile multi-selection, symbolic browsing and shuffle are in Working. [Publish and deploy](../guide/Publish_And_Deploy.md) · [Concepts Grid Follow-ons](../_working/Concepts_Grid_Follow_Ons.md)
+The subsequent landscape delivery added Concept symbols, grid-only browsing and Manage selection on tiles. Further reader selection, symbolic browsing and shuffle proposals are in Working. [Landscape grid delivery](Concepts_Short_Labels_And_Landscape_Grid.md) · [Concepts Grid Follow-ons](../_working/Concepts_Grid_Follow_Ons.md)

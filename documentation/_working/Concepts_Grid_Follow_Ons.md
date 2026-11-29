@@ -10,15 +10,15 @@ parent_id: d-20261118-235100-64ad2e
 ---
 # Concepts Grid Follow-ons
 
-The initial word grid is complete. These proposals build on its browser-owned order and exact document links. [Current Concepts browsing](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing) · [Initial delivery](../deliveries/Concepts_Collection_Grid.md)
+These proposals build on the delivered Concepts grid, its browser-owned order and exact document links. [Current Concepts browsing](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing) · [Initial delivery](../deliveries/Concepts_Collection_Grid.md)
 
 ## Landscape iPad Layout
 
-The deployed grid shows four columns on an 11-inch iPad in landscape at 1180 × 820. The proposed delivery records the mockups, preferred paired labels, title revisions and optional coding ideas for an 8 × 8 grid with Index and Related Links visible. [Concepts Short Labels and Landscape Grid](Concepts_Short_Labels_And_Landscape_Grid.md)
+The landscape grid delivery paired titles with two-letter Concept symbols and introduced the 800 px breakpoint for eight columns beside Index and Related Links. The delivery also records the optional six-bit code proposal. [Concepts Short Labels and Landscape Grid](../deliveries/Concepts_Short_Labels_And_Landscape_Grid.md)
 
 ## Potential Uses For Multi-Selection
 
-Tile selection is a shared reader follow-on for Public and Manage. In **Browse**, clicking a word opens its Concept. In **Select**, clicking anywhere on a tile toggles its selection, and a count shows how many Concepts are selected.
+Manage already has checkboxes above its tiles for collection actions. A shared reader mode could support choosing Concepts for reading together. In **Browse**, clicking a tile opens its Concept. In the proposed **Select** mode, clicking anywhere on a tile toggles its selection, and a count shows how many Concepts are selected.
 
 **Show selected** opens a temporary list in the Index results pane. Pick words to think about together, such as *crack*, *repair* and *trace* when exploring what a repair leaves visible. The list captures the exact Concepts in grid reading order when the action is used. Open any one from the list and use **Previous** and **Next** to read through that group. [Reader navigation from Index results](../reference/Reader_Discovery_And_Return.md#search-previous-and-next)
 
