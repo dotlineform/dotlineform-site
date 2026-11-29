@@ -13,6 +13,12 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-9c61ee",
+      "title": "architecture",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20260727-225608-ecb7a9",
       "title": "attention",
       "added_date": "2026-07-27",
@@ -22,6 +28,18 @@
       "doc_id": "d-20261128-000355-3e656f",
       "title": "balance",
       "added_date": "2026-11-28",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20260727-225608-cbb3d7",
+      "title": "boundary",
+      "added_date": "2026-07-27",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-3cfeb0",
+      "title": "bridge",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -40,6 +58,36 @@
       "doc_id": "d-20261128-000355-70e623",
       "title": "constraint",
       "added_date": "2026-11-28",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-354b22",
+      "title": "crack",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-1d46ee",
+      "title": "dissection",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-0c16df",
+      "title": "dissolution",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-e40a80",
+      "title": "distillation",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-6a56d5",
+      "title": "divination",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -64,6 +112,12 @@
       "doc_id": "d-20260727-225608-55e44d",
       "title": "emergence",
       "added_date": "2026-07-27",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-2065ec",
+      "title": "entanglement",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -97,6 +151,12 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-b2983d",
+      "title": "freedom",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20260727-225608-ba99c7",
       "title": "gesture",
       "added_date": "2026-07-27",
@@ -112,6 +172,12 @@
       "doc_id": "d-20260727-225608-723889",
       "title": "grid",
       "added_date": "2026-07-27",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-451669",
+      "title": "happiness",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -133,9 +199,33 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-8ec968",
+      "title": "intuition",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-0374b9",
+      "title": "kindness",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-e40146",
+      "title": "light",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20260727-225608-85a70e",
       "title": "line",
       "added_date": "2026-07-27",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-af73af",
+      "title": "melancholy",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -151,9 +241,27 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-4864c2",
+      "title": "moiré",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-621259",
+      "title": "mortality",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20260624-204534-ecfc12",
       "title": "nerve",
       "added_date": "2026-06-24",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-298290",
+      "title": "noise",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -166,6 +274,12 @@
       "doc_id": "d-20260727-225608-f5791d",
       "title": "pattern",
       "added_date": "2026-07-27",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-93d968",
+      "title": "question",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     },
     {
@@ -193,6 +307,24 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-2e1535",
+      "title": "silence",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-7f5858",
+      "title": "sleep",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-186e27",
+      "title": "snow",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20260727-225608-124217",
       "title": "surface",
       "added_date": "2026-07-27",
@@ -201,12 +333,6 @@
     {
       "doc_id": "d-20260727-225608-43e86d",
       "title": "symbol",
-      "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
-    },
-    {
-      "doc_id": "d-20260727-225608-cbb3d7",
-      "title": "threshold",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-29"
     },
@@ -235,6 +361,12 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-93d6eb",
+      "title": "unfinished",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20261128-000355-d571fe",
       "title": "vessel",
       "added_date": "2026-11-28",
@@ -244,6 +376,12 @@
       "doc_id": "d-20261128-000355-232e45",
       "title": "voice",
       "added_date": "2026-11-28",
+      "last_updated": "2026-11-29"
+    },
+    {
+      "doc_id": "d-20261129-111733-7e802e",
+      "title": "waiting",
+      "added_date": "2026-11-29",
       "last_updated": "2026-11-29"
     }
   ]

@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-5c2eebe813364c1b4f1d19c7092a2056",
-    "generated_at_utc": "2026-11-28T20:49:25Z",
-    "count": 433
+    "version": "blake2b-21f87c4e9709aef174624230d7850bd9",
+    "generated_at_utc": "2026-11-29T12:21:25Z",
+    "count": 434
   },
   "fields": [
     "title",
@@ -4006,6 +4006,15 @@
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"
+    },
+    {
+      "id": "d-20261129-105127-8ee0a0",
+      "title": "Alchemy",
+      "last_updated": "2026-11-29",
+      "display_meta": "2026-11-29 • Library",
+      "collection": "library",
+      "report_doc_id": "d-20260809-130120-870cc2",
+      "collection_title": "Library"
     }
   ],
   "terms": {
@@ -4467,12 +4476,18 @@
     "aims": {
       "summary": [
         139,
-        318
+        318,
+        433
       ]
     },
     "air": {
       "summary": [
         89
+      ]
+    },
+    "alchemical": {
+      "summary": [
+        433
       ]
     },
     "alchemically": {
@@ -4482,7 +4497,8 @@
     },
     "alchemy": {
       "title": [
-        178
+        178,
+        433
       ],
       "summary": [
         178
@@ -9300,7 +9316,8 @@
     },
     "elements": {
       "summary": [
-        249
+        249,
+        433
       ]
     },
     "elephants": {
@@ -9353,6 +9370,11 @@
     "embeddings": {
       "summary": [
         223
+      ]
+    },
+    "emblems": {
+      "summary": [
+        433
       ]
     },
     "embodied": {
@@ -9806,6 +9828,11 @@
     "equilibrium": {
       "title": [
         129
+      ]
+    },
+    "equipment": {
+      "summary": [
+        433
       ]
     },
     "equivalence": {
@@ -11342,6 +11369,11 @@
         414
       ]
     },
+    "glossary": {
+      "summary": [
+        433
+      ]
+    },
     "goal": {
       "summary": [
         191
@@ -11402,6 +11434,11 @@
     "gravity-related": {
       "summary": [
         338
+      ]
+    },
+    "great": {
+      "summary": [
+        433
       ]
     },
     "grid": {
@@ -11479,7 +11516,8 @@
     "guide": {
       "summary": [
         143,
-        365
+        365,
+        433
       ]
     },
     "guided": {
@@ -14687,6 +14725,11 @@
         425
       ]
     },
+    "metals": {
+      "summary": [
+        433
+      ]
+    },
     "metamemory": {
       "title": [
         237,
@@ -16176,7 +16219,8 @@
     "operations": {
       "summary": [
         60,
-        374
+        374,
+        433
       ]
     },
     "opposites": {
@@ -20213,7 +20257,8 @@
     },
     "signs": {
       "summary": [
-        174
+        174,
+        433
       ]
     },
     "similar": {
@@ -23809,7 +23854,8 @@
         178,
         193,
         255,
-        312
+        312,
+        433
       ]
     },
     "working": {
