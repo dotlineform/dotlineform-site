@@ -36,6 +36,14 @@ const CATALOGUE_GALLERY_SHORTCUTS = [
 ];
 
 /**
+ * Controls for the current Manage toolbar and its row contributions.
+ * @typedef {Object} DocsCollectionReportListControls
+ * @property {function(boolean): void} setReady
+ * @property {function(): void} project
+ * @property {function(): void} clearRows Releases row references when the report replaces the rows in place.
+ */
+
+/**
  * Optional caller-owned composition for one shared collection report.
  *
  * Render callbacks receive detached hosts that enter the document only when
@@ -47,7 +55,7 @@ const CATALOGUE_GALLERY_SHORTCUTS = [
  * @typedef {Object} DocsCollectionReportContribution
  * @property {function(Object): void} [notify]
  * @property {function(Object): (Object|void)} [renderRow]
- * @property {function(Object): void} [renderListToolbar]
+ * @property {function(Object): (DocsCollectionReportListControls|void)} [renderListToolbar]
  * @property {function(): *} [captureListState] Optional JSON-safe list restoration state.
  * @property {function(*): void} [restoreListState] Restore a previously captured caller state.
  * @property {function(Object): Object} createListManagement Manage-owned data, updates and refresh.
@@ -130,13 +138,13 @@ function collectionSequenceForRow(state, docId) {
 function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoading) {
   var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, state.collection.collectionType !== "curated-book");
   registerCollectionNavigationLink(item.link, function () { return collectionSequenceForRow(state, doc.docId); });
-  if (catalogueDiscoveryActive(state)) rememberDiscoveryLinkFocus(item.link);
+  if (catalogueDiscoveryActive(state)) rememberCollectionLinkFocus(item.link);
   contributeDocRow(state, item, doc);
   rowsNode.appendChild(item.row);
   return item;
 }
 
-function rememberDiscoveryLinkFocus(link) {
+function rememberCollectionLinkFocus(link) {
   link.addEventListener("click", event => {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       link.focus({ preventScroll: true });
@@ -296,13 +304,16 @@ function renderFilterShell(collection) {
   var toolbar = document.createElement("div");
   toolbar.className = "docsViewerReport__toolbar docsViewerReport__collectionFilterToolbar";
   toolbar.dataset.docsCollectionFilters = "true";
-  if (collectionId(collection) !== "catalogue") return { toolbarNode: toolbar, inputNode: null, clearNode: null };
+  var catalogue = collectionId(collection) === "catalogue";
+  if (!catalogue && collectionId(collection) !== "concepts") {
+    return { toolbarNode: toolbar, inputNode: null, clearNode: null };
+  }
   filterIdSequence += 1;
   var searchId = "docs-collection-title-filter-" + collectionId(collection) + "-" + filterIdSequence;
   var searchLabel = document.createElement("label");
   searchLabel.className = "docsViewerReport__selectLabel visually-hidden";
   searchLabel.htmlFor = searchId;
-  searchLabel.textContent = "Filter Works and Galleries by title or Work ID";
+  searchLabel.textContent = catalogue ? "Filter Works and Galleries by title or Work ID" : "Filter Concepts";
 
   var search = document.createElement("span");
   search.className = "docsViewerReport__search";
@@ -312,11 +323,11 @@ function renderFilterShell(collection) {
   input.type = "search";
   input.autocomplete = "off";
   input.spellcheck = false;
-  input.placeholder = "work or gallery";
+  input.placeholder = catalogue ? "work or gallery" : "Filter Concepts";
 
   search.appendChild(input);
   var clear = mountSearchField(input).clearButton;
-  clear.setAttribute("aria-label", "Clear Works and Galleries search");
+  clear.setAttribute("aria-label", catalogue ? "Clear Works and Galleries search" : "Clear Concepts filter");
   clear.title = clear.getAttribute("aria-label");
 
   toolbar.appendChild(searchLabel);
@@ -355,6 +366,7 @@ function renderShell(context, collection) {
   var rows = document.createElement("ul");
   rows.className = "docsViewerReport__rows";
   rows.setAttribute("aria-label", collectionItemsLabel(collection));
+  if (collectionId(collection) === "concepts") rows.setAttribute("role", "list");
 
   table.appendChild(rows);
   root.appendChild(filters.toolbarNode);
@@ -438,6 +450,10 @@ function catalogueDiscoveryActive(state) {
 
 function catalogueGalleryActive(state) {
   return state.galleryPreferred && state.galleryFits && !state.selectionActive && catalogueDiscoveryActive(state);
+}
+
+function conceptsGridActive(state) {
+  return state.collectionId === "concepts" && state.sortMode === COLLECTION_TITLE_SORT && !state.selectionActive;
 }
 
 function visibleDocuments(state, discoveryActive) {
@@ -544,7 +560,7 @@ function renderDiscoveryColumns(state) {
         var item = createDocRow(doc, true);
         item.link.setAttribute("aria-label", doc.title || doc.docId);
         registerCollectionNavigationLink(item.link, () => discoverySequenceForCell(state, column, index));
-        rememberDiscoveryLinkFocus(item.link);
+        rememberCollectionLinkFocus(item.link);
         root.appendChild(item.row);
       });
       rendered.set(column, root);
@@ -590,7 +606,7 @@ function bindFilterControls(state) {
     cancelCollectionSearch(state);
     state.listNeedsRender = true;
     if (!normalizeDocsCollectionFilterValue(state.query)) {
-      state.sortMode = COLLECTION_TITLE_SORT;
+      if (state.collectionId === "catalogue") state.sortMode = COLLECTION_TITLE_SORT;
       state.pageIndex = 0;
       renderListProjectionContained(state, "collection-search-clear");
       return;
@@ -769,7 +785,12 @@ function renderListToolbar(state, docIds, retainedRows) {
     selectionChanged: function (active) {
       if (state.selectionActive === active) return;
       var wasGallery = catalogueGalleryActive(state);
+      var wasConceptsGrid = conceptsGridActive(state);
       state.selectionActive = active;
+      if (wasConceptsGrid !== conceptsGridActive(state) && state.root.dataset.reportState === "list") {
+        if (!wasConceptsGrid) state.selectionControls.clearRows();
+        renderRows(state, state.matches);
+      }
       if (wasGallery !== catalogueGalleryActive(state) && !state.listNeedsRender) {
         renderListProjectionContained(state, "catalogue-gallery-selection");
         if (!active) {
@@ -819,7 +840,36 @@ function updateReportStatus(state) {
   state.statusNode.hidden = !message;
 }
 
+function renderConceptTiles(state, matches) {
+  // A full wide column holds eight words. Larger Working sets can extend the columns.
+  var wideRows = Math.min(matches.length, Math.max(8, Math.ceil(matches.length / 8)));
+  state.rowsNode.style.setProperty("--docs-viewer-concept-grid-rows", wideRows);
+  for (const doc of matches) {
+    var tile = document.createElement("li");
+    var link = document.createElement("a");
+    link.className = "docsViewerReport__cellLink docsViewerReport__collectionButton docsViewerReport__conceptTile";
+    link.href = doc.href;
+    link.textContent = doc.title;
+    registerCollectionNavigationLink(link, () => collectionSequenceForRow(state, doc.docId));
+    rememberCollectionLinkFocus(link);
+    tile.appendChild(link);
+    state.rowsNode.appendChild(tile);
+  }
+}
+
 function renderRows(state, matches, pinnedMatches, retainedPinnedRows, thumbnailLoading, retainList) {
+  if (state.collectionId === "concepts") {
+    var conceptsGrid = conceptsGridActive(state);
+    state.setDocumentLayout?.(conceptsGrid ? "concepts-grid" : undefined);
+    var showTiles = conceptsGrid && matches.length > 0;
+    state.rowsNode.classList.toggle("docsViewerReport__conceptTiles", showTiles);
+    if (showTiles) {
+      state.root.removeAttribute("data-report-leading-column");
+      clearNode(state.rowsNode);
+      renderConceptTiles(state, matches);
+      return;
+    }
+  }
   var reserveThumbnailSpace = state.browsingData.hasThumbnails;
   var rows = renderPinnedRows(state, pinnedMatches, retainedPinnedRows, reserveThumbnailSpace);
   state.root.removeAttribute("data-report-leading-column");
@@ -956,6 +1006,7 @@ function renderListProjectionContained(state, reason, { reusePinnedRows = false 
 
 function reportFailure(state, error, reason) {
   if (!state.mounted) return false;
+  if (state.collectionId === "concepts") state.setDocumentLayout?.();
   try {
     publishState(state, "error", null, reason);
   } catch (_notifyError) {
@@ -1130,6 +1181,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     root: root,
     openDocument: context.openDocument,
     openMediaTarget: context.openMediaTarget,
+    setDocumentLayout: context.setDocumentLayout,
     onDocumentState: context.onCollectionDocumentState,
     parentDocId: cleanString(context && context.doc && context.doc.doc_id),
     parentTarget: Object.freeze({

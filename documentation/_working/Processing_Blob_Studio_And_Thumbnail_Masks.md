@@ -12,7 +12,7 @@ parent_id: d-20261118-235100-64ad2e
 
 ## Outcome
 
-Import an explicitly selected SVG export from Blob Studio and use it to shape individual raster thumbnails in a Media View gallery. The Concepts grid is a later candidate for the same presentation and can also use exported SVGs directly as symbols. [Media View gallery presentations](../reference/Catalogue_Media_View.md#gallery-presentations) · [Concepts symbolic browsing](Concepts_Collection_Grid.md#symbolic-browsing)
+Import an explicitly selected SVG export from Blob Studio and use it to shape individual raster thumbnails in a Media View gallery. The Concepts grid is a later candidate for the same presentation and can also use exported SVGs directly as symbols. [Media View gallery presentations](../reference/Catalogue_Media_View.md#gallery-presentations) · [Concepts symbolic browsing](Concepts_Grid_Follow_Ons.md#symbolic-browsing)
 
 ## Existing Material
 

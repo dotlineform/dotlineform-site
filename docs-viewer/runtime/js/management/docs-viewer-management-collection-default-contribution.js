@@ -157,11 +157,6 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
     var allSelected = eligible.length > 0 && eligible.every(function (docId) {
       return selected.has(docId);
     });
-    rowSelections.forEach(function (record, docId) {
-      record.host.hidden = !active;
-      record.checkbox.checked = selected.has(docId);
-      record.checkbox.disabled = !active;
-    });
     var root = reportRoot();
     if (root) root.dataset.reportCollectionSelection = active ? "active" : "inactive";
     if (!listToolbar) return snapshot;
@@ -197,6 +192,12 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
       else delete action.button.dataset.docsViewerDisabledReason;
     });
     listToolbar.selectionChanged(active);
+    // The report can replace its rows when selection changes the presentation.
+    rowSelections.forEach(function (record, docId) {
+      record.host.hidden = !active;
+      record.checkbox.checked = selected.has(docId);
+      record.checkbox.disabled = !active;
+    });
     return snapshot;
   }
 
@@ -566,6 +567,7 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
       selectButton.focus();
     });
     return {
+      clearRows: function () { rowSelections.clear(); },
       setReady: function (ready) {
         if (listToolbar.selectionReady === ready) return;
         listToolbar.selectionReady = ready;

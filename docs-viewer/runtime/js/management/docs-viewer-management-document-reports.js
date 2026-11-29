@@ -284,6 +284,7 @@ export function mountDocsViewerManageDocumentExtras(context) {
     openMediaPresentation: settings.openMediaPresentation,
     openMediaTarget: settings.openMediaTarget,
     loadMediaTarget: settings.loadMediaTarget,
+    setDocumentLayout: settings.setDocumentLayout,
     onCollectionDocumentState: settings.onCollectionDocumentState,
     publicPreviewBase: cleanString(routeContext.publicPreviewBase),
     selectedUrl: settings.workspaceConfigState.activeConfig.selectedUrl,

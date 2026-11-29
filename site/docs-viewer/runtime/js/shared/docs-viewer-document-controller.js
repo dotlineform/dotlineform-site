@@ -263,6 +263,12 @@ export function initDocsViewerDocumentController(context) {
         }));
       },
       requestContentDetail: context.requestContentDetail,
+      setDocumentLayout: function (layout) {
+        // Keep the layout with this mount so reactivating it can project the same width.
+        if (!lifetime.active || mountedRecord.documentLayout === layout) return;
+        mountedRecord.documentLayout = layout;
+        if (activeRecord === mountedRecord && !outerContent.hidden) context.projectDocumentLayout(layout);
+      },
       onCollectionDocumentState: function (state) {
         if (!lifetime.active || !mountContent.isConnected) return;
         mountedRecord.actionContext = Object.assign({}, state, { documentMountGeneration: mountGeneration });
@@ -415,6 +421,7 @@ export function initDocsViewerDocumentController(context) {
     var mountGeneration = nextDocumentMountGeneration();
     clearDisplayedDocument();
     clearCollectionReportState("document-pane-hidden", mountGeneration);
+    context.projectDocumentLayout();
     releaseReportPresentation();
     releaseMediaDetails();
     releaseTableDetails();
@@ -430,6 +437,7 @@ export function initDocsViewerDocumentController(context) {
       toolbarHidden: false,
       contentHidden: false
     });
+    context.projectDocumentLayout(activeRecord?.documentLayout);
     context.projectDocumentSidePane?.(target);
   }
 
@@ -494,7 +502,7 @@ export function initDocsViewerDocumentController(context) {
     }
     content.hidden = waitForLayout;
     var record = Object.assign(previous || {}, { target: target, doc: doc, payload: payload, root: content, generation: mountGeneration, viewOwners: [], restorationStates: null, readingPages: null,
-      collectionSequence: undefined, collectionNavigation: null,
+      collectionSequence: undefined, collectionNavigation: null, documentLayout: undefined,
       lifetime: { active: true, unsubscribers: [] },
       committedRecord: committedRecord,
       actionContext: { state: target.collection ? "detail" : "document", documentTarget: target, documentRecord: doc,

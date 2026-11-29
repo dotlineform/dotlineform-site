@@ -36,6 +36,7 @@ export function mountDocsViewerPublicDocumentExtras(context) {
     openMediaPresentation: settings.openMediaPresentation,
     openMediaTarget: settings.openMediaTarget,
     loadMediaTarget: settings.loadMediaTarget,
+    setDocumentLayout: settings.setDocumentLayout,
     onCollectionDocumentState: settings.onCollectionDocumentState,
     reportRegistryUrl: cleanString(settings.routeContext && settings.routeContext.reportRegistryUrl),
     routeContext: settings.routeContext,

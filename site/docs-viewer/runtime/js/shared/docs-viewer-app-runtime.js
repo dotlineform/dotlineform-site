@@ -432,6 +432,10 @@ export function startDocsViewerRuntime(options) {
     commitDeletedDocument: function (target) { return routeWorkflowCommands.commitDeletedDocument(target); },
     mountRelatedLinks: documentViewCoordinator.mountRelatedLinks,
     reportPresentationAdapter: settings.reportPresentationAdapter,
+    projectDocumentLayout: function (layout) {
+      if (layout) root.dataset.documentLayout = layout;
+      else delete root.dataset.documentLayout;
+    },
     projectDocumentShell: panelLayout.projectMainView,
     projectIndexLocation: function () {
       sidebarRenderer.trackLocation();

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-11-26"
+last_updated: "2026-11-29"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -84,7 +84,15 @@ Manage lists the `.json` filenames in `working/source/saved-searches/` beneath t
 
 A collection report loads the exact configured manifest and sorts and filters the loaded rows. Opening a direct ordinary or collection document route uses its by-ID payload independently of the list. Manage applies committed document effects to its retained lists. Authored artwork uses the document's assigned thumbnail. Catalogue thumbnails use the Work ID and the configured rendition policy. Collection lists display thumbnails as centre-cropped squares using the saved images. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) · [Collection manifests](Generated_Data_Contracts.md#collection-manifest-ownership) · [Thumbnail assignment](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
-Public Concepts shows all matching documents in one list. Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Context puts matching starred documents above the regular rows on page one or at the top of the full list. The number of regular rows determines whether Context has a second page.
+Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Context puts matching starred documents above the regular rows on page one or at the top of the full list. The number of regular rows determines whether Context has a second page.
+
+### Concepts Collection Browsing
+
+Concepts opens in an **A–Z** word grid in Public and Manage. Each tile shows the main title and opens its exact document. **Filter Concepts** matches titles and subtitles and shows all matches together. The sort control switches between the **A–Z** grid and the **Last added** list. Both use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
+
+The available report width determines how the grid reads. At 952 px and above, the 64 Concepts form an 8 × 8 grid, read down each column and then to the right. From 536 px to just under 952 px, read across four tiles per row. Below 536 px, read across two tiles per row. Keyboard focus follows the A–Z order in each layout. With Info closed on desktop, the report uses the pane beside Index and Index can narrow within its existing width range. [Report styles](../../docs-viewer/static/css/docs-viewer-reports.css) · [Desktop reader layout](../../docs-viewer/static/css/docs-viewer.css)
+
+In Manage, **Select** opens the checkbox list in the current sort order and holds the current filter during selection. Use the checked documents with the available collection actions. **Done** returns to the grid from A–Z selection and stays in the list from **Last added** selection. [Standard collection actions](Collections_And_Books.md#standard-collection-actions)
 
 ### Library Collection Browsing
 
@@ -105,6 +113,7 @@ The Catalogue query uses `catalogue-search` on its host URL, independently of In
 | Action | What is restored |
 | --- | --- |
 | Open an ordinary Search or Recent document result, then **browser Back** | The immediate calling document or report, its reading position and the opener when it is still visible. The Index retains its current view, query and result scroll. |
+| Open a tile from Concepts, then **browser Back** | The grid at the available pane width, the current filter and focus on the invoking tile when it is still visible. |
 | Open a Work from the Catalogue list or its search, then **browser Back** | The retained Catalogue report and its browsing state. The reader can reuse the mounted list and data. |
 | Open Work A, follow **Next** to Work B, then **browser Back** | Work A. The report is now outside the retained pair. The Work's **index** shortcut opens Catalogue and restores its last-visible controls from the tab snapshot. |
 | Open a Gallery result in **Media View**, then **Back to document** | The underlying document or report, scroll and invocation focus. Media View uses the current browser entry. If you follow its `cat.` or Context document link, later browser Back returns to the underlying caller. |
@@ -112,7 +121,7 @@ The Catalogue query uses `catalogue-search` on its host URL, independently of In
 
 ### Collection Previous And Next
 
-Same-tab collection links capture their invoking order. Previous and Next use that order across report pages, including starred Context documents followed by other matches. Catalogue uses its displayed List, captured rolling grid order or matching Work sequence from its own search. Gallery results activate Media View independently. Book uses the saved Manage Tree or the generated web TOC sequence. The TOC host can supply that sequence on direct entry to the TOC. [Collection navigation](../../docs-viewer/runtime/js/shared/docs-viewer-collection-navigation.js) · [Book source and placement](Source_Organisation.md#book-source-and-provenance)
+Same-tab collection links capture their invoking order. Previous and Next use that order across report pages, including starred Context documents followed by other matches. Concepts uses the filtered A–Z tile order or the filtered **Last added** order. Catalogue uses its displayed List, captured rolling grid order or matching Work sequence from its own search. Gallery results activate Media View independently. Book uses the saved Manage Tree or the generated web TOC sequence. The TOC host can supply that sequence on direct entry to the TOC. [Collection navigation](../../docs-viewer/runtime/js/shared/docs-viewer-collection-navigation.js) · [Book source and placement](Source_Organisation.md#book-source-and-provenance)
 
 ### Authored Page Breaks
 

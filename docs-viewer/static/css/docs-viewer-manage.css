@@ -37,12 +37,12 @@
   position: relative;
 }
 
-/* Match the centered document/report boundary, independent of toolbar flow. */
+/* Match the document/report boundary, independent of toolbar flow. */
 .docsViewer[data-docs-viewer-app-kind="manage"] .docsViewer__topRow [data-docs-viewer-control="edit"]{
   position: absolute;
   top: 0;
   font-size: inherit;
-  right: calc((100% - var(--docs-viewer-document-width)) / 2);
+  right: max(0px, calc(100% - var(--docs-viewer-document-start) - var(--docs-viewer-document-width)));
 }
 
 /* Source's three controls share the document's left edge and one row. */
