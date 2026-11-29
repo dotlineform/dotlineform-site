@@ -1,16 +1,8 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-11-29T12:21:25Z",
+  "generated_at": "2026-11-29T18:35:05Z",
   "docs": [
-    {
-      "doc_id": "d-20261129-111733-9c61ee",
-      "title": "architecture",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
     {
       "doc_id": "d-20261129-111733-3cfeb0",
       "title": "bridge",
@@ -158,6 +150,14 @@
     {
       "doc_id": "d-20261129-111733-7f5858",
       "title": "sleep",
+      "timestamp": "2026-11-29",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
+      "doc_id": "d-20261129-111733-186e27",
+      "title": "snow",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",

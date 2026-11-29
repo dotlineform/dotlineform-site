@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-33951935335241ab567a00ad431c9fca",
-    "generated_at_utc": "2026-11-29T12:21:25Z",
+    "version": "blake2b-7077750057c08af4cf515ef3352314fd",
+    "generated_at_utc": "2026-11-29T18:35:05Z",
     "count": 334
   },
   "fields": [
@@ -1518,7 +1518,7 @@
     },
     {
       "id": "d-20260727-225608-12c5ee",
-      "title": "transformation",
+      "title": "transform",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2143,7 +2143,7 @@
     },
     {
       "id": "d-20261129-111733-9c61ee",
-      "title": "architecture",
+      "title": "structure",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2321,8 +2321,7 @@
     },
     "architecture": {
       "title": [
-        147,
-        329
+        147
       ]
     },
     "assembly": {
@@ -3911,7 +3910,8 @@
       "title": [
         5,
         26,
-        49
+        49,
+        329
       ]
     },
     "structures": {
@@ -4011,7 +4011,7 @@
         118
       ]
     },
-    "transformation": {
+    "transform": {
       "title": [
         257
       ]

@@ -13,12 +13,6 @@
       "last_updated": "2026-11-29"
     },
     {
-      "doc_id": "d-20261129-111733-9c61ee",
-      "title": "architecture",
-      "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
-    },
-    {
       "doc_id": "d-20260727-225608-ecb7a9",
       "title": "attention",
       "added_date": "2026-07-27",
@@ -325,6 +319,12 @@
       "last_updated": "2026-11-29"
     },
     {
+      "doc_id": "d-20261129-111733-9c61ee",
+      "title": "structure",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20260727-225608-124217",
       "title": "surface",
       "added_date": "2026-07-27",
@@ -344,7 +344,7 @@
     },
     {
       "doc_id": "d-20260727-225608-12c5ee",
-      "title": "transformation",
+      "title": "transform",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-29"
     },
