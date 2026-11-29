@@ -1,7 +1,7 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-11-29T18:35:05Z",
+  "generated_at": "2026-11-29T19:47:23Z",
   "docs": [
     {
       "doc_id": "d-20261129-111733-3cfeb0",
@@ -29,15 +29,7 @@
     },
     {
       "doc_id": "d-20261129-111733-0c16df",
-      "title": "dissolution",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-e40a80",
-      "title": "distillation",
+      "title": "dissolve",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -53,7 +45,7 @@
     },
     {
       "doc_id": "d-20261129-111733-2065ec",
-      "title": "entanglement",
+      "title": "entangle",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -126,6 +118,14 @@
     {
       "doc_id": "d-20261129-111733-298290",
       "title": "noise",
+      "timestamp": "2026-11-29",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
+      "doc_id": "d-20261129-111733-e40a80",
+      "title": "purify",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",

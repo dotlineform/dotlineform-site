@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-7077750057c08af4cf515ef3352314fd",
-    "generated_at_utc": "2026-11-29T18:35:05Z",
+    "version": "blake2b-4d02f5a94dc4ba010043d4d4c3b11057",
+    "generated_at_utc": "2026-11-29T19:47:23Z",
     "count": 334
   },
   "fields": [
@@ -1500,7 +1500,7 @@
     },
     {
       "id": "d-20260727-225608-0d87ce",
-      "title": "embodiment",
+      "title": "embody",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -1990,7 +1990,7 @@
     },
     {
       "id": "d-20261129-111733-0c16df",
-      "title": "dissolution",
+      "title": "dissolve",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2017,7 +2017,7 @@
     },
     {
       "id": "d-20261129-111733-2065ec",
-      "title": "entanglement",
+      "title": "entangle",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2179,7 +2179,7 @@
     },
     {
       "id": "d-20261129-111733-e40a80",
-      "title": "distillation",
+      "title": "purify",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2675,14 +2675,9 @@
         314
       ]
     },
-    "dissolution": {
+    "dissolve": {
       "title": [
         312
-      ]
-    },
-    "distillation": {
-      "title": [
-        333
       ]
     },
     "divided": {
@@ -2775,7 +2770,7 @@
         40
       ]
     },
-    "embodiment": {
+    "embody": {
       "title": [
         255
       ]
@@ -2791,14 +2786,14 @@
         202
       ]
     },
+    "entangle": {
+      "title": [
+        315
+      ]
+    },
     "entangled": {
       "title": [
         41
-      ]
-    },
-    "entanglement": {
-      "title": [
-        315
       ]
     },
     "equations": {
@@ -3628,6 +3623,11 @@
     "progress": {
       "title": [
         128
+      ]
+    },
+    "purify": {
+      "title": [
+        333
       ]
     },
     "purity": {
