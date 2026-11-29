@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-4d02f5a94dc4ba010043d4d4c3b11057",
-    "generated_at_utc": "2026-11-29T19:47:23Z",
+    "version": "blake2b-97dfb3dac701b70e92708bb4ab12e269",
+    "generated_at_utc": "2026-11-29T23:56:30Z",
     "count": 334
   },
   "fields": [
@@ -1581,7 +1581,7 @@
     },
     {
       "id": "d-20260727-225608-520788",
-      "title": "repair",
+      "title": "unknown",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -1680,7 +1680,7 @@
     },
     {
       "id": "d-20260727-225608-c844db",
-      "title": "uncertainty",
+      "title": "certainty",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2053,7 +2053,7 @@
     },
     {
       "id": "d-20261129-111733-3cfeb0",
-      "title": "bridge",
+      "title": "",
       "last_updated": "2026-11-29",
       "display_meta": "2026-11-29 • Concepts",
       "collection": "concepts",
@@ -2419,8 +2419,7 @@
     },
     "bridge": {
       "title": [
-        155,
-        319
+        155
       ]
     },
     "burma": {
@@ -2462,7 +2461,8 @@
     },
     "certainty": {
       "title": [
-        127
+        127,
+        275
       ]
     },
     "chance": {
@@ -3678,11 +3678,6 @@
         103
       ]
     },
-    "repair": {
-      "title": [
-        264
-      ]
-    },
     "repetition": {
       "title": [
         267
@@ -4032,11 +4027,6 @@
         120
       ]
     },
-    "uncertainty": {
-      "title": [
-        275
-      ]
-    },
     "understand": {
       "title": [
         204
@@ -4046,6 +4036,11 @@
       "title": [
         293,
         327
+      ]
+    },
+    "unknown": {
+      "title": [
+        264
       ]
     },
     "untitled": {

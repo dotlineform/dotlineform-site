@@ -1,6 +1,13 @@
 {
   "docs": [
     {
+      "doc_id": "d-20261129-111733-3cfeb0",
+      "title": "",
+      "added_date": "2026-11-29",
+      "last_updated": "2026-11-29",
+      "concept_symbol": ""
+    },
+    {
       "doc_id": "d-20260727-225608-579c27",
       "title": "absence",
       "added_date": "2026-07-27",
@@ -36,11 +43,11 @@
       "concept_symbol": "Bo"
     },
     {
-      "doc_id": "d-20261129-111733-3cfeb0",
-      "title": "bridge",
-      "added_date": "2026-11-29",
+      "doc_id": "d-20260727-225608-c844db",
+      "title": "certainty",
+      "added_date": "2026-07-27",
       "last_updated": "2026-11-29",
-      "concept_symbol": "Br"
+      "concept_symbol": "Ce"
     },
     {
       "doc_id": "d-20260727-225608-8d753d",
@@ -323,13 +330,6 @@
       "concept_symbol": "Qu"
     },
     {
-      "doc_id": "d-20260727-225608-520788",
-      "title": "repair",
-      "added_date": "2026-07-27",
-      "last_updated": "2026-11-29",
-      "concept_symbol": "Re"
-    },
-    {
       "doc_id": "d-20260727-225608-708a9e",
       "title": "repetition",
       "added_date": "2026-07-27",
@@ -414,18 +414,18 @@
       "concept_symbol": "Tl"
     },
     {
-      "doc_id": "d-20260727-225608-c844db",
-      "title": "uncertainty",
-      "added_date": "2026-07-27",
-      "last_updated": "2026-11-29",
-      "concept_symbol": "Un"
-    },
-    {
       "doc_id": "d-20261129-111733-93d6eb",
       "title": "unfinished",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-29",
       "concept_symbol": "Uf"
+    },
+    {
+      "doc_id": "d-20260727-225608-520788",
+      "title": "unknown",
+      "added_date": "2026-07-27",
+      "last_updated": "2026-11-29",
+      "concept_symbol": "·"
     },
     {
       "doc_id": "d-20261128-000355-d571fe",
