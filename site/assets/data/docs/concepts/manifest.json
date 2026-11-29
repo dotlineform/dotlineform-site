@@ -4,385 +4,449 @@
       "doc_id": "d-20260727-225608-579c27",
       "title": "absence",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ab"
     },
     {
       "doc_id": "d-20260727-225608-51df31",
       "title": "ambiguity",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Am"
     },
     {
       "doc_id": "d-20260727-225608-ecb7a9",
       "title": "attention",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "At"
     },
     {
       "doc_id": "d-20261128-000355-3e656f",
       "title": "balance",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ba"
     },
     {
       "doc_id": "d-20260727-225608-cbb3d7",
       "title": "boundary",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Bo"
     },
     {
       "doc_id": "d-20261129-111733-3cfeb0",
       "title": "bridge",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Br"
     },
     {
       "doc_id": "d-20260727-225608-8d753d",
       "title": "chance",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ch"
     },
     {
       "doc_id": "d-20260727-225608-0d540d",
       "title": "clarity",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Cl"
     },
     {
       "doc_id": "d-20261128-000355-70e623",
       "title": "constraint",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Co"
     },
     {
       "doc_id": "d-20261129-111733-354b22",
       "title": "crack",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Cr"
     },
     {
       "doc_id": "d-20261129-111733-1d46ee",
       "title": "dissection",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Di"
     },
     {
       "doc_id": "d-20261129-111733-0c16df",
       "title": "dissolve",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ds"
     },
     {
       "doc_id": "d-20261129-111733-6a56d5",
       "title": "divination",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Dv"
     },
     {
       "doc_id": "d-20261128-000355-c1544e",
       "title": "doll",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Do"
     },
     {
       "doc_id": "d-20261128-000355-0197c3",
       "title": "dream",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Dr"
     },
     {
       "doc_id": "d-20260727-225608-0d87ce",
       "title": "embody",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Em"
     },
     {
       "doc_id": "d-20260727-225608-55e44d",
       "title": "emergence",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Eg"
     },
     {
       "doc_id": "d-20261129-111733-2065ec",
       "title": "entangle",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "En"
     },
     {
       "doc_id": "d-20260727-225608-c913bf",
       "title": "field",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Fi"
     },
     {
       "doc_id": "d-20261128-000355-19fbf0",
       "title": "fold",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Fo"
     },
     {
       "doc_id": "d-20260727-225608-f3f980",
       "title": "form",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Fm"
     },
     {
       "doc_id": "d-20260727-225608-3bf2bc",
       "title": "fragment",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Fg"
     },
     {
       "doc_id": "d-20260727-225608-f9d97a",
       "title": "frame",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Fr"
     },
     {
       "doc_id": "d-20261129-111733-b2983d",
       "title": "freedom",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Fe"
     },
     {
       "doc_id": "d-20260727-225608-ba99c7",
       "title": "gesture",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ge"
     },
     {
       "doc_id": "d-20261128-000355-4e215f",
       "title": "ghost",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Gh"
     },
     {
       "doc_id": "d-20260727-225608-723889",
       "title": "grid",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Gr"
     },
     {
       "doc_id": "d-20261129-111733-451669",
       "title": "happiness",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ha"
     },
     {
       "doc_id": "d-20261128-000355-3926cd",
       "title": "home",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ho"
     },
     {
       "doc_id": "d-20260727-225608-31a370",
       "title": "hope",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Hp"
     },
     {
       "doc_id": "d-20261128-000355-4ed4ae",
       "title": "interval",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "In"
     },
     {
       "doc_id": "d-20261129-111733-8ec968",
       "title": "intuition",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "It"
     },
     {
       "doc_id": "d-20261129-111733-0374b9",
       "title": "kindness",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ki"
     },
     {
       "doc_id": "d-20261129-111733-e40146",
       "title": "light",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Li"
     },
     {
       "doc_id": "d-20260727-225608-85a70e",
       "title": "line",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ln"
     },
     {
       "doc_id": "d-20261129-111733-af73af",
       "title": "melancholy",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Me"
     },
     {
       "doc_id": "d-20260727-225608-169780",
       "title": "memory",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Mm"
     },
     {
       "doc_id": "d-20261128-000355-cfb1e3",
       "title": "model",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Mo"
     },
     {
       "doc_id": "d-20261129-111733-4864c2",
       "title": "moiré",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Mi"
     },
     {
       "doc_id": "d-20261129-111733-621259",
       "title": "mortality",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Mt"
     },
     {
       "doc_id": "d-20260624-204534-ecfc12",
       "title": "nerve",
       "added_date": "2026-06-24",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ne"
     },
     {
       "doc_id": "d-20261129-111733-298290",
       "title": "noise",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "No"
     },
     {
       "doc_id": "d-20261128-234848-86b804",
       "title": "particle",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Pa"
     },
     {
       "doc_id": "d-20260727-225608-f5791d",
       "title": "pattern",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Pt"
     },
     {
       "doc_id": "d-20261129-111733-e40a80",
       "title": "purify",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Pu"
     },
     {
       "doc_id": "d-20261129-111733-93d968",
       "title": "question",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Qu"
     },
     {
       "doc_id": "d-20260727-225608-520788",
       "title": "repair",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Re"
     },
     {
       "doc_id": "d-20260727-225608-708a9e",
       "title": "repetition",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Rp"
     },
     {
       "doc_id": "d-20260727-225608-2dd29d",
       "title": "scale",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Sc"
     },
     {
       "doc_id": "d-20260727-225608-c11b96",
       "title": "signal",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Si"
     },
     {
       "doc_id": "d-20261129-111733-2e1535",
       "title": "silence",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Se"
     },
     {
       "doc_id": "d-20261129-111733-7f5858",
       "title": "sleep",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Sl"
     },
     {
       "doc_id": "d-20261129-111733-186e27",
       "title": "snow",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Sn"
     },
     {
       "doc_id": "d-20261129-111733-9c61ee",
       "title": "structure",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "St"
     },
     {
       "doc_id": "d-20260727-225608-124217",
       "title": "surface",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Su"
     },
     {
       "doc_id": "d-20260727-225608-43e86d",
       "title": "symbol",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Sy"
     },
     {
       "doc_id": "d-20260727-225608-7893a2",
       "title": "trace",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Tr"
     },
     {
       "doc_id": "d-20260727-225608-12c5ee",
       "title": "transform",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Tf"
     },
     {
       "doc_id": "d-20260727-225608-8be4b8",
       "title": "translation",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Tl"
     },
     {
       "doc_id": "d-20260727-225608-c844db",
       "title": "uncertainty",
       "added_date": "2026-07-27",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Un"
     },
     {
       "doc_id": "d-20261129-111733-93d6eb",
       "title": "unfinished",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Uf"
     },
     {
       "doc_id": "d-20261128-000355-d571fe",
       "title": "vessel",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Ve"
     },
     {
       "doc_id": "d-20261128-000355-232e45",
       "title": "voice",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Vo"
     },
     {
       "doc_id": "d-20261129-111733-7e802e",
       "title": "waiting",
       "added_date": "2026-11-29",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "concept_symbol": "Wa"
     }
   ]
 }
