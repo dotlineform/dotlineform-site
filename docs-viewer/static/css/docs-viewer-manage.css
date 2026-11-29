@@ -2,8 +2,8 @@
   display: contents;
 }
 
-.docsViewer[data-docs-viewer-app-kind="manage"]{
-  --docs-viewer-index-width: 21rem;
+.docsViewer__indexListControls{
+  column-gap: 0.3rem;
 }
 
 .docsViewer__indexListControls .sharedSearchField > .sharedSearchField__text > input.sharedSearchField__input:placeholder-shown{
