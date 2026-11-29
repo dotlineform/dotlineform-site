@@ -11,6 +11,7 @@ from .common import (
     FRONT_MATTER_PATTERN,
     humanize,
 )
+from docs_concept_symbols import validate_concept_symbol
 from docs_document_identity import is_document_id, is_immutable_doc_id
 from docs_document_images import has_document_thumbnail
 from docs_front_matter import normalize_summary, read_front_matter_fields
@@ -170,7 +171,9 @@ class SourceLoadingMixin:
                     collection_config=document_config,
                     source_name=relative_path,
                 )
-                validate_subtitle_fields(front_matter, getattr(document_config, "collection", ""), relative_path)
+                collection = getattr(document_config, "collection", "")
+                validate_subtitle_fields(front_matter, collection, relative_path)
+                validate_concept_symbol(front_matter, collection, relative_path)
             except ValueError as exc:
                 raise FrontMatterSyntaxError(str(exc)) from exc
             report = self.document_report(

@@ -40,7 +40,6 @@ const CATALOGUE_GALLERY_SHORTCUTS = [
  * @typedef {Object} DocsCollectionReportListControls
  * @property {function(boolean): void} setReady
  * @property {function(): void} project
- * @property {function(): void} clearRows Releases row references when the report replaces the rows in place.
  */
 
 /**
@@ -92,7 +91,8 @@ function collectionBrowsingFeatures(collection, managementContext, publicReader)
   var publicPaginationToggle = publicReader && ["library", "moments", "works"].includes(collection.collection);
   var boundedBrowsing = publicPaginationToggle || ["catalogue", "works"].includes(collection.collection)
     || collection.collectionType === "book-collection";
-  return { pagination: boundedBrowsing, publicPaginationToggle, sortControl: managementContext || collection.collection !== "texts" };
+  var sortControl = managementContext || !["concepts", "texts"].includes(collection.collection);
+  return { pagination: boundedBrowsing, publicPaginationToggle, sortControl };
 }
 
 function collectionItemsLabel(collection) {
@@ -152,25 +152,31 @@ function rememberCollectionLinkFocus(link) {
   });
 }
 
-function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle) {
-  var docId = doc.docId;
-  var row = document.createElement("li");
-  row.className = "docsViewerReport__row";
-  row.dataset.reportSubdocId = docId;
-
+function createRowContributionHosts() {
   var leadingHost = document.createElement("span");
   leadingHost.className = "docsViewerReport__rowContribution docsViewerReport__rowContribution--leading";
   leadingHost.dataset.reportContributionHost = "row-leading";
+
+  var titlePrefixHost = document.createElement("span");
+  titlePrefixHost.className = "docsViewerReport__rowContribution docsViewerReport__rowContribution--titlePrefix";
+  titlePrefixHost.dataset.reportContributionHost = "title-prefix";
+
+  var trailingHost = document.createElement("span");
+  trailingHost.className = "docsViewerReport__rowContribution docsViewerReport__rowContribution--trailing";
+  trailingHost.dataset.reportContributionHost = "row-trailing";
+  return { leadingHost, titlePrefixHost, trailingHost };
+}
+
+function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle) {
+  var row = document.createElement("li");
+  row.className = "docsViewerReport__row";
+  row.dataset.reportSubdocId = doc.docId;
 
   var title = document.createElement("a");
   title.className = "docsViewerReport__cellLink docsViewerReport__collectionButton";
   title.href = doc.href;
   if (reserveThumbnailSpace) appendCollectionThumbnail(title, doc.workThumbnail?.src || doc.thumbnailSrc || undefined,
     thumbnailLoading);
-
-  var titlePrefixHost = document.createElement("span");
-  titlePrefixHost.className = "docsViewerReport__rowContribution docsViewerReport__rowContribution--titlePrefix";
-  titlePrefixHost.dataset.reportContributionHost = "title-prefix";
 
   var titleText = document.createElement("span");
   titleText.className = "docsViewerReport__title";
@@ -180,13 +186,9 @@ function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle
     titleText.textContent = doc.title;
   }
 
-  var trailingHost = document.createElement("span");
-  trailingHost.className = "docsViewerReport__rowContribution docsViewerReport__rowContribution--trailing";
-  trailingHost.dataset.reportContributionHost = "row-trailing";
-
   title.appendChild(titleText);
   row.append(title);
-  return { row, link: title, titleText, leadingHost, titlePrefixHost, trailingHost, hasLeadingContent: false };
+  return { row, link: title, titleText, ...createRowContributionHosts(), hasLeadingContent: false };
 }
 
 function contributeDocRow(state, item, doc) {
@@ -450,10 +452,6 @@ function catalogueDiscoveryActive(state) {
 
 function catalogueGalleryActive(state) {
   return state.galleryPreferred && state.galleryFits && !state.selectionActive && catalogueDiscoveryActive(state);
-}
-
-function conceptsGridActive(state) {
-  return state.collectionId === "concepts" && state.sortMode === COLLECTION_TITLE_SORT && !state.selectionActive;
 }
 
 function visibleDocuments(state, discoveryActive) {
@@ -745,6 +743,8 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
     button.replaceChildren(createDocsViewerToolbarIcon(button.ownerDocument, icon));
     if (shuffleAvailable) {
       button.title = alternateMode ? "Sorted randomly. Switch to title A–Z." : "Shuffle";
+    } else if (state.collectionId === "concepts") {
+      button.title = alternateMode ? "Recent. Switch to A–Z." : "A–Z. Switch to Recent.";
     } else {
       button.title = alternateMode ? "Sorted by last added. Switch to title A–Z."
         : "Sorted by title A–Z. Switch to Last added.";
@@ -785,12 +785,7 @@ function renderListToolbar(state, docIds, retainedRows) {
     selectionChanged: function (active) {
       if (state.selectionActive === active) return;
       var wasGallery = catalogueGalleryActive(state);
-      var wasConceptsGrid = conceptsGridActive(state);
       state.selectionActive = active;
-      if (wasConceptsGrid !== conceptsGridActive(state) && state.root.dataset.reportState === "list") {
-        if (!wasConceptsGrid) state.selectionControls.clearRows();
-        renderRows(state, state.matches);
-      }
       if (wasGallery !== catalogueGalleryActive(state) && !state.listNeedsRender) {
         renderListProjectionContained(state, "catalogue-gallery-selection");
         if (!active) {
@@ -845,25 +840,36 @@ function renderConceptTiles(state, matches) {
   var wideRows = Math.min(matches.length, Math.max(8, Math.ceil(matches.length / 8)));
   state.rowsNode.style.setProperty("--docs-viewer-concept-grid-rows", wideRows);
   for (const doc of matches) {
-    var tile = document.createElement("li");
+    var row = document.createElement("li");
     var link = document.createElement("a");
     link.className = "docsViewerReport__cellLink docsViewerReport__collectionButton docsViewerReport__conceptTile";
     link.href = doc.href;
-    link.textContent = doc.title;
+    var titleText = document.createElement("span");
+    titleText.textContent = doc.title;
+    if (doc.record.concept_symbol) {
+      var symbol = document.createElement("span");
+      symbol.className = "docsViewerReport__conceptSymbol";
+      symbol.setAttribute("aria-hidden", "true");
+      symbol.textContent = doc.record.concept_symbol;
+      link.appendChild(symbol);
+      titleText.className = "docsViewerReport__conceptTitle";
+    }
+    link.appendChild(titleText);
     registerCollectionNavigationLink(link, () => collectionSequenceForRow(state, doc.docId));
     rememberCollectionLinkFocus(link);
-    tile.appendChild(link);
-    state.rowsNode.appendChild(tile);
+    row.appendChild(link);
+    if (state.contribution) {
+      contributeDocRow(state, { row, link, titleText, ...createRowContributionHosts() }, doc);
+    }
+    state.rowsNode.appendChild(row);
   }
 }
 
 function renderRows(state, matches, pinnedMatches, retainedPinnedRows, thumbnailLoading, retainList) {
   if (state.collectionId === "concepts") {
-    var conceptsGrid = conceptsGridActive(state);
-    state.setDocumentLayout?.(conceptsGrid ? "concepts-grid" : undefined);
-    var showTiles = conceptsGrid && matches.length > 0;
-    state.rowsNode.classList.toggle("docsViewerReport__conceptTiles", showTiles);
-    if (showTiles) {
+    state.setDocumentLayout?.("concepts-grid");
+    state.rowsNode.classList.toggle("docsViewerReport__conceptTiles", matches.length > 0);
+    if (matches.length) {
       state.root.removeAttribute("data-report-leading-column");
       clearNode(state.rowsNode);
       renderConceptTiles(state, matches);

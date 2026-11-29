@@ -567,7 +567,6 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
       selectButton.focus();
     });
     return {
-      clearRows: function () { rowSelections.clear(); },
       setReady: function (ready) {
         if (listToolbar.selectionReady === ready) return;
         listToolbar.selectionReady = ready;

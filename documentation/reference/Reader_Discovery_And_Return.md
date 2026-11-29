@@ -88,13 +88,13 @@ Public Library, Moments and Context start with 20 documents per page. When there
 
 ### Concepts Collection Browsing
 
-Concepts opens in an **A–Z** word grid in Public and Manage. Each tile shows the main title and opens its exact document. **Filter Concepts** matches titles and subtitles and shows all matches together. The sort control switches between the **A–Z** grid and the **Last added** list. Both use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
+Concepts opens in an **A–Z** grid in Public and Manage. Each tile shows the saved Concept symbol above the full title and opens its exact document. The full title names the link, and Manage can also announce a Draft marker. A Concept without a saved symbol shows its title alone. **Filter Concepts** matches titles and subtitles and shows all matches together. Public uses A–Z throughout. The Manage sort button toggles the grid between **A–Z** and **Recent**, with the newest additions first and same-day ties in A–Z order. Both orders use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
 
 In Public portrait layouts from 40rem to 820 px wide, Index uses its 20rem width and **Filter Concepts** sits beside it while Index is collapsed. When Index is expanded, the filter sits above the collection results. In narrower portrait layouts, Index fills the available width and the two search groups stack. [Reader layout](../../docs-viewer/static/css/docs-viewer.css)
 
-The available report width determines how the grid reads. At 952 px and above, the 64 Concepts form an 8 × 8 grid, read down each column and then to the right. From 536 px to just under 952 px, read across four tiles per row. Below 536 px, read across two tiles per row. Keyboard focus follows the A–Z order in each layout. With Info closed on desktop, the report uses the pane beside Index. [Report styles](../../docs-viewer/static/css/docs-viewer-reports.css) · [Desktop reader layout](../../docs-viewer/static/css/docs-viewer.css)
+The available report width determines how the grid reads. At 800 px and above, the 64 Concepts form an 8 × 8 grid, read down each column and then to the right. From 536 px to just under 800 px, read across four tiles per row. Below 536 px, read across two tiles per row. Keyboard focus follows the current tile order in each layout. With Info closed on desktop, the report uses the pane beside Index. [Report styles](../../docs-viewer/static/css/docs-viewer-reports.css) · [Desktop reader layout](../../docs-viewer/static/css/docs-viewer.css)
 
-In Manage, **Select** opens the checkbox list in the current sort order and holds the current filter during selection. Use the checked documents with the available collection actions. **Done** returns to the grid from A–Z selection and stays in the list from **Last added** selection. [Standard collection actions](Collections_And_Books.md#standard-collection-actions)
+In Manage, **Select** shows a separate checkbox centred above each tile and holds the current filter and order. Use the checked documents with the available collection actions. **Done** hides the checkboxes on the same grid. [Standard collection actions](Collections_And_Books.md#standard-collection-actions)
 
 ### Library Collection Browsing
 
@@ -123,7 +123,7 @@ The Catalogue query uses `catalogue-search` on its host URL, independently of In
 
 ### Collection Previous And Next
 
-Same-tab collection links capture their invoking order. Previous and Next use that order across report pages, including starred Context documents followed by other matches. Concepts uses the filtered A–Z tile order or the filtered **Last added** order. Catalogue uses its displayed List, captured rolling grid order or matching Work sequence from its own search. Gallery results activate Media View independently. Book uses the saved Manage Tree or the generated web TOC sequence. The TOC host can supply that sequence on direct entry to the TOC. [Collection navigation](../../docs-viewer/runtime/js/shared/docs-viewer-collection-navigation.js) · [Book source and placement](Source_Organisation.md#book-source-and-provenance)
+Same-tab collection links capture their invoking order. Previous and Next use that order across report pages, including starred Context documents followed by other matches. Concepts uses the filtered A–Z tile order in Public and the current filtered tile order in Manage. Catalogue uses its displayed List, captured rolling grid order or matching Work sequence from its own search. Gallery results activate Media View independently. Book uses the saved Manage Tree or the generated web TOC sequence. The TOC host can supply that sequence on direct entry to the TOC. [Collection navigation](../../docs-viewer/runtime/js/shared/docs-viewer-collection-navigation.js) · [Book source and placement](Source_Organisation.md#book-source-and-provenance)
 
 ### Authored Page Breaks
 

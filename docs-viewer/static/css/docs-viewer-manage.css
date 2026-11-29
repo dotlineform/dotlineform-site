@@ -407,6 +407,25 @@
   outline-offset: 2px;
 }
 
+.docsViewerReport__conceptTile{
+  position: relative;
+}
+
+.docsViewerReport__conceptTiles > li > .docsViewerReport__collectionSelectionGutter{
+  justify-self: center;
+  margin-block-end: 3px;
+}
+
+.docsViewerReport__conceptTile > .docsViewerReport__rowContribution--titlePrefix{
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+}
+
+.docsViewerReport__conceptTile .docsViewer__draftIndicator{
+  margin: 0;
+}
+
 .docsViewerReport[data-report-collection-selection="inactive"] .docsViewerReport__head,
 .docsViewerReport[data-report-collection-selection="inactive"] .docsViewerReport__row{
   grid-template-columns: minmax(0, 1fr);

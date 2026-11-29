@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from docs_book_toc import edition_rows
+from docs_concept_symbols import CONCEPT_SYMBOL_FIELD
 from docs_publication_paths import confined, shared_path, working_owner
 from docs_subtitles import SUBTITLE_FIELDS
 from docs_workspace_config import generated_documents_path, is_curated_book, select_workspace_stage
@@ -116,6 +117,8 @@ class PublicMetadata:
             else:
                 eligible = (row for row in manifest["docs"] if collection == "catalogue" or not row["draft"])
                 fields += SUBTITLE_FIELDS
+                if collection == "concepts":
+                    fields += (CONCEPT_SYMBOL_FIELD,)
             for row in eligible:
                 rows.append({key: row[key] for key in fields if key in row})
         self._complete(collection, {"docs": rows}, {row["doc_id"] for row in rows})

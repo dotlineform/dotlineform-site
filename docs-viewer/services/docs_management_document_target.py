@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 import docs_source_model as source_model
+from docs_concept_symbols import concept_symbol_fields
 from docs_document_images import has_document_thumbnail
 from docs_subtitles import subtitle_fields
 from docs_document_identity import doc_updated_date, is_document_id
@@ -329,6 +330,7 @@ def committed_document_record(
         "added_date": doc_updated_date(front_matter.get("added_date")),
         "last_updated": doc_updated_date(front_matter.get("last_updated")),
         **subtitle_fields(front_matter, collection),
+        **concept_symbol_fields(front_matter, collection),
     }
     if collection and collection != "catalogue":
         record["has_thumbnail"] = has_document_thumbnail(document_config, doc_id) if thumbnail is None else thumbnail
