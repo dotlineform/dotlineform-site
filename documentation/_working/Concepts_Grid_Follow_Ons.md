@@ -12,6 +12,10 @@ parent_id: d-20261118-235100-64ad2e
 
 The initial word grid is complete. These proposals build on its browser-owned order and exact document links. [Current Concepts browsing](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing) · [Initial delivery](../deliveries/Concepts_Collection_Grid.md)
 
+## Landscape iPad Layout
+
+The deployed grid shows four columns on an 11-inch iPad in landscape at 1180 × 820. The proposed delivery records the mockups, preferred paired labels, title revisions and optional coding ideas for an 8 × 8 grid with Index and Related Links visible. [Concepts Short Labels and Landscape Grid](Concepts_Short_Labels_And_Landscape_Grid.md)
+
 ## Potential Uses For Multi-Selection
 
 Tile selection is a shared reader follow-on for Public and Manage. In **Browse**, clicking a word opens its Concept. In **Select**, clicking anywhere on a tile toggles its selection, and a count shows how many Concepts are selected.

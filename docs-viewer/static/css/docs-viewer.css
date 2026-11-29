@@ -64,7 +64,7 @@
 
   /* panel widths */
   /* shared theme roles are mapped to component-facing tokens above */
-  --docs-viewer-index-width: 20rem; /* current: 260px / 16.25rem; try 14rem-20rem */
+  --docs-viewer-index-width: 20rem;
   --docs-viewer-doc-width: 80ch; /* current: 72ch; try 60ch-88ch */
   --docs-viewer-info-width: 20rem; /* current: 280px / 17.5rem; try 14rem-22rem */
   --docs-viewer-panel-width-min: 13.75rem; /* current: 220px / 13.75rem */
@@ -2417,17 +2417,10 @@ button.docsViewer__resultTitle{
   }
 }
 
-/* Give the Concepts grid the available desktop pane when Index is the only side rail. */
+/* Give the Concepts grid the pane beside Index when Info is closed. */
 @media (width > 960px){
   .docsViewer[data-document-layout="concepts-grid"][data-info-panel-state="closed"]:not([data-viewer-layout="expanded-main"], [data-document-display-mode="markdown-source"]){
-    /* Preserve 952px for eight tiles when the Index can fit within its existing width range. */
-    --docs-viewer-concepts-index-width: clamp(
-      var(--docs-viewer-panel-width-min),
-      calc(100% - var(--docs-viewer-space-5) - 952px),
-      var(--docs-viewer-index-width)
-    );
     --docs-viewer-document-width: min(100%, var(--docs-viewer-measure));
-    grid-template-columns: var(--docs-viewer-concepts-index-width) minmax(0, 1fr);
   }
 
   .docsViewer[data-document-layout="concepts-grid"][data-info-panel-state="closed"]:not([data-viewer-layout="expanded-main"], [data-document-display-mode="markdown-source"]) .docsViewer__main{
@@ -2436,7 +2429,7 @@ button.docsViewer__resultTitle{
   }
 
   .docsViewer[data-document-layout="concepts-grid"][data-info-panel-state="closed"]:not([data-viewer-layout="expanded-main"], [data-document-display-mode="markdown-source"]) .docsViewer__topRow{
-    --docs-viewer-document-start: calc(var(--docs-viewer-concepts-index-width) + var(--docs-viewer-space-5));
+    --docs-viewer-document-start: calc(var(--docs-viewer-index-width) + var(--docs-viewer-space-5));
   }
 }
 
@@ -2578,6 +2571,30 @@ button.docsViewer__resultTitle{
 @media (760px < width <= 820px) and (height >= 35rem){
   .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__infoPanel{
     order: 0;
+  }
+}
+
+@media (orientation: portrait) and (40rem <= width <= 820px){
+  .docsViewer[data-docs-viewer-app-kind="public"]:not([data-viewer-layout="expanded-main"]){
+    position: relative;
+    grid-template-columns: var(--docs-viewer-index-width) minmax(0, 1fr);
+  }
+
+  .docsViewer[data-docs-viewer-app-kind="public"]:not([data-viewer-layout="expanded-main"]) .docsViewer__sidebar{
+    grid-area: 2 / 1;
+  }
+
+  .docsViewer[data-docs-viewer-app-kind="public"]:not([data-viewer-layout="expanded-main"]) :is(.docsViewer__main, .docsViewer__infoPanel){
+    grid-column: 1 / -1;
+  }
+
+  /* Place the report controls in the shell's Index row and keep them in report DOM order. */
+  .docsViewer[data-docs-viewer-app-kind="public"]:not([data-viewer-layout="expanded-main"]):has(
+    .docsViewer__indexDisclosure[aria-expanded="false"]
+  ) .docsViewerReport[data-report-collection="concepts"] > .docsViewerReport__collectionFilterToolbar{
+    position: absolute;
+    grid-area: 2 / 2 / 3 / 3;
+    inset: 0;
   }
 }
 

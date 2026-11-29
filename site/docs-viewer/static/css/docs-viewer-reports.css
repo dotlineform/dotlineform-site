@@ -225,6 +225,9 @@
 
 .docsViewer[data-document-layout="concepts-grid"] .docsViewerReport[data-report-collection="concepts"][data-report-state="list"]{
   max-width: min(100%, var(--docs-viewer-doc-width));
+}
+
+.docsViewerReport[data-report-collection="concepts"] .docsViewerReport__table{
   container: docs-concepts / inline-size;
 }
 
