@@ -658,6 +658,11 @@
   object-fit: contain;
 }
 
+.docsViewerThumb__filePreview{
+  object-fit: cover;
+  border-radius: 6px;
+}
+
 .docsViewerThumb__images{
   grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
 }

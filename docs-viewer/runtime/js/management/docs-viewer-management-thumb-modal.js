@@ -7,6 +7,7 @@ import { requestUrl } from "../shared/docs-viewer-asset-url.js";
 
 const THUMBNAIL_MAX_SHORT_EDGE = 128;
 const THUMBNAIL_MAX_LONG_EDGE = 800;
+const THUMBNAIL_FILE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const DOCUMENT_IMAGE_PATH = /^(?:workspace|collections\/[^/]+)\/(?:img|svg)\//;
 const CATALOGUE_SELECTION_HINT = "Choose a Work to copy its current thumbnail.";
 
@@ -49,11 +50,25 @@ async function thumbnailPixels(image) {
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL("image/png").split(",")[1];
   } catch (error) {
-    throw new Error("Could not prepare the selected document image: " + error.message, { cause: error });
+    throw new Error("Could not prepare the selected image: " + error.message, { cause: error });
   }
 }
 
-/** Choose independent artwork from the rendered document or Catalogue Works.
+async function thumbnailFilePixels(file, document) {
+  if (file.type && !THUMBNAIL_FILE_TYPES.includes(file.type)) {
+    throw new Error("Choose a PNG, JPEG or WebP image.");
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const image = document.createElement("img");
+    image.src = url;
+    return await thumbnailPixels(image);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** Choose independent artwork from the rendered document, a local file or Catalogue Works.
  * @param {Object} options
  * @param {HTMLElement} options.root Management modal owner.
  * @param {{collection: string, doc_id: string}} options.target Exact authored document.
@@ -67,7 +82,7 @@ export function openDocumentThumbModal(options) {
   const target = options.target;
   const images = documentImages(options.documentMount, options.mediaRoot);
   const showDocument = images.length > 0;
-  const state = { disposed: false, list: null, works: null, work: null };
+  const state = { disposed: false, list: null, works: null, work: null, filePixels: null };
   const src = options.record.has_thumbnail
     ? requestUrl(options.mediaRoot.replace(/\/+$/, "") + "/collections/" + encodeURIComponent(target.collection)
       + "/thumbs/" + encodeURIComponent(target.doc_id + "-thumb.webp"), { reloadNonce: Date.now() }) : "";
@@ -86,8 +101,16 @@ export function openDocumentThumbModal(options) {
       + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Image source</span>'
       + '<select class="docsViewer__fieldInput" data-role="thumb-source">'
       + '<option value="document"' + (showDocument ? ' selected' : '') + '>From this document</option>'
+      + '<option value="file">From file</option>'
       + '<option value="catalogue"' + (showDocument ? '' : ' selected') + '>Catalogue Works</option></select></label>'
       + '<div data-role="thumb-document"' + (showDocument ? '' : ' hidden') + '>' + imageChoices(images) + '</div>'
+      + '<div data-role="thumb-file" hidden>'
+      + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Image file</span>'
+      + '<input class="docsViewer__fieldInput" data-role="thumb-file-input" type="file" accept="'
+      + THUMBNAIL_FILE_TYPES.join(",") + ',.png,.jpg,.jpeg,.webp"></label>'
+      + '<div class="docsViewer__field" data-role="thumb-file-preview" hidden><span class="docsViewer__fieldLabel">List preview</span>'
+      + '<img class="docsViewerThumb__filePreview" alt="" width="64" height="64"></div>'
+      + '<p class="muted small" data-role="thumb-file-status" role="status" hidden></p></div>'
       + '<div data-role="thumb-catalogue"' + (showDocument ? ' hidden' : '') + '>'
       + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Search Catalogue Works</span>'
       + '<input class="docsViewer__fieldInput" data-role="thumb-search" type="search" role="combobox" aria-autocomplete="list"'
@@ -105,16 +128,24 @@ export function openDocumentThumbModal(options) {
       const form = api.host.querySelector('[data-role="modal-form"]');
       const source = api.host.querySelector('[data-role="thumb-source"]');
       const documentChoices = api.host.querySelector('[data-role="thumb-document"]');
+      const fileChoices = api.host.querySelector('[data-role="thumb-file"]');
+      const fileInput = fileChoices.querySelector('[data-role="thumb-file-input"]');
+      const filePreview = fileChoices.querySelector('[data-role="thumb-file-preview"]');
+      const previewImage = filePreview.querySelector("img");
+      const fileStatus = fileChoices.querySelector('[data-role="thumb-file-status"]');
       const catalogueChoices = api.host.querySelector('[data-role="thumb-catalogue"]');
       const search = api.host.querySelector('[data-role="thumb-search"]');
       const results = api.host.querySelector('[data-role="thumb-results"]');
       const primary = api.host.querySelector('[data-role="modal-primary"]');
       const selection = api.host.querySelector('[data-role="thumb-selection"]');
       let catalogueRequested = false;
+      let fileRequest = 0;
       const { clearButton } = mountSearchField(search);
       function projectSelection() {
-        primary.disabled = source.value === "document"
-          ? !documentChoices.querySelector('input:checked') : !state.work;
+        if (form.dataset.busy) return;
+        if (source.value === "document") primary.disabled = !documentChoices.querySelector('input:checked');
+        else if (source.value === "file") primary.disabled = !state.filePixels;
+        else primary.disabled = !state.work;
       }
       function loadCatalogue() {
         if (catalogueRequested) return;
@@ -126,17 +157,43 @@ export function openDocumentThumbModal(options) {
         }).catch((error) => { if (!state.disposed) selection.textContent = error.message; });
       }
       source.addEventListener("change", () => {
-        const fromDocument = source.value === "document";
-        documentChoices.hidden = !fromDocument;
-        catalogueChoices.hidden = fromDocument;
+        documentChoices.hidden = source.value !== "document";
+        fileChoices.hidden = source.value !== "file";
+        catalogueChoices.hidden = source.value !== "catalogue";
         projectSelection();
-        if (!fromDocument) loadCatalogue();
+        if (source.value === "catalogue") loadCatalogue();
       });
       documentChoices.addEventListener("change", projectSelection);
+      fileInput.addEventListener("change", async () => {
+        const request = ++fileRequest;
+        const file = fileInput.files[0];
+        state.filePixels = null;
+        filePreview.hidden = true;
+        previewImage.removeAttribute("src");
+        fileStatus.textContent = file ? "Preparing preview…" : "";
+        fileStatus.hidden = !file;
+        projectSelection();
+        if (!file) return;
+        try {
+          const pixels = await thumbnailFilePixels(file, fileInput.ownerDocument);
+          if (state.disposed || request !== fileRequest) return;
+          state.filePixels = pixels;
+          previewImage.src = "data:image/png;base64," + pixels;
+          filePreview.hidden = false;
+          fileStatus.hidden = true;
+          projectSelection();
+        } catch (error) {
+          if (state.disposed || request !== fileRequest) return;
+          fileStatus.textContent = error.message;
+        }
+      });
       form.addEventListener("docs-viewer-modal-busy-change", (event) => {
         catalogueChoices.inert = event.detail.busy;
         clearButton.disabled = event.detail.busy;
-        if (!event.detail.busy && state.works) search.disabled = false;
+        if (!event.detail.busy) {
+          if (state.works) search.disabled = false;
+          projectSelection();
+        }
       });
       function showResults(visible) {
         results.hidden = !visible;
@@ -182,9 +239,11 @@ export function openDocumentThumbModal(options) {
       if (!showDocument) loadCatalogue();
     },
     async onSubmit(api) {
-      if (api.host.querySelector('[data-role="thumb-source"]').value === "catalogue") {
+      const source = api.host.querySelector('[data-role="thumb-source"]').value;
+      if (source === "catalogue") {
         return save({ work_id: state.work.targetId });
       }
+      if (source === "file") return save({ image_png: state.filePixels });
       const selected = api.host.querySelector('input[name="thumb-image"]:checked');
       const preview = selected.closest("label").querySelector("img");
       return save({ image_png: await thumbnailPixels(preview) });
@@ -193,5 +252,6 @@ export function openDocumentThumbModal(options) {
     state.disposed = true;
     state.list?.destroy();
     state.works = null;
+    state.filePixels = null;
   });
 }

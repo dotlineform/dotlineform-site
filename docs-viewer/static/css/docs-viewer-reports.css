@@ -149,6 +149,7 @@
 .docsViewerReport[data-report-collection="library"] .docsViewerReport__row,
 .docsViewerReport[data-report-collection="works"] .docsViewerReport__row,
 .docsViewerReport[data-report-collection="moments"] .docsViewerReport__row,
+.docsViewerReport[data-report-collection="texts"] .docsViewerReport__row,
 .docsViewerReport[data-report-id="selected_documents"] .docsViewerReport__row{
   border-bottom: 0;
 }
