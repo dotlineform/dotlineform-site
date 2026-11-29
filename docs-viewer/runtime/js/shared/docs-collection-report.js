@@ -81,7 +81,7 @@ function collectionTitle(record) {
 
 /** Select shared capabilities independently of the current page-display choice. */
 function collectionBrowsingFeatures(collection, managementContext, publicReader) {
-  var publicPaginationToggle = publicReader && ["library", "concepts", "moments", "works"].includes(collection.collection);
+  var publicPaginationToggle = publicReader && ["library", "moments", "works"].includes(collection.collection);
   var boundedBrowsing = publicPaginationToggle || ["catalogue", "works"].includes(collection.collection)
     || collection.collectionType === "book-collection";
   return { pagination: boundedBrowsing, publicPaginationToggle, sortControl: managementContext || collection.collection !== "texts" };

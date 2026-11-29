@@ -12,7 +12,7 @@ parent_id: d-20261118-235100-64ad2e
 
 ## Outcome
 
-Present the 64 Concepts together as a word index. The complete collection forms an 8 × 8 grid on a wide pane, echoing the 64 hexagrams of the *I Ching*. A reader can see the collection as a whole and open any Concept from its word tile. The Working collection now contains all 64 entries. The grid delivery is proposed.
+Present the 64 Concepts together as a word index. The complete collection forms an 8 × 8 grid on a wide pane, echoing the 64 hexagrams of the *I Ching*. A reader can see the collection as a whole and open any Concept from its word tile. Working and the published data in site preview both contain all 64 entries. The grid delivery is proposed. The author is holding Deploy Public while the Concepts and grid are reviewed.
 
 ## Layout And Reading Order
 
@@ -55,7 +55,7 @@ The click-to-open version derives positions in the browser. Later, Shuffle can r
 - [ ] Confirm the remaining scope decisions and check report layout, collection controls and navigation against their current owners.
 - [ ] Add the responsive Concepts grid using the existing A–Z sequence. Carry the same filtered order into document navigation and keep the applicable list actions in their existing path.
 - [ ] Review focused runtime changes and complete the [redundancy and defensive behaviour review](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review). Project the shared runtime with `bin/site-code-update`, inspect the tracked delta, then run `bin/site-code-update --check` and `bin/site-validate`. [Public projection](../development/Verification.md#docs-viewer-site-code-projection)
-- [ ] Review the complete set in Manage where in scope and in `bin/site-preview` once the 64 entries are available to the preview. Confirm the wide 8 × 8 presentation, the 4- and 2-column reflows, readable full labels and visible focus. Filter the grid, open a Concept and go Back. Verify A–Z focus order and the agreed list actions.
+- [ ] Review the complete set in Manage and `bin/site-preview`. Use Safari for the wide 8 × 8 presentation and simulated device widths for initial checks of the 4- and 2-column reflows. Check readable full labels and visible focus. Filter the grid, open a Concept and go Back. Verify A–Z focus order and the agreed list actions.
 - [ ] Update the current reader reference after acceptance and retain the completed delivery record. Content Publish and Deploy Public follow their existing release steps. [Publish and deploy](../guide/Publish_And_Deploy.md)
 
 ## Potential Uses For Multi-Selection
