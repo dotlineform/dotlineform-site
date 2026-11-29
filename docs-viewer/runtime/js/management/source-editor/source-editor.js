@@ -113,7 +113,7 @@ function projectDirty(state) {
   if (typeof state.projectMainViewControlState === "function") {
     state.projectMainViewControlState("save-markdown-source", {
       busy: state.busy,
-      disabled: state.busy || !state.loaded
+      disabled: state.busy || !state.loaded || !state.dirtyValue
     });
     state.projectMainViewControlState("return-to-doc", {
       busy: state.busy,
@@ -299,7 +299,7 @@ function loadSource(context, state) {
 function saveSource(context, state) {
   var provider = context.collectionProvider || {};
   var services = context.sourceEditorServices || {};
-  if (!state.loaded || state.busy || typeof provider.writeSource !== "function") return Promise.resolve(false);
+  if (!state.loaded || state.busy || !state.dirtyValue || typeof provider.writeSource !== "function") return Promise.resolve(false);
   var titleError = sourceTitleError(state.textarea.value);
   if (titleError) {
     setStatus(state, titleError, true);
