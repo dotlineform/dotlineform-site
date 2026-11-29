@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-8a9d562b43880f3e9010d59543e6091b",
-    "generated_at_utc": "2026-11-29T00:11:03Z",
-    "count": 312
+    "version": "blake2b-eec264181d8648de436cb672cc8712ae",
+    "generated_at_utc": "2026-11-29T00:36:43Z",
+    "count": 311
   },
   "fields": [
     "title"
@@ -1803,15 +1803,6 @@
       "title": "about"
     },
     {
-      "id": "d-20261020-145710-4a509d",
-      "title": "drunken vultures",
-      "last_updated": "2026-10-22",
-      "display_meta": "2026-10-22 • Moments",
-      "collection": "moments",
-      "report_doc_id": "d-20260907-180859-c425b2",
-      "collection_title": "Moments"
-    },
-    {
       "id": "d-20261022-170641-f3d04e",
       "title": "Jaffa",
       "last_updated": "2026-10-22",
@@ -2067,7 +2058,7 @@
     "abattoir": {
       "title": [
         142,
-        309
+        308
       ]
     },
     "about": {
@@ -2140,7 +2131,7 @@
       "title": [
         148,
         149,
-        302
+        301
       ]
     },
     "base": {
@@ -2160,7 +2151,7 @@
     },
     "bird": {
       "title": [
-        293
+        292
       ]
     },
     "birds": {
@@ -2246,7 +2237,7 @@
     "catalogue": {
       "title": [
         289,
-        295
+        294
       ]
     },
     "cell": {
@@ -2359,7 +2350,7 @@
     },
     "compressed": {
       "title": [
-        309
+        308
       ]
     },
     "concepts": {
@@ -2381,7 +2372,7 @@
     },
     "constraint": {
       "title": [
-        305
+        304
       ]
     },
     "context": {
@@ -2488,7 +2479,7 @@
         32,
         217,
         284,
-        306
+        305
       ]
     },
     "dot": {
@@ -2524,7 +2515,7 @@
     "dream": {
       "title": [
         199,
-        298
+        297
       ]
     },
     "dreams": {
@@ -2540,8 +2531,7 @@
     },
     "drunken": {
       "title": [
-        291,
-        311
+        310
       ]
     },
     "earth": {
@@ -2659,7 +2649,7 @@
     },
     "fold": {
       "title": [
-        299
+        298
       ]
     },
     "folding": {
@@ -2763,7 +2753,7 @@
     },
     "ghost": {
       "title": [
-        303
+        302
       ]
     },
     "ghosts": {
@@ -2847,7 +2837,7 @@
         6,
         67,
         68,
-        301
+        300
       ]
     },
     "honey": {
@@ -2895,7 +2885,7 @@
     },
     "interval": {
       "title": [
-        304
+        303
       ]
     },
     "into": {
@@ -2910,7 +2900,7 @@
     },
     "jaffa": {
       "title": [
-        292
+        291
       ]
     },
     "joining": {
@@ -3133,7 +3123,7 @@
       "title": [
         74,
         166,
-        307
+        306
       ]
     },
     "models": {
@@ -3164,7 +3154,7 @@
         195,
         215,
         287,
-        294
+        293
       ]
     },
     "monoprint": {
@@ -3204,8 +3194,8 @@
         142,
         193,
         252,
-        297,
-        309
+        296,
+        308
       ]
     },
     "noise": {
@@ -3253,7 +3243,7 @@
       "title": [
         57,
         191,
-        294
+        293
       ]
     },
     "paintings": {
@@ -3271,7 +3261,7 @@
         92,
         93,
         143,
-        310
+        309
       ]
     },
     "particles": {
@@ -3404,7 +3394,7 @@
     },
     "randomness": {
       "title": [
-        295
+        294
       ]
     },
     "rasa": {
@@ -3706,7 +3696,7 @@
     },
     "texts": {
       "title": [
-        296
+        295
       ]
     },
     "theory": {
@@ -3790,7 +3780,7 @@
     },
     "unfinished": {
       "title": [
-        294
+        293
       ]
     },
     "untitled": {
@@ -3817,7 +3807,7 @@
       "title": [
         228,
         241,
-        308
+        307
       ]
     },
     "vessels": {
@@ -3834,13 +3824,12 @@
     },
     "voice": {
       "title": [
-        300
+        299
       ]
     },
     "vultures": {
       "title": [
-        291,
-        311
+        310
       ]
     },
     "wa": {
@@ -3909,7 +3898,7 @@
     },
     "wing": {
       "title": [
-        293
+        292
       ]
     },
     "winter": {

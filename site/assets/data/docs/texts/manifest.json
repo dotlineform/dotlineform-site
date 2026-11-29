@@ -4,7 +4,14 @@
       "doc_id": "d-20261128-235947-981fe0",
       "title": "drunken vultures",
       "added_date": "2026-11-28",
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-11-29",
+      "has_thumbnail": true,
+      "catalogue_targets": {
+        "work_ids": [
+          "00182"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261127-100053-b77c4f",
