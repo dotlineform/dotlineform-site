@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-10-25T19:35:54Z",
+    "generated_at_utc": "2026-11-28T21:45:54Z",
     "gallery_id": "308"
   },
   "gallery": {
@@ -12,10 +12,6 @@
     {
       "work_id": "00165",
       "title": "angels text"
-    },
-    {
-      "work_id": "00182",
-      "title": "drunken vultures"
     },
     {
       "work_id": "00183",

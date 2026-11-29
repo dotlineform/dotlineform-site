@@ -3,7 +3,7 @@
   "title": "nerve (abattoir)",
   "added_date": "2026-09-23 10:11:30",
   "last_updated": "2026-11-28 10:23:58",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul>\n<li><span class=\"docsViewer__inlineIcon\" data-docs-icon=\"square-library\" aria-hidden=\"true\" style=\"display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background-color:currentColor;mask-position:center;mask-size:contain;mask-repeat:no-repeat;mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXNxdWFyZS1saWJyYXJ5IHByZXZpZXctaWNvbiI+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB4PSIzIiB5PSIzIiByeD0iMiIvPjxwYXRoIGQ9Ik03IDd2MTAiLz48cGF0aCBkPSJNMTEgN3YxMCIvPjxwYXRoIGQ9Im0xNSA3IDIgMTAiLz48L3N2Zz4=);\"><span aria-hidden=\"true\" style=\"position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;\">[[icon:square-library]]</span></span> <a data-docs-related-link=\"true\" href=\"?collection=texts&amp;doc=d-20261128-115624-f71821\">nerve (abattoir)</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [
@@ -66,6 +66,11 @@
         {
           "id": "364",
           "label": "nerve",
+          "relation": "direct"
+        },
+        {
+          "id": "365",
+          "label": "writing",
           "relation": "direct"
         }
       ]

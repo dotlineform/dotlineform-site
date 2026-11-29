@@ -18,10 +18,10 @@
       }
     ],
     "work": {
-      "series_id": "144",
+      "series_id": "105",
       "entry": {
         "metadata_lines": [
-          "c. 1989-98",
+          "c. 1990",
           "photocopy",
           "29.7 × 21 cm",
           "",
@@ -31,31 +31,33 @@
       },
       "image": {
         "alt": "drunken vultures",
-        "width_px": 2460,
-        "height_px": 3478,
-        "version": 1,
+        "width_px": 800,
+        "height_px": 1059,
+        "version": 2,
         "default": "00182-primary-800.webp",
         "candidates": [
           {
             "identity": "00182-primary-800.webp",
             "width_px": 800
-          },
-          {
-            "identity": "00182-primary-1200.webp",
-            "width_px": 1200
-          },
-          {
-            "identity": "00182-primary-1600.webp",
-            "width_px": 1600
           }
         ]
       },
       "full_image": "00182-primary-1600.webp",
       "galleries": [
         {
-          "id": "308",
-          "label": "moments",
+          "id": "364",
+          "label": "nerve",
           "relation": "direct"
+        },
+        {
+          "id": "365",
+          "label": "writing",
+          "relation": "direct"
+        },
+        {
+          "id": "309",
+          "label": "nerve abattoir",
+          "relation": "series"
         }
       ]
     }

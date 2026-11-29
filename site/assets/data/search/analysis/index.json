@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-e5791ebf470620f6aa10e8bbdc0d6c89",
-    "generated_at_utc": "2026-11-28T20:04:34Z",
-    "count": 309
+    "version": "blake2b-8a9d562b43880f3e9010d59543e6091b",
+    "generated_at_utc": "2026-11-29T00:11:03Z",
+    "count": 312
   },
   "fields": [
     "title"
@@ -1958,6 +1958,35 @@
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
+    },
+    {
+      "id": "d-20261128-115624-f71821",
+      "title": "nerve (abattoir)",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Texts",
+      "collection": "texts",
+      "report_doc_id": "d-20261126-214901-86fa12",
+      "collection_title": "Texts",
+      "subtitle": "compressed",
+      "subtitle_list_style": "inline-italic"
+    },
+    {
+      "id": "d-20261128-234848-86b804",
+      "title": "particle",
+      "last_updated": "2026-11-28",
+      "display_meta": "2026-11-28 • Concepts",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
+      "id": "d-20261128-235947-981fe0",
+      "title": "drunken vultures",
+      "last_updated": "2026-11-29",
+      "display_meta": "2026-11-29 • Texts",
+      "collection": "texts",
+      "report_doc_id": "d-20261126-214901-86fa12",
+      "collection_title": "Texts"
     }
   ],
   "terms": {
@@ -2037,7 +2066,8 @@
     },
     "abattoir": {
       "title": [
-        142
+        142,
+        309
       ]
     },
     "about": {
@@ -2327,6 +2357,11 @@
         160
       ]
     },
+    "compressed": {
+      "title": [
+        309
+      ]
+    },
     "concepts": {
       "title": [
         253
@@ -2505,7 +2540,8 @@
     },
     "drunken": {
       "title": [
-        291
+        291,
+        311
       ]
     },
     "earth": {
@@ -3168,7 +3204,8 @@
         142,
         193,
         252,
-        297
+        297,
+        309
       ]
     },
     "noise": {
@@ -3233,7 +3270,8 @@
       "title": [
         92,
         93,
-        143
+        143,
+        310
       ]
     },
     "particles": {
@@ -3801,7 +3839,8 @@
     },
     "vultures": {
       "title": [
-        291
+        291,
+        311
       ]
     },
     "wa": {

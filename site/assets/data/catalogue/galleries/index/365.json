@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-11-26T21:05:38Z",
+    "generated_at_utc": "2026-11-28T22:33:07Z",
     "gallery_id": "365"
   },
   "gallery": {
@@ -12,6 +12,14 @@
     {
       "work_id": "00008",
       "title": "nerve"
+    },
+    {
+      "work_id": "00182",
+      "title": "drunken vultures"
+    },
+    {
+      "work_id": "01981",
+      "title": "nerve (abattoir)"
     }
   ]
 }

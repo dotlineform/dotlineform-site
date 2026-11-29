@@ -1,11 +1,40 @@
 {
   "docs": [
     {
+      "doc_id": "d-20261128-235947-981fe0",
+      "title": "drunken vultures",
+      "added_date": "2026-11-28",
+      "last_updated": "2026-11-29"
+    },
+    {
       "doc_id": "d-20261127-100053-b77c4f",
       "title": "nerve",
       "added_date": "2026-11-27",
       "last_updated": "2026-11-28",
-      "has_thumbnail": true
+      "has_thumbnail": true,
+      "catalogue_targets": {
+        "work_ids": [
+          "00008"
+        ],
+        "gallery_ids": []
+      }
+    },
+    {
+      "doc_id": "d-20261128-115624-f71821",
+      "title": "nerve (abattoir)",
+      "added_date": "2026-11-28",
+      "last_updated": "2026-11-28",
+      "has_thumbnail": true,
+      "catalogue_targets": {
+        "work_ids": [
+          "01981"
+        ],
+        "gallery_ids": [
+          "309"
+        ]
+      },
+      "subtitle": "compressed",
+      "subtitle_list_style": "inline-italic"
     }
   ]
 }
