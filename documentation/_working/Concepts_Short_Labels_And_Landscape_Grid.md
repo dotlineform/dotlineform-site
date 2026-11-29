@@ -29,17 +29,24 @@ Keep the regular A–Z reading sequence, exact links, filtering and Back restora
 
 ## Title Review
 
-Start with these proposed changes. Review each against the opening paragraph, reading note and Related Links before applying it. Preserve each `doc_id` and the original sense of the essay. The existing title-edit workflow governs dates, and the `[[title]]` directive takes the updated heading from front matter. A–Z positions follow the reviewed titles. [Title authoring](../reference/Source_Editing.md#title)
+The title changes below are applied in Working. They retain their `doc_id` values, and the `[[title]]` directive takes the updated heading from front matter. A–Z positions follow the new titles. [Title authoring](../reference/Source_Editing.md#title)
 
-| Current title | Proposed title | Essay seed to preserve |
+| Previous title | Working title | Essay seed for body review |
 | --- | --- | --- |
 | transformation | **transform** | A change of form can carry some things across and make others impossible to recover. |
 | architecture | **structure** | The arrangement of rooms, edges and parts shapes what can happen. Keep the architectural examples and their particular sense of place. |
 | dissolution | **dissolve** | An outline can guide attention while slowly losing its coherence. |
 | embodiment | **embody** | Bodily position, touch and movement shape what can be known and what feeling is attributed to a figure. |
 | entanglement | **entangle** | Connections can leave traces after the parts separate. Keep the precise quantum-mechanical sense in the reading note. |
+| distillation | **purify** | Reduction can clarify a form, and what it removes or leaves behind can tell another part of the story. Connect this to residue in the body review. |
 
-Review the full set for any remaining words that wrap in the actual pane. Prefer a short title with the same editorial use, and keep distinctive wording inside the essay where it matters.
+Keep **dissection** for the analysis and its result, and **emergence** for its connection to emergent properties. Check **dissection** and the other longer titles for wrapping in the actual pane.
+
+## Essay Seed Pass
+
+- [x] Revise all 64 files in `working/source/collections/concepts/documents/` so the opening gives a definition or observation a reader can use after arriving from a Work. Use concrete or hypothetical detail and bullets where they help. Keep attributed sources in the reading note, Catalogue Work entries in Related Links and other seed associations under **Writing prompts**. [Related Links](../reference/Related_Links.md#authoring-decision)
+- [x] Run one targeted Working `build_docs.py` pass for the 64 Concept IDs with `--skip-media-builds`. Check the generated HTML and Publish queue. All 64 rendered with zero warnings and queued for Publish. The rendered documents retain all 204 original link targets and 58 Catalogue Work backlinks.
+- [ ] Develop the seeds into narrative essays and review any proposed merge against a specific example that can carry both ideas. Use the linked works as prompts for later references from Context and other documents.
 
 ## Short Label Assignment
 
