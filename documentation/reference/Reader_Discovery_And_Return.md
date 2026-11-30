@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-11-29"
+last_updated: "2026-11-30"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -90,7 +90,9 @@ Public Library, Moments and Context start with 20 documents per page. When there
 
 Concepts opens in an **A–Z** grid in Public and Manage. Each tile shows its saved symbol and title and opens its exact document. The title names the link, and Manage can also announce a Draft marker. **Filter Concepts** matches titles and subtitles and shows all matches together. Public uses A–Z throughout. The Manage sort button toggles the grid between **A–Z** and **Recent**, with the newest additions first and same-day ties in A–Z order. Both orders use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
 
-An existing Concept can have an empty title. Its whole tile still links to the document and looks blank when its symbol is also empty. Its accessible link name combines **Untitled Concept** with the document ID. Empty titles sort first in A–Z, using document ID to break ties.
+Select the hexagram 62 icon (䷽), **Show hexagrams**, to see each numbered Concept's assigned figure above its title. The button then shows **Qu**, labelled **Show symbols**, to return to the authored short symbols. The short symbol and hexagram share a row, keeping the title in the same position when you switch. The figure's accessible description gives its Wilhelm–Baynes name and book number. An unnumbered Concept shows its title alone in hexagram mode. Switching symbols preserves the current filter, order and checked Manage tiles. The report remembers the choice on return in the same tab. [Concepts manifest fields](Generated_Data_Contracts.md#collection-manifest-ownership)
+
+An existing Concept can have an empty title. Its whole tile still links to the document and looks blank when the selected symbol is also empty. Its accessible link name combines **Untitled Concept** with the document ID. Empty titles sort first in A–Z, using document ID to break ties.
 
 In Public portrait layouts from 40rem to 820 px wide, Index uses its 20rem width and **Filter Concepts** sits beside it while Index is collapsed. When Index is expanded, the filter sits above the collection results. In narrower portrait layouts, Index fills the available width and the two search groups stack. [Reader layout](../../docs-viewer/static/css/docs-viewer.css)
 

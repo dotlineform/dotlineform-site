@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-11-20"
+last_updated: "2026-11-30"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -52,7 +52,9 @@ Reads preserve saved discovery and document state. Recover missing output throug
 
 Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context and Texts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. A hidden occurrence contributes its IDs here without creating a visible by-ID reference. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
 
-Concepts rows can carry the optional `concept_symbol` string from source front matter. Source Save and document generation accept any string, including `""`. Both manifests and committed Manage records carry the saved string for use in the A–Z grid. With an empty or omitted symbol, the tile shows only its title. Short symbols and uniqueness within Concepts are editorial choices. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+Concepts rows and committed Manage records carry two optional fields from source front matter. `concept_symbol` accepts any string, including `""`. Short symbols and their uniqueness are editorial choices. `hexagram_number` accepts an integer from 1 through 64, the Wilhelm–Baynes book number assigned to that essay. The original draw used each number once. Source Save and source generation check the individual document's field types and range. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+
+A complete Concepts build reads the 64-figure lookup into the top-level `hexagrams` object of `manage-manifest.json`. Keys are book numbers as JSON strings. Each entry supplies `name`, `glyph` and `bits`, a six-character string with the bottom line at the right. Exact builds carry the saved table forward while updating selected rows. Public preparation includes the table alongside the eligible rows when the Concepts host is eligible. Publish copies the prepared manifest through the shared Concepts output. [Hexagram lookup](../../docs-viewer/config/hexagrams.json) · [Collection manifest projection](../../docs-viewer/services/docs_publication_metadata.py)
 
 An existing Concept can save `title: ""`. The by-ID payload, collection manifests and committed Manage record carry the empty string, with the existing `doc_id` as the link target. [Source editing](Source_Editing.md#title)
 

@@ -5,12 +5,12 @@ title: Concept Numbers and Hexagrams
 added_date: "2026-11-30 14:48:45"
 last_updated: "2026-11-30"
 summary: Assign each of 64 Concepts a hexagram by chance using the Wilhelm–Baynes numbering and offer it as a tile symbol.
-ui_status: planned
+ui_status: active
 parent_id: d-20261118-235100-64ad2e
 ---
 # Concept Numbers and Hexagrams
 
-**Ready for implementation.** The draw inputs were agreed on 30 November 2026. Implementation starts with the shared hexagram lookup and Concepts source field.
+**Implemented in Working and queued for Publish.** The draw took place at 2026-11-30 21:26:02 UTC. The 63 accepted draws consumed bytes 0–251 of the recorded stock, with zero rejections. The roster records the resulting pairs in draw order. Device review and verification of the published manifest remain open.
 
 ## Outcome
 
@@ -39,7 +39,7 @@ The Creative is book number 1 and its six solid lines yield `111111`, whose deci
 
 ## Shared Hexagram Lookup
 
-Proposed source file `docs-viewer/config/hexagrams.json` holds the reference table of all 64 figures, keyed by the Wilhelm–Baynes / King Wen book number. Each entry contains the name, Unicode glyph and six-bit pattern. Here is the first entry.
+The reference table holds all 64 figures keyed by the Wilhelm–Baynes / King Wen book number. Each entry contains the English name, Unicode glyph and six-bit pattern. Here is the first entry. [Shared lookup](../../docs-viewer/config/hexagrams.json) · [Wilhelm–Baynes contents](https://shapeless.org/chou_i/chou_i.html)
 
 ```json
 {
@@ -65,7 +65,7 @@ hexagram_number: 1
 
 Concepts source validation accepts an optional integer in 1–64. The initial assignment pass owns the set-wide uniqueness check. The builder carries that number alongside `concept_symbol` in Working `manage-manifest.json` and in the committed Manage record after a source edit. Public preparation carries the same number on eligible Concept rows in `manifest.json`, and Publish transfers the prepared artifacts through the existing workflow. The browser uses the loaded lookup to display the tile glyph and its accessible description. [Concept symbol projection](../deliveries/Concepts_Short_Labels_And_Landscape_Grid.md#source-manifests-and-reader) · [Publish and deployment boundary](../reference/Builder.md#preview-and-deployment-boundary)
 
-Use a single **Hexagrams** toggle in the shared Manage and Public grid. With the toggle off, use the saved short symbol. With it on, use the numbered Concept's hexagram in that position and show the title alone for an unnumbered Concept. The browser owns the toggle as grid view state. Both modes use the current sort order, filter, titles and exact document links. Preserve the tile's accessible name, including “Untitled Concept” and its document ID for an empty title. In Hexagrams mode the assigned figure's name and book number supply an accessible description. [Concepts grid](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing)
+The shared Manage and Public grid has one icon button. In the short-symbol view it displays hexagram 62 (䷽) with the action **Show hexagrams**. In the hexagram view it displays the **Qu** SVG with the action **Show symbols**. The browser remembers the view in the tab. Both modes use the current sort order, filter, titles and exact document links. An unnumbered Concept shows its title alone in hexagram view. The tile keeps its accessible name, including “Untitled Concept” and its document ID for an empty title. In hexagram view the assigned figure's name and book number supply an accessible description. [Concepts grid](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing)
 
 ## Related Deliveries
 
@@ -74,80 +74,84 @@ The heading delivery owns the two-symbol document heading. The panel delivery ow
 ## Implementation Steps And Completion Gates
 
 1. [x] Record the 64 participating Concepts in draw order and the agreed Catalogue stock file `01.bin` at byte offset 0. [One-time assignment](#one-time-assignment) · [Draw roster](#draw-roster)
-2. [ ] Create the lookup and check its 64 entries against the reference figures. Use 1 and 2 to check the all-solid and all-broken patterns, and 23 and 24 to check top and bottom line orientation. Implement the optional integer field in Concepts source validation, manifest rows and committed Manage records. Extend Public preparation to carry the lookup and each eligible row's saved number.
-3. [ ] Draw once using the recorded inputs. Verify that the pairing covers the roster and uses each book number once. Record the date, time and resulting pairs, then write the assignments to the selected Working sources.
-4. [ ] **Run one complete, docs-only Working build of Concepts** after the projection changes and assignments are in place. From the repository root, use the project Python to run `python3 docs-viewer/build/build_docs.py --stage working --collection concepts --skip-media-builds --write`. This initial build establishes the top-level lookup that targeted builds carry forward. Inspect the Working `manage-manifest.json` and prepared Public `manifest.json` for the 64-entry lookup and the assigned numbers on their respective rows. Check that the shared Concepts manifest is queued for Publish.
-5. [ ] Use ordinary Source Save for a subsequent edit to one numbered Concept. Check that its committed Manage record and updated row carry its assigned number, and that the Working and prepared Public manifests retain the complete lookup after exact generation.
-6. [ ] Implement the browser toggle using the loaded manifest. Check both symbol modes in Public A–Z and Manage A–Z/Recent, including a filtered grid and an unnumbered Concept. Verify exact links, accessible names and descriptions, and Manage selection when switching modes. Review legibility on desktop and at Public phone and landscape iPad tile sizes.
-7. [ ] Update the generated-data and reader references, complete the focused code review and run the public runtime projection and validation. Record the prepared output. At Publish, verify that the transferred Concepts manifest includes the lookup and review the published grid in public preview. [Development checklist](../development/Development_Checklist.md) · [Verification](../development/Verification.md)
+2. [x] Implement the 64-entry lookup, source validation, Manage row and eligible Public projection. Checked every six-bit pattern against the six rendered lines in its Unicode glyph, including the opposite orientations of 23 and 24.
+3. [x] Draw once and save the assignments. The recorded pairs cover the 64 selected source IDs and use each book number once.
+4. [x] Run the one-time complete Concepts build with `python3 docs-viewer/build/build_docs.py --stage working --collection concepts --skip-media-builds --write`. All 64 documents rendered, their by-ID bodies already matched, and the build reported zero warnings. Both manifests contain the complete table and all 64 assigned rows. The shared Concepts manifest is queued.
+5. [x] Exercise ordinary Source Save on *nerve* by moving the assigned number beside its short symbol in front matter. The live endpoint returned book number 10 on the committed record, completed exact generation and queued the document. Both manifests still matched the full draw after Save.
+6. [x] Exercise the toggle in Manage and in the projected Public reader with the prepared manifest. Manage retained its Recent sort, filter and checked *nerve* tile through both symbol modes. Public opened *unseen* from the filtered grid and restored the filter and checked toggle on Back. A disposable preview using the pre-draw Public row for *nerve* showed its title alone in Hexagrams mode and `Ne` when switched off.
+7. [x] Update the generated-data and reader references, lint the six changed Python files and the shared report JavaScript, inspect the projected JavaScript and CSS, and pass `bin/site-code-update --check` and `bin/site-validate`. [Generated data](../reference/Generated_Data_Contracts.md#collection-manifest-ownership) · [Reader behavior](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing)
+8. [ ] Complete visual acceptance on desktop, phone and landscape iPad. In the local Public preview at 1440 × 900, 1024 × 768 and 390 × 844, the sampled 22 px figure fit inside its 48 px tile. After the spacing adjustment, all 64 Manage titles retained their exact horizontal and vertical positions when switching to Hexagrams and back.
+9. [ ] At Publish, verify the transferred Concepts manifest and open the grid in public preview. Deploy Public uses the separately committed site snapshot. [Publish and deployment boundary](../reference/Builder.md#preview-and-deployment-boundary)
+
+**Implementation review.** The browser uses the loaded lookup and updates the mounted symbols and accessible descriptions in place, retaining links, selection controls and sort order. The complete builder reads the reference file once. Exact builds reuse the saved table, and Public preparation projects it with eligible rows. Source validation rejects non-integers and values outside 1–64. The draw owns the collection-wide permutation check. [Development checklist](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review)
 
 ## Draw Roster
 
 These are the 64 Working Concepts selected on 30 November 2026. Pair the shuffled book numbers with the document IDs from top to bottom. Titles identify the essays as named on that date.
 
-| Document ID in draw order | Concept title |
-| --- | --- |
-| `d-20260624-204534-ecfc12` | nerve |
-| `d-20260727-225608-0d540d` | clarity |
-| `d-20260727-225608-0d87ce` | body |
-| `d-20260727-225608-124217` | surface |
-| `d-20260727-225608-12c5ee` | transform |
-| `d-20260727-225608-169780` | memory |
-| `d-20260727-225608-2dd29d` | space |
-| `d-20260727-225608-31a370` | curve |
-| `d-20260727-225608-3bf2bc` | fragment |
-| `d-20260727-225608-43e86d` | symbol |
-| `d-20260727-225608-51df31` | nature |
-| `d-20260727-225608-520788` | unknown |
-| `d-20260727-225608-55e44d` | emergence |
-| `d-20260727-225608-579c27` | absence |
-| `d-20260727-225608-708a9e` | repetition |
-| `d-20260727-225608-723889` | grid |
-| `d-20260727-225608-7893a2` | trace |
-| `d-20260727-225608-85a70e` | line |
-| `d-20260727-225608-8be4b8` | map |
-| `d-20260727-225608-8d753d` | chance |
-| `d-20260727-225608-ba99c7` | gesture |
-| `d-20260727-225608-c11b96` | signal |
-| `d-20260727-225608-c844db` | certainty |
-| `d-20260727-225608-c913bf` | field |
-| `d-20260727-225608-cbb3d7` | boundary |
-| `d-20260727-225608-ecb7a9` | cell |
-| `d-20260727-225608-f3f980` | form |
-| `d-20260727-225608-f5791d` | rule |
-| `d-20260727-225608-f9d97a` | frame |
-| `d-20261128-000355-0197c3` | dream |
-| `d-20261128-000355-19fbf0` | moment |
-| `d-20261128-000355-232e45` | silence |
-| `d-20261128-000355-3926cd` | place |
-| `d-20261128-000355-3e656f` | balance |
-| `d-20261128-000355-4e215f` | ghost |
-| `d-20261128-000355-4ed4ae` | time |
-| `d-20261128-000355-70e623` | composite |
-| `d-20261128-000355-c1544e` | doll |
-| `d-20261128-000355-cfb1e3` | model |
-| `d-20261128-000355-d571fe` | vessel |
-| `d-20261128-234848-86b804` | particle |
-| `d-20261129-111733-0374b9` | harmony |
-| `d-20261129-111733-0c16df` | dot |
-| `d-20261129-111733-186e27` | element |
-| `d-20261129-111733-1d46ee` | dissection |
-| `d-20261129-111733-2065ec` | entangle |
-| `d-20261129-111733-298290` | noise |
-| `d-20261129-111733-2e1535` | bird |
-| `d-20261129-111733-354b22` | feeling |
-| `d-20261129-111733-3cfeb0` | residue |
-| `d-20261129-111733-451669` | beauty |
-| `d-20261129-111733-4864c2` | origin |
-| `d-20261129-111733-621259` | death |
-| `d-20261129-111733-6a56d5` | unseen |
-| `d-20261129-111733-7e802e` | waiting |
-| `d-20261129-111733-7f5858` | sleep |
-| `d-20261129-111733-8ec968` | intuition |
-| `d-20261129-111733-93d6eb` | reflect |
-| `d-20261129-111733-93d968` | question |
-| `d-20261129-111733-9c61ee` | structure |
-| `d-20261129-111733-af73af` | code |
-| `d-20261129-111733-b2983d` | freedom |
-| `d-20261129-111733-e40146` | light |
-| `d-20261129-111733-e40a80` | purify |
+| Document ID in draw order | Concept title | Assigned book number |
+| --- | --- | ---: |
+| `d-20260624-204534-ecfc12` | nerve | 10 |
+| `d-20260727-225608-0d540d` | clarity | 61 |
+| `d-20260727-225608-0d87ce` | body | 48 |
+| `d-20260727-225608-124217` | surface | 46 |
+| `d-20260727-225608-12c5ee` | transform | 12 |
+| `d-20260727-225608-169780` | memory | 41 |
+| `d-20260727-225608-2dd29d` | space | 1 |
+| `d-20260727-225608-31a370` | curve | 18 |
+| `d-20260727-225608-3bf2bc` | fragment | 21 |
+| `d-20260727-225608-43e86d` | symbol | 42 |
+| `d-20260727-225608-51df31` | nature | 31 |
+| `d-20260727-225608-520788` | unknown | 23 |
+| `d-20260727-225608-55e44d` | emergence | 33 |
+| `d-20260727-225608-579c27` | absence | 53 |
+| `d-20260727-225608-708a9e` | repetition | 27 |
+| `d-20260727-225608-723889` | grid | 44 |
+| `d-20260727-225608-7893a2` | trace | 11 |
+| `d-20260727-225608-85a70e` | line | 24 |
+| `d-20260727-225608-8be4b8` | map | 40 |
+| `d-20260727-225608-8d753d` | chance | 28 |
+| `d-20260727-225608-ba99c7` | gesture | 4 |
+| `d-20260727-225608-c11b96` | signal | 59 |
+| `d-20260727-225608-c844db` | certainty | 13 |
+| `d-20260727-225608-c913bf` | field | 57 |
+| `d-20260727-225608-cbb3d7` | boundary | 34 |
+| `d-20260727-225608-ecb7a9` | cell | 60 |
+| `d-20260727-225608-f3f980` | form | 56 |
+| `d-20260727-225608-f5791d` | rule | 63 |
+| `d-20260727-225608-f9d97a` | frame | 16 |
+| `d-20261128-000355-0197c3` | dream | 51 |
+| `d-20261128-000355-19fbf0` | moment | 6 |
+| `d-20261128-000355-232e45` | silence | 9 |
+| `d-20261128-000355-3926cd` | place | 25 |
+| `d-20261128-000355-3e656f` | balance | 52 |
+| `d-20261128-000355-4e215f` | ghost | 14 |
+| `d-20261128-000355-4ed4ae` | time | 55 |
+| `d-20261128-000355-70e623` | composite | 58 |
+| `d-20261128-000355-c1544e` | doll | 43 |
+| `d-20261128-000355-cfb1e3` | model | 45 |
+| `d-20261128-000355-d571fe` | vessel | 3 |
+| `d-20261128-234848-86b804` | particle | 54 |
+| `d-20261129-111733-0374b9` | harmony | 15 |
+| `d-20261129-111733-0c16df` | dot | 17 |
+| `d-20261129-111733-186e27` | element | 35 |
+| `d-20261129-111733-1d46ee` | dissection | 7 |
+| `d-20261129-111733-2065ec` | entangle | 19 |
+| `d-20261129-111733-298290` | noise | 26 |
+| `d-20261129-111733-2e1535` | bird | 8 |
+| `d-20261129-111733-354b22` | feeling | 39 |
+| `d-20261129-111733-3cfeb0` | residue | 64 |
+| `d-20261129-111733-451669` | beauty | 38 |
+| `d-20261129-111733-4864c2` | origin | 47 |
+| `d-20261129-111733-621259` | death | 29 |
+| `d-20261129-111733-6a56d5` | unseen | 2 |
+| `d-20261129-111733-7e802e` | waiting | 37 |
+| `d-20261129-111733-7f5858` | sleep | 36 |
+| `d-20261129-111733-8ec968` | intuition | 30 |
+| `d-20261129-111733-93d6eb` | reflect | 32 |
+| `d-20261129-111733-93d968` | question | 62 |
+| `d-20261129-111733-9c61ee` | structure | 22 |
+| `d-20261129-111733-af73af` | code | 20 |
+| `d-20261129-111733-b2983d` | freedom | 5 |
+| `d-20261129-111733-e40146` | light | 50 |
+| `d-20261129-111733-e40a80` | purify | 49 |

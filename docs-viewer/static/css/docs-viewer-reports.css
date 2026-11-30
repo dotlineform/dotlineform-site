@@ -269,10 +269,33 @@
   text-align: center;
 }
 
+.docsViewerReport__conceptSymbol,
+.docsViewerReport__hexagram{
+  grid-area: 1 / 1;
+}
+
+.docsViewerReport__conceptTiles:not(.docsViewerReport__conceptTiles--hexagrams) .docsViewerReport__hexagram,
+.docsViewerReport__conceptTiles--hexagrams .docsViewerReport__conceptSymbol{
+  visibility: hidden;
+}
+
 .docsViewerReport__conceptSymbol{
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.2;
+}
+
+.docsViewer__icon--dlf-hexagram-62{
+  mask-image: url("../icons/dlf-hexagram-62.svg");
+}
+
+.docsViewer__icon--dlf-symbol-qu{
+  mask-image: url("../icons/dlf-symbol-qu.svg");
+}
+
+.docsViewerReport__hexagram{
+  font-size: 1.375rem;
+  line-height: 1;
 }
 
 .docsViewerReport__conceptTitle{

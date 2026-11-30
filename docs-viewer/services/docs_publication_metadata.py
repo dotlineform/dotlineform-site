@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from docs_book_toc import edition_rows
-from docs_concept_symbols import CONCEPT_SYMBOL_FIELD
+from docs_concept_symbols import CONCEPT_SYMBOL_FIELDS
 from docs_publication_paths import confined, shared_path, working_owner
 from docs_subtitles import SUBTITLE_FIELDS
 from docs_workspace_config import generated_documents_path, is_curated_book, select_workspace_stage
@@ -110,6 +110,7 @@ class PublicMetadata:
         self.management[collection] = manifest
 
         rows = []
+        payload = {"docs": rows}
         if host_eligible:
             fields = ("doc_id", "title", "added_date", "last_updated", "has_thumbnail", "catalogue_targets")
             if is_curated_book(owner):
@@ -118,10 +119,11 @@ class PublicMetadata:
                 eligible = (row for row in manifest["docs"] if collection == "catalogue" or not row["draft"])
                 fields += SUBTITLE_FIELDS
                 if collection == "concepts":
-                    fields += (CONCEPT_SYMBOL_FIELD,)
+                    fields += CONCEPT_SYMBOL_FIELDS
+                    payload["hexagrams"] = manifest["hexagrams"]
             for row in eligible:
                 rows.append({key: row[key] for key in fields if key in row})
-        self._complete(collection, {"docs": rows}, {row["doc_id"] for row in rows})
+        self._complete(collection, payload, {row["doc_id"] for row in rows})
 
     def changes(self) -> list[tuple[str, Path, dict[str, Any]]]:
         """Return changed completed views; callers own their writes and queueing."""

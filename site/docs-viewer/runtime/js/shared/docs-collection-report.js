@@ -418,6 +418,14 @@ function renderShell(context, collection) {
       filters.toolbarNode.appendChild(discoveryMedia);
     }
   }
+  var hexagramToggle = null;
+  if (collectionId(collection) === "concepts") {
+    hexagramToggle = document.createElement("button");
+    hexagramToggle.type = "button";
+    hexagramToggle.className = "docsViewer__toolbarIconButton";
+    hexagramToggle.appendChild(createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-hexagram-62"));
+    filters.toolbarNode.appendChild(hexagramToggle);
+  }
   var collectionSort = document.createElement("button");
   collectionSort.type = "button";
   collectionSort.className = "docsViewer__toolbarIconButton docsViewerReport__collectionSortButton";
@@ -429,6 +437,7 @@ function renderShell(context, collection) {
     resetDiscoveryList,
     discoveryGrid,
     galleryToggle,
+    hexagramToggle,
     collectionSortNode: collectionSort,
     filterClearNode: filters.clearNode,
     filterInputNode: filters.inputNode,
@@ -699,6 +708,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
     state.filterClearNode.disabled = state.filterInputNode.disabled;
   }
   if (state.galleryShortcuts) state.galleryShortcuts.disabled = !state.manifestLoaded || locked;
+  if (state.hexagramToggle) state.hexagramToggle.disabled = !state.hexagrams;
   state.selectionControls?.setReady(selectionReady(state));
   if (state.paginationControl) {
     state.paginationControl.update(state.pagedBrowsing);
@@ -835,6 +845,30 @@ function updateReportStatus(state) {
   state.statusNode.hidden = !message;
 }
 
+/** Both symbols share one grid cell so switching them preserves the title position. */
+function setConceptSymbolMode(state, showHexagrams) {
+  state.showHexagrams = showHexagrams;
+  var button = state.hexagramToggle;
+  button.title = showHexagrams ? "Show symbols" : "Show hexagrams";
+  button.setAttribute("aria-label", button.title);
+  var icon = button.firstElementChild;
+  icon.classList.toggle("docsViewer__icon--dlf-hexagram-62", !showHexagrams);
+  icon.classList.toggle("docsViewer__icon--dlf-symbol-qu", showHexagrams);
+  state.rowsNode.classList.toggle("docsViewerReport__conceptTiles--hexagrams", showHexagrams);
+  for (const { link, description } of state.conceptTiles) {
+    if (showHexagrams) link.setAttribute("aria-description", description);
+    else link.removeAttribute("aria-description");
+  }
+}
+
+function appendConceptSymbol(link, className, text) {
+  var symbol = document.createElement("span");
+  symbol.className = className;
+  symbol.setAttribute("aria-hidden", "true");
+  symbol.textContent = text;
+  link.appendChild(symbol);
+}
+
 function renderConceptTiles(state, matches) {
   // A full wide column holds eight words. Larger Working sets can extend the columns.
   var wideRows = Math.min(matches.length, Math.max(8, Math.ceil(matches.length / 8)));
@@ -848,14 +882,17 @@ function renderConceptTiles(state, matches) {
     if (!doc.title) link.setAttribute("aria-label", accessibleTitle);
     var titleText = document.createElement("span");
     titleText.textContent = doc.title;
-    if (doc.record.concept_symbol) {
-      var symbol = document.createElement("span");
-      symbol.className = "docsViewerReport__conceptSymbol";
-      symbol.setAttribute("aria-hidden", "true");
-      symbol.textContent = doc.record.concept_symbol;
-      link.appendChild(symbol);
-      titleText.className = "docsViewerReport__conceptTitle";
+    var shortSymbol = doc.record.concept_symbol;
+    var number = doc.record.hexagram_number;
+    var figure = state.hexagrams?.[number];
+    if (shortSymbol) appendConceptSymbol(link, "docsViewerReport__conceptSymbol", shortSymbol);
+    if (figure) {
+      appendConceptSymbol(link, "docsViewerReport__hexagram", figure.glyph);
+      var description = figure.name + " · Hexagram " + number;
+      if (state.showHexagrams) link.setAttribute("aria-description", description);
+      state.conceptTiles.push({ link, description });
     }
+    if (shortSymbol || figure) titleText.className = "docsViewerReport__conceptTitle";
     link.appendChild(titleText);
     registerCollectionNavigationLink(link, () => collectionSequenceForRow(state, doc.docId));
     rememberCollectionLinkFocus(link);
@@ -869,6 +906,7 @@ function renderConceptTiles(state, matches) {
 
 function renderRows(state, matches, pinnedMatches, retainedPinnedRows, thumbnailLoading, retainList) {
   if (state.collectionId === "concepts") {
+    state.conceptTiles = [];
     state.setDocumentLayout?.("concepts-grid");
     state.rowsNode.classList.toggle("docsViewerReport__conceptTiles", matches.length > 0);
     if (matches.length) {
@@ -1027,6 +1065,7 @@ function reportFailure(state, error, reason) {
 function captureListControls(state) {
   var captureContribution = contributionCallback(state.contribution, "captureListState");
   return { query: state.query, sort: state.sortMode,
+    ...(state.showHexagrams ? { hexagrams: true } : {}),
     page: state.searchTimer !== null ? 0 : state.pageIndex,
     ...(state.sortMode === COLLECTION_RANDOM_SORT ? { shuffleSeed: state.browsingData.shuffleSeed } : {}),
     ...(state.discoveryGrid ? { rollingDiscovery: {
@@ -1075,6 +1114,7 @@ function restoreListControls(state, saved) {
   if (JSON.stringify(current) === JSON.stringify(saved)) return;
   cancelCollectionSearch(state);
   if (state.filterInputNode && typeof saved.query === "string") state.query = saved.query;
+  if (state.hexagramToggle) setConceptSymbolMode(state, saved.hexagrams === true && Boolean(state.hexagrams));
   if (!state.features.sortControl) {
     state.sortMode = COLLECTION_TITLE_SORT;
   } else if (state.alternateSort === COLLECTION_RANDOM_SORT) {
@@ -1214,6 +1254,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     discoveryMediaNode: refs.discoveryMediaNode,
     discoveryGrid: refs.discoveryGrid,
     galleryToggle: refs.galleryToggle,
+    hexagramToggle: refs.hexagramToggle,
     galleryPreferred: false,
     galleryFits: false,
     listDiscovery: refs.discoveryGrid ? {} : null,
@@ -1298,6 +1339,14 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     state.pageIndex = 0;
     if (renderListProjectionContained(state, "sort-change", { reusePinnedRows: true }) && shuffleAvailable) remembered.save();
   });
+  if (state.hexagramToggle) {
+    state.conceptTiles = [];
+    setConceptSymbolMode(state, false);
+    state.hexagramToggle.addEventListener("click", function () {
+      setConceptSymbolMode(state, !state.showHexagrams);
+      remembered.save();
+    });
+  }
   if (features.publicPaginationToggle || typeof contribution?.paginationDefault === "boolean") {
     state.paginationControl = mountDocsViewerPaginationControl({
       host: state.filterToolbarNode,
@@ -1517,6 +1566,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     return (readCollectionManifest ? readCollectionManifest() : fetchDocsCollectionManifest(url)).then(async function (payload) {
       if (!state.mounted) return false;
       cancelCollectionSearch(state);
+      if (state.hexagramToggle) state.hexagrams = payload.hexagrams;
       state.browsingData.replace(payload.docs);
       await resolvePendingThumbnails();
       if (starsRead) await starsRead;

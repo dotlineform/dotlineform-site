@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+import json
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -109,6 +110,9 @@ class CollectionDocsBuilder(DocsDataBuilder):
                             row[field] = doc.front_matter[field]
             rows.append(row)
         payload: dict[str, Any] = {"docs": rows}
+        if self.collection_id == "concepts" and not self.targeted_build:
+            lookup_path = self.repo_root / "docs-viewer/config/hexagrams.json"
+            payload["hexagrams"] = json.loads(lookup_path.read_text(encoding="utf-8"))
         return payload
 
     def saved_collection_metadata(self) -> dict[str, Any]:

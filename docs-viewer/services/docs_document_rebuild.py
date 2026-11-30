@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from docs_book_tree import book_order_path, read_book_order
+from docs_concept_symbols import validate_concept_symbols
 from docs_management_document_target import ManagedDocumentCollection, ManagedDocumentTarget, committed_document_record, resolve_managed_document_target
 from docs_source_model import SourceDoc, parse_collection_document_report, validate_document_status_front_matter
 from docs_workspace_config import is_curated_book, require_document_authoring
@@ -24,6 +25,7 @@ def rebuild_document(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
         document.front_matter, collection_config=resolved.document_config,
         source_name=document.path.name,
     )
+    validate_concept_symbols(document.front_matter, resolved.collection, document.path.name)
     report = parse_collection_document_report(
         repo_root, resolved.parent_config, resolved.document_config, document.source_text,
         front_matter=document.front_matter, body=document.body, source_name=document.path.name,

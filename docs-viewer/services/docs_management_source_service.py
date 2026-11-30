@@ -38,7 +38,7 @@ from docs_document_media_ownership import compare_document_media  # noqa: E402
 from docs_source_media_adoption import prepare_source_media_adoption  # noqa: E402
 from docs_report_source import ReportDescriptor  # noqa: E402
 from docs_builder.page_break_directive import PAGE_BREAK_COLLECTIONS  # noqa: E402
-from docs_concept_symbols import validate_concept_symbol  # noqa: E402
+from docs_concept_symbols import validate_concept_symbols  # noqa: E402
 from docs_subtitles import SUBTITLE_COLLECTIONS, validate_subtitle_fields  # noqa: E402
 
 
@@ -151,7 +151,7 @@ def prepare_source_candidate(
         source_name=source_name,
     )
     validate_subtitle_fields(front_matter, resolved.collection, source_name)
-    validate_concept_symbol(front_matter, resolved.collection, source_name)
+    validate_concept_symbols(front_matter, resolved.collection, source_name)
 
     updates, removed = source_metadata_updates(front_matter)
     if resolved.collection:
