@@ -71,7 +71,7 @@ The same hexagram reference supports a [bordered reading panel](Concept_Hexagram
 
 ## Next Steps And Completion Gates
 
-- [ ] Identify the exact QRBG input and agree the 64-Concept roster. Draw the book numbers 1–64, verify the complete permutation and record its provenance before saving the assignments.
+- [ ] Identify the exact QRBG input and agree the 64-Concept roster. Draw the book numbers 1–64, verify the complete permutation and record its provenance and date/time before saving the assignments.
 - [ ] Carry the book number through source validation, targeted generation, the Manage row and prepared Public manifest. Check the lookup in both manifests and verify it reaches the published Public manifest. Check that 1 gives The Creative with `111111` and 2 gives The Receptive with `000000`. Spot-check an unnumbered Concept and both mixed patterns for line orientation.
 - [ ] Implement the shared **Hexagrams** toggle and review Info, accessible descriptions, exact links and symbol legibility at phone, desktop and landscape iPad tile sizes. Check both tile modes with a grouped view and with plain A–Z.
 - [ ] Complete the focused runtime review and public projection and validation. Review the queued content in the existing Publish and Public preview workflow. [Development checklist](../development/Development_Checklist.md) · [Verification](../development/Verification.md)
