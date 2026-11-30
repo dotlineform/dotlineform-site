@@ -1,19 +1,35 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-11-29T23:56:30Z",
+  "generated_at": "2026-11-30T20:06:10Z",
   "docs": [
     {
-      "doc_id": "d-20261129-111733-3cfeb0",
-      "title": "",
+      "doc_id": "d-20261129-111733-451669",
+      "title": "beauty",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
     },
     {
-      "doc_id": "d-20261129-111733-354b22",
-      "title": "crack",
+      "doc_id": "d-20261129-111733-2e1535",
+      "title": "bird",
+      "timestamp": "2026-11-29",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
+      "doc_id": "d-20261129-111733-af73af",
+      "title": "code",
+      "timestamp": "2026-11-29",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
+      "doc_id": "d-20261129-111733-621259",
+      "title": "death",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -29,15 +45,15 @@
     },
     {
       "doc_id": "d-20261129-111733-0c16df",
-      "title": "dissolve",
+      "title": "dot",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
     },
     {
-      "doc_id": "d-20261129-111733-6a56d5",
-      "title": "divination",
+      "doc_id": "d-20261129-111733-186e27",
+      "title": "element",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -52,6 +68,14 @@
       "collection_title": "Concepts"
     },
     {
+      "doc_id": "d-20261129-111733-354b22",
+      "title": "feeling",
+      "timestamp": "2026-11-29",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
       "doc_id": "d-20261129-111733-b2983d",
       "title": "freedom",
       "timestamp": "2026-11-29",
@@ -60,8 +84,8 @@
       "collection_title": "Concepts"
     },
     {
-      "doc_id": "d-20261129-111733-451669",
-      "title": "happiness",
+      "doc_id": "d-20261129-111733-0374b9",
+      "title": "harmony",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -76,14 +100,6 @@
       "collection_title": "Concepts"
     },
     {
-      "doc_id": "d-20261129-111733-0374b9",
-      "title": "kindness",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
       "doc_id": "d-20261129-111733-e40146",
       "title": "light",
       "timestamp": "2026-11-29",
@@ -92,8 +108,8 @@
       "collection_title": "Concepts"
     },
     {
-      "doc_id": "d-20261129-111733-af73af",
-      "title": "melancholy",
+      "doc_id": "d-20261129-111733-298290",
+      "title": "noise",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -101,23 +117,7 @@
     },
     {
       "doc_id": "d-20261129-111733-4864c2",
-      "title": "moiré",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-621259",
-      "title": "mortality",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-298290",
-      "title": "noise",
+      "title": "origin",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -140,8 +140,16 @@
       "collection_title": "Concepts"
     },
     {
-      "doc_id": "d-20261129-111733-2e1535",
-      "title": "silence",
+      "doc_id": "d-20261129-111733-93d6eb",
+      "title": "reflect",
+      "timestamp": "2026-11-29",
+      "collection": "concepts",
+      "report_doc_id": "d-20260624-213316-478639",
+      "collection_title": "Concepts"
+    },
+    {
+      "doc_id": "d-20261129-111733-3cfeb0",
+      "title": "residue",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
@@ -150,14 +158,6 @@
     {
       "doc_id": "d-20261129-111733-7f5858",
       "title": "sleep",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-186e27",
-      "title": "snow",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
