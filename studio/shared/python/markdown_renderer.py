@@ -37,10 +37,13 @@ TABLE_STYLE_CLASSES = {
     "shade-first-column": "docsViewerTable--shadedFirstColumn",
     "small-text": "docsViewerTable--smallText",
     "horizontal-rules": "docsViewerTable--horizontalRules",
+    "center-body-vertically": "docsViewerTable--centerBodyVertically",
     "no-header": "docsViewerTable--noHeader",
 }
+TABLE_COLUMN_STYLES = {"bold": "docsViewerTable__boldCell", "large": "docsViewerTable__largeCell"}
 TABLE_OPTIONS_DIRECTIVE_PATTERN = re.compile(
     r'<!-- dotlineform:table(?= [a-z])(?: widths="(?P<widths>[^"\r\n]*)")?'
+    r'(?: bold-columns="(?P<bold>[^"\r\n]*)")?(?: large-columns="(?P<large>[^"\r\n]*)")?'
     rf'(?P<styles>(?: (?:{"|".join(TABLE_STYLE_CLASSES)}))*) -->(?:\r\n|\r|\n)?'
 )
 TABLE_DETAIL_ATTRIBUTE = "data-docs-content-detail"
@@ -60,8 +63,8 @@ def _apply_table_widths(table: Token, cells: list[Token], ratio: str) -> None:
         cell.attrSet("style", f"{alignment};{width}" if alignment else width)
 
 
-def _format_first_table_row(tokens: list[Token], table_index: int, widths: str | None, has_header: bool) -> None:
-    """Keep the parsed row and its inline content while applying its widths and cell roles."""
+def _format_first_table_row(tokens: list[Token], table_index: int, widths: str | None, has_header: bool) -> int:
+    """Apply widths and cell roles, returning the parsed column count."""
     cells = []
     head_start = table_index + 1
     head_end = head_start + 1
@@ -83,6 +86,30 @@ def _format_first_table_row(tokens: list[Token], table_index: int, widths: str |
             del tokens[head_end:head_end + 2]
         else:
             tokens[head_end].type, tokens[head_end].tag = "tbody_close", "tbody"
+    return len(cells)
+
+
+def _style_table_body(tokens: list[Token], table_index: int, column_count: int, styles: dict[str, str]) -> None:
+    """Attach the selected classes to body cells while preserving inline content and alignment."""
+    classes_by_column: dict[int, list[str]] = {}
+    for style, selection in styles.items():
+        columns = selection.split()
+        if any(not re.fullmatch(r"0*[1-9][0-9]*", col) or int(col) > column_count for col in columns):
+            raise ValueError(f'Table {style}-columns "{selection}" must use column numbers from 1 to {column_count}.')
+        for column in set(map(int, columns)):
+            classes_by_column.setdefault(column, []).append(TABLE_COLUMN_STYLES[style])
+
+    column = 0
+    index = table_index + 1
+    while tokens[index].type != "table_close":
+        token = tokens[index]
+        if token.type == "tr_open":
+            column = 0
+        elif token.type == "td_open":
+            column += 1
+            if column in classes_by_column:
+                token.attrJoin("class", " ".join(classes_by_column[column]))
+        index += 1
 
 
 def project_table_directives(state: StateCore) -> None:
@@ -100,6 +127,7 @@ def project_table_directives(state: StateCore) -> None:
             continue
         widths = None
         has_header = True
+        column_styles = {}
         boundary = table.map[0]
         for previous in range(index - 1, -1, -1):
             comment = state.tokens[previous]
@@ -116,6 +144,9 @@ def project_table_directives(state: StateCore) -> None:
             elif options := TABLE_OPTIONS_DIRECTIVE_PATTERN.fullmatch(source):
                 if options["widths"] is not None:
                     widths = options["widths"]
+                for style in TABLE_COLUMN_STYLES:
+                    if options[style] is not None:
+                        column_styles[style] = options[style]
                 for style in options["styles"].split():
                     table.attrJoin("class", TABLE_STYLE_CLASSES[style])
                     if style == "no-header":
@@ -123,8 +154,10 @@ def project_table_directives(state: StateCore) -> None:
             else:
                 break
             boundary = start
-        if widths is not None or not has_header:
-            _format_first_table_row(state.tokens, index, widths, has_header)
+        if widths is not None or not has_header or column_styles:
+            column_count = _format_first_table_row(state.tokens, index, widths, has_header)
+            if column_styles:
+                _style_table_body(state.tokens, index, column_count, column_styles)
 
 
 def normalize_plain_text(value: str | None) -> str:
@@ -471,6 +504,7 @@ def markdown_renderer_contract(options: MarkdownRenderOptions | None = None) -> 
         "content_detail_default_table": render_options.content_detail_default_table,
         "table_detail_directive": TABLE_DETAIL_DIRECTIVE,
         "table_widths_directive": '<!-- dotlineform:table widths="1:2:2" -->',
+        "table_column_styles": [f"{style}-columns" for style in TABLE_COLUMN_STYLES],
         "table_style_options": list(TABLE_STYLE_CLASSES),
         "sanitizes_html": False,
     }

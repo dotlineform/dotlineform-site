@@ -1450,8 +1450,20 @@ body.docs-viewer-service{
   font-size: var(--docs-viewer-font-body);
 }
 
+.docsViewer__content td.docsViewerTable__boldCell{
+  font-weight: bold;
+}
+
+.docsViewer__content td.docsViewerTable__largeCell{
+  font-size: 1.375rem;
+}
+
 .docsViewer__content .docsViewerTable--horizontalRules > :is(thead, tbody) > tr > :is(th, td){
   border-inline: 0;
+}
+
+.docsViewer__content .docsViewerTable--centerBodyVertically > tbody > tr > td{
+  vertical-align: middle;
 }
 
 .docsViewer__content .docsViewerTable{
