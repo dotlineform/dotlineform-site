@@ -227,6 +227,7 @@ def source_doc_from_path(
     *,
     path: Path,
     requested_doc_id: str | None = None,
+    collection: str = "",
     report_contract: ReportSourceContract | None = None,
 ) -> source_model.SourceDoc:
     source_text = path.read_bytes().decode("utf-8")
@@ -245,6 +246,8 @@ def source_doc_from_path(
         )
     if front_matter.get("collection") == "catalogue":
         title = front_matter["title"]
+    elif source_model.has_empty_concept_title(front_matter, collection):
+        title = ""
     else:
         title = str(front_matter.get("title") or source_model.humanize(existing_doc_id)).strip() or existing_doc_id
     report = (
@@ -299,7 +302,9 @@ def resolve_managed_document_target(
 ) -> ManagedDocumentTarget:
     source = resolve_managed_document_path(repo_root, target)
     collection = source.owner
-    document = source_doc_from_path(path=source.path, requested_doc_id=source.target["doc_id"])
+    document = source_doc_from_path(
+        path=source.path, requested_doc_id=source.target["doc_id"], collection=collection.collection,
+    )
     parent_ids = source.parent_ids
     if parent_ids is not None:
         document.parent_id = parent_ids[document.doc_id]

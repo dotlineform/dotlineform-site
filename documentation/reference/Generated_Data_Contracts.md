@@ -52,7 +52,9 @@ Reads preserve saved discovery and document state. Recover missing output throug
 
 Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context and Texts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. A hidden occurrence contributes its IDs here without creating a visible by-ID reference. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
 
-Concepts rows can carry the optional `concept_symbol` string from source front matter. Source Save and document generation accept one ASCII uppercase letter followed by one ASCII lowercase letter, such as `Ab`. An editorial assignment owns uniqueness within Concepts. Both manifests and committed Manage records carry the saved string for use in the A–Z grid. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+Concepts rows can carry the optional `concept_symbol` string from source front matter. Source Save and document generation accept any string, including `""`. Both manifests and committed Manage records carry the saved string for use in the A–Z grid. With an empty or omitted symbol, the tile shows only its title. Short symbols and uniqueness within Concepts are editorial choices. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+
+An existing Concept can save `title: ""`. The by-ID payload, collection manifests and committed Manage record carry the empty string, with the existing `doc_id` as the link target. [Source editing](Source_Editing.md#title)
 
 ## List Date Projections
 

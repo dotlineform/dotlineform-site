@@ -19,6 +19,7 @@ from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_report_source import ReportDescriptor, ReportSourceContractRequired
 from docs_subtitles import validate_subtitle_fields
 from docs_source_model import (
+    has_empty_concept_title,
     parse_document_report,
     report_source_contract_for_collection,
     validate_document_status_front_matter,
@@ -159,19 +160,21 @@ class SourceLoadingMixin:
                 raise MissingDocIdError(f"Missing required doc_id in {relative_path}")
             if doc_id != path.stem:
                 raise InvalidDocIdError(f"Selected source identity does not match its filename: {relative_path}")
-            if getattr(self, "collection_id", "") == "catalogue":
+            document_config = getattr(self, "collection_config", self.config)
+            collection = getattr(document_config, "collection", "")
+            if collection == "catalogue":
                 title = front_matter["title"]
+            elif has_empty_concept_title(front_matter, collection):
+                title = ""
             else:
                 title = str(front_matter.get("title") or extract_title(body_markdown) or humanize(stem)).strip()
             parent_id = parent_ids[doc_id] if ordinary else ""
-            document_config = getattr(self, "collection_config", self.config)
             try:
                 validate_document_status_front_matter(
                     front_matter,
                     collection_config=document_config,
                     source_name=relative_path,
                 )
-                collection = getattr(document_config, "collection", "")
                 validate_subtitle_fields(front_matter, collection, relative_path)
                 validate_concept_symbol(front_matter, collection, relative_path)
             except ValueError as exc:

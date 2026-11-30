@@ -300,7 +300,7 @@ function saveSource(context, state) {
   var provider = context.collectionProvider || {};
   var services = context.sourceEditorServices || {};
   if (!state.loaded || state.busy || !state.dirtyValue || typeof provider.writeSource !== "function") return Promise.resolve(false);
-  var titleError = sourceTitleError(state.textarea.value);
+  var titleError = sourceTitleError(state.textarea.value, state.target.collection);
   if (titleError) {
     setStatus(state, titleError, true);
     return Promise.resolve(false);

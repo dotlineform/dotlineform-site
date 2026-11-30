@@ -36,7 +36,7 @@ function updatedHeader(lines, fields, { title, subtitle, style }) {
   let newSubtitleLine;
   for (const [key, value] of [["title", title], ["subtitle", subtitle]]) {
     const field = fields.get(key);
-    if (!value) {
+    if (key === "subtitle" && !value) {
       if (field) result[field.index] = null;
       continue;
     }
@@ -77,7 +77,8 @@ export function openTitleModal(root, adapter, selection, marker) {
     .filter(field => ["title", "subtitle", "subtitle_list_style"].includes(field.key))
     .map(field => [field.key, { index: field.index, text: sourceFieldText(field) }]));
   const capture = { start: 0, end: source.length, text: source, revision: snapshot.revision };
-  const showListSubtitle = adapter.getDocumentTarget()?.collection !== "book";
+  const collection = adapter.getDocumentTarget()?.collection;
+  const showListSubtitle = collection !== "book";
   let titleInput, subtitleInput, styleChoice;
   adapter.setStatus("", false);
   return openDocsViewerManagementModal({
@@ -131,7 +132,7 @@ export function openTitleModal(root, adapter, selection, marker) {
     },
     onSubmit(api) {
       const title = titleInput.value.trim();
-      if (!title) {
+      if (!title && collection !== "concepts") {
         api.setStatus("Enter a title.");
         titleInput.focus();
         return false;

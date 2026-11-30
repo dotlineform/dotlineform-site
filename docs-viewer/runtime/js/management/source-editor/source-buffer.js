@@ -38,13 +38,15 @@ export function sourceFieldText(field) {
 }
 
 /** Give Title authoring feedback locally; the service owns complete header syntax. */
-export function sourceTitleError(source) {
+export function sourceTitleError(source, collection) {
   var match = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(String(source || ""));
   if (!match) return "";
+  var allowsEmptyTitle = collection === "concepts";
+  var requiredMessage = allowsEmptyTitle ? "Enter a Title field in front matter." : "Enter a nonblank Title in front matter.";
   var titles = sourceHeaderPairs(match[1].split(/\r?\n/))
     .filter(function (field) { return field.key === "title"; })
     .map(function (field) { return field.raw; });
-  if (!titles.length) return "Enter a nonblank Title in front matter.";
+  if (!titles.length) return requiredMessage;
   if (titles.length !== 1) return "";
   var title = titles[0];
   if (title.startsWith('"')) {
@@ -55,5 +57,6 @@ export function sourceTitleError(source) {
   } else if (/^(?:true|false|-?\d+)$/i.test(title)) {
     return "Title must be text; quote numeric or boolean titles.";
   }
-  return typeof title === "string" && title.trim() ? "" : "Enter a nonblank Title in front matter.";
+  if (typeof title !== "string") return "Title must be text.";
+  return allowsEmptyTitle || title.trim() ? "" : requiredMessage;
 }

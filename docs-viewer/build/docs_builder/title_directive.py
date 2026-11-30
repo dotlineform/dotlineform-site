@@ -12,7 +12,7 @@ TITLE_TOKEN = "docs_title"
 
 def install_title_rule(renderer: Any, title: str, subtitle: str = "") -> None:
     def render_title() -> str:
-        heading = f"<h1>{escape(title)}</h1>\n"
+        heading = f"<h1>{escape(title)}</h1>\n" if title else ""
         if subtitle:
             heading += f"<p><small>{escape(subtitle)}</small></p>\n"
         return heading

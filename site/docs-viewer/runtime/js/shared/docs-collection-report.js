@@ -192,7 +192,7 @@ function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle
 }
 
 function contributeDocRow(state, item, doc) {
-  var { row, link, titleText, leadingHost, titlePrefixHost, trailingHost } = item;
+  var { row, link, titleText, accessibleTitle = titleText.textContent, leadingHost, titlePrefixHost, trailingHost } = item;
   leadingHost.replaceChildren();
   titlePrefixHost.replaceChildren();
   trailingHost.replaceChildren();
@@ -210,7 +210,7 @@ function contributeDocRow(state, item, doc) {
     ? rowResult.accessibleLabels.map(cleanString).filter(Boolean)
     : [];
   if (accessibleLabels.length) {
-    link.setAttribute("aria-label", [titleText.textContent].concat(accessibleLabels).join(", "));
+    link.setAttribute("aria-label", [accessibleTitle].concat(accessibleLabels).join(", "));
   }
   item.hasLeadingContent = leadingHost.childNodes.length > 0;
   if (item.hasLeadingContent) row.prepend(leadingHost);
@@ -844,6 +844,8 @@ function renderConceptTiles(state, matches) {
     var link = document.createElement("a");
     link.className = "docsViewerReport__cellLink docsViewerReport__collectionButton docsViewerReport__conceptTile";
     link.href = doc.href;
+    var accessibleTitle = doc.title || "Untitled Concept " + doc.docId;
+    if (!doc.title) link.setAttribute("aria-label", accessibleTitle);
     var titleText = document.createElement("span");
     titleText.textContent = doc.title;
     if (doc.record.concept_symbol) {
@@ -859,7 +861,7 @@ function renderConceptTiles(state, matches) {
     rememberCollectionLinkFocus(link);
     row.appendChild(link);
     if (state.contribution) {
-      contributeDocRow(state, { row, link, titleText, ...createRowContributionHosts() }, doc);
+      contributeDocRow(state, { row, link, titleText, accessibleTitle, ...createRowContributionHosts() }, doc);
     }
     state.rowsNode.appendChild(row);
   }

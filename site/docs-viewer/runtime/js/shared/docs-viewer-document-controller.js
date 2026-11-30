@@ -550,7 +550,7 @@ export function initDocsViewerDocumentController(context) {
     if (waitForLayout && !await revealCatalogueLayout(record, mediaMount, mountGeneration)) return;
     mountImageDetails(doc, payload, mountGeneration);
     mountDocumentExtras(doc, payload, mountGeneration, options);
-    document.title = payload.title + " | dotlineform";
+    document.title = (payload.title || target.doc_id) + " | dotlineform";
     setStatus("", false);
     context.renderManagementUi();
     context.projectIndexLocation();

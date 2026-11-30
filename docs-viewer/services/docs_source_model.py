@@ -84,6 +84,10 @@ def humanize(value: str) -> str:
     return " ".join(part.capitalize() for part in re.split(r"[_\-\s]+", value.strip()) if part)
 
 
+def has_empty_concept_title(front_matter: Mapping[str, Any], collection: str) -> bool:
+    return collection == "concepts" and front_matter.get("title") == ""
+
+
 def slugify(value: str) -> str:
     normalized = SLUG_SEP_PATTERN.sub("-", str(value or "").strip().lower()).strip("-")
     return normalized or "new-doc"
@@ -515,6 +519,8 @@ def load_document_collection_docs_for_config(
             title = front_matter["title"]
             if not isinstance(title, str):
                 raise ValueError(f"Catalogue document {doc_id} title must be a string")
+        elif has_empty_concept_title(front_matter, collection):
+            title = ""
         else:
             title = str(front_matter.get("title") or humanize(doc_id or path.stem)).strip() or doc_id
         ui_status = normalize_ui_status(front_matter.get("ui_status"))

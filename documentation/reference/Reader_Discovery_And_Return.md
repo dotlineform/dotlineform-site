@@ -88,7 +88,9 @@ Public Library, Moments and Context start with 20 documents per page. When there
 
 ### Concepts Collection Browsing
 
-Concepts opens in an **A–Z** grid in Public and Manage. Each tile shows the saved Concept symbol above the full title and opens its exact document. The full title names the link, and Manage can also announce a Draft marker. A Concept without a saved symbol shows its title alone. **Filter Concepts** matches titles and subtitles and shows all matches together. Public uses A–Z throughout. The Manage sort button toggles the grid between **A–Z** and **Recent**, with the newest additions first and same-day ties in A–Z order. Both orders use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
+Concepts opens in an **A–Z** grid in Public and Manage. Each tile shows its saved symbol and title and opens its exact document. The title names the link, and Manage can also announce a Draft marker. **Filter Concepts** matches titles and subtitles and shows all matches together. Public uses A–Z throughout. The Manage sort button toggles the grid between **A–Z** and **Recent**, with the newest additions first and same-day ties in A–Z order. Both orders use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
+
+An existing Concept can have an empty title. Its whole tile still links to the document and looks blank when its symbol is also empty. Its accessible link name combines **Untitled Concept** with the document ID. Empty titles sort first in A–Z, using document ID to break ties.
 
 In Public portrait layouts from 40rem to 820 px wide, Index uses its 20rem width and **Filter Concepts** sits beside it while Index is collapsed. When Index is expanded, the filter sits above the collection results. In narrower portrait layouts, Index fills the available width and the two search groups stack. [Reader layout](../../docs-viewer/static/css/docs-viewer.css)
 
