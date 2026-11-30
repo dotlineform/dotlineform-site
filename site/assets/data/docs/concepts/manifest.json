@@ -5,406 +5,464 @@
       "title": "absence",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ab"
+      "concept_symbol": "Ab",
+      "hexagram_number": 53
     },
     {
       "doc_id": "d-20261128-000355-3e656f",
       "title": "balance",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ba"
+      "concept_symbol": "Ba",
+      "hexagram_number": 52
     },
     {
       "doc_id": "d-20261129-111733-451669",
       "title": "beauty",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Be"
+      "concept_symbol": "Be",
+      "hexagram_number": 38
     },
     {
       "doc_id": "d-20261129-111733-2e1535",
       "title": "bird",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Bi"
+      "concept_symbol": "Bi",
+      "hexagram_number": 8
     },
     {
       "doc_id": "d-20260727-225608-0d87ce",
       "title": "body",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Bd"
+      "concept_symbol": "Bd",
+      "hexagram_number": 48
     },
     {
       "doc_id": "d-20260727-225608-cbb3d7",
       "title": "boundary",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Bo"
+      "concept_symbol": "Bo",
+      "hexagram_number": 34
     },
     {
       "doc_id": "d-20260727-225608-ecb7a9",
       "title": "cell",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ce"
+      "concept_symbol": "Ce",
+      "hexagram_number": 60
     },
     {
       "doc_id": "d-20260727-225608-c844db",
       "title": "certainty",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ct"
+      "concept_symbol": "Ct",
+      "hexagram_number": 13
     },
     {
       "doc_id": "d-20260727-225608-8d753d",
       "title": "chance",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ch"
+      "concept_symbol": "Ch",
+      "hexagram_number": 28
     },
     {
       "doc_id": "d-20260727-225608-0d540d",
       "title": "clarity",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Cl"
+      "concept_symbol": "Cl",
+      "hexagram_number": 61
     },
     {
       "doc_id": "d-20261129-111733-af73af",
       "title": "code",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Cd"
+      "concept_symbol": "Cd",
+      "hexagram_number": 20
     },
     {
       "doc_id": "d-20261128-000355-70e623",
       "title": "composite",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Co"
+      "concept_symbol": "Co",
+      "hexagram_number": 58
     },
     {
       "doc_id": "d-20260727-225608-31a370",
       "title": "curve",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Cu"
+      "concept_symbol": "Cu",
+      "hexagram_number": 18
     },
     {
       "doc_id": "d-20261129-111733-621259",
       "title": "death",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "De"
+      "concept_symbol": "De",
+      "hexagram_number": 29
     },
     {
       "doc_id": "d-20261129-111733-1d46ee",
       "title": "dissection",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Di"
+      "concept_symbol": "Di",
+      "hexagram_number": 7
     },
     {
       "doc_id": "d-20261128-000355-c1544e",
       "title": "doll",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Dl"
+      "concept_symbol": "Dl",
+      "hexagram_number": 43
     },
     {
       "doc_id": "d-20261129-111733-0c16df",
       "title": "dot",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Do"
+      "concept_symbol": "Do",
+      "hexagram_number": 17
     },
     {
       "doc_id": "d-20261128-000355-0197c3",
       "title": "dream",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Dm"
+      "concept_symbol": "Dm",
+      "hexagram_number": 51
     },
     {
       "doc_id": "d-20261129-111733-186e27",
       "title": "element",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Em"
+      "concept_symbol": "Em",
+      "hexagram_number": 35
     },
     {
       "doc_id": "d-20260727-225608-55e44d",
       "title": "emergence",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Eg"
+      "concept_symbol": "Eg",
+      "hexagram_number": 33
     },
     {
       "doc_id": "d-20261129-111733-2065ec",
       "title": "entangle",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "En"
+      "concept_symbol": "En",
+      "hexagram_number": 19
     },
     {
       "doc_id": "d-20261129-111733-354b22",
       "title": "feeling",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Fe"
+      "concept_symbol": "Fe",
+      "hexagram_number": 39
     },
     {
       "doc_id": "d-20260727-225608-c913bf",
       "title": "field",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Fi"
+      "concept_symbol": "Fi",
+      "hexagram_number": 57
     },
     {
       "doc_id": "d-20260727-225608-f3f980",
       "title": "form",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Fm"
+      "concept_symbol": "Fm",
+      "hexagram_number": 56
     },
     {
       "doc_id": "d-20260727-225608-3bf2bc",
       "title": "fragment",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Fg"
+      "concept_symbol": "Fg",
+      "hexagram_number": 21
     },
     {
       "doc_id": "d-20260727-225608-f9d97a",
       "title": "frame",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Fr"
+      "concept_symbol": "Fr",
+      "hexagram_number": 16
     },
     {
       "doc_id": "d-20261129-111733-b2983d",
       "title": "freedom",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Fd"
+      "concept_symbol": "Fd",
+      "hexagram_number": 5
     },
     {
       "doc_id": "d-20260727-225608-ba99c7",
       "title": "gesture",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ge"
+      "concept_symbol": "Ge",
+      "hexagram_number": 4
     },
     {
       "doc_id": "d-20261128-000355-4e215f",
       "title": "ghost",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Gh"
+      "concept_symbol": "Gh",
+      "hexagram_number": 14
     },
     {
       "doc_id": "d-20260727-225608-723889",
       "title": "grid",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Gr"
+      "concept_symbol": "Gr",
+      "hexagram_number": 44
     },
     {
       "doc_id": "d-20261129-111733-0374b9",
       "title": "harmony",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Hm"
+      "concept_symbol": "Hm",
+      "hexagram_number": 15
     },
     {
       "doc_id": "d-20261129-111733-8ec968",
       "title": "intuition",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "In"
+      "concept_symbol": "In",
+      "hexagram_number": 30
     },
     {
       "doc_id": "d-20261129-111733-e40146",
       "title": "light",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Li"
+      "concept_symbol": "Li",
+      "hexagram_number": 50
     },
     {
       "doc_id": "d-20260727-225608-85a70e",
       "title": "line",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ln"
+      "concept_symbol": "Ln",
+      "hexagram_number": 24
     },
     {
       "doc_id": "d-20260727-225608-8be4b8",
       "title": "map",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Mp"
+      "concept_symbol": "Mp",
+      "hexagram_number": 40
     },
     {
       "doc_id": "d-20260727-225608-169780",
       "title": "memory",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Mm"
+      "concept_symbol": "Mm",
+      "hexagram_number": 41
     },
     {
       "doc_id": "d-20261128-000355-cfb1e3",
       "title": "model",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Mo"
+      "concept_symbol": "Mo",
+      "hexagram_number": 45
     },
     {
       "doc_id": "d-20261128-000355-19fbf0",
       "title": "moment",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Mt"
+      "concept_symbol": "Mt",
+      "hexagram_number": 6
     },
     {
       "doc_id": "d-20260727-225608-51df31",
       "title": "nature",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Na"
+      "concept_symbol": "Na",
+      "hexagram_number": 31
     },
     {
       "doc_id": "d-20260624-204534-ecfc12",
       "title": "nerve",
       "added_date": "2026-06-24",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ne"
+      "concept_symbol": "Ne",
+      "hexagram_number": 10
     },
     {
       "doc_id": "d-20261129-111733-298290",
       "title": "noise",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "No"
+      "concept_symbol": "No",
+      "hexagram_number": 26
     },
     {
       "doc_id": "d-20261129-111733-4864c2",
       "title": "origin",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "On"
+      "concept_symbol": "On",
+      "hexagram_number": 47
     },
     {
       "doc_id": "d-20261128-234848-86b804",
       "title": "particle",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Pa"
+      "concept_symbol": "Pa",
+      "hexagram_number": 54
     },
     {
       "doc_id": "d-20261128-000355-3926cd",
       "title": "place",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Pl"
+      "concept_symbol": "Pl",
+      "hexagram_number": 25
     },
     {
       "doc_id": "d-20261129-111733-e40a80",
       "title": "purify",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Pu"
+      "concept_symbol": "Pu",
+      "hexagram_number": 49
     },
     {
       "doc_id": "d-20261129-111733-93d968",
       "title": "question",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Qu"
+      "concept_symbol": "Qu",
+      "hexagram_number": 62
     },
     {
       "doc_id": "d-20261129-111733-93d6eb",
       "title": "reflect",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Re"
+      "concept_symbol": "Re",
+      "hexagram_number": 32
     },
     {
       "doc_id": "d-20260727-225608-708a9e",
       "title": "repetition",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Rp"
+      "concept_symbol": "Rp",
+      "hexagram_number": 27
     },
     {
       "doc_id": "d-20261129-111733-3cfeb0",
       "title": "residue",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Rd"
+      "concept_symbol": "Rd",
+      "hexagram_number": 64
     },
     {
       "doc_id": "d-20260727-225608-f5791d",
       "title": "rule",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ru"
+      "concept_symbol": "Ru",
+      "hexagram_number": 63
     },
     {
       "doc_id": "d-20260727-225608-c11b96",
       "title": "signal",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Si"
+      "concept_symbol": "Si",
+      "hexagram_number": 59
     },
     {
       "doc_id": "d-20261128-000355-232e45",
       "title": "silence",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Sc"
+      "concept_symbol": "Sc",
+      "hexagram_number": 9
     },
     {
       "doc_id": "d-20261129-111733-7f5858",
       "title": "sleep",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Sl"
+      "concept_symbol": "Sl",
+      "hexagram_number": 36
     },
     {
       "doc_id": "d-20260727-225608-2dd29d",
       "title": "space",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Sp"
+      "concept_symbol": "Sp",
+      "hexagram_number": 1
     },
     {
       "doc_id": "d-20261129-111733-9c61ee",
       "title": "structure",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "St"
+      "concept_symbol": "St",
+      "hexagram_number": 22
     },
     {
       "doc_id": "d-20260727-225608-124217",
       "title": "surface",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Su"
+      "concept_symbol": "Su",
+      "hexagram_number": 46
     },
     {
       "doc_id": "d-20260727-225608-43e86d",
       "title": "symbol",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Sy"
+      "concept_symbol": "Sy",
+      "hexagram_number": 42
     },
     {
       "doc_id": "d-20261128-000355-4ed4ae",
       "title": "time",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ti"
+      "concept_symbol": "Ti",
+      "hexagram_number": 55
     },
     {
       "doc_id": "d-20260727-225608-7893a2",
@@ -413,42 +471,370 @@
       "last_updated": "2026-11-30",
       "subtitle": "A trace is a sign that lets us follow something no longer present.",
       "subtitle_list_style": "no-subtitle",
-      "concept_symbol": "Tr"
+      "concept_symbol": "Tr",
+      "hexagram_number": 11
     },
     {
       "doc_id": "d-20260727-225608-12c5ee",
       "title": "transform",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Tf"
+      "concept_symbol": "Tf",
+      "hexagram_number": 12
     },
     {
       "doc_id": "d-20260727-225608-520788",
       "title": "unknown",
       "added_date": "2026-07-27",
       "last_updated": "2026-11-30",
-      "concept_symbol": "·"
+      "concept_symbol": "·",
+      "hexagram_number": 23
     },
     {
       "doc_id": "d-20261129-111733-6a56d5",
       "title": "unseen",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Us"
+      "concept_symbol": "Us",
+      "hexagram_number": 2
     },
     {
       "doc_id": "d-20261128-000355-d571fe",
       "title": "vessel",
       "added_date": "2026-11-28",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Ve"
+      "concept_symbol": "Ve",
+      "hexagram_number": 3
     },
     {
       "doc_id": "d-20261129-111733-7e802e",
       "title": "waiting",
       "added_date": "2026-11-29",
       "last_updated": "2026-11-30",
-      "concept_symbol": "Wa"
+      "concept_symbol": "Wa",
+      "hexagram_number": 37
     }
-  ]
+  ],
+  "hexagrams": {
+    "1": {
+      "name": "The Creative",
+      "glyph": "䷀",
+      "bits": "111111"
+    },
+    "2": {
+      "name": "The Receptive",
+      "glyph": "䷁",
+      "bits": "000000"
+    },
+    "3": {
+      "name": "Difficulty at the Beginning",
+      "glyph": "䷂",
+      "bits": "010001"
+    },
+    "4": {
+      "name": "Youthful Folly",
+      "glyph": "䷃",
+      "bits": "100010"
+    },
+    "5": {
+      "name": "Waiting (Nourishment)",
+      "glyph": "䷄",
+      "bits": "010111"
+    },
+    "6": {
+      "name": "Conflict",
+      "glyph": "䷅",
+      "bits": "111010"
+    },
+    "7": {
+      "name": "The Army",
+      "glyph": "䷆",
+      "bits": "000010"
+    },
+    "8": {
+      "name": "Holding Together [Union]",
+      "glyph": "䷇",
+      "bits": "010000"
+    },
+    "9": {
+      "name": "The Taming Power of the Small",
+      "glyph": "䷈",
+      "bits": "110111"
+    },
+    "10": {
+      "name": "Treading [Conduct]",
+      "glyph": "䷉",
+      "bits": "111011"
+    },
+    "11": {
+      "name": "Peace",
+      "glyph": "䷊",
+      "bits": "000111"
+    },
+    "12": {
+      "name": "Standstill [Stagnation]",
+      "glyph": "䷋",
+      "bits": "111000"
+    },
+    "13": {
+      "name": "Fellowship with Men",
+      "glyph": "䷌",
+      "bits": "111101"
+    },
+    "14": {
+      "name": "Possession in Great Measure",
+      "glyph": "䷍",
+      "bits": "101111"
+    },
+    "15": {
+      "name": "Modesty",
+      "glyph": "䷎",
+      "bits": "000100"
+    },
+    "16": {
+      "name": "Enthusiasm",
+      "glyph": "䷏",
+      "bits": "001000"
+    },
+    "17": {
+      "name": "Following",
+      "glyph": "䷐",
+      "bits": "011001"
+    },
+    "18": {
+      "name": "Work on What Has Been Spoiled [Decay]",
+      "glyph": "䷑",
+      "bits": "100110"
+    },
+    "19": {
+      "name": "Approach",
+      "glyph": "䷒",
+      "bits": "000011"
+    },
+    "20": {
+      "name": "Contemplation (View)",
+      "glyph": "䷓",
+      "bits": "110000"
+    },
+    "21": {
+      "name": "Biting Through",
+      "glyph": "䷔",
+      "bits": "101001"
+    },
+    "22": {
+      "name": "Grace",
+      "glyph": "䷕",
+      "bits": "100101"
+    },
+    "23": {
+      "name": "Splitting Apart",
+      "glyph": "䷖",
+      "bits": "100000"
+    },
+    "24": {
+      "name": "Return (The Turning Point)",
+      "glyph": "䷗",
+      "bits": "000001"
+    },
+    "25": {
+      "name": "Innocence (The Unexpected)",
+      "glyph": "䷘",
+      "bits": "111001"
+    },
+    "26": {
+      "name": "The Taming Power of the Great",
+      "glyph": "䷙",
+      "bits": "100111"
+    },
+    "27": {
+      "name": "Corners of the Mouth (Providing Nourishment)",
+      "glyph": "䷚",
+      "bits": "100001"
+    },
+    "28": {
+      "name": "Preponderance of the Great",
+      "glyph": "䷛",
+      "bits": "011110"
+    },
+    "29": {
+      "name": "The Abysmal (Water)",
+      "glyph": "䷜",
+      "bits": "010010"
+    },
+    "30": {
+      "name": "The Clinging, Fire",
+      "glyph": "䷝",
+      "bits": "101101"
+    },
+    "31": {
+      "name": "Influence (Wooing)",
+      "glyph": "䷞",
+      "bits": "011100"
+    },
+    "32": {
+      "name": "Duration",
+      "glyph": "䷟",
+      "bits": "001110"
+    },
+    "33": {
+      "name": "Retreat",
+      "glyph": "䷠",
+      "bits": "111100"
+    },
+    "34": {
+      "name": "The Power of the Great",
+      "glyph": "䷡",
+      "bits": "001111"
+    },
+    "35": {
+      "name": "Progress",
+      "glyph": "䷢",
+      "bits": "101000"
+    },
+    "36": {
+      "name": "Darkening of the Light",
+      "glyph": "䷣",
+      "bits": "000101"
+    },
+    "37": {
+      "name": "The Family [The Clan]",
+      "glyph": "䷤",
+      "bits": "110101"
+    },
+    "38": {
+      "name": "Opposition",
+      "glyph": "䷥",
+      "bits": "101011"
+    },
+    "39": {
+      "name": "Obstruction",
+      "glyph": "䷦",
+      "bits": "010100"
+    },
+    "40": {
+      "name": "Deliverance",
+      "glyph": "䷧",
+      "bits": "001010"
+    },
+    "41": {
+      "name": "Decrease",
+      "glyph": "䷨",
+      "bits": "100011"
+    },
+    "42": {
+      "name": "Increase",
+      "glyph": "䷩",
+      "bits": "110001"
+    },
+    "43": {
+      "name": "Break-through (Resoluteness)",
+      "glyph": "䷪",
+      "bits": "011111"
+    },
+    "44": {
+      "name": "Coming to Meet",
+      "glyph": "䷫",
+      "bits": "111110"
+    },
+    "45": {
+      "name": "Gathering Together [Massing]",
+      "glyph": "䷬",
+      "bits": "011000"
+    },
+    "46": {
+      "name": "Pushing Upward",
+      "glyph": "䷭",
+      "bits": "000110"
+    },
+    "47": {
+      "name": "Oppression (Exhaustion)",
+      "glyph": "䷮",
+      "bits": "011010"
+    },
+    "48": {
+      "name": "The Well",
+      "glyph": "䷯",
+      "bits": "010110"
+    },
+    "49": {
+      "name": "Revolution (Molting)",
+      "glyph": "䷰",
+      "bits": "011101"
+    },
+    "50": {
+      "name": "The Caldron",
+      "glyph": "䷱",
+      "bits": "101110"
+    },
+    "51": {
+      "name": "The Arousing (Shock, Thunder)",
+      "glyph": "䷲",
+      "bits": "001001"
+    },
+    "52": {
+      "name": "Keeping Still, Mountain",
+      "glyph": "䷳",
+      "bits": "100100"
+    },
+    "53": {
+      "name": "Development (Gradual Progress)",
+      "glyph": "䷴",
+      "bits": "110100"
+    },
+    "54": {
+      "name": "The Marrying Maiden",
+      "glyph": "䷵",
+      "bits": "001011"
+    },
+    "55": {
+      "name": "Abundance [Fullness]",
+      "glyph": "䷶",
+      "bits": "001101"
+    },
+    "56": {
+      "name": "The Wanderer",
+      "glyph": "䷷",
+      "bits": "101100"
+    },
+    "57": {
+      "name": "The Gentle (The Penetrating, Wind)",
+      "glyph": "䷸",
+      "bits": "110110"
+    },
+    "58": {
+      "name": "The Joyous, Lake",
+      "glyph": "䷹",
+      "bits": "011011"
+    },
+    "59": {
+      "name": "Dispersion [Dissolution]",
+      "glyph": "䷺",
+      "bits": "110010"
+    },
+    "60": {
+      "name": "Limitation",
+      "glyph": "䷻",
+      "bits": "010011"
+    },
+    "61": {
+      "name": "Inner Truth",
+      "glyph": "䷼",
+      "bits": "110011"
+    },
+    "62": {
+      "name": "Preponderance of the Small",
+      "glyph": "䷽",
+      "bits": "001100"
+    },
+    "63": {
+      "name": "After Completion",
+      "glyph": "䷾",
+      "bits": "010101"
+    },
+    "64": {
+      "name": "Before Completion",
+      "glyph": "䷿",
+      "bits": "101010"
+    }
+  }
 }
