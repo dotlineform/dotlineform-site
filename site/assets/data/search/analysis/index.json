@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-59c7054ae9ea69c005f8c18179843090",
-    "generated_at_utc": "2026-11-30T20:06:10Z",
-    "count": 334
+    "version": "blake2b-62ed950dfcc9ca61da0cacdbfad8dd2f",
+    "generated_at_utc": "2026-11-30T22:15:30Z",
+    "count": 335
   },
   "fields": [
     "title"
@@ -2187,6 +2187,15 @@
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
+    },
+    {
+      "id": "d-20261130-215408-c3ede8",
+      "title": "Concept Hexagram Assignments",
+      "last_updated": "2026-11-30",
+      "display_meta": "2026-11-30 • Context",
+      "collection": "works",
+      "report_doc_id": "d-20260801-073826-8865a8",
+      "collection_title": "Context"
     }
   ],
   "terms": {
@@ -2324,6 +2333,11 @@
     "assembly": {
       "title": [
         11
+      ]
+    },
+    "assignments": {
+      "title": [
+        334
       ]
     },
     "balance": {
@@ -2566,6 +2580,11 @@
     "compressed": {
       "title": [
         308
+      ]
+    },
+    "concept": {
+      "title": [
+        334
       ]
     },
     "concepts": {
@@ -3041,6 +3060,11 @@
     "heaven": {
       "title": [
         66
+      ]
+    },
+    "hexagram": {
+      "title": [
+        334
       ]
     },
     "hi": {
