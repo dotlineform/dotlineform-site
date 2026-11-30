@@ -78,6 +78,19 @@
       "added_date": "2026-11-30",
       "last_updated": "2026-11-30",
       "has_thumbnail": true
+    },
+    {
+      "doc_id": "d-20260801-073846-e0a9ec",
+      "title": "nerve",
+      "added_date": "2026-08-01",
+      "last_updated": "2026-11-30",
+      "has_thumbnail": true,
+      "catalogue_targets": {
+        "work_ids": [
+          "00008"
+        ],
+        "gallery_ids": []
+      }
     }
   ]
 }

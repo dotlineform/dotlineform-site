@@ -1,0 +1,50 @@
+{
+  "doc_id": "d-20260801-073846-e0a9ec",
+  "title": "nerve",
+  "added_date": "2026-08-01 07:38:46",
+  "last_updated": "2026-11-30 23:06:48",
+  "draft": false,
+  "has_thumbnail": true,
+  "content_html": "<h1>nerve</h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n<p><em>nerve compiled from fragments of text written between July 1990 – January 1995</em></p>\n<p><strong><a href=\"?collection=texts&amp;doc=d-20261127-100053-b77c4f\">nerve</a></strong> is internal, inspired by the technique of automatic writing and stream of consciousness. written quickly in small fragments and then compiled slowly into a single document over a 5 year period, it is both a record of spontaneous writing and a retrospective analysis of trying to represent thoughts as fragments, and the environment from which they arise. snapshot moments are stretched out into long descriptive passages, spliced into an overall theme of what it feels like to look into the depths discovered in dreams. it is also an attempt to find hope and give substance to aspirations, starting with a ‘call to arms’, a statement of intent described as a fog horn sounding in order to light the way into the hidden... into the depths we travel, revisiting pivotal memories so as to understand them by describing them, or by making fictions around them. it is an attempt to understand the point at which fiction and reality meet, at the micro-level where thoughts cannot be translated into meaningful words or objects.</p>\n<p>the core of the text is a detailed description of an imagined experiment to create a doll that absorbs our hopes and fears, objectifies them. Doll is an alchemical object, her starting point is Hans Bellmer’s dolls, but this doll has no real substance, she is expressed in words alone, and Doll’s purpose is to represent our suffering and transform it into a force for good. the text ends in a dream-like passage that might be memory or premonition; it simply describes a recurring vision, a description of a place that i have never visited but have seen clearly. at this place i see also my feelings; the knowledge that there is a point at which the layers cannot be peeled back anymore, but not yet – because the understanding is not complete – but there are signs that the path is still there and can be followed. for now though, the result of the journey is the discovery of a jewel that keeps us warm for when the winter comes around again.</p>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00008"
+        },
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": false,
+          "summary_html": "between suppression and stagnation there is still enough space to cultivate our own concealed jewels, revolutions always slowly seeing what underlies the wounds\n\nour insides once touched always keep a tight grip on finger tips even when closing and growing\n\nin her smothering snake like forms that move from nerve to nerve\n\nshe lies\nshe turns\n\nshe encloses what i need to understand\n\nthere is a very long way to go inside to see where we have touched, and it starts here",
+          "placement": "left",
+          "fill_width": true,
+          "open_entry": true
+        },
+        "render": {
+          "alt": "nerve",
+          "width_px": 1600,
+          "height_px": 2263,
+          "version": 6,
+          "default": "00008-primary-800.webp",
+          "candidates": [
+            {
+              "identity": "00008-primary-800.webp",
+              "width_px": 800
+            },
+            {
+              "identity": "00008-primary-1200.webp",
+              "width_px": 1200
+            },
+            {
+              "identity": "00008-primary-1600.webp",
+              "width_px": 1600
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
