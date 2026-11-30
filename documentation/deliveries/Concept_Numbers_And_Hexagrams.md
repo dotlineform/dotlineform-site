@@ -71,7 +71,7 @@ The shared Manage and Public grid has one icon button. In the short-symbol view 
 
 ## Related Deliveries
 
-The heading delivery owns the two-symbol document heading. The panel delivery owns the first reading written directly in a Concept's Markdown and the `:::panel` directive that puts a border around it. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. Each has its own implementation and acceptance steps. [Concept Title Heading](../_working/Concept_Title_Heading.md) · [Concept Hexagram Panels](../_working/Concept_Hexagram_Panels.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
+The published Concept heading shows the short symbol and the assigned hexagram together. The panel delivery owns the first reading written directly in a Concept's Markdown and the `:::panel` directive that puts a border around it. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Hexagram Panels](../_working/Concept_Hexagram_Panels.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
 
 ## Implementation And Verification
 
