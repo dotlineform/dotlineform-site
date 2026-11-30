@@ -107,7 +107,7 @@ def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives
         install_page_break_rule(renderer)
         directives[PAGE_BREAK_TOKEN] = PAGE_BREAK_DIRECTIVE
     if has_title:
-        install_title_rule(renderer, "")
+        install_title_rule(renderer, lambda: "")
         directives[TITLE_TOKEN] = TITLE_DIRECTIVE
     lines = normalized.splitlines(keepends=True)
     for token in renderer.parse(normalized):

@@ -77,7 +77,7 @@ class InlineIconRenderer(InlineIconArtwork):
     def render_markdown(
         self, markdown: str, *, related_links: Callable[[str], str] | None = None,
         date_text: str = "", toc_html: Callable[[], str] | None = None,
-        page_breaks: bool = False, title: str | None = None, subtitle: str = "",
+        page_breaks: bool = False, title_html: Callable[[], str] | None = None,
     ) -> str:
         """Render Docs Markdown with math, inline icons and document fields.
 
@@ -88,8 +88,8 @@ class InlineIconRenderer(InlineIconArtwork):
         has_toc = toc_html is not None and TOC_DIRECTIVE in markdown
         has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
         renderer = build_docs_markdown_renderer()
-        if title is not None and TITLE_DIRECTIVE in markdown:
-            install_title_rule(renderer, title, subtitle)
+        if title_html is not None and TITLE_DIRECTIVE in markdown:
+            install_title_rule(renderer, title_html)
         if not has_date and not has_toc and not has_page_break and all(
             marker not in markdown for marker in (ICON_TOKEN_PREFIX, RELATED_LINKS_PREFIX)
         ):

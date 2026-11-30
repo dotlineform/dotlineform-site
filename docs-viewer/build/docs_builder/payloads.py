@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
+from functools import partial
 from pathlib import Path
 from typing import Any
 from .common import (
@@ -14,6 +15,7 @@ from .source import DocRecord, DocumentIdentity
 from .ordinary_metadata import OrdinaryDocumentSummary
 from .related_links import render_related_links
 from .summary_formatting import render_summary_paragraphs
+from .title_directive import render_title
 from docs_discovery_selection import read_discovery_galleries, select_collection_documents, select_ordinary_documents
 from docs_recent_exclusions import read_recent_exclusions
 from docs_recent_payload import RECENT_COLLECTIONS, build_recent_payload
@@ -27,12 +29,13 @@ class PayloadBuilderMixin:
         doc: DocRecord,
         docs_by_id: Mapping[str, DocumentIdentity],
         *, toc_html: Callable[[], str] | None = None,
+        concept_hexagrams: Mapping[str, dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         summary_html = render_summary_paragraphs(doc.summary)
         entry = self.by_id_metadata_entry(doc, docs_by_id)
         if summary_html:
             entry["summary_html"] = summary_html
-        entry["content_html"] = self.document_content_html(doc, docs_by_id, toc_html=toc_html)
+        entry["content_html"] = self.document_content_html(doc, docs_by_id, toc_html=toc_html, concept_hexagrams=concept_hexagrams)
         if self.catalogue_references:
             entry["catalogue"] = self.catalogue_reference_envelope()
         return entry
@@ -43,6 +46,7 @@ class PayloadBuilderMixin:
     def document_content_html(
         self, doc: DocRecord, docs_by_id: Mapping[str, DocumentIdentity],
         *, toc_html: Callable[[], str] | None = None,
+        concept_hexagrams: Mapping[str, dict[str, str]] | None = None,
     ) -> str:
         """Render the body through its report, token, Links and URL owners.
 
@@ -68,8 +72,8 @@ class PayloadBuilderMixin:
                 date_text=doc.date_display or doc.date,
                 toc_html=toc_html,
                 page_breaks=collection in PAGE_BREAK_COLLECTIONS,
-                title=doc.title if collection in SUBTITLE_COLLECTIONS else None,
-                subtitle=doc.front_matter.get("subtitle", ""),
+                title_html=partial(render_title, doc.title, doc.front_matter, concept_hexagrams)
+                if collection in SUBTITLE_COLLECTIONS else None,
             )
         except ValueError as exc:
             owner = f"collection {collection}" if collection else "ordinary documents"

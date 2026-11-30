@@ -152,9 +152,10 @@ def generate_documents(
         started_at = monotonic_time()
         builder.related_documents = related_documents
         backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"works", "texts"} else None
+        concept_hexagrams = manifest["hexagrams"] if collection == "concepts" else None
         item_payloads = {}
         for doc in selected_docs:
-            item_payloads[doc.doc_id] = builder.item_entry(doc, identities)
+            item_payloads[doc.doc_id] = builder.item_entry(doc, identities, concept_hexagrams=concept_hexagrams)
             if backlink_rows is not None:
                 project_catalogue_targets(
                     backlink_rows[doc.doc_id], builder.related_works, builder.related_galleries,

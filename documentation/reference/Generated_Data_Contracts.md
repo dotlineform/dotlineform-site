@@ -70,6 +70,8 @@ Ordinary navigation is nested `docs` under `generated_at` and `schema`. Nodes ca
 
 The by-ID payload represents one document and its rendered body. It carries exact timestamps and authored `summary` where supplied. `summary_html` contains the prepared summary paragraphs with restricted emphasis for the Info panel. An eligible ordinary or non-Catalogue by-ID document retains `draft: false`. Catalogue omits that field. A host's `report` descriptor carries its `id`, with `collection` only for `docs_collection`. The Index carries the smaller `report_id` field. [Document summary](Builder.md#document-summary) · [Reports](Reports.md#build-and-payload-flow)
 
+A Concept’s `content_html` carries the complete reading-page heading at `[[title]]`. Generation uses the authored short symbol and resolves the assigned figure from the Concepts manifest’s `hexagrams` table. Manage and Public display the heading directly from that body. [Title directive](Source_Editing.md#title)
+
 ## Search contract
 
 The reader loads the active scope. Manage uses `/docs/search` with `search-scope`; Public uses the configured static index family. Changed scope files are queued separately and Publish transfers their saved bytes. [Search index contract](Reader_Discovery_And_Return.md#payload-contract)

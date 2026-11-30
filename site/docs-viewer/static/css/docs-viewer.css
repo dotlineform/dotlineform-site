@@ -88,6 +88,11 @@
   align-items: start;
 }
 
+.docsViewer:where(:has(.docsViewer__conceptHeading)){
+  /* A fractional centered column can trim the outer pixel of a glyph in Safari. */
+  --docs-viewer-measure: round(nearest, var(--docs-viewer-doc-width), 1px);
+}
+
 /* Shared input-mode policy overrides component and browser focus outlines. */
 .docsViewer:not([data-keyboard-navigation="true"]) :focus{
   outline: none !important;
@@ -1045,6 +1050,33 @@ body.docs-viewer-service{
   margin: 0 0 var(--docs-viewer-space-2);
   font-size: var(--docs-viewer-font-heading-1);
   line-height: 1.25;
+}
+
+.docsViewer__conceptHeading{
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  overflow-wrap: anywhere;
+}
+
+.docsViewer__titleSymbol{
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.2em;
+  min-block-size: 2.2em;
+  padding: 0.15em 0.3em;
+  border: 1px solid var(--docs-viewer-border-strong);
+  border-radius: 0.4em;
+  font-size: 0.5em;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.docsViewer__titleHexagram{
+  font-size: 0.875em;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .docsViewer__content h2{

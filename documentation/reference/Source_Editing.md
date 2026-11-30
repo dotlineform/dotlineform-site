@@ -70,6 +70,8 @@ In Library, Texts, Context, Concepts, Moments and Living Memory, choose **Title*
 
 The **List title** preview in Living Memory shows the main title only, matching its flat list. Move the standalone `[[title]]` in Source if a piece opens with content before the heading. To convert an existing Markdown heading and subtitle in place, replace them with a standalone `[[title]]`. A handwritten Markdown heading remains available when the reading-page wording or formatting is authored independently.
 
+In Concepts, the reading-page heading shows the short symbol in an outlined tile, then the assigned hexagram, then the title. Set `concept_symbol` and `hexagram_number` in front matter to include either or both. A screen reader gets the authored title as the heading name and the figure’s English name and book number as its description. The grid’s symbol toggle applies only to the tiles. [Concepts browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+
 In an existing Concept, clearing the **Title** dialog’s Title field writes `title: ""` on Apply. On Save, `[[title]]` omits the heading and can still show an authored subtitle. The Concept retains its document ID and remains available from its tile. [Concepts browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
 
 ### Table options
