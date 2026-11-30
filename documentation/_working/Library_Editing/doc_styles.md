@@ -10,6 +10,8 @@ A panel gives a short example, comparison or definition a simple border. Its con
 
 ### Proposed Panel Layout and Authoring
 
+The [Concept Hexagram Panels delivery](../Concept_Hexagram_Panels.md) proposes a single full-width panel as the first use of this directive.
+
 | Arrangement | Reading behaviour |
 | --- | --- |
 | One full-width panel | The border spans the reading column. Prose continues below. |
