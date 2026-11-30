@@ -36,7 +36,7 @@ For a grouped view, sort by the author's saved family order, then by Concept tit
 
 The sort gives each Concept a canonical grid number within that grouping. Take its zero-based rank in the full, unfiltered order, giving **0–63** for 64 Concepts. Use the default Public view's grouping and complete eligible set if a single reference sequence is useful. A title edit, family reorder, reassignment or change in eligibility can move a Concept's rank in the next published set. Filtering and responsive layout can move the visible tile while its rank still refers to the full order. [Optional six-bit codes](../deliveries/Concepts_Short_Labels_And_Landscape_Grid.md#optional-six-bit-codes)
 
-Leave display and storage of the grid number open. The order provides the number whenever it is useful. A later numbered display or export can include the derived rank as a field of the view. The hexagram delivery proposes a persistent book number assigned to an essay by chance. Shuffle can also use a cell address for marked positions. [Concept numbers and hexagrams](Concept_Numbers_And_Hexagrams.md) · [Shuffle and selected positions](Concepts_Grid_Follow_Ons.md#shuffle-and-selected-positions)
+Leave display and storage of the grid number open. The order provides the number whenever it is useful. A later numbered display or export can include the derived rank as a field of the view. Each of the 64 Concepts has a persistent hexagram book number assigned by chance. Shuffle can also use a cell address for marked positions. [Concept numbers and hexagrams](../deliveries/Concept_Numbers_And_Hexagrams.md) · [Shuffle and selected positions](Concepts_Grid_Follow_Ons.md#shuffle-and-selected-positions)
 
 ## Authoring And Projecting Views
 

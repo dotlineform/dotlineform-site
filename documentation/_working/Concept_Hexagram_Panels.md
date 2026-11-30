@@ -12,11 +12,11 @@ parent_id: d-20261118-235100-64ad2e
 
 ## Outcome
 
-Give a Concept's hexagram reading a visible place in the document body. The author writes it after the essay and wraps it in a full-width bordered block. If the document includes Related Links, they follow the reading. This gives the Library's proposed panel directive a concrete first use. [Library panel proposal](Library_Editing/doc_styles.md#proposed-panel-layout-and-authoring) · [Concept numbers and hexagrams](Concept_Numbers_And_Hexagrams.md)
+Give a Concept's hexagram reading a visible place in the document body. The author writes it after the essay and wraps it in a full-width bordered block. If the document includes Related Links, they follow the reading. This gives the Library's proposed panel directive a concrete first use. [Library panel proposal](Library_Editing/doc_styles.md#proposed-panel-layout-and-authoring) · [Concept numbers and hexagrams](../deliveries/Concept_Numbers_And_Hexagrams.md)
 
 ## First Concept Reading
 
-Show the glyph, hexagram name, book number and six-bit numeral. Add a short authored summary, an optional question about how the figure and essay might be read together, and a link to the chosen text or commentary. For a Concept that drew hexagram 24, the proposed Markdown source could look like this. [Reading the six bits](Concept_Numbers_And_Hexagrams.md#reading-the-six-bits)
+Show the glyph, hexagram name, book number and six-bit numeral. Add a short authored summary, an optional question about how the figure and essay might be read together, and a link to the chosen text or commentary. For a Concept that drew hexagram 24, the proposed Markdown source could look like this. [Reading the six bits](../deliveries/Concept_Numbers_And_Hexagrams.md#reading-the-six-bits)
 
 ```md
 :::panel
@@ -28,7 +28,7 @@ A single solid line sits beneath five broken lines. What comes back first when s
 :::
 ```
 
-The **Hexagrams** grid toggle chooses the symbol readers see while browsing. Readers who open the Concept from either tile mode encounter the panel in the document body. [Tile toggle proposal](Concept_Numbers_And_Hexagrams.md#source-projection-and-tile-toggle)
+The **Hexagrams** grid toggle chooses the symbol readers see while browsing. Readers who open the Concept from either tile mode encounter the panel in the document body. [Grid symbol toggle](../deliveries/Concept_Numbers_And_Hexagrams.md#source-projection-and-tile-toggle)
 
 ## Shared Authoring And Rendering
 

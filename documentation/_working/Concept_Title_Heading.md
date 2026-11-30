@@ -12,7 +12,7 @@ parent_id: d-20261118-235100-64ad2e
 
 ## Outcome
 
-Extend `[[title]]` for Concepts so the reading-page H1 shows the short symbol in a small outlined tile, followed by the assigned hexagram and the authored title. Use a neutral border drawn from the reader theme. The grid offers a choice of tile symbols, and the document heading shows both available forms together. [Current Title directive](../reference/Source_Editing.md#title) · [Grid symbol toggle](Concept_Numbers_And_Hexagrams.md#source-projection-and-tile-toggle)
+Extend `[[title]]` for Concepts so the reading-page H1 shows the short symbol in a small outlined tile, followed by the assigned hexagram and the authored title. Use a neutral border drawn from the reader theme. The grid offers a choice of tile symbols, and the document heading shows both available forms together. [Current Title directive](../reference/Source_Editing.md#title) · [Grid symbol toggle](../deliveries/Concept_Numbers_And_Hexagrams.md#source-projection-and-tile-toggle)
 
 ![Mockup of the trace heading with Tr in a small outlined tile, the Return hexagram and the title trace above the opening sentence.](assets/Concept_Title_Header.png)
 
@@ -20,7 +20,7 @@ The mockup uses the saved title, symbol and opening sentence of *trace*. Return 
 
 ## Rendering And Review
 
-Have the existing title renderer use the Concept's `title` and optional `concept_symbol` from front matter and resolve the hexagram from `hexagram_number` through the shared lookup. Render the available prefix elements inside the H1 when a title is present. Put an authored subtitle on the line beneath the heading. Use the title itself as the H1's accessible name and make the hexagram's name and book number available to assistive technology. The reading panel gives those details a place in the essay. [Concept numbers](Concept_Numbers_And_Hexagrams.md#reading-the-six-bits) · [Concept reading panel](Concept_Hexagram_Panels.md)
+Have the existing title renderer use the Concept's `title` and optional `concept_symbol` from front matter and resolve the hexagram from `hexagram_number` through the shared lookup. Render the available prefix elements inside the H1 when a title is present. Put an authored subtitle on the line beneath the heading. Use the title itself as the H1's accessible name and make the hexagram's name and book number available to assistive technology. The reading panel gives those details a place in the essay. [Concept numbers](../deliveries/Concept_Numbers_And_Hexagrams.md#reading-the-six-bits) · [Concept reading panel](Concept_Hexagram_Panels.md)
 
 The builder prepares the heading in the by-ID document body. Shared reader CSS owns spacing, the thin tile border and wrapping at narrow widths. Document labels in lists and Search come from their existing title metadata. [By-ID payload contract](../reference/Generated_Data_Contracts.md#by-id-payload-contract)
 

@@ -4,17 +4,19 @@ doc_id: d-20261130-144845-a45c88
 title: Concept Numbers and Hexagrams
 added_date: "2026-11-30 14:48:45"
 last_updated: "2026-11-30"
-summary: Assign each of 64 Concepts a hexagram by chance using the Wilhelm–Baynes numbering and offer it as a tile symbol.
-ui_status: active
-parent_id: d-20261118-235100-64ad2e
+summary: Records the one-time draw pairing 64 Concepts with King Wen hexagrams and the grid control that displays the assignments.
+ui_status: done
+parent_id: d-20260602-160839-6d3cbb
 ---
 # Concept Numbers and Hexagrams
 
-**Implemented in Working and queued for Publish.** The draw took place at 2026-11-30 21:26:02 UTC. The 63 accepted draws consumed bytes 0–251 of the recorded stock, with zero rejections. The roster records the resulting pairs in draw order. Device review and verification of the published manifest remain open.
+**Closed on 30 November 2026 with the user's approval.** The draw took place at 21:26:02 UTC that day. All 63 draws were accepted, consuming bytes 0–251 of `01.bin`. The roster preserves the pairings in draw order. [Draw roster](#draw-roster)
 
 ## Outcome
 
-Give each of 64 selected Concepts one persistent `hexagram_number` from 1 to 64. Use the traditional King Wen sequence as numbered in the Wilhelm–Baynes translation, so the saved number is the one the author can look up in the book. Record the date and bit source for the draw. Deliver the assignments, the shared 64-figure lookup and a **Hexagrams** toggle that shows each assigned figure in the symbol position on the existing Manage and Public grids. [Wilhelm–Baynes contents and first hexagram](https://pup-assets.imgix.net/onix/images/9780691097503/9780691284576.pdf?fm=pdf) · [Existing Concept symbols](../deliveries/Concepts_Short_Labels_And_Landscape_Grid.md#concept-symbol-assignment)
+Each of the 64 selected Concepts has a persistent `hexagram_number` in the traditional King Wen sequence as numbered in the Wilhelm–Baynes translation. Manage and Public readers can switch between the short symbols and the assigned figures while keeping the tile titles in place. [Wilhelm–Baynes contents and first hexagram](https://pup-assets.imgix.net/onix/images/9780691097503/9780691284576.pdf?fm=pdf) · [Concept symbols](Concepts_Short_Labels_And_Landscape_Grid.md#concept-symbol-assignment)
+
+The Context draft lists the assignments in book-number order, with each Concept's short symbol, linked title, hexagram figure and English name. Its introduction records the draw time and explains how the Catalogue's quantum-random stock supplied the shuffle. All 64 rows were verified in the rendered document. [Concept Hexagram Assignments](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
 
 ## One-Time Assignment
 
@@ -69,25 +71,25 @@ The shared Manage and Public grid has one icon button. In the short-symbol view 
 
 ## Related Deliveries
 
-The heading delivery owns the two-symbol document heading. The panel delivery owns the first reading written directly in a Concept's Markdown and the `:::panel` directive that puts a border around it. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. Each has its own implementation and acceptance steps. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Hexagram Panels](Concept_Hexagram_Panels.md) · [Concepts Colour Groups](Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
+The heading delivery owns the two-symbol document heading. The panel delivery owns the first reading written directly in a Concept's Markdown and the `:::panel` directive that puts a border around it. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. Each has its own implementation and acceptance steps. [Concept Title Heading](../_working/Concept_Title_Heading.md) · [Concept Hexagram Panels](../_working/Concept_Hexagram_Panels.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
 
-## Implementation Steps And Completion Gates
+## Implementation And Verification
 
 1. [x] Record the 64 participating Concepts in draw order and the agreed Catalogue stock file `01.bin` at byte offset 0. [One-time assignment](#one-time-assignment) · [Draw roster](#draw-roster)
 2. [x] Implement the 64-entry lookup, source validation, Manage row and eligible Public projection. Checked every six-bit pattern against the six rendered lines in its Unicode glyph, including the opposite orientations of 23 and 24.
 3. [x] Draw once and save the assignments. The recorded pairs cover the 64 selected source IDs and use each book number once.
-4. [x] Run the one-time complete Concepts build with `python3 docs-viewer/build/build_docs.py --stage working --collection concepts --skip-media-builds --write`. All 64 documents rendered, their by-ID bodies already matched, and the build reported zero warnings. Both manifests contain the complete table and all 64 assigned rows. The shared Concepts manifest is queued.
+4. [x] Run the one-time complete Concepts build with `python3 docs-viewer/build/build_docs.py --stage working --collection concepts --skip-media-builds --write`. All 64 documents rendered, their by-ID bodies already matched, and the build reported zero warnings. It prepared and queued the Concepts manifest with the complete lookup and all 64 assigned rows.
 5. [x] Exercise ordinary Source Save on *nerve* by moving the assigned number beside its short symbol in front matter. The live endpoint returned book number 10 on the committed record, completed exact generation and queued the document. Both manifests still matched the full draw after Save.
-6. [x] Exercise the toggle in Manage and in the projected Public reader with the prepared manifest. Manage retained its Recent sort, filter and checked *nerve* tile through both symbol modes. Public opened *unseen* from the filtered grid and restored the filter and checked toggle on Back. A disposable preview using the pre-draw Public row for *nerve* showed its title alone in Hexagrams mode and `Ne` when switched off.
+6. [x] Exercise the toggle in Manage and in the projected Public reader with the prepared manifest. Manage retained its Recent sort, filter and checked *nerve* tile through both symbol modes. Public opened *unseen* from the filtered grid and restored the filter and hexagram view on Back. A disposable preview using the pre-draw Public row for *nerve* showed its title alone in hexagram view and `Ne` in short-symbol view.
 7. [x] Update the generated-data and reader references, lint the six changed Python files and the shared report JavaScript, inspect the projected JavaScript and CSS, and pass `bin/site-code-update --check` and `bin/site-validate`. [Generated data](../reference/Generated_Data_Contracts.md#collection-manifest-ownership) · [Reader behavior](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing)
-8. [ ] Complete visual acceptance on desktop, phone and landscape iPad. In the local Public preview at 1440 × 900, 1024 × 768 and 390 × 844, the sampled 22 px figure fit inside its 48 px tile. After the spacing adjustment, all 64 Manage titles retained their exact horizontal and vertical positions when switching to Hexagrams and back.
-9. [ ] At Publish, verify the transferred Concepts manifest and open the grid in public preview. Deploy Public uses the separately committed site snapshot. [Publish and deployment boundary](../reference/Builder.md#preview-and-deployment-boundary)
+8. [x] Check layout at desktop, landscape tablet and phone viewport sizes. In local Public preview at 1440 × 900, 1024 × 768 and 390 × 844, the sampled 22 px figure fit inside its 48 px tile. All 64 Manage titles kept their exact positions when switching views. The recorded evidence covers browser viewports. Physical-device review was unconfirmed at closeout.
+9. [x] Verify the transferred manifest and open the grid in public preview. The prepared Working, Preview and tracked site manifests matched byte for byte and contained all 64 recorded pairs. In the local preview served from `site/`, clicking **Show hexagrams** changed *question* from Qu to ䷽. Pressing Space on **Show symbols** restored Qu. Live Pages deployment is a separate release action. [Publish and deployment boundary](../reference/Builder.md#preview-and-deployment-boundary)
 
 **Implementation review.** The browser uses the loaded lookup and updates the mounted symbols and accessible descriptions in place, retaining links, selection controls and sort order. The complete builder reads the reference file once. Exact builds reuse the saved table, and Public preparation projects it with eligible rows. Source validation rejects non-integers and values outside 1–64. The draw owns the collection-wide permutation check. [Development checklist](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review)
 
 ## Draw Roster
 
-These are the 64 Working Concepts selected on 30 November 2026. Pair the shuffled book numbers with the document IDs from top to bottom. Titles identify the essays as named on that date.
+The shuffled book numbers were paired with these 64 Working document IDs from top to bottom. Titles identify the essays as named on 30 November 2026.
 
 | Document ID in draw order | Concept title | Assigned book number |
 | --- | --- | ---: |
