@@ -19,9 +19,15 @@ To relate a document without naming it in the prose, choose **Insert doc link**,
 
 Each exact destination appears once. Concept tiles come first, in case-folded Concept title order. The remaining entries sort by case-folded title or label. Destination identity breaks ties within each group. The first occurrence naming a Gallery supplies its row label, including a paired image or hidden link. A Work association gives the Work’s Catalogue document an incoming backlink. On the referring page, **Related Links only** adds the entry with the first such reference’s label. Explicit links to the entry and links back from it can also qualify the same destination. A Catalogue search URL keeps its query in the original authored link. A direct link to the Catalogue report is a document relationship. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
 
+In the document body, spacing and a thin divider set off the section, and link rows use the viewer's small text size. The reader adds **Pin related links** to non-empty sections, including heading-free sections. It captures the already loaded title, optional summary and same list. Gallery buttons open Media View from the document displayed at activation. HTML Export retains the list and displays Gallery labels as text. [Info Panel](Info_Panel.md)
+
+## Concept Symbol Tiles
+
 Each Concept link displays its authored short symbol in the tile used in column one of the Concept heading. The whole tile opens the Concept, with its full title available on hover and as the link’s accessible name. The row wraps to the available width in the document and the pinned Info panel.
 
-In the document body, spacing and a thin divider set off the section, and link rows use the viewer's small text size. The reader adds **Pin related links** to non-empty sections, including heading-free sections. It captures the already loaded title, optional summary and same list. Gallery buttons open Media View from the document displayed at activation. HTML Export retains the list and displays Gallery labels as text. [Info Panel](Info_Panel.md)
+At the default 16 px root font size, the symbol is 12 px and the tile’s minimum tap target is **26.4 × 26.4 CSS px**. Adjacent tiles have **12 px** between them, with **7.2 px** below each tile row. In the Concept document, column one uses the same tile, column two uses a 21 px hexagram, and each mark sits 10.8 px from its heading text. [Shared reader stylesheet](../../docs-viewer/static/css/docs-viewer.css)
+
+The 20% increase in tile size and spacing gives adjacent links more room for iPad taps. The final sizing was accepted on iPad on 1 December 2026. Changing both the title and symbol of the *doll* Concept also confirmed that Related Links updates after Save. [Relationship maintenance](Builder.md#document-relationship-maintenance)
 
 ## Selected Icons And Collection Configuration
 
