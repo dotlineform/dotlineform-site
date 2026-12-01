@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-d27cec9a4d3ca99264620b6bd55f61bb",
-    "generated_at_utc": "2026-12-01T12:09:12Z",
+    "version": "blake2b-9715bfef4dcd3cce999b51df96ab1a3f",
+    "generated_at_utc": "2026-12-01T14:20:03Z",
     "count": 64
   },
   "fields": [
@@ -164,9 +164,7 @@
       "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts",
-      "subtitle": "A trace is a sign that lets us follow something no longer present.",
-      "subtitle_list_style": "no-subtitle"
+      "collection_title": "Concepts"
     },
     {
       "id": "d-20260727-225608-85a70e",
@@ -2587,11 +2585,6 @@
         54
       ]
     },
-    "expecting": {
-      "body": [
-        1
-      ]
-    },
     "expects": {
       "body": [
         14
@@ -2814,13 +2807,11 @@
       ]
     },
     "follow": {
-      "title": [
-        16
-      ],
       "body": [
         0,
         1,
         8,
+        16,
         17,
         21,
         51,
@@ -3318,6 +3309,11 @@
     "hope": {
       "body": [
         61
+      ]
+    },
+    "hoping": {
+      "body": [
+        1
       ]
     },
     "how": {
@@ -3842,10 +3838,8 @@
       ]
     },
     "lets": {
-      "title": [
-        16
-      ],
       "body": [
+        16,
         33,
         61
       ]
@@ -4006,11 +4000,9 @@
       ]
     },
     "longer": {
-      "title": [
-        16
-      ],
       "body": [
         8,
+        16,
         44
       ]
     },
@@ -4449,11 +4441,9 @@
       ]
     },
     "no": {
-      "title": [
-        16
-      ],
       "body": [
         8,
+        16,
         19,
         20,
         31,
@@ -5119,11 +5109,9 @@
       ]
     },
     "present": {
-      "title": [
-        16
-      ],
       "body": [
         5,
+        16,
         54
       ]
     },
@@ -5914,11 +5902,9 @@
       ]
     },
     "sign": {
-      "title": [
-        16
-      ],
       "body": [
         9,
+        16,
         53
       ]
     },
@@ -6039,9 +6025,6 @@
       ]
     },
     "something": {
-      "title": [
-        16
-      ],
       "body": [
         0,
         1,
@@ -6050,6 +6033,7 @@
         5,
         8,
         12,
+        16,
         18,
         21,
         22,
@@ -6592,6 +6576,7 @@
       ],
       "body": [
         1,
+        16,
         34,
         62
       ]
@@ -6765,14 +6750,12 @@
       ]
     },
     "us": {
-      "title": [
-        16
-      ],
       "body": [
         0,
         1,
         3,
         12,
+        16,
         24,
         53
       ]

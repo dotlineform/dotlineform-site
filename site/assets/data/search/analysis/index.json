@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-2293e292680ab11d4101ed1e9ff9dcc3",
-    "generated_at_utc": "2026-12-01T12:05:08Z",
+    "version": "blake2b-40a94b3ec6710acb7b071a31901f01c6",
+    "generated_at_utc": "2026-12-01T14:20:03Z",
     "count": 336
   },
   "fields": [
@@ -1631,9 +1631,7 @@
       "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts",
-      "subtitle": "A trace is a sign that lets us follow something no longer present.",
-      "subtitle_list_style": "no-subtitle"
+      "collection_title": "Concepts"
     },
     {
       "id": "d-20260727-225608-85a70e",
@@ -2901,11 +2899,6 @@
         49
       ]
     },
-    "follow": {
-      "title": [
-        269
-      ]
-    },
     "forest": {
       "title": [
         50,
@@ -3225,11 +3218,6 @@
         224
       ]
     },
-    "lets": {
-      "title": [
-        269
-      ]
-    },
     "life": {
       "title": [
         111,
@@ -3276,11 +3264,6 @@
     "ll": {
       "title": [
         69
-      ]
-    },
-    "longer": {
-      "title": [
-        269
       ]
     },
     "loss": {
@@ -3474,11 +3457,6 @@
         309
       ]
     },
-    "no": {
-      "title": [
-        269
-      ]
-    },
     "noise": {
       "title": [
         137,
@@ -3645,11 +3623,6 @@
     "porto": {
       "title": [
         100
-      ]
-    },
-    "present": {
-      "title": [
-        269
       ]
     },
     "prints": {
@@ -3821,11 +3794,6 @@
         172
       ]
     },
-    "sign": {
-      "title": [
-        269
-      ]
-    },
     "signal": {
       "title": [
         274
@@ -3882,11 +3850,6 @@
       "title": [
         106,
         221
-      ]
-    },
-    "something": {
-      "title": [
-        269
       ]
     },
     "source": {
@@ -4105,11 +4068,6 @@
         121,
         122,
         188
-      ]
-    },
-    "us": {
-      "title": [
-        269
       ]
     },
     "vault": {
