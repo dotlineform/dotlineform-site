@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-f013f7561c2a81cd064e7a9d3409f100",
-    "generated_at_utc": "2026-12-01T19:48:07Z",
+    "version": "blake2b-3650184289234c96b6a8429c751786e2",
+    "generated_at_utc": "2026-12-01T23:27:46Z",
     "count": 7
   },
   "fields": [
@@ -1029,6 +1029,11 @@
         5
       ]
     },
+    "cn": {
+      "body": [
+        6
+      ]
+    },
     "co": {
       "body": [
         6
@@ -1199,6 +1204,11 @@
         6
       ]
     },
+    "conditions": {
+      "body": [
+        6
+      ]
+    },
     "conduct": {
       "body": [
         6
@@ -1352,15 +1362,9 @@
         3
       ]
     },
-    "de": {
-      "body": [
-        6
-      ]
-    },
     "death": {
       "body": [
-        4,
-        6
+        4
       ]
     },
     "decay": {

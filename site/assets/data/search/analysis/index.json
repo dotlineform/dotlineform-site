@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-81af065a153462aab6d4833d220e1225",
-    "generated_at_utc": "2026-12-01T19:48:07Z",
+    "version": "blake2b-c69c4e11065faa507adbbc985ba1104a",
+    "generated_at_utc": "2026-12-01T23:27:46Z",
     "count": 336
   },
   "fields": [
@@ -2089,7 +2089,7 @@
     },
     {
       "id": "d-20261129-111733-621259",
-      "title": "death",
+      "title": "conditions",
       "last_updated": "2026-12-01",
       "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
@@ -2613,7 +2613,8 @@
       "title": [
         153,
         154,
-        231
+        231,
+        323
       ]
     },
     "context": {
@@ -2673,8 +2674,7 @@
     },
     "death": {
       "title": [
-        185,
-        323
+        185
       ]
     },
     "degrees": {
