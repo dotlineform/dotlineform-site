@@ -250,6 +250,9 @@
 @container docs-concepts (min-width: 800px){
   .docsViewerReport__conceptTiles{
     grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .docsViewerReport__conceptTiles.docsViewerReport__conceptTiles--alphabetical{
     grid-template-rows: repeat(var(--docs-viewer-concept-grid-rows), auto);
     grid-auto-flow: column;
   }
@@ -306,6 +309,16 @@
 .docsViewerReport[data-report-collection="concepts"] .docsViewerReport__conceptTile:is(:hover, :focus){
   background: var(--docs-viewer-panel-2);
   text-decoration: none;
+}
+
+.docsViewerReport[data-report-collection="concepts"] .docsViewerReport__conceptTiles--tinted .docsViewerReport__conceptTile{
+  color: var(--palace-ink, var(--docs-viewer-text));
+  background: var(--palace-fill, var(--docs-viewer-panel));
+  border-color: color-mix(in srgb, var(--palace-fill) 85%, currentColor);
+}
+
+.docsViewerReport__conceptTiles--tinted .docsViewerReport__conceptTile:is(:hover, :focus-visible){
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .docsViewerReport[data-report-collection="concepts"] .docsViewerReport__conceptTile:focus-visible{

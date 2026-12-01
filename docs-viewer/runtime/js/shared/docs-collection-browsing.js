@@ -1,4 +1,5 @@
 import { normalizeDocsCollectionFilterValue } from "./docs-collection-report-filter.js";
+import { conceptPalaceTile } from "./docs-concept-palaces.js";
 import { catalogueWorkThumbnail } from "./docs-viewer-catalogue-media.js";
 import { catalogueThumbnailSettings } from "./docs-viewer-catalogue-media-policy.js";
 import { requestUrl } from "./docs-viewer-asset-url.js";
@@ -129,6 +130,7 @@ export function createCatalogueGallerySearch(payload) {
 }
 
 export const COLLECTION_TITLE_SORT = "title-asc";
+export const COLLECTION_PALACE_SORT = "palace";
 export const COLLECTION_ADDED_SORT = "last-added-desc";
 export const COLLECTION_RANDOM_SORT = "random";
 
@@ -178,6 +180,7 @@ export function createCollectionPresentation(options) {
       authoredThumbnail, thumbnailWorkId,
       hasThumbnail: authoredThumbnail || Boolean(thumbnailWorkId), thumbnailSrc: "", workThumbnail: null
     };
+    if (options.collectionId === "concepts") row.palaceTile = conceptPalaceTile(record.hexagram_number);
     if (row.authoredThumbnail) {
       if (!mediaRoot) throw new Error("Document thumbnail media is not configured.");
       row.thumbnailSrc = requestUrl(mediaRoot + "/collections/" + encodeURIComponent(options.collectionId)
@@ -207,9 +210,14 @@ export function createCollectionPresentation(options) {
       let ordered = orders.get(sortMode);
       if (!ordered) {
         ordered = rows.slice();
-        if (sortMode === COLLECTION_RANDOM_SORT) shuffleCollectionRows(ordered, shuffleSeed);
-        else ordered.sort((left, right) =>
-          (sortMode === COLLECTION_ADDED_SORT ? compareAdded(left, right) : 0) || compareTitle(left, right));
+        if (sortMode === COLLECTION_RANDOM_SORT) {
+          shuffleCollectionRows(ordered, shuffleSeed);
+        } else if (sortMode === COLLECTION_PALACE_SORT) {
+          ordered.sort((left, right) => (left.palaceTile?.order ?? 64) - (right.palaceTile?.order ?? 64));
+        } else {
+          ordered.sort((left, right) =>
+            (sortMode === COLLECTION_ADDED_SORT ? compareAdded(left, right) : 0) || compareTitle(left, right));
+        }
         orders.set(sortMode, ordered);
       }
       const normalized = normalizeDocsCollectionFilterValue(query);

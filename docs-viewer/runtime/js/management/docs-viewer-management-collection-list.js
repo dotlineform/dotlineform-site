@@ -1,4 +1,4 @@
-import { COLLECTION_ADDED_SORT, createCollectionPresentation } from "../shared/docs-collection-browsing.js";
+import { COLLECTION_ADDED_SORT, COLLECTION_PALACE_SORT, createCollectionPresentation } from "../shared/docs-collection-browsing.js";
 import { requestUrl } from "../shared/docs-viewer-asset-url.js";
 
 /** Manage owns mutable inventory, indexed commits and thumbnail reload nonces. */
@@ -68,6 +68,7 @@ export function createManagedCollectionBrowsingData(options) {
       if (old.title !== next.title) presentation.clearOrders();
       else {
         if (old.added !== next.added) presentation.clearOrders(COLLECTION_ADDED_SORT);
+        if (old.palaceTile !== next.palaceTile) presentation.clearOrders(COLLECTION_PALACE_SORT);
         if (old.searchTitle !== next.searchTitle) presentation.clearFilter();
       }
       thumbnailCount += Number(next.hasThumbnail) - Number(old.hasThumbnail);

@@ -703,6 +703,28 @@ body.docs-viewer-service{
   mask-image: url("../icons/arrow-down-a-z.svg");
 }
 
+.docsViewer__icon--castle{
+  mask-image: url("../icons/castle.svg");
+}
+
+.docsViewer__icon--swatch-book{
+  mask-image: url("../icons/swatch-book.svg");
+}
+
+.docsViewer__icon--swatch-book-colour{
+  position: relative;
+  background: transparent url("../icons/swatch-book-colour.svg") center / contain no-repeat;
+}
+
+/* Keep the three fills fixed and draw the swatch outlines in the toolbar colour. */
+.docsViewer__icon--swatch-book-colour::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("../icons/swatch-book.svg") center / contain no-repeat;
+}
+
 .docsViewer__icon--dlf-home{
   mask-image: url("../icons/dlf-home.svg");
 }
@@ -2696,6 +2718,12 @@ button.docsViewer__resultTitle{
     position: absolute;
     grid-area: 2 / 2 / 3 / 3;
     inset: 0;
+    flex-wrap: nowrap;
+    column-gap: 0.35rem;
+  }
+
+  .docsViewerReport[data-report-collection="concepts"] .docsViewerReport__search{
+    min-width: 0;
   }
 }
 

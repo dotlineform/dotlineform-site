@@ -10,6 +10,7 @@ import {
   CATALOGUE_DISCOVERY_SIZE,
   COLLECTION_ADDED_SORT,
   COLLECTION_PAGE_SIZE,
+  COLLECTION_PALACE_SORT,
   COLLECTION_RANDOM_SORT,
   COLLECTION_SEARCH_DELAY_MS,
   COLLECTION_TITLE_SORT,
@@ -34,6 +35,12 @@ const CATALOGUE_GALLERY_SHORTCUTS = [
   { galleryId: "363", label: "Video", marker: "video" },
   { galleryId: "365", label: "Writing", marker: "square-library" }
 ];
+
+const alternateSortActions = {
+  [COLLECTION_PALACE_SORT]: { icon: "castle", label: "Sort by Palace", returnLabel: "Sort A–Z" },
+  [COLLECTION_RANDOM_SORT]: { icon: "dices", label: "Shuffle", returnLabel: "Sorted randomly. Switch to title A–Z." },
+  [COLLECTION_ADDED_SORT]: { icon: "clock-3", label: "Sorted by title A–Z. Switch to Last added.", returnLabel: "Sorted by last added. Switch to title A–Z." }
+};
 
 /**
  * Controls for the current Manage toolbar and its row contributions.
@@ -91,7 +98,7 @@ function collectionBrowsingFeatures(collection, managementContext, publicReader)
   var publicPaginationToggle = publicReader && ["library", "moments", "works"].includes(collection.collection);
   var boundedBrowsing = publicPaginationToggle || ["catalogue", "works"].includes(collection.collection)
     || collection.collectionType === "book-collection";
-  var sortControl = managementContext || !["concepts", "texts"].includes(collection.collection);
+  var sortControl = managementContext || collection.collection !== "texts";
   return { pagination: boundedBrowsing, publicPaginationToggle, sortControl };
 }
 
@@ -341,6 +348,15 @@ function renderFilterShell(collection) {
   };
 }
 
+function appendConceptToggle(toolbar, iconClass) {
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "docsViewer__toolbarIconButton";
+  button.appendChild(createDocsViewerToolbarIcon(document, iconClass));
+  toolbar.appendChild(button);
+  return button;
+}
+
 function renderShell(context, collection) {
   var root = context.reportRoot;
   clearNode(root);
@@ -419,12 +435,10 @@ function renderShell(context, collection) {
     }
   }
   var hexagramToggle = null;
+  var tintToggle = null;
   if (collectionId(collection) === "concepts") {
-    hexagramToggle = document.createElement("button");
-    hexagramToggle.type = "button";
-    hexagramToggle.className = "docsViewer__toolbarIconButton";
-    hexagramToggle.appendChild(createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-hexagram-62"));
-    filters.toolbarNode.appendChild(hexagramToggle);
+    hexagramToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--dlf-hexagram-62");
+    tintToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--swatch-book");
   }
   var collectionSort = document.createElement("button");
   collectionSort.type = "button";
@@ -438,6 +452,7 @@ function renderShell(context, collection) {
     discoveryGrid,
     galleryToggle,
     hexagramToggle,
+    tintToggle,
     collectionSortNode: collectionSort,
     filterClearNode: filters.clearNode,
     filterInputNode: filters.inputNode,
@@ -709,6 +724,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   }
   if (state.galleryShortcuts) state.galleryShortcuts.disabled = !state.manifestLoaded || locked;
   if (state.hexagramToggle) state.hexagramToggle.disabled = !state.hexagrams;
+  if (state.tintToggle) state.tintToggle.disabled = !state.manifestLoaded;
   state.selectionControls?.setReady(selectionReady(state));
   if (state.paginationControl) {
     state.paginationControl.update(state.pagedBrowsing);
@@ -746,19 +762,11 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   button.disabled = button.hidden || locked || pending || Boolean(state.shufflePending);
   if (button.dataset.docsCollectionSort !== state.sortMode) {
     var alternateMode = state.sortMode === state.alternateSort;
-    var shuffleAvailable = state.alternateSort === COLLECTION_RANDOM_SORT;
-    var icon = "docsViewer__icon--arrow-down-a-z";
-    if (!alternateMode) icon = shuffleAvailable ? "docsViewer__icon--dices" : "docsViewer__icon--clock-3";
+    var action = alternateSortActions[state.alternateSort];
+    var icon = alternateMode ? "arrow-down-a-z" : action.icon;
     button.dataset.docsCollectionSort = state.sortMode;
-    button.replaceChildren(createDocsViewerToolbarIcon(button.ownerDocument, icon));
-    if (shuffleAvailable) {
-      button.title = alternateMode ? "Sorted randomly. Switch to title A–Z." : "Shuffle";
-    } else if (state.collectionId === "concepts") {
-      button.title = alternateMode ? "Recent. Switch to A–Z." : "A–Z. Switch to Recent.";
-    } else {
-      button.title = alternateMode ? "Sorted by last added. Switch to title A–Z."
-        : "Sorted by title A–Z. Switch to Last added.";
-    }
+    button.replaceChildren(createDocsViewerToolbarIcon(button.ownerDocument, "docsViewer__icon--" + icon));
+    button.title = alternateMode ? action.returnLabel : action.label;
     button.setAttribute("aria-label", button.title);
   }
   if (state.pager) {
@@ -861,6 +869,16 @@ function setConceptSymbolMode(state, showHexagrams) {
   }
 }
 
+function setConceptTints(state, show) {
+  state.showPalaceTints = show;
+  state.rowsNode.classList.toggle("docsViewerReport__conceptTiles--tinted", show);
+  var button = state.tintToggle;
+  button.title = show ? "Hide palace tints" : "Show palace tints";
+  button.setAttribute("aria-label", button.title);
+  button.firstElementChild.classList.toggle("docsViewer__icon--swatch-book", show);
+  button.firstElementChild.classList.toggle("docsViewer__icon--swatch-book-colour", !show);
+}
+
 function appendConceptSymbol(link, className, text) {
   var symbol = document.createElement("span");
   symbol.className = className;
@@ -870,14 +888,21 @@ function appendConceptSymbol(link, className, text) {
 }
 
 function renderConceptTiles(state, matches) {
-  // A full wide column holds eight words. Larger Working sets can extend the columns.
-  var wideRows = Math.min(matches.length, Math.max(8, Math.ceil(matches.length / 8)));
-  state.rowsNode.style.setProperty("--docs-viewer-concept-grid-rows", wideRows);
+  var alphabetical = state.sortMode === COLLECTION_TITLE_SORT;
+  state.rowsNode.classList.toggle("docsViewerReport__conceptTiles--alphabetical", alphabetical);
+  if (alphabetical) {
+    var wideRows = Math.min(matches.length, Math.max(8, Math.ceil(matches.length / 8)));
+    state.rowsNode.style.setProperty("--docs-viewer-concept-grid-rows", wideRows);
+  }
   for (const doc of matches) {
     var row = document.createElement("li");
     var link = document.createElement("a");
     link.className = "docsViewerReport__cellLink docsViewerReport__collectionButton docsViewerReport__conceptTile";
     link.href = doc.href;
+    if (doc.palaceTile) {
+      link.style.setProperty("--palace-fill", doc.palaceTile.fill);
+      link.style.setProperty("--palace-ink", doc.palaceTile.ink);
+    }
     var accessibleTitle = doc.title || "Untitled Concept " + doc.docId;
     if (!doc.title) link.setAttribute("aria-label", accessibleTitle);
     var titleText = document.createElement("span");
@@ -1066,6 +1091,7 @@ function captureListControls(state) {
   var captureContribution = contributionCallback(state.contribution, "captureListState");
   return { query: state.query, sort: state.sortMode,
     ...(state.showHexagrams ? { hexagrams: true } : {}),
+    ...(state.showPalaceTints === false ? { tints: false } : {}),
     page: state.searchTimer !== null ? 0 : state.pageIndex,
     ...(state.sortMode === COLLECTION_RANDOM_SORT ? { shuffleSeed: state.browsingData.shuffleSeed } : {}),
     ...(state.discoveryGrid ? { rollingDiscovery: {
@@ -1115,6 +1141,7 @@ function restoreListControls(state, saved) {
   cancelCollectionSearch(state);
   if (state.filterInputNode && typeof saved.query === "string") state.query = saved.query;
   if (state.hexagramToggle) setConceptSymbolMode(state, saved.hexagrams === true && Boolean(state.hexagrams));
+  if (state.tintToggle) setConceptTints(state, saved.tints !== false);
   if (!state.features.sortControl) {
     state.sortMode = COLLECTION_TITLE_SORT;
   } else if (state.alternateSort === COLLECTION_RANDOM_SORT) {
@@ -1243,7 +1270,8 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     manifestLoaded: false,
     query: "",
     sortMode: COLLECTION_TITLE_SORT,
-    alternateSort: collectionIdValue === "library" && !contribution ? COLLECTION_RANDOM_SORT : COLLECTION_ADDED_SORT,
+    alternateSort: collectionIdValue === "concepts" ? COLLECTION_PALACE_SORT
+      : collectionIdValue === "library" && !contribution ? COLLECTION_RANDOM_SORT : COLLECTION_ADDED_SORT,
     features: features,
     pagedBrowsing: contribution?.paginationDefault ?? features.pagination,
     paginationControl: null,
@@ -1255,6 +1283,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     discoveryGrid: refs.discoveryGrid,
     galleryToggle: refs.galleryToggle,
     hexagramToggle: refs.hexagramToggle,
+    tintToggle: refs.tintToggle,
     galleryPreferred: false,
     galleryFits: false,
     listDiscovery: refs.discoveryGrid ? {} : null,
@@ -1337,13 +1366,19 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       state.browsingData.setShuffleSeed(state.sortMode === COLLECTION_RANDOM_SORT ? Math.floor(Math.random() * 2 ** 32) : null);
     }
     state.pageIndex = 0;
-    if (renderListProjectionContained(state, "sort-change", { reusePinnedRows: true }) && shuffleAvailable) remembered.save();
+    if (renderListProjectionContained(state, "sort-change", { reusePinnedRows: true })
+      && (shuffleAvailable || state.alternateSort === COLLECTION_PALACE_SORT)) remembered.save();
   });
   if (state.hexagramToggle) {
     state.conceptTiles = [];
     setConceptSymbolMode(state, false);
     state.hexagramToggle.addEventListener("click", function () {
       setConceptSymbolMode(state, !state.showHexagrams);
+      remembered.save();
+    });
+    setConceptTints(state, true);
+    state.tintToggle.addEventListener("click", function () {
+      setConceptTints(state, !state.showPalaceTints);
       remembered.save();
     });
   }
