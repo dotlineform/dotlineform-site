@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-6f0babad9ef3aed6e2601e2e3b9832fc",
-    "generated_at_utc": "2026-11-30T23:07:42Z",
+    "version": "blake2b-c83d4f5abe8da2f547288465f9209a73",
+    "generated_at_utc": "2026-12-01T19:21:43Z",
     "count": 7
   },
   "fields": [
@@ -33,9 +33,9 @@
     },
     {
       "id": "d-20260801-212422-3a2da4",
-      "title": "a doll story",
-      "last_updated": "2026-10-19",
-      "display_meta": "2026-10-19 • Context",
+      "title": "doll",
+      "last_updated": "2026-12-01",
+      "display_meta": "2026-12-01 • Context",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -318,6 +318,7 @@
     },
     "another": {
       "body": [
+        2,
         4,
         5
       ]
@@ -351,6 +352,11 @@
     "api": {
       "body": [
         5
+      ]
+    },
+    "appeared": {
+      "body": [
+        2
       ]
     },
     "apply": {
@@ -519,6 +525,11 @@
     "bar": {
       "body": [
         4
+      ]
+    },
+    "barbie": {
+      "body": [
+        2
       ]
     },
     "based": {
@@ -1626,6 +1637,7 @@
       ],
       "body": [
         0,
+        2,
         6
       ]
     },
@@ -2095,6 +2107,7 @@
         5
       ],
       "body": [
+        2,
         4,
         5,
         6
@@ -2184,6 +2197,7 @@
     },
     "form": {
       "body": [
+        2,
         3,
         4,
         5,
@@ -2207,6 +2221,7 @@
     },
     "forms": {
       "body": [
+        2,
         4
       ]
     },
@@ -2527,7 +2542,8 @@
     },
     "her": {
       "body": [
-        0
+        0,
+        2
       ]
     },
     "here": {
@@ -2569,6 +2585,11 @@
     "highest": {
       "body": [
         5
+      ]
+    },
+    "history": {
+      "body": [
+        2
       ]
     },
     "hm": {
@@ -3142,6 +3163,7 @@
     },
     "links": {
       "body": [
+        2,
         3,
         4,
         6
@@ -3222,6 +3244,7 @@
     },
     "make": {
       "body": [
+        2,
         5
       ]
     },
@@ -3661,6 +3684,7 @@
     "not": {
       "body": [
         0,
+        2,
         3,
         4,
         5
@@ -4223,6 +4247,11 @@
         4
       ]
     },
+    "previous": {
+      "body": [
+        2
+      ]
+    },
     "primary": {
       "body": [
         4
@@ -4603,6 +4632,11 @@
     "released": {
       "body": [
         4
+      ]
+    },
+    "relevant": {
+      "body": [
+        2
       ]
     },
     "relieve": {
@@ -5053,6 +5087,11 @@
         4
       ]
     },
+    "sindy": {
+      "body": [
+        2
+      ]
+    },
     "single": {
       "body": [
         0,
@@ -5329,11 +5368,6 @@
     "stock": {
       "body": [
         5
-      ]
-    },
-    "story": {
-      "title": [
-        2
       ]
     },
     "stream": {
@@ -6106,6 +6140,7 @@
     },
     "were": {
       "body": [
+        2,
         4,
         5,
         6

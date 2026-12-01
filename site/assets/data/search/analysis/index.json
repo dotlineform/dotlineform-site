@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-4e17394c107b463f732bcc40751bcdaa",
-    "generated_at_utc": "2026-12-01T15:34:06Z",
+    "version": "blake2b-1fb7f284345720da2077e768e1f43e67",
+    "generated_at_utc": "2026-12-01T19:21:43Z",
     "count": 336
   },
   "fields": [
@@ -1765,9 +1765,9 @@
     },
     {
       "id": "d-20260801-212422-3a2da4",
-      "title": "a doll story",
-      "last_updated": "2026-10-19",
-      "display_meta": "2026-10-19 • Context",
+      "title": "doll",
+      "last_updated": "2026-12-01",
+      "display_meta": "2026-12-01 • Context",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -1934,7 +1934,7 @@
     },
     {
       "id": "d-20261128-000355-c1544e",
-      "title": "doll",
+      "title": "catalyst",
       "last_updated": "2026-12-01",
       "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
@@ -2468,6 +2468,11 @@
         295
       ]
     },
+    "catalyst": {
+      "title": [
+        306
+      ]
+    },
     "cell": {
       "title": [
         81,
@@ -2717,8 +2722,7 @@
         31,
         32,
         217,
-        285,
-        306
+        285
       ]
     },
     "dot": {
@@ -3908,8 +3912,7 @@
       "title": [
         4,
         88,
-        217,
-        285
+        217
       ]
     },
     "string": {

@@ -33,19 +33,6 @@
       }
     },
     {
-      "doc_id": "d-20260801-212422-3a2da4",
-      "title": "a doll story",
-      "added_date": "2026-08-01",
-      "last_updated": "2026-10-19",
-      "has_thumbnail": true,
-      "catalogue_targets": {
-        "work_ids": [
-          "00641"
-        ],
-        "gallery_ids": []
-      }
-    },
-    {
       "doc_id": "d-20260801-212422-186a69",
       "title": "a theory of happiness",
       "added_date": "2026-08-01",
@@ -78,6 +65,21 @@
       "added_date": "2026-11-30",
       "last_updated": "2026-11-30",
       "has_thumbnail": true
+    },
+    {
+      "doc_id": "d-20260801-212422-3a2da4",
+      "title": "doll",
+      "added_date": "2026-08-01",
+      "last_updated": "2026-12-01",
+      "has_thumbnail": true,
+      "catalogue_targets": {
+        "work_ids": [
+          "00689"
+        ],
+        "gallery_ids": [
+          "037"
+        ]
+      }
     },
     {
       "doc_id": "d-20260801-073846-e0a9ec",

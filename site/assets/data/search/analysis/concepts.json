@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-915b053f7a5a2b874daa35f95810a38c",
-    "generated_at_utc": "2026-12-01T15:34:06Z",
+    "version": "blake2b-4ee4a570d36086a3578e2217e9312eab",
+    "generated_at_utc": "2026-12-01T19:21:43Z",
     "count": 64
   },
   "fields": [
@@ -348,7 +348,7 @@
     },
     {
       "id": "d-20261128-000355-c1544e",
-      "title": "doll",
+      "title": "catalyst",
       "last_updated": "2026-12-01",
       "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
@@ -2003,6 +2003,11 @@
         7
       ]
     },
+    "catalyst": {
+      "title": [
+        37
+      ]
+    },
     "catch": {
       "body": [
         18,
@@ -3364,9 +3369,6 @@
       ]
     },
     "doll": {
-      "title": [
-        37
-      ],
       "body": [
         37
       ]

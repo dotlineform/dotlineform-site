@@ -1,11 +1,11 @@
 {
   "doc_id": "d-20260801-212422-3a2da4",
-  "title": "a doll story",
+  "title": "doll",
   "added_date": "2026-08-01 21:24:22",
-  "last_updated": "2026-10-19 17:34:37",
+  "last_updated": "2026-12-01 18:52:40",
   "draft": false,
   "has_thumbnail": true,
-  "content_html": "<h1>a doll story</h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<h1>doll</h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n<p><span data-docs-catalogue-ref=\"c2\"></span> first appeared in 1989 in the form of Barbie (or Sindy, or another make - her history and previous forms were not relevant).</p>\n<section data-docs-related-links=\"true\"><ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-c1544e\" title=\"catalyst\" aria-label=\"catalyst\">Ca</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-3bf2bc\" title=\"fragment\" aria-label=\"fragment\">Fg</a></li>\n<li><span class=\"docsViewer__inlineIcon\" data-docs-icon=\"images\" aria-hidden=\"true\" style=\"display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background-color:currentColor;mask-position:center;mask-size:contain;mask-repeat:no-repeat;mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWltYWdlcyBwcmV2aWV3LWljb24iPjxwYXRoIGQ9Im0yMiAxMS0xLjI5Ni0xLjI5NmEyLjQgMi40IDAgMCAwLTMuNDA4IDBMMTEgMTYiLz48cGF0aCBkPSJNNCA4YTIgMiAwIDAgMC0yIDJ2MTBhMiAyIDAgMCAwIDIgMmgxMGEyIDIgMCAwIDAgMi0yIi8+PGNpcmNsZSBjeD0iMTMiIGN5PSI3IiByPSIxIiBmaWxsPSJjdXJyZW50Q29sb3IiLz48cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIyIi8+PC9zdmc+);\"><span aria-hidden=\"true\" style=\"position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;\">[[icon:images]]</span></span> <span data-docs-content-detail=\"media\" data-docs-media-kind=\"catalogue-gallery\" data-docs-media-id=\"037\"><button type=\"button\" class=\"docsViewer__mediaTextLink\" data-docs-media-open data-docs-related-link=\"true\">doll</button></span></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [
@@ -13,7 +13,7 @@
         "reference_id": "c1",
         "target": {
           "kind": "catalogue-work",
-          "id": "00641"
+          "id": "00689"
         },
         "presentation": "image",
         "options": {
@@ -23,25 +23,36 @@
           "fill_width": true
         },
         "render": {
-          "alt": "a doll story - doll 1",
-          "width_px": 3543,
-          "height_px": 4960,
+          "alt": "a doll story - doll glass 22",
+          "width_px": 3780,
+          "height_px": 2126,
           "version": 1,
-          "default": "00641-primary-800.webp",
+          "default": "00689-primary-800.webp",
           "candidates": [
             {
-              "identity": "00641-primary-800.webp",
+              "identity": "00689-primary-800.webp",
               "width_px": 800
             },
             {
-              "identity": "00641-primary-1200.webp",
+              "identity": "00689-primary-1200.webp",
               "width_px": 1200
             },
             {
-              "identity": "00641-primary-1600.webp",
+              "identity": "00689-primary-1600.webp",
               "width_px": 1600
             }
           ]
+        }
+      },
+      {
+        "reference_id": "c2",
+        "target": {
+          "kind": "catalogue-gallery",
+          "id": "037"
+        },
+        "presentation": "media",
+        "options": {
+          "label": "doll"
         }
       }
     ]
