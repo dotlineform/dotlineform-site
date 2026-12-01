@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-9f839547f1c938fbac3d66701c7d416f",
-    "generated_at_utc": "2026-12-01T19:35:50Z",
+    "version": "blake2b-f013f7561c2a81cd064e7a9d3409f100",
+    "generated_at_utc": "2026-12-01T19:48:07Z",
     "count": 7
   },
   "fields": [
@@ -70,8 +70,8 @@
     {
       "id": "d-20261130-215408-c3ede8",
       "title": "Concept Hexagram Assignments",
-      "last_updated": "2026-11-30",
-      "display_meta": "2026-11-30 • Context",
+      "last_updated": "2026-12-01",
+      "display_meta": "2026-12-01 • Context",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -809,6 +809,11 @@
         6
       ]
     },
+    "ca": {
+      "body": [
+        6
+      ]
+    },
     "caching": {
       "body": [
         5
@@ -877,7 +882,8 @@
     },
     "catalyst": {
       "body": [
-        4
+        4,
+        6
       ]
     },
     "cd": {
@@ -1603,11 +1609,6 @@
         4
       ]
     },
-    "dl": {
-      "body": [
-        6
-      ]
-    },
     "dm": {
       "body": [
         6
@@ -1637,8 +1638,7 @@
       ],
       "body": [
         0,
-        2,
-        6
+        2
       ]
     },
     "dolls": {
