@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-40a94b3ec6710acb7b071a31901f01c6",
-    "generated_at_utc": "2026-12-01T14:20:03Z",
+    "version": "blake2b-4e17394c107b463f732bcc40751bcdaa",
+    "generated_at_utc": "2026-12-01T15:34:06Z",
     "count": 336
   },
   "fields": [
@@ -1708,8 +1708,8 @@
     {
       "id": "d-20260727-225608-ecb7a9",
       "title": "cell",
-      "last_updated": "2026-11-30",
-      "display_meta": "2026-11-30 • Concepts",
+      "last_updated": "2026-12-01",
+      "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -2063,8 +2063,8 @@
     {
       "id": "d-20261129-111733-3cfeb0",
       "title": "residue",
-      "last_updated": "2026-11-30",
-      "display_meta": "2026-11-30 • Concepts",
+      "last_updated": "2026-12-01",
+      "display_meta": "2026-12-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
