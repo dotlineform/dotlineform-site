@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261130-144845-a45c88
 title: Concept Numbers and Hexagrams
 added_date: "2026-11-30 14:48:45"
-last_updated: "2026-11-30"
+last_updated: "2026-12-01"
 summary: Records the one-time draw pairing 64 Concepts with King Wen hexagrams and the grid control that displays the assignments.
 ui_status: done
 parent_id: d-20260602-160839-6d3cbb
@@ -71,7 +71,7 @@ The shared Manage and Public grid has one icon button. In the short-symbol view 
 
 ## Related Deliveries
 
-The published Concept heading shows the short symbol and the assigned hexagram together. The panel delivery owns the first reading written directly in a Concept's Markdown and the `:::panel` directive that puts a border around it. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Hexagram Panels](../_working/Concept_Hexagram_Panels.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
+The published Concept heading shows the short symbol and the assigned hexagram together. The paired-readings delivery proposes a heading for each passage and uses the assignments from this draw. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Paired Readings](../_working/Concept_Paired_Readings.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
 
 ## Implementation And Verification
 
