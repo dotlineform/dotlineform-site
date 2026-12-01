@@ -100,7 +100,10 @@ def generate_documents(
                     previous_manifest, manifest, builder.media_owner.report_host_doc_id,
                     selected=set(builder.only_doc_ids) if builder.targeted_build else None,
                 )
-        identities = {row["doc_id"]: CollectionDocumentSummary(row["doc_id"], row["title"]) for row in manifest["docs"]}
+        identities = {
+            row["doc_id"]: CollectionDocumentSummary(row["doc_id"], row["title"], row.get("concept_symbol"))
+            for row in manifest["docs"]
+        }
         selected_docs = ordered_docs
         navigation = {}
     else:

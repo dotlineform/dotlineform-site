@@ -13,6 +13,10 @@ class DocumentTarget:
 class DocumentSummary:
     target: DocumentTarget
     title: str
+    concept_symbol: str | None = field(default=None, kw_only=True)
+
+    def outgoing(self, explicit_doc_link: bool) -> "OutgoingLink":
+        return OutgoingLink(self.target, self.title, explicit_doc_link, concept_symbol=self.concept_symbol)
 
 
 @dataclass(frozen=True)

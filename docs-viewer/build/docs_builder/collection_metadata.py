@@ -10,10 +10,11 @@ from typing import Any
 
 @dataclass(frozen=True)
 class CollectionDocumentSummary:
-    """Saved document identity and title needed by collection rendering."""
+    """Saved collection metadata for rendering document links."""
 
     doc_id: str
     title: str
+    concept_symbol: str | None
 
 
 def read_collection_manifest(path: Path) -> dict[str, Any]:

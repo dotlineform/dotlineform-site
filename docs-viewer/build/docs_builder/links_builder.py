@@ -95,9 +95,11 @@ class _DocumentRefresh:
         leaves the authored label or exact ID. No generated destination is read.
         """
         if doc is not None:
-            return DocumentSummary(target, doc.title)
+            symbol = doc.front_matter.get("concept_symbol") if target.collection == "concepts" else None
+            return DocumentSummary(target, doc.title, concept_symbol=symbol)
         if target.collection == self.collection and (known := self.identities.get(target.doc_id)) is not None:
-            return DocumentSummary(target, known.title)
+            symbol = known.concept_symbol if target.collection == "concepts" else None
+            return DocumentSummary(target, known.title, concept_symbol=symbol)
         metadata = self.metadata.get(target)
         if metadata is None:
             source = _safe_path(self.sources[target.collection], f"{target.doc_id}.md")
@@ -109,7 +111,9 @@ class _DocumentRefresh:
         title = metadata.get("title")
         if target.collection == "catalogue" and metadata:
             return DocumentSummary(target, title)
-        return DocumentSummary(target, title.strip() if isinstance(title, str) and title.strip() else label or target.doc_id)
+        title = title.strip() if isinstance(title, str) and title.strip() else label or target.doc_id
+        symbol = metadata.get("concept_symbol") if target.collection == "concepts" else None
+        return DocumentSummary(target, title, concept_symbol=symbol)
 
     def location(self, target: DocumentTarget) -> str:
         """Derive navigation from exact identity and configured report placement."""
@@ -164,7 +168,7 @@ class _DocumentRefresh:
             endpoint = self.initialise_endpoint(neighbour, label=label)
             summary = (endpoint.document if endpoint.document.target == neighbour
                        else self.summary(neighbour, self.docs.get(neighbour), label))
-            references[neighbour] = OutgoingLink(summary.target, summary.title, explicit)
+            references[neighbour] = summary.outgoing(explicit)
 
         def token_reference(token: SourceTokenOccurrence) -> str:
             if token.family == "doc" and token.collection in self.owners:
@@ -253,7 +257,7 @@ class _DocumentRefresh:
                     edge = other.outgoing.pop(previous.target)
                     if previous.target != summary.target:
                         record.incoming[neighbour] = other.document
-                    other.outgoing[target] = replace(edge, target=target, title=summary.title)
+                    other.outgoing[target] = summary.outgoing(edge.explicit_doc_link)
         record.outgoing = references
         after = set(record.outgoing)
         return len(after - before), len(before - after)

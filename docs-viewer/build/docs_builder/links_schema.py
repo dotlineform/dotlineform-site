@@ -11,6 +11,8 @@ def relationship_payload(record: DocumentLinks) -> dict[str, Any]:
     """Serialize unique endpoint summaries in deterministic title/identity order."""
     def summary(document: DocumentSummary) -> dict[str, Any]:
         row = {**asdict(document.target), "title": document.title}
+        if document.concept_symbol is not None:
+            row["concept_symbol"] = document.concept_symbol
         if isinstance(document, OutgoingLink):
             row["explicit_doc_link"] = document.explicit_doc_link
         return row
@@ -32,7 +34,7 @@ def read_relationship_payload(payload: Any) -> DocumentLinks:
     """Decode saved endpoint summaries without auditing generated relationships."""
     def summary(value: Any) -> DocumentSummary:
         identity = {name: value[name] for name in ("collection", "doc_id")}
-        return DocumentSummary(DocumentTarget(**identity), value["title"])
+        return DocumentSummary(DocumentTarget(**identity), value["title"], concept_symbol=value.get("concept_symbol"))
 
     def entries(value: Any) -> dict[DocumentTarget, DocumentSummary]:
         result = {}
@@ -44,5 +46,5 @@ def read_relationship_payload(payload: Any) -> DocumentLinks:
     outgoing = {}
     for row in payload["outgoing"]:
         endpoint = summary(row)
-        outgoing[endpoint.target] = OutgoingLink(endpoint.target, endpoint.title, row["explicit_doc_link"])
+        outgoing[endpoint.target] = endpoint.outgoing(row["explicit_doc_link"])
     return DocumentLinks(summary(payload["self"]), outgoing, entries(payload["incoming"]))

@@ -4,7 +4,7 @@ doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
 last_updated: "2026-12-01"
-summary: Author-inserted related-links directive, a sorted list with collection icons, and build-time relationship snapshots in document JSON.
+summary: The Related Links directive, Concept symbol tiles, document and Gallery rows, and the relationship records used to build them.
 parent_id: d-20260419-000000-d2e47b
 ---
 # Related Links
@@ -17,13 +17,15 @@ Put `[[links|]]` on its own line. **Directives → Insert related links** insert
 
 To relate a document without naming it in the prose, choose **Insert doc link**, select the destination, and set **Display** to **Related Links only**. For a Concept, choose **concepts** in the Documents filter. Save records the outgoing link and the destination’s incoming backlink. Each document with a `[[links|]]` section can display its side of the relationship.
 
-Each exact destination appears once. Entries sort by case-folded title or label, then destination identity. The first occurrence naming a Gallery supplies its row label, including a paired image or hidden link. A Work association gives the Work’s Catalogue document an incoming backlink. On the referring page, **Related Links only** adds the entry with the first such reference’s label. Explicit links to the entry and links back from it can also qualify the same destination. A Catalogue search URL keeps its query in the original authored link. A direct link to the Catalogue report is a document relationship. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
+Each exact destination appears once. Concept tiles come first, in case-folded Concept title order. The remaining entries sort by case-folded title or label. Destination identity breaks ties within each group. The first occurrence naming a Gallery supplies its row label, including a paired image or hidden link. A Work association gives the Work’s Catalogue document an incoming backlink. On the referring page, **Related Links only** adds the entry with the first such reference’s label. Explicit links to the entry and links back from it can also qualify the same destination. A Catalogue search URL keeps its query in the original authored link. A direct link to the Catalogue report is a document relationship. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
+
+Each Concept link displays its authored short symbol in the tile used in column one of the Concept heading. The whole tile opens the Concept, with its full title available on hover and as the link’s accessible name. The row wraps to the available width in the document and the pinned Info panel.
 
 In the document body, spacing and a thin divider set off the section, and link rows use the viewer's small text size. The reader adds **Pin related links** to non-empty sections, including heading-free sections. It captures the already loaded title, optional summary and same list. Gallery buttons open Media View from the document displayed at activation. HTML Export retains the list and displays Gallery labels as text. [Info Panel](Info_Panel.md)
 
 ## Selected Icons And Collection Configuration
 
-The list uses decorative destination icons and omits bullet markers. Collection icons come from workspace configuration, ordinary documents use the document icon and Gallery rows use `images`. The Catalogue report host uses the configured Catalogue icon. [Collection icons](Source_Organisation.md#collection-icons) · [Icon renderer](Icon_Tokens.md)
+Text rows use decorative destination icons. Collection icons come from workspace configuration, ordinary documents use the document icon and Gallery rows use `images`. The Catalogue report host uses the configured Catalogue icon. [Collection icons](Source_Organisation.md#collection-icons) · [Icon renderer](Icon_Tokens.md)
 
 ## Generated Data And Freshness
 
