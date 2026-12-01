@@ -1,7 +1,7 @@
 import MarkdownIt from "../vendor/markdown-it/markdown-it.mjs";
 import { parseImageToken } from "./image-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
-import { parseCatalogueToken, parseSourceTokens } from "./source-token-parser.js";
+import { parseCatalogueToken, parseRelatedDocumentToken, parseSourceTokens } from "./source-token-parser.js";
 
 const markdown = new MarkdownIt("commonmark").enable("table");
 const emphasisPositions = new WeakMap();
@@ -100,11 +100,11 @@ function collectBoldSpans(children, positions, spans) {
   }
 }
 
-function maskMediaTokens(body, media) {
-  if (!media.length) return body;
+function maskSourceTokens(body, tokens) {
+  if (!tokens.length) return body;
   const chunks = [];
   let offset = 0;
-  for (const token of media) {
+  for (const token of tokens) {
     const masked = token.presentation === "image"
       ? "<!--" + "x".repeat(token.raw.length - 7) + "-->" : "x".repeat(token.raw.length);
     chunks.push(body.slice(offset, token.start), masked);
@@ -115,9 +115,9 @@ function maskMediaTokens(body, media) {
 }
 
 function markdownRegions(body, start, end) {
-  const media = /\[\[(?:image|catalogue):/.test(body) ? parseSourceTokens(body, (raw, location) =>
-    parseImageToken(raw, location) || parseCatalogueToken(raw, location)) : [];
-  const source = maskMediaTokens(body, media);
+  const tokens = /\[\[(?:image|catalogue|doc:related):/.test(body) ? parseSourceTokens(body, (raw, location) =>
+    parseImageToken(raw, location) || parseCatalogueToken(raw, location) || parseRelatedDocumentToken(raw, location)) : [];
+  const source = maskSourceTokens(body, tokens);
   const blocks = [];
   const environment = {};
   markdown.block.parse(source, markdown, environment, blocks);
@@ -149,7 +149,7 @@ function markdownRegions(body, start, end) {
   }
   return {
     spans,
-    mayWrap: containingRegion && !media.some(token => token.start < end && token.end > start)
+    mayWrap: containingRegion && !tokens.some(token => token.start < end && token.end > start)
   };
 }
 

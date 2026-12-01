@@ -150,8 +150,8 @@ class _DocumentRefresh:
     def references(self, target: DocumentTarget, doc: DocRecord, href: str) -> dict[DocumentTarget, OutgoingLink]:
         """Extract unique document relationships without destination-validity reads.
 
-        Work media/image tokens name Catalogue documents directly; Gallery
-        tokens and generated related-link rows contribute no relationship.
+        Related-only document references are explicit links. Work tokens name
+        Catalogue documents. Gallery tokens and generated rows add no edge.
         """
         references = {}
 
@@ -167,7 +167,9 @@ class _DocumentRefresh:
             references[neighbour] = OutgoingLink(summary.target, summary.title, explicit)
 
         def token_reference(token: SourceTokenOccurrence) -> str:
-            if token.family == "catalogue" and token.target_type == "work":
+            if token.family == "doc" and token.collection in self.owners:
+                add_reference(DocumentTarget(token.collection, token.target_id), "", explicit=True)
+            elif token.family == "catalogue" and token.target_type == "work":
                 neighbour = DocumentTarget("catalogue", token.target_id)
                 if neighbour != target:
                     add_reference(neighbour, token.title, explicit=False)

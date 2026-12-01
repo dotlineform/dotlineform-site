@@ -22,7 +22,11 @@ export function openDocumentLinkModal(options) {
       + ' aria-autocomplete="list" aria-controls="docsViewerDocumentLinkResults" aria-expanded="true" autocomplete="off" disabled></div>'
       + '<p class="docsViewerCatalogueTokenModal__searchStatus muted small" data-document-link-status hidden></p>'
       + '<div class="docsViewerCatalogueTargetPicker__results docsViewerCatalogueTokenModal__results"'
-      + ' id="docsViewerDocumentLinkResults" role="listbox" aria-label="Documents" tabindex="0"></div></div>',
+      + ' id="docsViewerDocumentLinkResults" role="listbox" aria-label="Documents" tabindex="0"></div>'
+      + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Display</span>'
+      + '<select class="docsViewer__fieldInput" name="documentLinkDisplay">'
+      + '<option value="inline">Inline link</option><option value="related">Related Links only</option></select></label>'
+      + '<p class="docsViewerCatalogueTokenModal__searchStatus muted small" data-related-hint hidden>Appears where you’ve inserted Related Links.</p></div>',
     actions: [
       { role: "modal-primary", label: "Insert link", disabled: true },
       { role: "modal-cancel", label: "Cancel" }
@@ -34,6 +38,9 @@ export function openDocumentLinkModal(options) {
       var results = api.host.querySelector("#docsViewerDocumentLinkResults");
       var status = api.host.querySelector("[data-document-link-status]");
       var primary = api.host.querySelector('[data-role="modal-primary"]');
+      const display = api.host.querySelector('[name="documentLinkDisplay"]');
+      const hint = api.host.querySelector("[data-related-hint]");
+      display.addEventListener("change", () => { hint.hidden = display.value !== "related"; });
       function refresh() {
         if (!state.support) return;
         state.selected = null;
@@ -88,7 +95,8 @@ export function openDocumentLinkModal(options) {
         api.setStatus("Choose a document.");
         return false;
       }
-      insertDocumentLink(adapter, options.capture, state.selected, options.isCurrent);
+      const display = api.host.querySelector('[name="documentLinkDisplay"]').value;
+      insertDocumentLink(adapter, options.capture, state.selected, options.isCurrent, display);
       return { confirmed: true, target: state.selected.target };
     }
   }).finally(function () {

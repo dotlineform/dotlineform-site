@@ -95,7 +95,7 @@ def _owner_metadata(repo_root: Path, owner: DocsStageConfig | DocsCollectionConf
         references = [
             {"role": "source", "media_type": reference.media_type, "identity": reference.identity}
             for reference in parsed_source_media_references(
-                owner, document.source_text,
+                owner, document.source_text, body_start=len(document.source_text) - len(document.body),
                 source_tokens=parse_source_tokens(document.body),
                 doc_id=document.doc_id,
             )

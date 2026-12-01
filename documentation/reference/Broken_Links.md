@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-165116-c83a81
 title: Broken Links Script
 added_date: "2026-04-23 16:51:16"
-last_updated: "2026-11-18"
+last_updated: "2026-12-01"
 parent_id: d-20260424-000000-50b63f
 
 ---
@@ -29,6 +29,8 @@ Omit `--json` for human output. `--repo-root PATH` overrides root detection. The
 ## Inputs And Destination Checks
 
 The audit covers ordinary Index members and every configured collection, including Draft and publication-excluded sources. It reads exact source identity and tokens plus each source's last generated `content_html`. Missing generated output is recorded as unscanned for rendered links, while source token/media diagnosis continues.
+
+For **Insert doc link → Related Links only**, the audit checks the authored token’s exact Working document even when the source has no Related Links section. A missing destination produces a `missing_document` finding with the token and its position in the source body.
 
 Document destinations are checked at their exact collection/by-ID output. Local destinations use Working, and public destinations use configured repository projections. A label can differ from the current target title. Rendered code links, same-document fragments and fragment-only links are ignored. External websites and fragment existence are outside this scan. Retired stage/scope/subdocument routes are diagnosed as broken. [Rendered-link parser](../../docs-viewer/services/docs_rendered_links.py)
 

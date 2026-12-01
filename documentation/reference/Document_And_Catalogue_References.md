@@ -9,9 +9,11 @@ parent_id: d-20260424-000000-50b63f
 ---
 # Document and Catalogue References
 
-Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an ordinary Markdown document link, **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
+Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an inline document link or a document shown only in Related Links. Use **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
 
 ## Supported Source Forms
+
+**Insert doc link → Related Links only** includes the selected document’s title in Source, for example `[[doc:related:concepts:d-20260727-225608-3bf2bc|fragment]]`. A scope-level reference omits the collection. The label after the pipe records the title at insertion and escapes backslashes, pipes and closing brackets. An untitled document uses the ID-only form, which is valid for any destination. The reference can sit within prose or on its own line. Build omits it from the body and resolves the ID for Related Links, so a renamed document appears there under its current title. **Inline link** writes the usual Markdown link.
 
 ```text
 [[catalogue:media:work:00638|3 symbols]]

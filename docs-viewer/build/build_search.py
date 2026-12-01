@@ -40,7 +40,7 @@ from docs_builder.common import (  # noqa: E402
 from docs_builder.page_break_directive import (  # noqa: E402
     PAGE_BREAK_COLLECTIONS, PAGE_BREAK_DIRECTIVE, PAGE_BREAK_TOKEN, install_page_break_rule,
 )
-from docs_builder.source_tokens import replace_source_tokens  # noqa: E402
+from docs_builder.source_tokens import SourceTokenOccurrence, replace_source_tokens  # noqa: E402
 from docs_builder.source import DocRecord  # noqa: E402
 from docs_builder.concept_readings import PAIR_OPEN, PAIR_TOKEN, install_concept_pair_rule  # noqa: E402
 from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_title_rule  # noqa: E402
@@ -93,6 +93,12 @@ SEARCH_V2_GROUPED_INTEGER = re.compile(r"(?<![\w.-])(?<![0-9],)[0-9]{1,3}(?:,[0-
 SEARCH_V2_INTEGER = re.compile(r"[0-9]+")
 SEARCH_V2_CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 SEARCH_V2_CONTENT_HASH = re.compile(r"^[0-9a-f]{64}$")
+
+
+def searchable_token_text(token: SourceTokenOccurrence) -> str:
+    if token.family == "doc":
+        return ""
+    return " " if token.family == "image" or not token.visible else html.escape(token.title)
 
 
 def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives: bool = False, concept_pairs: bool = False) -> str:
@@ -402,10 +408,7 @@ class DocsViewerSearchDataBuilder:
             include_host=False,
         )
         markdown = omit_search_directives(markdown, page_breaks=page_breaks, title_directives=title_directives, concept_pairs=concept_pairs)
-        markdown = replace_source_tokens(
-            markdown,
-            replacer=lambda token: " " if token.family == "image" or not token.visible else html.escape(token.title),
-        )
+        markdown = replace_source_tokens(markdown, replacer=searchable_token_text)
         markdown = HTML_MEDIA_TOKEN_PATTERN.sub("", markdown)
         return MEDIA_TOKEN_PATTERN.sub("", markdown)
 

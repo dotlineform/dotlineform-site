@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
-last_updated: "2026-11-20"
+last_updated: "2026-12-01"
 summary: Author-inserted related-links directive, a sorted list with collection icons, and build-time relationship snapshots in document JSON.
 parent_id: d-20260419-000000-d2e47b
 ---
@@ -14,6 +14,8 @@ Related Links is a generated section inside a document. It lists incoming docume
 ## Authoring Decision
 
 Put `[[links|]]` on its own line. **Directives → Insert related links** inserts it with the caret after the pipe. An optional literal heading, as in `[[links|Further reading]]`, renders as H2 in Catalogue documents and H3 elsewhere. Empty or whitespace-only headings render without a heading. Code examples stay literal. A document without the directive, or with no qualifying links, has no generated section or pin.
+
+To relate a document without naming it in the prose, choose **Insert doc link**, select the destination, and set **Display** to **Related Links only**. For a Concept, choose **concepts** in the Documents filter. Save records the outgoing link and the destination’s incoming backlink. Each document with a `[[links|]]` section can display its side of the relationship.
 
 Each exact destination appears once. Entries sort by case-folded title or label, then destination identity. The first occurrence naming a Gallery supplies its row label, including a paired image or hidden link. A Work association gives the Work’s Catalogue document an incoming backlink. On the referring page, **Related Links only** adds the entry with the first such reference’s label. Explicit links to the entry and links back from it can also qualify the same destination. A Catalogue search URL keeps its query in the original authored link. A direct link to the Catalogue report is a document relationship. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
 

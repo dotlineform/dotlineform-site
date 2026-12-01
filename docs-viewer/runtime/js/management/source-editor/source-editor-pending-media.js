@@ -1,11 +1,12 @@
 import { parseImageToken } from "./image-token-parser.js";
-import { parseSourceTokens, sourceTokenTextRanges } from "./source-token-parser.js";
+import { parseRelatedDocumentToken, parseSourceTokens, sourceTokenTextRanges } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
 function sourceMediaPaths(source) {
   const body = source.slice(sourceBodyStart(source));
   const paths = new Set();
-  parseSourceTokens(body, (raw, location) => {
+  const related = parseSourceTokens(body, (raw, location) => {
+    if (raw.startsWith("[[doc:related:")) return parseRelatedDocumentToken(raw, location);
     const image = parseImageToken(raw, location);
     if (image) paths.add(image.mediaPath);
     const match = /^\[\[(?:media|html-media):([^\]\s]+)\]\]$/.exec(raw);
@@ -16,6 +17,8 @@ function sourceMediaPaths(source) {
   const urls = /(?:\]\(\s*|(?:src|href)\s*=\s*["']?|^\s{0,3}\[[^\]\n]+\]:\s*<?)(docs\/[^\s)\]"'<>?#]+)/gm;
   sourceTokenTextRanges(body).forEach(([start, end]) => {
     for (const match of body.slice(start, end).matchAll(urls)) {
+      const position = start + match.index;
+      if (related.some(token => token.start <= position && position < token.end)) continue;
       try { paths.add(decodeURIComponent(match[1])); } catch (_error) { /* Save owns invalid source. */ }
     }
   });

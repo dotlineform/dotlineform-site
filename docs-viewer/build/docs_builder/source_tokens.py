@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Callable, Iterable
 
 from .summary_formatting import render_summary_inline, render_summary_paragraphs
+from docs_document_identity import is_document_id
 from docs_image_tokens import (
     FIGURE_NATURAL_WIDTH_CLASS,
     FIGURE_PLACEMENT_CLASSES,
@@ -15,6 +16,7 @@ from docs_image_tokens import (
     parse_image_token,
 )
 from docs_source_token_scan import active_source_ranges, source_token_spans
+from docs_workspace_config import COLLECTION_ID_PATTERN
 
 
 WORK_ID_PATTERN = re.compile(r"[0-9]{5}")
@@ -48,13 +50,14 @@ class SourceTokenOccurrence:
     media_path: str = ""
     alt: str = ""
     caption: str = ""
+    collection: str = ""
 
     @property
     def source_range(self) -> dict[str, int]:
         return {"start": self.start, "end": self.end}
 
 
-def unescape_catalogue_label(value: str) -> str | None:
+def unescape_token_label(value: str) -> str | None:
     out: list[str] = []
     index = 0
     while index < len(value):
@@ -206,6 +209,22 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
     body = raw[2:-2]
     identity, separator, raw_fields = body.partition("|")
     parts = identity.split(":")
+    if parts[:2] == ["doc", "related"]:
+        if len(parts) not in (3, 4):
+            return None
+        collection = parts[2] if len(parts) == 4 else ""
+        if len(parts) == 4 and not COLLECTION_ID_PATTERN.fullmatch(collection):
+            return None
+        doc_id = parts[-1]
+        if doc_id != doc_id.strip() or not is_document_id(doc_id, collection=collection):
+            return None
+        title = unescape_token_label(raw_fields) if separator else ""
+        if title is None:
+            return None
+        return SourceTokenOccurrence(
+            raw=raw, family="doc", target_type="document", target_id=doc_id, collection=collection,
+            title=title, start=0, end=len(raw), presentation="related", visible=False,
+        )
     if len(parts) < 4 or parts[0] != "catalogue":
         return None
     family, presentation, target_type, target_id = parts[:4]
@@ -237,7 +256,7 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
         if is_image
         else None
     )
-    title = "" if is_image else unescape_catalogue_label(raw_fields)
+    title = "" if is_image else unescape_token_label(raw_fields)
     if title is None or (is_image and image_fields is None):
         return None
     return SourceTokenOccurrence(
@@ -367,6 +386,8 @@ class SourceTokensMixin:
 
         def replace(token: SourceTokenOccurrence) -> str:
             nonlocal entry_seen
+            if token.family == "doc":
+                return ""
             if token.family == "image":
                 fragment = render_image_reference(
                     token, self.image_token_media_url(token.media_path),

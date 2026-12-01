@@ -51,7 +51,7 @@ def source_media_references(
         return ()
     _metadata, body = parse_source_text(source)
     return parsed_source_media_references(
-        config, source,
+        config, source, body_start=len(source) - len(body),
         source_tokens=parse_source_tokens(body),
         doc_id=doc_id,
     )
@@ -61,6 +61,7 @@ def parsed_source_media_references(
     config: DocsStageConfig | DocsCollectionConfig,
     source: str,
     *,
+    body_start: int,
     source_tokens: Iterable[SourceTokenOccurrence],
     doc_id: str,
 ) -> tuple[DocsMediaReference, ...]:
@@ -73,7 +74,13 @@ def parsed_source_media_references(
         media_type: media for media_type, media in config.media.types.items()
         if media_type != "thumbs"
     }
+    # Document labels can quote a media path. Only scan the surrounding source for loose paths.
+    surrounding = []
+    offset = 0
     for token in source_tokens:
+        if token.family == "doc" and token.title:
+            surrounding.append(source[offset:body_start + token.start])
+            offset = body_start + token.end
         if token.family != "image":
             continue
         for media_type, media in media_types.items():
@@ -81,6 +88,8 @@ def parsed_source_media_references(
             if media_type in {"img", "svg"} and token.media_path.startswith(prefix):
                 found.add((media_type, token.media_path.removeprefix(prefix), token.media_path))
     # New token fields and inactive examples must not leak into legacy path scans.
+    if surrounding:
+        source = " ".join([*surrounding, source[offset:]])
     legacy_source = re.sub(r"\[\[image:.*?\]\]", "", source, flags=re.DOTALL)
     for match in MEDIA_REFERENCE_PATTERN.finditer(legacy_source):
         logical_path = match.group("path").lstrip("/")

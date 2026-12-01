@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -43,7 +44,7 @@ from docs_rendered_links import (  # noqa: E402
     resolve_href,
 )
 
-from docs_builder.source_tokens import parse_source_tokens  # noqa: E402
+from docs_builder.source_tokens import SourceTokenOccurrence, parse_source_tokens  # noqa: E402
 from docs_media_inventory import parsed_source_media_references  # noqa: E402
 from docs_catalogue_media import read_catalogue_media_config, read_catalogue_gallery  # noqa: E402
 from docs_catalogue_projection import catalogue_work_from_document  # noqa: E402
@@ -131,6 +132,18 @@ def catalogue_target_reason(
     return ""
 
 
+def source_token_issue(
+    meta: DocMeta, token: SourceTokenOccurrence, reason: str, target_type: str, target_id: str, label: str,
+) -> dict[str, Any]:
+    return {
+        "issue_type": "semantic_token",
+        "source_collection": meta.collection, "source_doc_id": meta.doc_id,
+        "source_range": token.source_range, "raw": token.raw, "family": token.family,
+        "target_type": target_type, "target_id": target_id, "reason": reason,
+        "link_text": label, "link_url": "", **meta.source_fields(),
+    }
+
+
 def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> dict[str, Any]:
     """Audit authored sources without relationship/publication eligibility filters.
 
@@ -149,6 +162,13 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
     destination_exists: dict[tuple[bool, str, str], bool] = {}
     catalogue_reasons: dict[tuple[str, str], str] = {}
     media_policy_available: bool | None = None
+
+    def document_available(target: dict[str, str], public: bool) -> bool:
+        key = (public, target["collection"], target["doc_id"])
+        if key not in destination_exists:
+            destination_exists[key] = target_payload_exists(target, public_roots if public else local_roots)
+        return destination_exists[key]
+
     for collection, owner in collections:
         root, paths = inspection_source_paths(repo_root, owner)
         media_assets = {
@@ -164,7 +184,7 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
             )
             tokens = parse_source_tokens(source.body)
             for reference in parsed_source_media_references(
-                owner, source.source_text, source_tokens=tokens,
+                owner, source.source_text, body_start=len(source.source_text) - len(source.body), source_tokens=tokens,
                 doc_id=meta.doc_id,
             ):
                 key = (reference.media_type, reference.identity)
@@ -181,6 +201,13 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
                         **meta.source_fields(),
                     })
             for token in tokens:
+                if token.family == "doc":
+                    target = {"collection": token.collection, "doc_id": token.target_id}
+                    if not document_available(target, False):
+                        issue = source_token_issue(meta, token, "missing_document", "document", token.target_id, token.raw)
+                        issue["target_collection"] = token.collection
+                        entries.append(issue)
+                    continue
                 if token.family != "catalogue":
                     continue
                 identities = [(token.target_type, token.target_id, token.title)]
@@ -200,20 +227,7 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
                         ) if target_type == "work" or media_policy_available else "missing_gallery"
                     reason = catalogue_reasons[key]
                     if reason:
-                        entries.append({
-                            "issue_type": "semantic_token",
-                            "source_collection": meta.collection,
-                            "source_doc_id": meta.doc_id,
-                            "source_range": token.source_range,
-                            "raw": token.raw,
-                            "family": token.family,
-                            "target_type": target_type,
-                            "target_id": target_id,
-                            "reason": reason,
-                            "link_text": label,
-                            "link_url": "",
-                            **meta.source_fields(),
-                        })
+                        entries.append(source_token_issue(meta, token, reason, target_type, target_id, label))
             payload_path = document_payload_path(local_roots[collection], meta.doc_id)
             try:
                 payload = read_json(payload_path, "source document payload")
@@ -224,7 +238,7 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
             destination_exists[(False, collection, meta.doc_id)] = True
             entries.extend(rendered_link_broken_entries(
                 meta, payload["content_html"],
-                workspace, local_roots, public_roots, viewer_routes, destination_exists,
+                workspace, viewer_routes, document_available,
             ))
 
     return {
@@ -237,9 +251,8 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
 
 def rendered_link_broken_entries(
     meta: DocMeta, content_html: str,
-    workspace: DocsWorkspaceConfig, local_roots: dict[str, Path], public_roots: dict[str, Path],
-    viewer_routes: tuple[str, ...],
-    destination_exists: dict[tuple[bool, str, str], bool],
+    workspace: DocsWorkspaceConfig, viewer_routes: tuple[str, ...],
+    document_available: Callable[[dict[str, str], bool], bool],
 ) -> list[dict[str, Any]]:
     """Diagnose rendered document links while retaining the owning source identity."""
     entries: list[dict[str, Any]] = []
@@ -268,12 +281,7 @@ def rendered_link_broken_entries(
             continue
 
         link_text = normalize_text(anchor.get("text")) or normalize_text(raw_href) or normalize_text(resolved_href)
-        available = False
-        if target["kind"] == "viewer":
-            key = (is_public, target.get("collection", ""), target["doc_id"])
-            if key not in destination_exists:
-                destination_exists[key] = target_payload_exists(target, public_roots if is_public else local_roots)
-            available = destination_exists[key]
+        available = target["kind"] == "viewer" and document_available(target, is_public)
         if not available:
             entries.append(
                 {
