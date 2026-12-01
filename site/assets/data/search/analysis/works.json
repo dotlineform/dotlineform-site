@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-c83d4f5abe8da2f547288465f9209a73",
-    "generated_at_utc": "2026-12-01T19:21:43Z",
+    "version": "blake2b-9f839547f1c938fbac3d66701c7d416f",
+    "generated_at_utc": "2026-12-01T19:35:50Z",
     "count": 7
   },
   "fields": [
@@ -352,11 +352,6 @@
     "api": {
       "body": [
         5
-      ]
-    },
-    "appeared": {
-      "body": [
-        2
       ]
     },
     "apply": {
@@ -827,6 +822,11 @@
     "call": {
       "body": [
         0
+      ]
+    },
+    "came": {
+      "body": [
+        2
       ]
     },
     "can": {
@@ -2859,6 +2859,7 @@
     "into": {
       "body": [
         0,
+        2,
         3,
         4,
         5
@@ -3562,6 +3563,7 @@
     "my": {
       "body": [
         0,
+        2,
         4
       ]
     },
@@ -4194,6 +4196,7 @@
     },
     "possession": {
       "body": [
+        2,
         6
       ]
     },
