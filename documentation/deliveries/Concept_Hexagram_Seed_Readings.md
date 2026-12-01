@@ -5,14 +5,14 @@ title: Concept Hexagram Seed Readings
 added_date: "2026-12-01 14:04:42"
 last_updated: "2026-12-01"
 summary: Two short readings for each of the 64 assigned hexagrams, one from experience and one from processes, forces and patterns.
-ui_status: proposed
+ui_status: done
 parent_id: d-20261201-130433-2485a8
 ---
 # Concept Hexagram Seed Readings
 
-Each section gives the hexagram number, its English name and the assigned Concept. The first passage draws on lived experience. The second follows changes in materials, motion, patterns or order. Both paragraphs belong together under the hexagram heading in the Concept document. [Paired readings delivery](Concept_Paired_Readings.md)
+These are the original seed readings used for the 64 Concepts on 1 December 2026. Each section gives the hexagram number, its English name and the assigned Concept. The first paragraph draws on lived experience. The second follows changes in materials, motion, patterns or order. Both were placed under the hexagram heading. The author continues editing in each Working Concept. [Paired readings delivery](Concept_Paired_Readings.md)
 
-The readings draw on Richard Wilhelm’s *Book of Changes*. The numbers and English headings follow the Wilhelm–Baynes edition. Hexagram 34 preserves the full reading from *boundary* as its first paragraph. [Wilhelm’s German text, Book I](https://www.oaw.ruhr-uni-bochum.de/mam/slc/content/wilhelm_yijing_1.pdf) · [Wilhelm–Baynes English edition](https://press.princeton.edu/books/hardcover/9780691097503/the-i-ching-or-book-of-changes) · [Concept assignments](../deliveries/Concept_Numbers_And_Hexagrams.md#draw-roster)
+The readings draw on Richard Wilhelm’s *Book of Changes*. The numbers and English headings follow the Wilhelm–Baynes edition. Hexagram 34 preserves the full reading from *boundary* as its first paragraph. [Wilhelm’s German text, Book I](https://www.oaw.ruhr-uni-bochum.de/mam/slc/content/wilhelm_yijing_1.pdf) · [Wilhelm–Baynes English edition](https://press.princeton.edu/books/hardcover/9780691097503/the-i-ching-or-book-of-changes) · [Concept assignments](Concept_Numbers_And_Hexagrams.md#draw-roster)
 
 ## 1 · ䷀ The Creative · space
 

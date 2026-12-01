@@ -602,10 +602,6 @@
     grid-column-start: 2;
   }
 
-  .docsViewer[data-book-pane="split"]:not([data-viewer-layout="expanded-main"])[data-info-panel-state="open"] > [data-docs-viewer-main-view-mount] {
-    grid-column-end: -2;
-  }
-
   .docsViewer[data-book-pane="split"] .docsViewer__main {
     grid-column: 2;
     grid-row: 1;

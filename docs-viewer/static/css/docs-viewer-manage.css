@@ -37,19 +37,19 @@
   position: relative;
 }
 
-/* Match the document/report boundary, independent of toolbar flow. */
+/* Align with the document edge and leave the Actions and theme buttons reachable. */
 .docsViewer[data-docs-viewer-app-kind="manage"] .docsViewer__topRow [data-docs-viewer-control="edit"]{
   position: absolute;
   top: 0;
   font-size: inherit;
-  right: max(0px, calc(100% - var(--docs-viewer-document-start) - var(--docs-viewer-document-width)));
+  right: max(2 * (var(--docs-viewer-control-height) + var(--docs-viewer-top-row-gap)), 100% - var(--docs-viewer-document-start) - var(--docs-viewer-document-width));
 }
 
 /* Source's three controls share the document's left edge and one row. */
 .docsViewer[data-docs-viewer-app-kind="manage"][data-document-display-mode="markdown-source"] .docsViewer__topRow .docsViewer__mainViewToolbar{
   position: absolute;
   top: 0;
-  left: calc((100% - var(--docs-viewer-document-width)) / 2);
+  left: var(--docs-viewer-document-start);
   font-size: inherit;
   flex-wrap: nowrap;
 }
@@ -59,6 +59,12 @@
   flex-wrap: nowrap;
   align-items: center;
   gap: 0.38rem;
+}
+
+@media (width <= 820px), (width <= 960px) and (height < 35rem){
+  .docsViewer[data-docs-viewer-app-kind="manage"][data-document-display-mode="markdown-source"] .docsViewer__topRow .docsViewer__mainViewToolbar{
+    position: static;
+  }
 }
 
 .docsViewer__icon--arrow-up-down{

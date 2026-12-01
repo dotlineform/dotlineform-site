@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="dlf-asset-version" content="docs-viewer-manage-static">
+  <script type="importmap">
+    {
+      "imports": {
+        "/docs-viewer/runtime/js/shared/docs-viewer-app-shell.js": "/docs-viewer/runtime/js/shared/docs-viewer-app-shell.js?v=reader-panels-20261201"
+      }
+    }
+  </script>
   <title>Docs Viewer</title>
 __LOCAL_BROWSER_ICON_LINKS__
   <script>
@@ -17,10 +24,10 @@ __LOCAL_BROWSER_ICON_LINKS__
     })();
   </script>
   <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-theme.css?v=docs-viewer-manage-static">
-  <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer.css?v=docs-viewer-concept-pair-20261201-3">
+  <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer.css?v=concept-images-20261201">
   <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-reports.css?v=docs-viewer-manage-static-20261115-3">
-  <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-local-reports.css?v=docs-viewer-manage-static-20261121-2">
-  <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-manage.css?v=docs-viewer-manage-static-20261129-2">
+  <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-local-reports.css?v=reader-panels-20261201">
+  <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-manage.css?v=reader-panels-20261201-2">
   <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-source-editor.css?v=docs-viewer-manage-static">
   <link rel="stylesheet" href="/docs-viewer/static/css/docs-viewer-import.css?v=docs-viewer-manage-static">
   <link rel="stylesheet" href="/docs-viewer/static/css/shared-folder-picker.css?v=docs-viewer-manage-static">
@@ -28,7 +35,7 @@ __LOCAL_BROWSER_ICON_LINKS__
 <body class="docs-viewer-service">
   <main class="docs-viewer-service__main">
     <section
-      class="docsViewer"
+      class="docsViewer docsViewer--reader"
       id="docsViewerRoot"
       data-route-id="docs-manage"
       data-docs-viewer-app-kind="manage"
@@ -48,12 +55,14 @@ __LOCAL_BROWSER_ICON_LINKS__
         <p class="docsViewer__status muted small" id="docsViewerStatus" hidden></p>
       </div>
 
-      <div id="docsViewerIndexPanelMount" data-docs-viewer-index-panel-mount></div>
+      <div class="docsViewer__sidePanels">
+        <div id="docsViewerIndexPanelMount" data-docs-viewer-index-panel-mount></div>
+        <div id="docsViewerInfoPanelMount" data-docs-viewer-info-panel-mount></div>
+      </div>
       <div id="docsViewerManagementShellMount" data-docs-viewer-management-shell-mount></div>
       <div id="docsViewerMainViewMount" data-docs-viewer-main-view-mount>
         <noscript>This docs viewer requires JavaScript to load the generated docs index.</noscript>
       </div>
-      <div id="docsViewerInfoPanelMount" data-docs-viewer-info-panel-mount></div>
     </section>
 
     <script type="module" src="/docs-viewer/runtime/js/management/docs-viewer-manage.js?v=docs-viewer-manage-static"></script>

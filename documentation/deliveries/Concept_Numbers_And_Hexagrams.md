@@ -71,7 +71,7 @@ The shared Manage and Public grid has one icon button. In the short-symbol view 
 
 ## Related Deliveries
 
-The published Concept heading shows the short symbol and the assigned hexagram together. The paired-readings delivery proposes a heading for each passage and uses the assignments from this draw. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Paired Readings](../_working/Concept_Paired_Readings.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
+The original Concept heading showed the short symbol and the assigned hexagram together. The paired readings now put the short symbol beside the Concept title and the assigned hexagram beside its English name. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Paired Readings](Concept_Paired_Readings.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
 
 ## Implementation And Verification
 
