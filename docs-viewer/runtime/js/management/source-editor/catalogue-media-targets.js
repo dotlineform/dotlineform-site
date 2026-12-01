@@ -98,7 +98,8 @@ export function collectCatalogueMediaTargetMatches(targets, query, limit) {
       numeric: true
     });
   });
-  return matches.slice(0, limit || 25).map(function (match) {
+  const ranked = limit === undefined ? matches : matches.slice(0, limit);
+  return ranked.map(function (match) {
     return match.target;
   });
 }

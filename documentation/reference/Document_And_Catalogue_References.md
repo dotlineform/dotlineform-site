@@ -59,6 +59,8 @@ Invoke the matching Add action with the caret strictly inside a supported token 
 
 ## Catalogue Target Lookup
 
+In **Add Catalogue reference** and **Edit Catalogue reference**, search by Work or Gallery title or ID. When more than 100 targets match, the picker shows how many are visible. Use **Show more** to reveal up to 100 additional matches and move keyboard focus to the first new result. Changing the query starts again at the top of the ranked list.
+
 Manage's `/docs/catalogue-media-targets` returns exact Work IDs and titles from the Working Catalogue `manage-manifest.json` and Gallery titles and direct memberships from Studio’s `galleries/report-search.json`. The `docs_catalogue_media_targets_v2` response includes `targets` and `gallery_ids_by_work`. The browser searches those targets, ranks Gallery ahead of Work for equal scores and uses the selected identity on Apply. Thumbnail previews use the shared rendition policy. The Source editor and Build parsers define the supported forms and exact ID syntax. [Lookup service](../../docs-viewer/services/docs_catalogue_media.py) · [Picker search](../../docs-viewer/runtime/js/management/source-editor/catalogue-media-targets.js) · [Source editor parser](../../docs-viewer/runtime/js/management/source-editor/source-token-parser.js)
 
 ## Build and Runtime Resolution

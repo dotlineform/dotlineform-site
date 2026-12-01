@@ -13,6 +13,7 @@ import {
 
 const SEARCH_INPUT_ID = "docsViewerCatalogueImageSearch";
 const RESULTS_ID = "docsViewerCatalogueImageResults";
+const RESULT_BATCH_SIZE = 100;
 const CATALOGUE_ENTRY = "catalogue-entry";
 const RELATED_LINKS_ONLY = "related-links-only";
 
@@ -24,6 +25,10 @@ function modalBody(searchQuery) {
     </div>
     <p class="docsViewerCatalogueTokenModal__searchStatus muted small" data-role="catalogue-search-status" hidden></p>
     <div class="docsViewerCatalogueTargetPicker__results docsViewerCatalogueTokenModal__results" id="${RESULTS_ID}" role="listbox" aria-label="Catalogue Works and Galleries" data-role="catalogue-results" tabindex="0" hidden></div>
+    <div data-role="catalogue-paging" hidden>
+      <span class="muted small" role="status" data-role="catalogue-result-count"></span>
+      <button type="button" class="docsViewer__actionButton" data-role="catalogue-show-more" aria-controls="${RESULTS_ID}"></button>
+    </div>
     <label class="docsViewer__field docsViewer__field--listbox" hidden><span class="docsViewer__fieldLabel" data-role="destination-label">Opens</span>
       <select class="docsViewer__fieldInput" data-role="destination" size="4"></select>
     </label>
@@ -75,6 +80,9 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
       const role = (name) => api.host.querySelector('[data-role="' + name + '"]');
       const search = api.host.querySelector("#" + SEARCH_INPUT_ID);
       const results = role("catalogue-results");
+      const paging = role("catalogue-paging");
+      const resultCount = role("catalogue-result-count");
+      const showMore = role("catalogue-show-more");
       const status = role("catalogue-search-status");
       const primary = role("modal-primary");
       const destination = role("destination");
@@ -88,6 +96,7 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
       const imageOptions = role("image-options");
       const linkText = role("link-text");
       const galleries = new Map();
+      let matches = [];
       let choices;
       let thumbnailSettings;
       mountSearchField(search).clearButton.tabIndex = -1;
@@ -95,10 +104,29 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
         useWorkTitleCaption: true, placement: "full", fillWidth: true
       });
       linkText.value = selectedText;
-      function showResults(visible) {
-        results.hidden = !visible;
-        search.setAttribute("aria-expanded", String(visible));
+      function updatePaging() {
+        paging.hidden = matches.length <= RESULT_BATCH_SIZE;
+        if (paging.hidden) return;
+        const shown = results.childElementCount;
+        const remaining = matches.length - shown;
+        resultCount.textContent = `Showing ${shown} of ${matches.length}`;
+        showMore.hidden = remaining === 0;
+        if (remaining) showMore.textContent = `Show ${Math.min(RESULT_BATCH_SIZE, remaining)} more`;
       }
+      function setMatches(nextMatches) {
+        matches = nextMatches;
+        list.setTargets(matches.slice(0, RESULT_BATCH_SIZE));
+        results.hidden = matches.length === 0;
+        search.setAttribute("aria-expanded", String(!results.hidden));
+        updatePaging();
+      }
+      showMore.addEventListener("click", () => {
+        const start = results.childElementCount;
+        list.appendTargets(matches.slice(start, start + RESULT_BATCH_SIZE));
+        updatePaging();
+        results.focus({ preventScroll: true });
+        list.setActiveIndex(start);
+      });
       function message(text, error = false) {
         status.textContent = text;
         status.hidden = !text;
@@ -132,8 +160,7 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
       function selectTarget(next, saved) {
         target = next;
         search.value = next.title;
-        list.setTargets([]);
-        showResults(false);
+        setMatches([]);
         destination.replaceChildren();
         message("");
         if (next.targetType === "work") {
@@ -171,9 +198,7 @@ export function openCatalogueMediaModal({ root, action, adapter }) {
         if (!choices) return;
         target = null;
         showControls();
-        const matches = collectCatalogueMediaTargetMatches(choices.targets, search.value, 20);
-        list.setTargets(matches);
-        showResults(matches.length > 0);
+        setMatches(collectCatalogueMediaTargetMatches(choices.targets, search.value));
         if (search.value.trim() && !matches.length) message("No matching Catalogue Works or Galleries.");
         else if (!thumbnailSettings && matches.some((item) => item.targetType === "work")) message("Work thumbnails are unavailable.", true);
         else message("");

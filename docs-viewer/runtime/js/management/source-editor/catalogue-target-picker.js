@@ -101,17 +101,27 @@ export function createCatalogueTargetPickerList(root, options = {}) {
     revealActive();
   }
 
+  function rowsMarkup(batch, startIndex) {
+    return batch.map(function (target, index) {
+      return rowMarkup(target, startIndex + index, activeIndex, settings);
+    }).join("");
+  }
+
   function setTargets(nextRecords) {
     records = Array.isArray(nextRecords) ? nextRecords.slice() : [];
     activeIndex = records.length ? 0 : -1;
     selectedIndex = -1;
     if (root) {
-      root.innerHTML = records.map(function (target, index) {
-        return rowMarkup(target, index, activeIndex, settings);
-      }).join("");
+      root.innerHTML = rowsMarkup(records, 0);
       root.scrollTop = 0;
     }
     notifyActiveChange();
+  }
+
+  function appendTargets(batch) {
+    const startIndex = records.length;
+    records.push(...batch);
+    root?.insertAdjacentHTML("beforeend", rowsMarkup(batch, startIndex));
   }
 
   function selectIndex(index) {
@@ -178,6 +188,7 @@ export function createCatalogueTargetPickerList(root, options = {}) {
       notifyActiveChange();
     },
     activeOptionId: activeOptionId,
+    appendTargets: appendTargets,
     handleKeydown: handleKeydown,
     selectedTarget: function () { return records[selectedIndex] || null; },
     setActiveIndex: setActiveIndex,
