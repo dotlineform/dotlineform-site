@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-11-30"
+last_updated: "2026-12-01"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -56,7 +56,7 @@ Concepts rows and committed Manage records carry two optional fields from source
 
 A complete Concepts build reads the 64-figure lookup into the top-level `hexagrams` object of `manage-manifest.json`. Keys are book numbers as JSON strings. Each entry supplies `name`, `glyph` and `bits`, a six-character string with the bottom line at the right. Exact builds carry the saved table forward while updating selected rows. Public preparation includes the table alongside the eligible rows when the Concepts host is eligible. Publish copies the prepared manifest through the shared Concepts output. [Hexagram lookup](../../docs-viewer/config/hexagrams.json) · [Collection manifest projection](../../docs-viewer/services/docs_publication_metadata.py)
 
-An existing Concept can save `title: ""`. The by-ID payload, collection manifests and committed Manage record carry the empty string, with the existing `doc_id` as the link target. [Source editing](Source_Editing.md#title)
+An existing Concept can save `title: ""`. The by-ID payload, collection manifests and committed Manage record carry the empty string, with the existing `doc_id` as the link target. [Source editing](Source_Editing.md#concept-paired-readings)
 
 ## List Date Projections
 
@@ -70,7 +70,7 @@ Ordinary navigation is nested `docs` under `generated_at` and `schema`. Nodes ca
 
 The by-ID payload represents one document and its rendered body. It carries exact timestamps and authored `summary` where supplied. `summary_html` contains the prepared summary paragraphs with restricted emphasis for the Info panel. An eligible ordinary or non-Catalogue by-ID document retains `draft: false`. Catalogue omits that field. A host's `report` descriptor carries its `id`, with `collection` only for `docs_collection`. The Index carries the smaller `report_id` field. [Document summary](Builder.md#document-summary) · [Reports](Reports.md#build-and-payload-flow)
 
-A Concept’s `content_html` carries the complete reading-page heading at `[[title]]`. Generation uses the authored short symbol and resolves the assigned figure from the Concepts manifest’s `hexagrams` table. Manage and Public display the heading directly from that body. [Title directive](Source_Editing.md#title)
+A Concept’s `content_html` carries the essay and hexagram reading as sibling sections inside a single pair. Generation places the short symbol beside the Concept title and resolves the second H1’s glyph and English name from the assigned number in the manifest’s `hexagrams` table. The hexagram H1 exposes its book number as an accessible description. Manage and Public display these sections in source order, with subsequent content outside the pair. [Paired reading markers](Source_Editing.md#concept-paired-readings)
 
 ## Search contract
 

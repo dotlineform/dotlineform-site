@@ -12,6 +12,7 @@ from typing import Any
 
 from markdown_it.rules_inline import StateInline
 
+from .concept_readings import PAIR_OPEN, install_concept_pair_rule
 from .math_rendering import build_docs_markdown_renderer
 from .page_break_directive import PAGE_BREAK_DIRECTIVE, install_page_break_rule
 from .related_links_directive import RELATED_LINKS_PREFIX, install_related_links_rule
@@ -78,6 +79,7 @@ class InlineIconRenderer(InlineIconArtwork):
         self, markdown: str, *, related_links: Callable[[str], str] | None = None,
         date_text: str = "", toc_html: Callable[[], str] | None = None,
         page_breaks: bool = False, title_html: Callable[[], str] | None = None,
+        concept_pair_html: Callable[[str], str] | None = None,
     ) -> str:
         """Render Docs Markdown with math, inline icons and document fields.
 
@@ -88,6 +90,8 @@ class InlineIconRenderer(InlineIconArtwork):
         has_toc = toc_html is not None and TOC_DIRECTIVE in markdown
         has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
         renderer = build_docs_markdown_renderer()
+        if concept_pair_html is not None and PAIR_OPEN in markdown:
+            install_concept_pair_rule(renderer, concept_pair_html)
         if title_html is not None and TITLE_DIRECTIVE in markdown:
             install_title_rule(renderer, title_html)
         if not has_date and not has_toc and not has_page_break and all(

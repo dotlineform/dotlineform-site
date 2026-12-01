@@ -82,12 +82,11 @@ def option_records(owner: ManagedDocumentCollection, doc_ids: list[str]) -> list
     return [source.metadata() for source in read_sources(owner, doc_ids)]
 
 
-def _saved_metadata(owner: ManagedDocumentCollection) -> list[dict[str, Any]]:
+def _saved_manifest(owner: ManagedDocumentCollection) -> dict[str, Any]:
     path = generated_documents_path(owner.document_config) / "manage-manifest.json"
     if path.resolve() != path:
         raise ValueError("Package metadata must not traverse symlinks")
-    payload = json.loads(path.read_bytes())
-    return [{"doc_id": row["doc_id"], "title": row["title"], "parent_id": ""} for row in payload["docs"]]
+    return json.loads(path.read_bytes())
 
 
 def prepare_selected_context(
@@ -101,7 +100,9 @@ def prepare_selected_context(
     sources = read_sources(owner, doc_ids)
     tree_only = profile["target"]["record_shape"] == "document_tree"
     render_content = not tree_only and any(mapping["source"] in {"content", "headings"} for mapping in profile["document_fields"])
-    metadata = {} if tree_only else {row["doc_id"]: row for row in _saved_metadata(owner)}
+    manifest = {"docs": []} if tree_only else _saved_manifest(owner)
+    metadata = {row["doc_id"]: {"doc_id": row["doc_id"], "title": row["title"], "parent_id": ""}
+                for row in manifest["docs"]}
     for source in sources:
         metadata[source.doc_id] = source.metadata()
     docs = list(metadata.values())
@@ -130,6 +131,7 @@ def prepare_selected_context(
         workspace_config=owner.parent_config, source_root=owner.source_root, builder=builder,
         source_docs=source_docs, records=[], records_by_id={}, source_docs_by_id=identities,
         children_by_parent={}, render_cache={},
-        render_document=(lambda doc: builder.document_content_html(doc, identities)) if render_content else None,
+        render_document=(lambda doc: builder.document_content_html(doc, identities, concept_hexagrams=manifest.get("hexagrams")))
+        if render_content else None,
     )
     return context, docs, selected

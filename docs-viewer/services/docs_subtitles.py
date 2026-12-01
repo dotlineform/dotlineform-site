@@ -4,7 +4,8 @@ from collections.abc import Mapping
 from typing import Any
 
 
-SUBTITLE_COLLECTIONS = frozenset({"library", "texts", "works", "concepts", "moments", "book"})
+TITLE_DIRECTIVE_COLLECTIONS = frozenset({"library", "texts", "works", "moments", "book"})
+SUBTITLE_COLLECTIONS = TITLE_DIRECTIVE_COLLECTIONS | {"concepts"}
 SUBTITLE_FIELDS = ("subtitle", "subtitle_list_style")
 
 

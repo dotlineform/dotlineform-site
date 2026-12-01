@@ -1,10 +1,16 @@
 """Source format and reader metadata for authored Concept symbols."""
 
 from collections.abc import Mapping
+import json
+from pathlib import Path
 from typing import Any
 
 
 CONCEPT_SYMBOL_FIELDS = ("concept_symbol", "hexagram_number")
+
+
+def read_hexagrams(repo_root: Path) -> dict[str, dict[str, str]]:
+    return json.loads((repo_root / "docs-viewer/config/hexagrams.json").read_text(encoding="utf-8"))
 
 
 def validate_concept_symbols(front_matter: Mapping[str, Any], collection: str, source_name: str) -> None:

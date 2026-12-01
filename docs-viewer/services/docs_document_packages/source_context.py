@@ -17,6 +17,7 @@ from build_docs import DocsDataBuilder, DocRecord  # noqa: E402
 from docs_builder.source import DocumentIdentity  # noqa: E402
 from docs_builder.collection import CollectionDocsBuilder  # noqa: E402
 from docs_builder.related_links import prepare_related_links  # noqa: E402
+from docs_concept_symbols import read_hexagrams  # noqa: E402
 from docs_management_document_target import resolve_managed_document_collection  # noqa: E402
 from docs_workspace_config import (  # noqa: E402
     DocsStageConfig,
@@ -92,6 +93,7 @@ def load_document_package_source_context(
     builder.related_documents = prepare_related_links(builder, source_docs, {})
 
     source_docs_by_id = {doc.doc_id: doc for doc in source_docs}
+    hexagrams = read_hexagrams(root) if normalized_collection == "concepts" else None
     records: list[DocumentPackageSourceRecord] = []
     context = DocumentPackageSourceContext(
         repo_root=root,
@@ -106,7 +108,7 @@ def load_document_package_source_context(
         source_docs_by_id=source_docs_by_id,
         children_by_parent={},
         render_cache={},
-        render_document=lambda doc: builder.item_entry(doc, source_docs_by_id)["content_html"],
+        render_document=lambda doc: builder.document_content_html(doc, source_docs_by_id, concept_hexagrams=hexagrams),
     )
 
     for doc in builder.ordered_docs_for_index(source_docs):

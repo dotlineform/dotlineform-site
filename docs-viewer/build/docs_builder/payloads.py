@@ -10,6 +10,7 @@ from .common import (
     utc_timestamp,
 )
 from .rendering import add_missing_image_titles
+from .concept_readings import render_pair_marker
 from .page_break_directive import PAGE_BREAK_COLLECTIONS
 from .source import DocRecord, DocumentIdentity
 from .ordinary_metadata import OrdinaryDocumentSummary
@@ -20,7 +21,7 @@ from docs_discovery_selection import read_discovery_galleries, select_collection
 from docs_recent_exclusions import read_recent_exclusions
 from docs_recent_payload import RECENT_COLLECTIONS, build_recent_payload
 from docs_report_source import project_report_markdown
-from docs_subtitles import SUBTITLE_COLLECTIONS
+from docs_subtitles import TITLE_DIRECTIVE_COLLECTIONS
 
 
 class PayloadBuilderMixin:
@@ -35,7 +36,9 @@ class PayloadBuilderMixin:
         entry = self.by_id_metadata_entry(doc, docs_by_id)
         if summary_html:
             entry["summary_html"] = summary_html
-        entry["content_html"] = self.document_content_html(doc, docs_by_id, toc_html=toc_html, concept_hexagrams=concept_hexagrams)
+        entry["content_html"] = self.document_content_html(
+            doc, docs_by_id, toc_html=toc_html, concept_hexagrams=concept_hexagrams, reader_symbols=True,
+        )
         if self.catalogue_references:
             entry["catalogue"] = self.catalogue_reference_envelope()
         return entry
@@ -46,7 +49,7 @@ class PayloadBuilderMixin:
     def document_content_html(
         self, doc: DocRecord, docs_by_id: Mapping[str, DocumentIdentity],
         *, toc_html: Callable[[], str] | None = None,
-        concept_hexagrams: Mapping[str, dict[str, str]] | None = None,
+        concept_hexagrams: Mapping[str, dict[str, str]] | None = None, reader_symbols: bool = False,
     ) -> str:
         """Render the body through its report, token, Links and URL owners.
 
@@ -72,8 +75,11 @@ class PayloadBuilderMixin:
                 date_text=doc.date_display or doc.date,
                 toc_html=toc_html,
                 page_breaks=collection in PAGE_BREAK_COLLECTIONS,
-                title_html=partial(render_title, doc.title, doc.front_matter, concept_hexagrams)
-                if collection in SUBTITLE_COLLECTIONS else None,
+                title_html=partial(render_title, doc.title, doc.front_matter)
+                if collection in TITLE_DIRECTIVE_COLLECTIONS else None,
+                concept_pair_html=partial(render_pair_marker, title=doc.title, fields=doc.front_matter,
+                                          hexagrams=concept_hexagrams, reader_symbols=reader_symbols)
+                if concept_hexagrams is not None else None,
             )
         except ValueError as exc:
             owner = f"collection {collection}" if collection else "ordinary documents"

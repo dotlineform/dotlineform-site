@@ -39,7 +39,7 @@ from docs_source_media_adoption import prepare_source_media_adoption  # noqa: E4
 from docs_report_source import ReportDescriptor  # noqa: E402
 from docs_builder.page_break_directive import PAGE_BREAK_COLLECTIONS  # noqa: E402
 from docs_concept_symbols import validate_concept_symbols  # noqa: E402
-from docs_subtitles import SUBTITLE_COLLECTIONS, validate_subtitle_fields  # noqa: E402
+from docs_subtitles import TITLE_DIRECTIVE_COLLECTIONS, validate_subtitle_fields  # noqa: E402
 
 
 def normalize_source_body(value: Any) -> str:
@@ -71,7 +71,7 @@ def read_source_document(repo_root: Path, params: Dict[str, list[str]]) -> Dict[
         "source_text": source_text,
         "media_options": source_media_options(),
         "supports_page_breaks": resolved.collection in PAGE_BREAK_COLLECTIONS,
-        "supports_title_directive": resolved.collection in SUBTITLE_COLLECTIONS,
+        "supports_title_directive": resolved.collection in TITLE_DIRECTIVE_COLLECTIONS,
         "path": path_label(repo_root, target.path),
     }
     if resolved.collection:

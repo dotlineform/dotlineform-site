@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-import json
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -22,7 +21,7 @@ from docs_selected_documents import read_selected
 from .rendering_inputs import RenderingInputs
 from .source import DocRecord, DocumentIdentity
 from .write_plan import ItemProjection
-from docs_concept_symbols import concept_symbol_fields
+from docs_concept_symbols import concept_symbol_fields, read_hexagrams
 from docs_document_identity import doc_updated_date
 from docs_subtitles import subtitle_fields
 from docs_workspace_config import DocsWorkspaceConfig, is_curated_book
@@ -111,8 +110,7 @@ class CollectionDocsBuilder(DocsDataBuilder):
             rows.append(row)
         payload: dict[str, Any] = {"docs": rows}
         if self.collection_id == "concepts" and not self.targeted_build:
-            lookup_path = self.repo_root / "docs-viewer/config/hexagrams.json"
-            payload["hexagrams"] = json.loads(lookup_path.read_text(encoding="utf-8"))
+            payload["hexagrams"] = read_hexagrams(self.repo_root)
         return payload
 
     def saved_collection_metadata(self) -> dict[str, Any]:

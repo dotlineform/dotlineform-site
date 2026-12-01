@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-11-26"
+last_updated: "2026-12-01"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -29,7 +29,7 @@ In selection mode, **Save results** saves the checked documents in report order 
 
 ## Collection subtitles
 
-Library, Texts, Context and Moments show an optional subtitle within the title link in the collection list. The default label is `Title — Subtitle`. A document with `subtitle_list_style: inline-italic` uses a space followed by the subtitle in italics. `subtitle_list_style: no-subtitle` gives the document a title-only label in the collection list and Search. Concepts uses the full title on each tile, and its filter can find words in the subtitle. A–Z sorts by the main title, and Search can find words in the subtitle with any list style. Use `[[title]]` to display the heading and optional small subtitle line on the reading page. [Title authoring](Source_Editing.md#title)
+Library, Texts, Context and Moments show an optional subtitle within the title link in the collection list. The default label is `Title — Subtitle`. A document with `subtitle_list_style: inline-italic` uses a space followed by the subtitle in italics. `subtitle_list_style: no-subtitle` gives the document a title-only label in the collection list and Search. Use `[[title]]` in these collections to display the heading and optional small subtitle on the reading page. A–Z sorts by the main title, and Search can find words in the subtitle with any list style. Concepts uses the full title on each tile, its filter can find words in the subtitle, and the reading page uses paired headings. [Title authoring](Source_Editing.md#title) · [Concept paired readings](Source_Editing.md#concept-paired-readings)
 
 Living Memory chapters support the same `[[title]]` directive. Copy to Book carries the Library subtitle wording with the body. The Living Memory List, Tree and TOC use the main title alone.
 

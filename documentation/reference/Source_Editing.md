@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-11-30"
+last_updated: "2026-12-01"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -66,13 +66,17 @@ Edit a document’s optional `summary` field in front matter and write its openi
 
 ### Title
 
-In Library, Texts, Context, Concepts, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar, or use **Directives → Title**. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
+In Library, Texts, Context, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar, or use **Directives → Title**. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
 
 The **List title** preview in Living Memory shows the main title only, matching its flat list. Move the standalone `[[title]]` in Source if a piece opens with content before the heading. To convert an existing Markdown heading and subtitle in place, replace them with a standalone `[[title]]`. A handwritten Markdown heading remains available when the reading-page wording or formatting is authored independently.
 
-In Concepts, the reading-page heading shows the short symbol in an outlined tile, then the assigned hexagram, then the title. Set `concept_symbol` and `hexagram_number` in front matter to include either or both. A screen reader gets the authored title as the heading name and the figure’s English name and book number as its description. The grid’s symbol toggle applies only to the tiles. [Concepts browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+### Concept paired readings
 
-In an existing Concept, clearing the **Title** dialog’s Title field writes `title: ""` on Apply. On Save, `[[title]]` omits the heading and can still show an authored subtitle. The Concept retains its document ID and remains available from its tile. [Concepts browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+Edit a Concept’s `title` and `concept_symbol` in front matter. Its saved `hexagram_number` supplies the glyph and English name for the second heading. An existing Concept with `title: ""` opens directly on its essay and keeps its assigned hexagram heading. The tile still opens that document by ID. [Concepts browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
+
+Put each marker in its own top-level paragraph, with a blank line around it. Write the Concept opening after `[[concepts_titles]]` and the hexagram reading after `[[hexagram_reading]]`. Aim for two short passages of roughly equal length so they can be read together. Both use the reader’s small type. Close the pair with `[[/concepts_titles]]`. Continue a longer essay below that marker in ordinary paragraphs, which use the full document width and normal body type. Place `[[links|]]` after the continuation.
+
+Edit both passages and the continuation as ordinary Markdown and choose **Save**. Both passages accept the existing **Add image** and **Add Catalogue reference** controls. [Images and placement](Document_And_Catalogue_References.md#wrap-body-text)
 
 ### Table options
 

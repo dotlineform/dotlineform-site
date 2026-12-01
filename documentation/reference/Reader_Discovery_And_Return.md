@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-11-30"
+last_updated: "2026-12-01"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -87,6 +87,8 @@ A collection report loads the exact configured manifest and sorts and filters th
 Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Context puts matching starred documents above the regular rows on page one or at the top of the full list. The number of regular rows determines whether Context has a second page.
 
 ### Concepts Collection Browsing
+
+Opening a Concept shows two short passages within the normal document width. The Concept opening and its hexagram reading use small type. Their H1s use the reader’s H2 size, with the symbol tile and hexagram glyph each centred on the first line of its title. The opening comes first when the pane is too narrow for two columns. A longer essay can continue below both passages at normal body size and full width, followed by Related Links. The grid’s symbol toggle applies only to the tiles. [Paired readings in Source](Source_Editing.md#concept-paired-readings)
 
 Concepts opens in an **A–Z** grid in Public and Manage. Each tile shows its saved symbol and title and opens its exact document. The title names the link, and Manage can also announce a Draft marker. **Filter Concepts** matches titles and subtitles and shows all matches together. Public uses A–Z throughout. The Manage sort button toggles the grid between **A–Z** and **Recent**, with the newest additions first and same-day ties in A–Z order. Both orders use the current filter. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
 

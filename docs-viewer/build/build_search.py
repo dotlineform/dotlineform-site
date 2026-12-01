@@ -42,6 +42,7 @@ from docs_builder.page_break_directive import (  # noqa: E402
 )
 from docs_builder.source_tokens import replace_source_tokens  # noqa: E402
 from docs_builder.source import DocRecord  # noqa: E402
+from docs_builder.concept_readings import PAIR_OPEN, PAIR_TOKEN, install_concept_pair_rule  # noqa: E402
 from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_title_rule  # noqa: E402
 from docs_workspace_config import (  # noqa: E402
     DocsCollectionConfig,
@@ -70,7 +71,7 @@ from docs_source_model import (  # noqa: E402
     write_text_atomic,
 )
 from docs_front_matter import FRONT_MATTER_PATTERN, read_front_matter_fields  # noqa: E402
-from docs_subtitles import SUBTITLE_COLLECTIONS, SUBTITLE_FIELDS  # noqa: E402
+from docs_subtitles import TITLE_DIRECTIVE_COLLECTIONS, SUBTITLE_FIELDS  # noqa: E402
 from docs_management_document_target import confined_document_path  # noqa: E402
 from markdown_renderer import build_markdown_renderer, extract_markdown_search_fields, normalize_markdown_blank_lines  # noqa: E402
 
@@ -94,11 +95,12 @@ SEARCH_V2_CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z
 SEARCH_V2_CONTENT_HASH = re.compile(r"^[0-9a-f]{64}$")
 
 
-def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives: bool = False) -> str:
-    """Omit page break and title directives while preserving literal examples."""
+def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives: bool = False, concept_pairs: bool = False) -> str:
+    """Omit reading-layout markers while preserving literal examples."""
     has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
     has_title = title_directives and TITLE_DIRECTIVE in markdown
-    if not (has_page_break or has_title):
+    has_pair = concept_pairs and PAIR_OPEN in markdown
+    if not (has_page_break or has_title or has_pair):
         return markdown
     normalized = normalize_markdown_blank_lines(markdown)
     renderer = build_markdown_renderer()
@@ -109,9 +111,12 @@ def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives
     if has_title:
         install_title_rule(renderer, lambda: "")
         directives[TITLE_TOKEN] = TITLE_DIRECTIVE
+    if has_pair:
+        install_concept_pair_rule(renderer, lambda _: "")
     lines = normalized.splitlines(keepends=True)
     for token in renderer.parse(normalized):
-        if directive := directives.get(token.type):
+        directive = token.content if token.type == PAIR_TOKEN else directives.get(token.type)
+        if directive:
             line = token.map[0]
             lines[line] = lines[line].replace(directive, "", 1)
     return "".join(lines)
@@ -359,7 +364,7 @@ class DocsViewerSearchDataBuilder:
     ) -> list[dict[str, Any]]:
         needs_body = not SEARCH_V2_CONTENT_FIELDS.isdisjoint(fields)
         page_breaks = owner.collection in PAGE_BREAK_COLLECTIONS
-        title_directives = owner.collection in SUBTITLE_COLLECTIONS
+        title_directives = owner.collection in TITLE_DIRECTIVE_COLLECTIONS
         by_id = None if documents is None else {doc.doc_id: doc for doc in documents[owner.collection]}
         root = document_source_path(owner).resolve() if by_id is None else None
         report_contract = None
@@ -380,21 +385,23 @@ class DocsViewerSearchDataBuilder:
                         report = parse_document_report(source, metadata, body, source_name=f"{doc_id}.md", contract=report_contract)
             record["summary"] = metadata.get("summary", "")
             if needs_body:
-                markdown = self.searchable_markdown(body, report, page_breaks=page_breaks, title_directives=title_directives)
+                markdown = self.searchable_markdown(
+                    body, report, page_breaks=page_breaks, title_directives=title_directives, concept_pairs=owner.collection == "concepts",
+                )
                 content = extract_markdown_search_fields(markdown, title=row["title"])
                 record.update(heading=content.headings, body=content.body, code=content.code)
             rows.append(record)
         return rows
 
     def searchable_markdown(
-        self, body: str, report: ReportDescriptor | None, *, page_breaks: bool, title_directives: bool,
+        self, body: str, report: ReportDescriptor | None, *, page_breaks: bool, title_directives: bool, concept_pairs: bool,
     ) -> str:
         markdown = project_report_markdown(
             body,
             report,
             include_host=False,
         )
-        markdown = omit_search_directives(markdown, page_breaks=page_breaks, title_directives=title_directives)
+        markdown = omit_search_directives(markdown, page_breaks=page_breaks, title_directives=title_directives, concept_pairs=concept_pairs)
         markdown = replace_source_tokens(
             markdown,
             replacer=lambda token: " " if token.family == "image" or not token.visible else html.escape(token.title),

@@ -1052,11 +1052,41 @@ body.docs-viewer-service{
   line-height: 1.25;
 }
 
+.docsViewer__conceptPair{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: var(--docs-viewer-space-5);
+}
+
+.docsViewer__conceptPassage{
+  min-width: 0;
+  container: docs-image-layout / inline-size;
+  font-size: var(--docs-viewer-font-small);
+  overflow-wrap: break-word;
+}
+
 .docsViewer__conceptHeading{
   display: flex;
   align-items: center;
   gap: 0.45em;
   overflow-wrap: anywhere;
+}
+
+.docsViewer__conceptPassage .docsViewer__conceptHeading{
+  font-size: var(--docs-viewer-font-heading-2);
+}
+
+/* Centre the mark in the first line box while the title can span both rows. */
+.docsViewer__conceptPassage .docsViewer__conceptHeading:has(> [aria-hidden="true"]){
+  display: grid;
+  grid-template: "mark title" 1lh
+                 ".    title" auto / auto minmax(0, 1fr);
+  row-gap: 0;
+}
+
+.docsViewer__conceptPassage .docsViewer__conceptHeading > :last-child{
+  grid-area: title;
 }
 
 .docsViewer__titleSymbol{
@@ -2081,30 +2111,24 @@ body.docs-viewer-service{
 }
 
 @container docs-image-layout (width < 36rem){
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-left,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right{
+  :is(.docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) :is(.docsViewerFigure--image-left, .docsViewerFigure--image-right){
     grid-template-columns: minmax(0, 1fr);
     gap: var(--docs-viewer-space-3);
   }
 
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right > img,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right > .docsViewerFigure__imageLink,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right > .docsViewer__imageFrame,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right > figcaption{
+  :is(.docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right > :is(img, .docsViewerFigure__imageLink, .docsViewer__imageFrame, figcaption){
     grid-column: 1;
     grid-row: auto;
     text-align: left;
   }
 
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > img,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > .docsViewerFigure__imageLink,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > .docsViewer__imageFrame{
+  :is(.docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right.docsViewerFigure--natural-width > :is(img, .docsViewerFigure__imageLink, .docsViewer__imageFrame){
     justify-self: start;
   }
 }
 
 /* Float a standalone image figure or its Catalogue slot in the Markdown text flow. */
-:is(.docsViewer__documentMount, .docsViewer__readingPage):has(
+:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage):has(
   > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
   > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right)
 ){
@@ -2114,7 +2138,7 @@ body.docs-viewer-service{
 }
 
 @container docs-image-layout (min-width: 36rem){
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > :is(
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
     .docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right,
     [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right))
   ){
@@ -2124,36 +2148,36 @@ body.docs-viewer-service{
     clear: both;
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > :is(
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
     :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--natural-width,
     [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--natural-width)
   ){
     width: fit-content;
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > :is(.docsViewerFigure--wrap-left, [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left)){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(.docsViewerFigure--wrap-left, [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left)){
     float: left;
     margin-right: var(--docs-viewer-space-5);
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > :is(.docsViewerFigure--wrap-right, [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-right)){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(.docsViewerFigure--wrap-right, [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-right)){
     float: right;
     margin-left: var(--docs-viewer-space-5);
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right){
     margin: 0;
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third){
     --docs-viewer-wrapped-image-width: calc((100% - var(--docs-viewer-space-5)) / 3);
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail){
     width: var(--docs-viewer-thumbnail-width);
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage) > :is(
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
     .docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right,
     [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right))
   ) ~ :is(h1, h2, h3, h4, h5, h6){
