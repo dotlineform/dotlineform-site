@@ -4,15 +4,15 @@ doc_id: d-20261130-134715-cb8b55
 title: Concepts Colour Groups
 added_date: "2026-11-30 13:47:15"
 last_updated: "2026-12-02"
-summary: Colour the Concepts grid by palace and give Manage and Public one A–Z / Palace sort button.
-ui_status: in-progress
-parent_id: d-20261118-235100-64ad2e
+summary: Records the Eight Palaces sort, the Five Phases tile colours and the theme-aware illustrated key in the Concepts reader.
+ui_status: done
+parent_id: d-20260602-160839-6d3cbb
 ---
 # Concepts Colour Groups
 
 ## Outcome
 
-Offer an **Eight Palaces** view of the Concepts grid. A shared tint tells the reader that the essays’ hexagrams belong to the same palace. The original draw paired each Concept with a hexagram by chance. Reading the eight essays together leaves the reader free to find a connection, follow a tension or wonder why two words feel so far apart. An author can revise an essay or rename *death* to *conditions* and its hexagram, 29, still places it in Water. [Concept numbers and the original draw](../deliveries/Concept_Numbers_And_Hexagrams.md#one-time-assignment)
+**Closed on 2 December 2026 with the author’s approval.** Manage and Public offer an **Eight Palaces** view of the Concepts grid. A shared tint tells the reader that the essays’ hexagrams belong to the same palace. The original draw paired each Concept with a hexagram by chance. Reading the eight essays together leaves the reader free to find a connection, follow a tension or wonder why two words feel so far apart. An author can revise an essay or rename *death* to *conditions* and its hexagram, 29, still places it in Water. [Concept numbers and the original draw](Concept_Numbers_And_Hexagrams.md#one-time-assignment)
 
 ## The Eight Palaces
 
@@ -89,10 +89,10 @@ Manage and Public share one **A–Z / Palace** sort button in place of the Manag
 
 | Grid order now | Button icon | Tooltip and accessible name |
 | --- | --- | --- |
-| A–Z | ![Castle](../../docs-viewer/static/icons/castle.svg) [Castle SVG](../../docs-viewer/static/icons/castle.svg) | **Sort by Palace** |
+| A–Z | ![Castle](../../docs-viewer/static/icons/castle.svg) [Castle SVG](../../docs-viewer/static/icons/castle.svg) · [Lucide source](https://lucide.dev/icons/castle) | **Sort by Palace** |
 | Palace | [Existing A–Z arrow](../../docs-viewer/static/icons/arrow-down-a-z.svg) | **Sort A–Z** |
 
-At eight columns, **Palace** order gives each palace one row. The first tile is *space* (1, Heaven), the eighth is *ghost* (14, Heaven), and the ninth is *dream* (51, Thunder). On narrower grids the same sequence wraps to fit. With a text filter active, show the matching tiles in the chosen order. The table supplies each hexagram’s position directly. [Concept numbers and hexagrams](../deliveries/Concept_Numbers_And_Hexagrams.md)
+At eight columns, **Palace** order gives each palace one row. The first tile is *space* (1, Heaven), the eighth is *ghost* (14, Heaven), and the ninth is *dream* (51, Thunder). On narrower grids the same sequence wraps to fit. With a text filter active, the matching tiles keep their relative order. The table supplies each hexagram’s position directly. [Concept numbers and hexagrams](Concept_Numbers_And_Hexagrams.md)
 
 ## How Membership Reaches The Grid
 
@@ -118,15 +118,8 @@ Code review traced initial display, sorting, filtering, Manage updates and retur
 
 On 1 December 2026, the Working and Public browsing code each returned all 64 hexagrams in the order shown above and preserved that order for filtered matches. The sRGB fills and lettering matched all four mockups. The lowest computed text contrast was 5.36:1. JavaScript lint passed, the shared public files matched the canonical files, and `bin/site-validate` passed. At this check, Working titled hexagram 29 *conditions* and the public content snapshot titled it *death*. Both placed it first in Water.
 
-## Next Steps And Completion Gates
+## Acceptance
 
-- [x] Match the current 64 Working Concepts to the Eight Palaces and record their titles in palace order.
-- [x] Set the full-grid Palace order from the table and agree one **A–Z / Palace** sort button for Manage and Public.
-- [x] Record the fixed tile colours across appearances and make light-page and dark-page mockups of all eight palace rows.
-- [x] Choose the outline and three-colour swatch-book icons and the action each one offers. [Palace tint toggle](#palace-tint-toggle)
-- [x] Prepare the Lucide castle and both swatch-book SVGs for the shared toolbar. The shared icon list projects all three from `docs-viewer/static/icons/` to `site/docs-viewer/static/icons/` alongside the existing A–Z arrow. [Shared icon list](../../site-tools/config/site-code-update.json) · [Castle icon source](https://lucide.dev/icons/castle)
-- [x] The Working Context essay explains the Five Phases colours and Palace sort, compares the Heaven and Water rows, and includes the expandable hexagram mockup with all eight palaces labelled. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
-- [x] Use the approved Palace-order mockup colours. Leave the A–Z colour arrangement for discovery in the working grid.
-- [x] Implement the agreed view in the shared Manage and Public grid. Complete Code review, project the shared runtime to the public site, and run the projection check and site validation. [Development checklist](../development/Development_Checklist.md) · [Verification](../development/Verification.md)
-- [ ] In Manage and public preview, switch from A–Z to Palace and back with the shared sort button. Compare the full Palace sequence with the table and check that filtering and narrower layouts preserve the relative order.
-- [ ] Check that Manage and Public start with A–Z selected and tints on. Review text, focus and selection in Palace order at desktop, phone and landscape iPad widths in light and dark appearances. Use the sort and tint buttons by keyboard. In both symbol and hexagram modes, open a Concept and return to the grid with the chosen order and tint setting. [Use of colour](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) · [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+At closeout the tracked public manifest listed 64 Concepts and named hexagram 29 *conditions*. The tracked essay retained the quantum draw and assignment table, followed by the Five Phases explanation, the labelled SVG and the footnote on crispening. Readers can use the theme switch to compare Heaven and Water against the two page colours. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+
+The checks above cover the full sort sequence and filtered order, keyboard access to the essay, toolbar layout at three viewport sizes and the diagram in both themes. The full set of desktop, phone and iPad combinations for grid focus, selection, tint toggling and return navigation was not individually verified. Live deployment is a separate release step.

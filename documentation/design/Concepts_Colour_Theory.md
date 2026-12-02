@@ -3,13 +3,13 @@ draft: false
 doc_id: d-20261130-140358-bc1d3a
 title: Concepts Colour Theory
 added_date: "2026-11-30 14:03:58"
-last_updated: "2026-11-30"
+last_updated: "2026-12-02"
 summary: Explore periodic table precedents, perceptual palette choices and colour associations for the Concepts grid.
 parent_id: d-20261118-151521-a0f9c3
 ---
 # Concepts Colour Theory
 
-The Concepts palette can help readers recognise related essays and give each family a memorable association. Hue, lightness and chroma affect how the grid reads. Learned signals, sensory cues and the tone of the essays can help us decide which hue belongs with each family. The examples below are candidates for editorial review. [Concepts colour groups delivery](../_working/Concepts_Colour_Groups.md)
+The Concepts palette can help readers recognise related essays and give each family a memorable association. Hue, lightness and chroma affect how the grid reads. Learned signals, sensory cues and the tone of the essays can help us decide which hue belongs with each family. The examples below explore possible editorial groupings. The implemented grid takes its groups from the Eight Palaces and its colours from the Five Phases. [Concepts Colour Groups delivery](../deliveries/Concepts_Colour_Groups.md)
 
 ## How Periodic Tables Use Colour
 
@@ -72,4 +72,4 @@ Review each appearance at actual tile sizes in light and dark themes and with re
 
 1. Read two or three essays per family and finish the sentence *This essay asks me to…* before looking at the swatches. Include an essay that plausibly fits two families. *Fold* can be read as a change that leaves a crease or as a spatial relation that brings distant parts of a surface together. Its opening foregrounds the spatial relation, so assign it provisionally to **Form & space** and use **Change & making** for related reading.
 2. Show the swatches without the family titles and ask what each brings to mind. Then compare those responses with the invitations from the essays. Look for an association that someone can explain in a sentence and that accommodates different emotional tones. *Home* and *mortality* can share muted rose through intimacy and vulnerability while feeling very different to read.
-3. Compare the original and trial tints in the full grid at actual tile sizes. Check whether neighbouring families are distinguishable and whether one hue draws undue attention. Carry the reviewed names, swatches and assignments into the delivery once the editorial and visual readings work together. [Delivery review gates](../_working/Concepts_Colour_Groups.md#next-steps-and-completion-gates)
+3. Compare the original and trial tints in the full grid at actual tile sizes. Check whether neighbouring families are distinguishable and whether one hue draws undue attention. The Eight Palaces mockups show how the chosen tints read on light and dark pages. [Full grid mockups](../deliveries/Concepts_Colour_Groups.md#full-grid-mockups)

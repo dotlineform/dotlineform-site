@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261130-144845-a45c88
 title: Concept Numbers and Hexagrams
 added_date: "2026-11-30 14:48:45"
-last_updated: "2026-12-01"
+last_updated: "2026-12-02"
 summary: Records the one-time draw pairing 64 Concepts with King Wen hexagrams and the grid control that displays the assignments.
 ui_status: done
 parent_id: d-20260602-160839-6d3cbb
@@ -16,7 +16,7 @@ parent_id: d-20260602-160839-6d3cbb
 
 Each of the 64 selected Concepts has a persistent `hexagram_number` in the traditional King Wen sequence as numbered in the Wilhelm–Baynes translation. Manage and Public readers can switch between the short symbols and the assigned figures while keeping the tile titles in place. [Wilhelm–Baynes contents and first hexagram](https://pup-assets.imgix.net/onix/images/9780691097503/9780691284576.pdf?fm=pdf) · [Concept symbols](Concepts_Short_Labels_And_Landscape_Grid.md#concept-symbol-assignment)
 
-The Context draft lists the assignments in book-number order, with each Concept's short symbol, linked title, hexagram figure and English name. Its introduction records the draw time and explains how the Catalogue's quantum-random stock supplied the shuffle. All 64 rows were verified in the rendered document. [Concept Hexagram Assignments](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+The Context essay lists the assignments in book-number order, with each Concept's short symbol, title, hexagram figure and English name. Its introduction records the draw time and explains how the Catalogue's quantum-random stock supplied the shuffle. All 64 rows were verified in the rendered document. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
 
 ## One-Time Assignment
 
@@ -71,7 +71,7 @@ The shared Manage and Public grid has one icon button. In the short-symbol view 
 
 ## Related Deliveries
 
-The original Concept heading showed the short symbol and the assigned hexagram together. The paired readings now put the short symbol beside the Concept title and the assigned hexagram beside its English name. The colour groups delivery owns groupings, palettes, grid ranks and review of the toggle in a grouped view. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Paired Readings](Concept_Paired_Readings.md) · [Concepts Colour Groups](../_working/Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
+The original Concept heading showed the short symbol and the assigned hexagram together. The paired readings now put the short symbol beside the Concept title and the assigned hexagram beside its English name. The colour groups delivery records the Eight Palaces order and the palette for each row. [Concept Title Heading](Concept_Title_Heading.md) · [Concept Paired Readings](Concept_Paired_Readings.md) · [Concepts Colour Groups](Concepts_Colour_Groups.md#sorting-and-canonical-grid-numbers)
 
 ## Implementation And Verification
 
