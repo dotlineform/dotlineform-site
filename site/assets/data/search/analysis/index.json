@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-c69c4e11065faa507adbbc985ba1104a",
-    "generated_at_utc": "2026-12-01T23:27:46Z",
+    "version": "blake2b-6fbb0f630d04dd36097d38befea4a694",
+    "generated_at_utc": "2026-12-02T12:14:02Z",
     "count": 336
   },
   "fields": [
@@ -1840,9 +1840,9 @@
     },
     {
       "id": "d-20261113-101744-c4dd8f",
-      "title": "Catalogue Randomness",
-      "last_updated": "2026-11-28",
-      "display_meta": "2026-11-28 • Context",
+      "title": "catalogue randomness",
+      "last_updated": "2026-12-02",
+      "display_meta": "2026-12-02 • Context",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -2197,9 +2197,9 @@
     },
     {
       "id": "d-20261130-215408-c3ede8",
-      "title": "Concept Hexagram Assignments",
-      "last_updated": "2026-12-01",
-      "display_meta": "2026-12-01 • Context",
+      "title": "concept hexagrams",
+      "last_updated": "2026-12-02",
+      "display_meta": "2026-12-02 • Context",
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -2340,11 +2340,6 @@
     "assembly": {
       "title": [
         11
-      ]
-    },
-    "assignments": {
-      "title": [
-        335
       ]
     },
     "balance": {
@@ -3068,7 +3063,7 @@
         66
       ]
     },
-    "hexagram": {
+    "hexagrams": {
       "title": [
         335
       ]
