@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261129-175815-a04be5
 title: Concepts Short Labels and Landscape Grid
 added_date: "2026-11-29 17:58:15"
-last_updated: "2026-11-29"
+last_updated: "2026-12-02"
 summary: Delivered the paired Concept symbol and title grid for the iPad landscape reading pane.
 ui_status: done
 parent_id: d-20261129-154743-0136f2
@@ -112,7 +112,7 @@ The set of 64 also fits a six-bit code. The decimal values **0–63** display in
 | A Concept | Assign each Concept one reviewed integer in 0–63, optionally saved later as `concept_code` and formatted to six binary digits when displayed. The code follows the document through renames, reordering, filtering and shuffle. The document ID still owns links and storage. |
 | A cell position | Derive the code from the current complete 8 × 8 layout. With zero-based column `x` and row `y`, `x * 8 + y` produces three column bits followed by three row bits. The code stays with the cell when shuffle changes its occupant. |
 
-Both meanings can be explored, with distinct labels if both are ever shown. A connection to a particular *I Ching* ordering would need its own mapping decision. The six-bit codes remain a proposal. [Selection and shuffle proposals](../_working/Concepts_Grid_Follow_Ons.md#shuffle-and-selected-positions)
+Both six-bit codes were proposals. The later draw assigned each Concept a King Wen book number, which follows the document through sorting and filtering. The follow-on record explains the decision on marked grid positions. [Hexagram assignments](Concept_Numbers_And_Hexagrams.md) · [Shuffle and selected positions](Concepts_Grid_Follow_Ons.md#shuffle-and-selected-positions)
 
 ## Verification And Release
 

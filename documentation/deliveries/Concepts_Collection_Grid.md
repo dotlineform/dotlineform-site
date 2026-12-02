@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261129-112715-efa282
 title: Concepts Collection Grid
 added_date: "2026-11-29 11:27:15"
-last_updated: "2026-11-29"
+last_updated: "2026-12-02"
 summary: Present the 64 Concepts as an alphabetical word grid, with eight columns on wide panes and a reading order that adapts to smaller screens.
 ui_status: done
 parent_id: d-20260602-160839-6d3cbb
@@ -30,4 +30,4 @@ Safari initially kept the ordinary document width after returning to the retaine
 
 ## Release And Follow-ons
 
-The subsequent landscape delivery added Concept symbols, grid-only browsing and Manage selection on tiles. Further reader selection, symbolic browsing and shuffle proposals are in Working. [Landscape grid delivery](Concepts_Short_Labels_And_Landscape_Grid.md) · [Concepts Grid Follow-ons](../_working/Concepts_Grid_Follow_Ons.md)
+The subsequent landscape delivery added Concept symbols, grid-only browsing and Manage selection on tiles. The follow-on record covers the hexagram view and how readers follow Palace order through the documents. [Landscape grid delivery](Concepts_Short_Labels_And_Landscape_Grid.md) · [Concepts Grid Follow-ons](Concepts_Grid_Follow_Ons.md)
