@@ -31,6 +31,25 @@ export function requestUrl(url, options) {
   return nextUrl + separator + "reload=" + encodeURIComponent(settings.reloadNonce);
 }
 
+export function applyDocumentImageTheme(image, theme) {
+  // Safari reuses the previous SVG rendering when only the fragment changes.
+  image.setAttribute("src", image.dataset.docsThemeSrc + "?theme=" + theme + "#" + theme);
+}
+
+function markExternalTextLink(link, href, ownerDocument) {
+  if (!/^(?:https?:)?\/\//i.test(href.trim()) || !link.textContent.trim()) return;
+  var url = URL.parse(href, ownerDocument.baseURI);
+  if (!url || url.hostname === ownerDocument.location.hostname || /(^|\.)dotlineform\.com\.?$/.test(url.hostname)) return;
+  var arrow = ownerDocument.createElement("span");
+  arrow.className = "docsViewer__externalLinkArrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "\u202f↗\ufe0e";
+  var cue = ownerDocument.createElement("span");
+  cue.className = "visually-hidden";
+  cue.textContent = " (external link)";
+  link.append(arrow, cue);
+}
+
 export function mountDocsContentHtml(node, htmlText, options) {
   var settings = options || {};
   var mediaRoot = String(settings.mediaRoot || "").replace(/\/+$/, "");
@@ -51,11 +70,19 @@ export function mountDocsContentHtml(node, htmlText, options) {
             || parts.some(function (part) { return !part || part === "." || part === ".."; })) {
           throw new Error("Invalid Docs media identity.");
         }
-        element.setAttribute(attribute, mediaRoot + "/" + parts.map(encodeURIComponent).join("/"));
+        var url = mediaRoot + "/" + parts.map(encodeURIComponent).join("/");
+        if (attribute === "src" && element.tagName === "IMG" && mediaType === "svg" && url.endsWith("-themed.svg")) {
+          element.dataset.docsThemeSrc = url;
+          applyDocumentImageTheme(element, node.ownerDocument.documentElement.dataset.theme || "light");
+        } else {
+          element.setAttribute(attribute, url);
+        }
       } else if (attribute === "href" && element.tagName === "A" && value.startsWith("?doc=")) {
         if (!viewerBaseUrl) throw new Error("Docs viewer route is not configured.");
         var route = new URL(value, new URL(viewerBaseUrl, node.ownerDocument.baseURI));
         element.setAttribute(attribute, route.href);
+      } else if (attribute === "href" && element.tagName === "A") {
+        markExternalTextLink(element, value, node.ownerDocument);
       }
     });
   });

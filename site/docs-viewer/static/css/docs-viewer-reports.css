@@ -35,6 +35,13 @@
   display: none;
 }
 
+.docsViewerReport__palaceControls{
+  display: inline-flex;
+  column-gap: inherit;
+  --docs-viewer-content-link: var(--docs-viewer-icon-button-color);
+  --docs-viewer-content-link-visited: var(--docs-viewer-icon-button-color);
+}
+
 .docsViewerReport__button:focus-visible,
 .docsViewerReport__cellLink:focus-visible{
   outline: 2px solid var(--docs-viewer-focus-ring);

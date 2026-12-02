@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261130-134715-cb8b55
 title: Concepts Colour Groups
 added_date: "2026-11-30 13:47:15"
-last_updated: "2026-12-01"
+last_updated: "2026-12-02"
 summary: Colour the Concepts grid by palace and give Manage and Public one A–Z / Palace sort button.
 ui_status: in-progress
 parent_id: d-20261118-235100-64ad2e
@@ -100,11 +100,17 @@ The shared Concepts grid JavaScript owns one fixed palace table for Manage and P
 
 The browser looks up each Concept’s `hexagram_number` when it prepares the loaded manifest row. The tile takes its lettering from the palace and its fill from the hexagram’s position. Reading across each row from first to last, then moving down to the next, gives the full Palace sort order. Titles come from the loaded Concept records, so renaming an essay leaves its place in the table intact. [Collection browsing](../../docs-viewer/runtime/js/shared/docs-collection-browsing.js) · [Concept source and manifest fields](../reference/Generated_Data_Contracts.md)
 
-## A labelled palace key as a possible follow-on
+## The labelled palace key
 
-A link below the grid could open a reference image in the **Expand image** panel. As in the mockups, the image would show the eight palace names and trigrams beside their coloured rows, so a reader could look up a name and return to the grid. This belongs to a later delivery because opening the image from a link requires a change to the **Expand image** token.
+In Manage and Public, the **About concept hexagrams** info icon sits immediately after the **A–Z / Palace** sort button. It opens the Context essay in the same tab. The essay explains the draw and the Five Phases colours and includes an expandable grid with the eight palace names and trigrams beside their rows. The browser builds the link from the essay’s document ID and the current viewer route. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+
+The Working essay uses one transparent SVG. Its 64 titles and tile fills match the assignment table and grid. The page shows through the gaps. Switching the viewer theme changes the heading, palace names, trigrams and divider. On 2 December 2026 the diagram followed the light and dark settings in Safari on Mac, both in the essay and in Image Detail. [Document image themes](../reference/Document_Image_Detail.md#theme-aware-svg-images)
+
+Code review confirmed that the browser selects the theme using the resolved image URL. Source Save owns SVG sanitization and preparation for Publish. Safari kept the previous label colours when only the fragment changed, so each theme uses a distinct query on the same file.
 
 ## Implementation And Code Review
+
+The sort button and essay link share one inline group, so they wrap together. The link uses the existing document route and info icon. On 2 December 2026, Chromium showed them side by side in Manage and public preview at 820 × 1180, 1180 × 820 and 375 × 812. Tab from the sort button followed by Enter opened the essay in the same tab in both readers.
 
 The browser prepares each Concept’s palace position and colours from the manifest it already holds. The sorted and filtered rows supply the tiles, the document reading sequence and the Manage selection toolbar. The swatch button changes a class on the existing grid, so checked boxes and focused controls survive a tint change. The existing same-tab report snapshot carries the display choices. [Collection browsing](../../docs-viewer/runtime/js/shared/docs-collection-browsing.js) · [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
 
@@ -119,7 +125,7 @@ On 1 December 2026, the Working and Public browsing code each returned all 64 he
 - [x] Record the fixed tile colours across appearances and make light-page and dark-page mockups of all eight palace rows.
 - [x] Choose the outline and three-colour swatch-book icons and the action each one offers. [Palace tint toggle](#palace-tint-toggle)
 - [x] Prepare the Lucide castle and both swatch-book SVGs for the shared toolbar. The shared icon list projects all three from `docs-viewer/static/icons/` to `site/docs-viewer/static/icons/` alongside the existing A–Z arrow. [Shared icon list](../../site-tools/config/site-code-update.json) · [Castle icon source](https://lucide.dev/icons/castle)
-- [ ] In a later editorial pass, bring the Five Phases colour table and the Heaven and Water comparison into the Context essay. [Concept Hexagram Assignments](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+- [x] The Working Context essay explains the Five Phases colours and Palace sort, compares the Heaven and Water rows, and includes the expandable hexagram mockup with all eight palaces labelled. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
 - [x] Use the approved Palace-order mockup colours. Leave the A–Z colour arrangement for discovery in the working grid.
 - [x] Implement the agreed view in the shared Manage and Public grid. Complete Code review, project the shared runtime to the public site, and run the projection check and site validation. [Development checklist](../development/Development_Checklist.md) · [Verification](../development/Verification.md)
 - [ ] In Manage and public preview, switch from A–Z to Palace and back with the shared sort button. Compare the full Palace sequence with the table and check that filtering and narrower layouts preserve the relative order.

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-01"
+last_updated: "2026-12-02"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -11,6 +11,8 @@ parent_id: d-20260424-000000-50b63f
 # Reader discovery and return
 
 Manage and Public share the reader. Manage reads saved Working data through local configuration and services. Public reads the deployed `site/` snapshot plus its configured media. Each browse surface loads the data it needs for its list, then opens the selected document by exact identity. [Find and read things](../guide/Find_And_Read_Things.md) · [Generated data contracts](Generated_Data_Contracts.md)
+
+In document text, a small ↗ after a link means its destination is an external website. Screen readers get the words “external link”. A Library title or another dotlineform reference appears as an ordinary link, even when written as a full dotlineform URL. Tapping either kind of link opens it in the current tab. The reader adds the cue when displaying the document, so authors use ordinary Markdown links.
 
 ## Retained Index Views
 
@@ -89,6 +91,8 @@ A collection report loads the exact configured manifest and sorts and filters th
 Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Context puts matching starred documents above the regular rows on page one or at the top of the full list. The number of regular rows determines whether Context has a second page.
 
 ### Concepts Collection Browsing
+
+In Manage and Public, the info icon beside the Palace sort button is labelled **About concept hexagrams**. It opens the Context essay on the hexagram draw, tile colours and Palace order. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
 
 Opening a Concept shows two short passages within the normal document width. The Concept opening and its hexagram reading use small type. Their H1s use the reader’s H2 size, with the symbol tile and hexagram glyph each centred on the first line of its title. The opening comes first when the pane is too narrow for two columns. A longer essay can continue below both passages at normal body size and full width, followed by Related Links. The grid’s symbol toggle applies only to the tiles. [Paired readings in Source](Source_Editing.md#concept-paired-readings)
 

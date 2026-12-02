@@ -436,14 +436,25 @@ function renderShell(context, collection) {
   }
   var hexagramToggle = null;
   var tintToggle = null;
-  if (collectionId(collection) === "concepts") {
-    hexagramToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--dlf-hexagram-62");
-    tintToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--swatch-book");
-  }
   var collectionSort = document.createElement("button");
   collectionSort.type = "button";
   collectionSort.className = "docsViewer__toolbarIconButton docsViewerReport__collectionSortButton";
-  filters.toolbarNode.appendChild(collectionSort);
+  if (collectionId(collection) === "concepts") {
+    hexagramToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--dlf-hexagram-62");
+    tintToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--swatch-book");
+    var infoLink = document.createElement("a");
+    infoLink.className = "docsViewer__toolbarIconButton";
+    infoLink.href = context.collectionProvider.documentHref({ collection: "works", doc_id: "d-20261130-215408-c3ede8" });
+    infoLink.title = "About concept hexagrams";
+    infoLink.setAttribute("aria-label", infoLink.title);
+    infoLink.appendChild(createDocsViewerToolbarIcon(document, "docsViewer__icon--info"));
+    var palaceControls = document.createElement("span");
+    palaceControls.className = "docsViewerReport__palaceControls";
+    palaceControls.append(collectionSort, infoLink);
+    filters.toolbarNode.appendChild(palaceControls);
+  } else {
+    filters.toolbarNode.appendChild(collectionSort);
+  }
 
   return {
     shuffleNode: shuffle,

@@ -251,6 +251,11 @@ export function createDocsViewerImageDetailAdapter(options) {
     viewport.appendChild(record.surface);
     section.appendChild(viewport);
 
+    var themed = record.surface.hasAttribute("data-docs-theme-src");
+    function refreshThemeTarget() {
+      projectPresentationTarget(presentation, record.surface.src);
+    }
+
     var released = false;
     var presentation = {
       activate: function (activationContext) {
@@ -258,17 +263,23 @@ export function createDocsViewerImageDetailAdapter(options) {
           && typeof activationContext.projectNewTabTarget === "function"
           ? activationContext.projectNewTabTarget
           : null;
-        projectPresentationTarget(presentation, record.target);
+        if (themed) {
+          documentRef.addEventListener("dlf:theme-applied", refreshThemeTarget);
+          refreshThemeTarget();
+        } else {
+          projectPresentationTarget(presentation, record.target);
+        }
       },
       focusTarget: viewport,
       invocationControl: record.control,
       label: record.label,
-      newTabTarget: record.target,
+      newTabTarget: themed ? record.surface.src : record.target,
       projectNewTabTarget: null,
       root: section,
       release: function () {
         if (released) return;
         released = true;
+        if (themed) documentRef.removeEventListener("dlf:theme-applied", refreshThemeTarget);
         presentation.projectNewTabTarget = null;
         if (record.sourceViewport) record.sourceViewport.appendChild(record.surface);
         section.remove();

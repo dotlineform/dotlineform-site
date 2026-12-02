@@ -1,3 +1,4 @@
+import { applyDocumentImageTheme } from "./docs-viewer-asset-url.js";
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
 
 var THEME_STORAGE_KEY = "theme";
@@ -80,6 +81,9 @@ export function initDocsViewerThemeToggle(options) {
   function setTheme(theme) {
     var nextTheme = normalizeTheme(theme);
     applyTheme(documentElement, nextTheme);
+    documentRef.querySelectorAll("img[data-docs-theme-src]").forEach(function (image) {
+      applyDocumentImageTheme(image, nextTheme);
+    });
     writeStoredTheme(storage, nextTheme);
     buttons.forEach(function (button) {
       renderToggle(button, nextTheme);
