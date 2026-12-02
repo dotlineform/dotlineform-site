@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-11-18"
+last_updated: "2026-12-02"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -53,6 +53,7 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | --- | --- |
 | `docs_collection`, `selected_documents` | Shared public-safe manifest or saved Selected data. Manage contributes local actions where configured. [Reader lists](Reader_Discovery_And_Return.md#collection-list-preparation) · [Selected](Source_Organisation.md#selected-documents) |
 | `workspace_links` | Saved private Links aggregate. Its explicit Refresh aggregates the current per-document Links records. [Links service](../../docs-viewer/runtime/js/reports/workspace-links-report.js) · [Relationship maintenance](Builder.md#document-relationship-maintenance) |
+| `concept_context_links` | Concept and Context Links pairs the same saved Links aggregate with the complete Working management manifest for Concepts or Context. Refresh updates the shared aggregate and rereads the selected manifest. [Report](../../docs-viewer/runtime/js/reports/concept-context-links-report.js) |
 | `unpublishable` | Configured Working exclusion list, read on opening or Refresh. Generation applies the policy when computing eligibility. [Policy owner](../../docs-viewer/services/docs_publication_ignore.py) |
 | `docs_broken_links`, `docs_media` | Saved audits and inventory. Their explicit refresh actions do inspection work. The Docs Media R2 tab uses its own saved orphan findings. [Broken Links](Broken_Links.md#saved-local-report) · [Working and R2 media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
 | `project_state` | Projects joins live project folders with refreshed private Catalogue inputs and saved Docs Catalogue references under its own scan/refresh. [Projects report](../../docs-viewer/runtime/js/reports/project-state-report.js) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
@@ -61,6 +62,8 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | `missing_source_files`, `uncataloged_files` | Refreshed Work-source registrations plus scoped Projects filesystem inspection. Missing Source Files checks expected leaves. Uncatalogued Images opens saved findings and explicitly refreshes represented folders for supported images. [Inspection owner](../../docs-viewer/services/docs_work_source_inspection.py) |
 
 ## Inspection And Consumption Boundaries
+
+In Manage, **Reports → Concept and Context Links** opens on Concepts. Select Context to see its documents. Every member has a row, including documents with no relationships. **Linked from** lists documents that link to the row document. **Links to** lists its outgoing document destinations. Each entry carries its collection icon, and each stack sorts by collection name and then document title. A dash marks an empty direction. Catalogue Work documents participate in these relationships. Gallery openers are separate Media View destinations. [Related Links generation](Related_Links.md#generated-data-and-freshness)
 
 Opening a saved report reads its configured snapshot; explicit Refresh owns any source/filesystem inspection and replacement. Carry the resolved workspace, parsed inputs and run-local inspections through that operation. The browser owns joins, search/sort preparation, counts and literal display where it already has the data. Saved-data readers trust their producer's domain validity; retain JSON parsing, configured confinement and actual action checks at their owners.
 

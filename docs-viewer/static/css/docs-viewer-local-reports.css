@@ -50,6 +50,20 @@
   mask-image: url("../icons/library-big.svg");
 }
 
+.docsViewerReport__linkedDocument{
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.docsViewerReport__linkedDocument > .docsViewer__listIcon{
+  margin-inline-end: 0.35em;
+}
+
+.docsViewerReport__linkedDocument + .docsViewerReport__linkedDocument{
+  margin-top: 0.25em;
+}
+
 .docsViewerReport[data-report-id="catalogue_medium"] .docsViewerReport__head,
 .docsViewerReport[data-report-id="catalogue_medium"] .docsViewerReport__row{
   grid-template-columns: minmax(0, 1fr) 7rem;

@@ -24,6 +24,11 @@ const REPORT_LOADERS = {
       });
     }
   },
+  concept_context_links: {
+    load: function () {
+      return import("./concept-context-links-report.js").then(module => module.mountConceptContextLinksReport);
+    }
+  },
   unpublishable: {
     load: function () {
       return import("./unpublishable-report.js").then(function (module) {

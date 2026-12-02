@@ -20,6 +20,12 @@
       "loader_id": "workspace_links"
     },
     {
+      "report_id": "concept_context_links",
+      "title": "Concept and Context Links",
+      "description": "Lists incoming and outgoing document links for every Concept and Context document.",
+      "loader_id": "concept_context_links"
+    },
+    {
       "report_id": "unpublishable",
       "title": "Unpublishable",
       "description": "Reads ordinary document IDs from Working source/unpublishable.json.",
