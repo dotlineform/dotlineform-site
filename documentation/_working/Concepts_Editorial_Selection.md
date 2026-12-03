@@ -8,6 +8,8 @@ summary: Forty working notes on Concepts drawn from the Catalogue, Context, Mome
 parent_id: d-20261118-235100-64ad2e
 ---
 
+> these are early concept drafts however much of this can incorporated into current Concepts and also Context documents.
+
 # Concepts Editorial Selection
 
 An existential question runs through these works. What makes a life, a gesture or an image matter when the world offers no assurance that it will? In *will we leave residues*, the speaker imagines leaving behind traces as small as particles of soil in water. Would anyone see a pattern in what remains? A mark can outlast the person who left it. Coming to mean something to someone is a further event. [will we leave residues](/docs/?collection=moments&doc=d-20260215-000000-b24b4f)
