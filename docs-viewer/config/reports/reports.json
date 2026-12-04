@@ -56,6 +56,12 @@
       "loader_id": "docs_media"
     },
     {
+      "report_id": "r2_storage_usage",
+      "title": "R2 Storage Usage",
+      "description": "Shows the saved R2 bucket storage totals by collection and media type. Refresh measures and saves current usage.",
+      "loader_id": "r2_storage_usage"
+    },
+    {
       "report_id": "catalogue_works",
       "title": "Catalogue Works",
       "description": "Searches every canonical Work with exact Series and storage context.",

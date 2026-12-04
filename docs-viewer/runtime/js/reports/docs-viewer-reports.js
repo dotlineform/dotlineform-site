@@ -64,6 +64,11 @@ const REPORT_LOADERS = {
       });
     }
   },
+  r2_storage_usage: {
+    load: function () {
+      return import("./r2-storage-usage-report.js").then(module => module.mountR2StorageUsageReport);
+    }
+  },
   catalogue_works: {
     load: function () {
       return import("./catalogue-works-report.js").then(function (module) {

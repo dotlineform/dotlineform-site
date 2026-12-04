@@ -120,6 +120,16 @@ export function createDocsViewerReportService(options) {
         requireOkEnvelope: true
       }));
     },
+    readR2StorageUsage: function () {
+      return fetchReportJson("/docs/r2-storage-report", Object.assign({}, serviceOptions, { requireOkEnvelope: true }));
+    },
+    refreshR2StorageUsage: function () {
+      return fetchReportJson("/docs/r2-storage-report", Object.assign({}, serviceOptions, {
+        method: "POST",
+        payload: {},
+        requireOkEnvelope: true
+      }));
+    },
     readUncatalogedFiles: function () {
       return fetchReportJson("/docs/uncataloged-files", Object.assign({}, serviceOptions, { requireOkEnvelope: true }));
     },

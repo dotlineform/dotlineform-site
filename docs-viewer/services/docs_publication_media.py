@@ -41,6 +41,21 @@ def catalogue_public_thumbnail_location(workspace: DocsWorkspaceConfig) -> Artif
     return ArtifactLocation(destination.provider, destination.path / "works/thumbs")
 
 
+def catalogue_r2_media_destinations(repo_root: Path) -> dict[str, DocsPublicMediaConfig]:
+    """Resolve the remote Work media families without resolving local sources."""
+    settings = json.loads((repo_root / "site-tools/config/site-tools.json").read_bytes())["media"]
+    destinations = {}
+    for family, prefix_key in (("primary", "image_works"), ("files", "files_works"), ("video", "video_works")):
+        prefix = safe_relative_path(settings[prefix_key].strip("/"), field=f"media.{prefix_key}")
+        if prefix.parts[0] == "archive":
+            raise ValueError("Catalogue publication cannot write the archive")
+        destinations[family] = DocsPublicMediaConfig(
+            f"catalogue/works/{family}", prefix, ArtifactLocation(R2_PROVIDER, prefix),
+            settings["base"].rstrip("/") + "/" + prefix.as_posix(),
+        )
+    return destinations
+
+
 def publication_media_bindings(
     repo_root: Path, config: DocsStageConfig, *, workspace: DocsWorkspaceConfig,
 ) -> dict[str, tuple[ArtifactLocation, DocsPublicMediaConfig]]:
@@ -50,20 +65,10 @@ def publication_media_bindings(
         for key, (collection, public) in public_media_bindings(config).items()
     }
     assets = workspace.assets.for_stage("preview")
-    settings = json.loads((repo_root / "site-tools/config/site-tools.json").read_bytes())["media"]
+    catalogue_sources = {"primary": assets.work_primary, "files": assets.work_files, "video": assets.work_video}
     # Catalogue families must not collide with <collection>/<media_type> bindings.
-    for key, source, prefix_key in (
-        ("catalogue/works/primary", assets.work_primary, "image_works"),
-        ("catalogue/works/files", assets.work_files, "files_works"),
-        ("catalogue/works/video", assets.work_video, "video_works"),
-    ):
-        prefix = safe_relative_path(settings[prefix_key].strip("/"), field=f"media.{prefix_key}")
-        if prefix.parts[0] == "archive":
-            raise ValueError("Catalogue publication cannot write the archive")
-        bindings[key] = (source, DocsPublicMediaConfig(
-            key, prefix, ArtifactLocation(R2_PROVIDER, prefix),
-            settings["base"].rstrip("/") + "/" + prefix.as_posix(),
-        ))
+    for family, public in catalogue_r2_media_destinations(repo_root).items():
+        bindings[public.media_type] = (catalogue_sources[family], public)
     destination = catalogue_public_thumbnail_location(workspace)
     bindings["catalogue/works/thumbs"] = (assets.work_thumbnails, DocsPublicMediaConfig(
         "catalogue/works/thumbs", Path("works/thumbs"),

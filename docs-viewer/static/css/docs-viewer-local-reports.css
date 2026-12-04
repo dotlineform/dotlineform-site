@@ -145,6 +145,16 @@
   overflow-wrap: anywhere;
 }
 
+.docsViewerReport[data-report-id="r2_storage_usage"] :is(th, td):not(:first-child){
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.docsViewerReport[data-report-id="r2_storage_usage"] :is(tfoot td, td:last-child){
+  font-weight: bold;
+}
+
 .docsViewerReport[data-report-id="work_downloads"] .docsViewerReport__headLabel,
 .docsViewerReport[data-report-id="work_downloads"] .docsViewerReport__cellLink,
 .docsViewerReport[data-report-id="work_downloads"] .docsViewerReport__sortButton,

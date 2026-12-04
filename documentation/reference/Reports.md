@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-12-02"
+last_updated: "2026-12-04"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -56,6 +56,7 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | `concept_context_links` | Concept and Context Links pairs the same saved Links aggregate with the complete Working management manifest for Concepts or Context. Refresh updates the shared aggregate and rereads the selected manifest. [Report](../../docs-viewer/runtime/js/reports/concept-context-links-report.js) |
 | `unpublishable` | Configured Working exclusion list, read on opening or Refresh. Generation applies the policy when computing eligibility. [Policy owner](../../docs-viewer/services/docs_publication_ignore.py) |
 | `docs_broken_links`, `docs_media` | Saved audits and inventory. Their explicit refresh actions do inspection work. The Docs Media R2 tab uses its own saved orphan findings. [Broken Links](Broken_Links.md#saved-local-report) · [Working and R2 media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
+| `r2_storage_usage` | Saved private storage snapshot. Explicit Refresh lists the configured bucket and saves the completed aggregate. [Storage usage service](../../docs-viewer/services/docs_r2_storage_report.py) |
 | `project_state` | Projects joins live project folders with refreshed private Catalogue inputs and saved Docs Catalogue references under its own scan/refresh. [Projects report](../../docs-viewer/runtime/js/reports/project-state-report.js) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `catalogue_works`, `catalogue_medium`, `series_galleries` | Saved private Catalogue report projections. Medium groups the exact saved values from Catalogue Works. Series and Galleries displays explicit pairs and direct-member counts. [Generated reports](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `work_downloads`, `work_links` | Refreshed Work resources. Downloads compares exact references with local ready files. Links lists authored labels and URLs. [Work resources](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
@@ -64,6 +65,8 @@ The checked registry owns the list of report IDs. The table identifies the runti
 ## Inspection And Consumption Boundaries
 
 In Manage, **Reports → Concept and Context Links** opens on Concepts. Select Context to see its documents. Every member has a row, including documents with no relationships. **Linked from** lists documents that link to the row document. **Links to** lists its outgoing document destinations. Each entry carries its collection icon, and each stack sorts by collection name and then document title. A dash marks an empty direction. Catalogue Work documents participate in these relationships. Gallery openers are separate Media View destinations. [Related Links generation](Related_Links.md#generated-data-and-freshness)
+
+In Manage, **Reports → R2 Storage Usage** opens the last saved snapshot. **Refresh** lists the configured bucket and aggregates object sizes by configured Docs and Catalogue media prefixes. The **Unassigned** row includes all remaining keys. Image families include thumbnails and SVGs, and Video includes streaming packages. The service atomically replaces the configured Working report after the full listing succeeds. The browser uses the completed snapshot to calculate row and column totals before formatting decimal MB. Opening the report reads the local snapshot and makes no R2 request. The snapshot measures current object sizes. Cloudflare uses daily peak storage for monthly billing. [Catalogue destinations](../../docs-viewer/services/docs_publication_media.py) · [Report view](../../docs-viewer/runtime/js/reports/r2-storage-usage-report.js)
 
 Opening a saved report reads its configured snapshot; explicit Refresh owns any source/filesystem inspection and replacement. Carry the resolved workspace, parsed inputs and run-local inspections through that operation. The browser owns joins, search/sort preparation, counts and literal display where it already has the data. Saved-data readers trust their producer's domain validity; retain JSON parsing, configured confinement and actual action checks at their owners.
 

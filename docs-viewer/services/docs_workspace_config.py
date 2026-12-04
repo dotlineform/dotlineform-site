@@ -257,6 +257,10 @@ class DocsWorkspaceConfig:
     links_report: ArtifactLocation
     uncataloged_files_report: ArtifactLocation
 
+    @property
+    def r2_storage_report(self) -> ArtifactLocation:
+        return location_child(self.workspace_root, Path("working/generated/reports/r2-storage/report.json"))
+
 
 def default_repo_root() -> Path:
     for candidate in Path(__file__).resolve().parents:
