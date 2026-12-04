@@ -9,7 +9,7 @@ import time
 from typing import Any
 
 from docs_discovery_selection import DiscoverySelection, read_discovery_galleries, read_discovery_selection
-from docs_publication_ignore import read_publication_ignore_ids
+from docs_publication_ignore import working_ignored_doc_ids
 from docs_publication_paths import shared_path
 from docs_publication_queue import read_queue, save_queue, select_shared
 from docs_recent_exclusions import read_recent_exclusions
@@ -42,7 +42,7 @@ def refresh_search_and_recent(repo_root: Path) -> dict[str, Any]:
     try:
         workspace = load_docs_workspace_config(repo_root)
         config = select_workspace_stage(workspace, "working")
-        selection = read_discovery_selection(repo_root, config, read_publication_ignore_ids(repo_root, config=config))
+        selection = read_discovery_selection(repo_root, config, working_ignored_doc_ids(repo_root, config))
         galleries = read_discovery_galleries(repo_root, workspace, config, selection.ordinary)
         pending = read_queue(workspace)
         build_dir = str(repo_root / "docs-viewer/build")

@@ -8,13 +8,13 @@ from typing import Any
 
 from docs_document_media_ownership import DocumentMediaChange, document_media_references, owned_document_files
 from docs_document_images import document_thumbnail_filename
-from docs_publication_ignore import read_publication_ignore_ids
+from docs_publication_ignore import working_ignored_doc_ids
 from docs_publication_metadata import PublicMetadata
 from docs_publication_paths import confined, working_owner
 from docs_publication_queue import read_queue, save_queue, select_document, select_shared
 from docs_publication_transfer import delete_path
 from docs_source_model import write_text_atomic
-from docs_workspace_config import generated_documents_path, select_workspace_stage
+from docs_workspace_config import generated_documents_path, is_manage_only, select_workspace_stage
 
 
 class PublicationHandoffError(RuntimeError):
@@ -72,6 +72,13 @@ class PublicationPreparation:
     def prepare(self, builder: Any, docs: list[Any], navigation: dict[str, Any], *, manifest: dict[str, Any] | None, media_changes: dict[str, DocumentMediaChange] | None, media_writes: dict[str, dict[str, list[str]]] | None) -> None:
         """Record selected references and their exact owned-file removals."""
         collection = getattr(builder, "collection_id", "")
+        for change in (media_changes or {}).values():
+            for kind, names in change.removed.items():
+                root = builder.media_owner.media.types[kind].asset_location.path
+                for name in names:
+                    self.working_removals[(collection, kind, name)] = confined(root, name)
+        if is_manage_only(builder.media_owner):
+            return
         if collection:
             self.metadata.management[collection] = manifest
             if "" not in self.metadata.eligible:
@@ -94,16 +101,13 @@ class PublicationPreparation:
                 self.media_writes.pop(doc.doc_id, None)
             self.current_owned_media[doc.doc_id] = owned_document_files(doc.doc_id, builder.media_owner, media)
             self.ready_media[doc.doc_id] = change.ready if change is not None else {}
-            removals = change.removed if change is not None else {}
-            self.media_removals[doc.doc_id] = removals
-            for kind, identities in removals.items():
-                root = builder.media_owner.media.types[kind].asset_location.path
-                for identity in identities:
-                    self.working_removals[(collection, kind, identity)] = confined(root, identity)
+            self.media_removals[doc.doc_id] = change.removed if change is not None else {}
             self.metadata.restored.pop(doc.doc_id, None)
 
     def documents(self, document_owner: Any, doc_ids: set[str], deleted: list[str], *, changed_ids: set[str], catalogue_work_selection: bool = True) -> None:
         """Select completed document effects under the prepared membership."""
+        if is_manage_only(document_owner):
+            return
         collection = getattr(document_owner, "collection", "")
         eligible = self.metadata.membership(collection)
         if collection == "catalogue" and catalogue_work_selection:
@@ -201,7 +205,7 @@ def load_preparation(
 ) -> PublicationPreparation:
     """Read the queue, current policy and previous management tree for generation."""
     working = select_workspace_stage(workspace, "working")
-    ignored = read_publication_ignore_ids(repo_root, config=working)
+    ignored = working_ignored_doc_ids(repo_root, working)
     if navigation is None:
         path = confined(generated_documents_path(working), "index-tree.json")
         try:

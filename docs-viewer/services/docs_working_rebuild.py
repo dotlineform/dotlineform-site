@@ -15,7 +15,7 @@ from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_selected_documents import read_selected, refresh_workspace_selected
 from docs_publication_preparation import load_preparation
 from docs_generation import generate_documents, prepare_dependencies, prepare_restored
-from docs_workspace_config import is_curated_book, load_docs_workspace_config, require_document_authoring, select_workspace_stage
+from docs_workspace_config import is_curated_book, is_manage_only, load_docs_workspace_config, require_document_authoring, select_workspace_stage
 
 
 def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
@@ -63,8 +63,9 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
                 rendering_inputs=rendering_inputs, skip_media_builds=True,
             ) for owner in config.collections if owner.collection != "catalogue"
         }}
-        for name in builders:
-            publication.metadata.read_public(name)
+        for name, builder in builders.items():
+            if not is_manage_only(builder.media_owner):
+                publication.metadata.read_public(name)
         remove_build_manifest(repo_root, config)
         parents = tree_parent_ids(read_index_order(index_order_path(config)))
         selected = read_selected(config)
@@ -146,7 +147,7 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
             publication.save()
 
         payload["diagnostics"]["search"] = perform("search", lambda: search_builder.run(
-            discovery, galleries, write=True, documents=documents, on_written=select_search,
+            discovery, galleries, write=True, documents=documents, manifests=manifests, on_written=select_search,
         ))
         perform("browser-configuration", lambda: write_browser_config(
             repo_root, workspace, path=DOCS_VIEWER_BROWSER_CONFIG_PATH, label="Docs Viewer browser config",

@@ -118,6 +118,10 @@ def is_curated_book(config: DocsStageConfig | DocsCollectionConfig) -> bool:
     return isinstance(config, DocsCollectionConfig) and config.collection_type == CURATED_BOOK_TYPE
 
 
+def is_manage_only(config: DocsStageConfig | DocsCollectionConfig) -> bool:
+    return isinstance(config, DocsCollectionConfig) and config.collection_type == "manage-only"
+
+
 @dataclass(frozen=True)
 class DocsStageConfig:
     workspace_root: ArtifactLocation
@@ -462,8 +466,10 @@ def _collections(raw: Any, *, repo_root: Path, workspace_root: ArtifactLocation,
             item = {**item, "supports_return_import": False}
         child = normalize_collection_id(item["collection"], field=f"{field}.collection")
         collection_type = item.get("collection_type", "")
-        if collection_type not in {"", "book-collection", CURATED_BOOK_TYPE}:
+        if collection_type not in {"", "book-collection", CURATED_BOOK_TYPE, "manage-only"}:
             raise ValueError(f"{field}.collection_type is unsupported: {collection_type!r}")
+        if stage == "preview" and collection_type == "manage-only":
+            continue
         owns_media = child in assets.document_media_collections
         if child in seen:
             raise ValueError(f"{field}.collection is duplicated: {child}")

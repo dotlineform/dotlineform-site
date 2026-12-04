@@ -59,6 +59,9 @@ var STRUCTURAL_DOCUMENT_ACTION_IDS = new Set([IDS.DELETE, IDS.SET_SELECTED, IDS.
 
 function documentActionRestriction(actionId, target, context) {
   if (!target) return "";
+  if (actionId === IDS.SET_SELECTED && context.collectionType === "manage-only") {
+    return "Private documents cannot be added to the public Selected list.";
+  }
   if (actionId === IDS.BOOK_EDITION && (!target.collection || context.collectionType !== "curated-book")) {
     return "Edition is available for Book front and back matter.";
   }

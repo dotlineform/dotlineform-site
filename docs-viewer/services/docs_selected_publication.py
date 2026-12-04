@@ -20,7 +20,8 @@ def publish_selected_documents(repo_root: Path, workspace: Any, pending: dict[st
         return
     working = select_workspace_stage(workspace, "working")
     preview = select_workspace_stage(workspace, "preview")
-    owners = {"": (working, preview), **{left.collection: (left, right) for left, right in zip(working.collections, preview.collections, strict=True)}}
+    working_collections = {owner.collection: owner for owner in working.collections}
+    owners = {"": (working, preview), **{owner.collection: (working_collections[owner.collection], owner) for owner in preview.collections}}
 
     def complete() -> None:
         complete_publication(workspace, pending, utc_now())

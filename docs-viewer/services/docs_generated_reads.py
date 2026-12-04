@@ -12,6 +12,7 @@ from docs_json_files import load_json_object
 from docs_workspace_config import (
     generated_documents_path,
     generated_search_path,
+    is_manage_only,
     load_docs_working_config,
     load_docs_workspace_config,
     resolve_workspace_path,
@@ -115,11 +116,12 @@ def read_generated_search_index(repo_root: Path, scope: str) -> Dict[str, Any]:
     from docs_publication_paths import confined
     from docs_search_scopes import search_artifact
 
+    config = load_docs_working_config(repo_root)
+    owner = next((item for item in config.collections if item.collection == scope and is_manage_only(item)), None)
+    if owner is not None:
+        return read_generated_json(generated_search_path(owner), "private collection search index")
     _, filename = search_artifact(scope)
-    return read_generated_json(
-        confined(generated_search_index_path(repo_root).parent, filename),
-        "generated search index",
-    )
+    return read_generated_json(confined(generated_search_path(config).parent, filename), "generated search index")
 
 
 def read_generated_doc_payload(repo_root: Path, doc_id: str) -> Dict[str, Any]:

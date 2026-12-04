@@ -11,6 +11,7 @@ from docs_book_toc import BookContents, Chapter, book_contents, changed_book_con
 from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_publication_preparation import PublicationHandoffError, load_preparation, remove_working_media
 from docs_selected_documents import read_selected, refresh_selected_documents
+from docs_workspace_config import is_manage_only
 
 
 def generate_documents(
@@ -339,6 +340,10 @@ def complete_catalogue_handoff(publication: Any, *, pending: dict[str, Any] | No
 
 def prepare_dependencies(builder: Any, related_records: dict[Any, Any], supplied: set[str], operation: Any) -> None:
     targets = [target for target, record in related_records.items() if target.doc_id not in supplied and record is not None]
+    if targets and is_manage_only(builder.media_owner):
+        # Only private pages render a backlink to this note.
+        private_collections = {owner.collection for owner in builder.config.collections if is_manage_only(owner)}
+        targets = [target for target in targets if target.collection in private_collections]
     render_targets(builder.config, targets, related_records, operation, rendering_inputs=builder.rendering_inputs)
 
 

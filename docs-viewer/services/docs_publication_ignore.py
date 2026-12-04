@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 
 from docs_document_identity import is_immutable_doc_id
-from docs_workspace_config import DocsStageConfig, load_docs_stage, source_control_path
+from docs_workspace_config import DocsStageConfig, is_manage_only, load_docs_stage, source_control_path
 
 
 def publication_ignore_path(repo_root: Path, *, config: DocsStageConfig | None = None) -> Path:
@@ -30,7 +30,8 @@ def read_publication_ignore_ids(repo_root: Path, *, config: DocsStageConfig | No
 
 
 def working_ignored_doc_ids(repo_root: Path, config: DocsStageConfig) -> frozenset[str]:
-    """Load once per Working operation; callers apply membership only to ordinary documents."""
+    """Combine saved exclusions and private collection hosts for Working eligibility."""
     if config.stage != "working":
         return frozenset()
-    return read_publication_ignore_ids(repo_root, config=config)
+    saved = read_publication_ignore_ids(repo_root, config=config)
+    return saved.union(owner.report_host_doc_id for owner in config.collections if is_manage_only(owner))

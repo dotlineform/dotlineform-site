@@ -11,6 +11,7 @@ from .links_schema import read_relationship_payload
 from .related_links_directive import RELATED_LINKS_PREFIX
 from .source import DocRecord
 from docs_document_location import canonical_document_viewer_url
+from docs_workspace_config import is_manage_only
 
 if TYPE_CHECKING:
     from .pipeline import DocsDataBuilder
@@ -73,6 +74,8 @@ def render_related_links(
         destination = summary.target
         if destination.collection:
             owner = owners[destination.collection]
+            if is_manage_only(owner) and not is_manage_only(builder.media_owner):
+                continue
             icon = owner.icon
             href = "?" + canonical_document_viewer_url(destination.doc_id, collection=destination.collection).split("?", 1)[1]
         else:

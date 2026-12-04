@@ -7,7 +7,7 @@ import json
 from docs_document_identity import doc_updated_date
 from docs_document_images import has_document_thumbnail
 from docs_source_model import write_text_atomic
-from docs_workspace_config import source_control_path
+from docs_workspace_config import is_manage_only, source_control_path
 
 
 SELECTED_FILENAME = "selected.json"
@@ -96,6 +96,10 @@ def set_selected(repo_root: Path, body: dict[str, Any], *, dry_run: bool = False
     target = normalize_managed_document_target({key: value for key, value in body.items() if key != "selected"})
     resolved = resolve_managed_document_target(repo_root, target) if body["selected"] else resolve_managed_document_collection(repo_root, collection=target.get("collection"))
     require_document_authoring(resolved.parent_config)
+    if body["selected"] and (is_manage_only(resolved.document_config) or any(
+        is_manage_only(owner) and owner.report_host_doc_id == target["doc_id"] for owner in resolved.parent_config.collections
+    )):
+        raise ValueError("Private documents cannot be added to the public Selected list")
     payload = read_selected(resolved.parent_config)
     rows = [row for row in payload["docs"] if (row.get("collection", ""), row["doc_id"]) != (target.get("collection", ""), target["doc_id"])]
     if body["selected"]:

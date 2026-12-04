@@ -51,15 +51,17 @@ from docs_workspace_config import (  # noqa: E402
     load_docs_workspace_config,
     select_workspace_stage,
     document_source_path,
+    generated_documents_path,
     generated_search_path,
+    is_manage_only,
 )
 from docs_discovery_selection import (  # noqa: E402
-    DiscoverySelection, read_discovery_galleries, read_discovery_selection,
+    DiscoverySelection, read_discovery_galleries, read_discovery_metadata, read_discovery_selection,
 )
 from docs_document_identity import is_immutable_doc_id  # noqa: E402
 from docs_publication_paths import confined  # noqa: E402
 from docs_search_scopes import COLLECTION_SEARCH_SCOPES, PORTFOLIO_DOCUMENT_COLLECTIONS, PORTFOLIO_HOST_COLLECTIONS, search_artifact  # noqa: E402
-from docs_publication_ignore import read_publication_ignore_ids  # noqa: E402
+from docs_publication_ignore import working_ignored_doc_ids  # noqa: E402
 from docs_report_source import (  # noqa: E402
     ReportDescriptor,
     ReportSourceContractRequired,
@@ -303,6 +305,7 @@ class DocsViewerSearchDataBuilder:
         write: bool,
         force: bool = False,
         documents: Mapping[str, list[DocRecord]] | None = None,
+        manifests: Mapping[str, dict[str, Any]] | None = None,
         on_written: Callable[[str], None] | None = None,
     ) -> dict[str, Any]:
         """Write each completed scope and hand its exact selection to the workflow."""
@@ -324,7 +327,24 @@ class DocsViewerSearchDataBuilder:
             if result["wrote"] and on_written is not None:
                 on_written(output)
             results[scope] = result
+        for owner in self.config.collections:
+            if is_manage_only(owner):
+                manifest = manifests[owner.collection] if manifests is not None else read_discovery_metadata(
+                    generated_documents_path(owner) / "manage-manifest.json"
+                )
+                results[owner.collection] = self.write_manage_search(owner, manifest, documents=documents, write=write, force=force)
         return {key: sum(result[key] for result in results.values()) for key in ("docs", "wrote", "skipped")} | {"scopes": results}
+
+    def write_manage_search(
+        self, owner: DocsCollectionConfig, manifest: dict[str, Any], *, documents: Mapping[str, list[DocRecord]] | None,
+        write: bool, force: bool = False,
+    ) -> dict[str, int]:
+        """Index every member in the collection's Working storage, including drafts."""
+        fields = self.config.search_fields
+        selected = {row["doc_id"]: row for row in manifest["docs"]}
+        rows = self.collection_rows(owner, selected, fields=fields, documents=documents)
+        payload = build_search_index(documents=rows, search_fields=fields)
+        return self.write_payload(generated_search_path(owner), payload, write=write, force=force)
 
     def portfolio_rows(self, selection: DiscoverySelection, galleries: dict[str, Any] | None) -> list[dict[str, Any]]:
         reference_hosts = {owner.report_host_doc_id for owner in self.config.collections
@@ -467,7 +487,7 @@ def main(argv: list[str] | None = None) -> int:
         workspace = load_docs_workspace_config(repo_root)
         config = select_workspace_stage(workspace, args.stage)
         builder = DocsViewerSearchDataBuilder(repo_root=repo_root, workspace=workspace, config=config)
-        selection = read_discovery_selection(repo_root, config, read_publication_ignore_ids(repo_root, config=config))
+        selection = read_discovery_selection(repo_root, config, working_ignored_doc_ids(repo_root, config))
         galleries = read_discovery_galleries(repo_root, workspace, config, selection.ordinary)
         if args.write:
             from docs_publication_queue import read_queue, select_shared, save_queue

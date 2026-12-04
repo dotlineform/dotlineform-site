@@ -154,6 +154,14 @@
           "icon": "square-library",
           "title": "Texts",
           "report_host_doc_id": "d-20261126-214901-86fa12"
+        },
+        {
+          "collection": "project-notes",
+          "collection_type": "manage-only",
+          "document_media": true,
+          "icon": "file-pen",
+          "title": "Project Notes",
+          "report_host_doc_id": "d-20261204-144322-afb19b"
         }
       ]
     }

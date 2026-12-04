@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-12-01"
+last_updated: "2026-12-04"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -36,6 +36,12 @@ Living Memory chapters support the same `[[title]]` directive. Copy to Book carr
 ## Texts
 
 **Texts** (`texts`) owns standalone web editions of written works. Its ordinary Index host sits next to Catalogue. Manage uses the standard collection actions and offers both **A–Z** and **Last added**. The public collection report lists editions by title in **A–Z** order. Each edition has its own document ID and can link to the corresponding Catalogue Work. [Text edition workflow](../deliveries/Publish_A_Text_Edition.md)
+
+## Project Notes
+
+Open **Project Notes** in the Manage Index to review or edit project authoring notes. Each imported note has a **Project folder** link that opens its original project folder in Finder. Use **Source → Add Catalogue reference** to link a Work or Gallery. The Index searches the full collection, including draft bodies. Use **Refresh Search and Recent** when you want edits included in Search. [Search scopes](Reader_Discovery_And_Return.md#scope-and-eligibility)
+
+Manage is the editing home. The original Markdown files are archived under `projects/_old notes/` with their project-relative paths. The `manage-only` collection type keeps the host, member pages and Search index in Working. It also excludes the notes from the public Selected list and from Related Links on shareable pages.
 
 ## Flat Book Collections
 

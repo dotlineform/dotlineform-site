@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-02"
+last_updated: "2026-12-04"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -41,8 +41,9 @@ The field names the active scope, and the adjacent icon names the destination of
 | Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, and Catalogue Galleries, and titles and subtitles of documents in Context, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
 | Context, Concepts, Moments | `works.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
 | Library, Living Memory | `library.json`, `book.json` | Titles, subtitles and summaries. Living Memory uses its web edition. |
+| Project Notes (Manage) | `working/generated/collections/project-notes/search/index.json` | Title, heading, summary, body and code for every note, including drafts. |
 
-Discovery projects ordinary eligibility by pruning Draft and publication-excluded branches. Collection rows require an eligible host and the selected collection's readiness or edition rules. Gallery titles come from prepared Gallery search data when the Catalogue host is eligible. Individual Works are found with Catalogue's dedicated search. Recent uses its own coverage and exact exclusions. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
+Shared discovery prunes Draft and publication-excluded branches. Its collection rows require an eligible host and the selected collection's readiness or edition rules. Gallery titles come from prepared Gallery search data when the Catalogue host is eligible. Individual Works are found with Catalogue's dedicated search. Recent uses its own coverage and exact exclusions. Selecting Project Notes opens the private Search scope in Manage. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
 
 ## Index Results And Navigation
 
@@ -82,7 +83,7 @@ Manage lists the `.json` filenames in `working/source/saved-searches/` beneath t
 
 ## Build And Publication
 
-**Refresh Search and Recent** updates the six Working Search scopes and Recent explicitly. Full Working Build supplies its loaded inputs to the same owners. The standalone Search command refreshes Search. Changed scope/Recent files queue independently. Ordinary saves preserve the saved discovery files. Publish transfers queued bytes through Preview and the repository, and Deploy Public releases the new snapshot. [Working generation](Builder.md#working-rebuild) · [Discovery refresh owner](../../docs-viewer/services/docs_discovery_refresh.py)
+**Refresh Search and Recent** updates the six shared Search scopes, the private Project Notes scope and Recent. Full Working Build supplies its loaded inputs to the same owners. The standalone Search command refreshes Search. Changed shared scopes and Recent queue independently. The private index stays in its collection's Working storage. Ordinary saves preserve the saved discovery files. Publish transfers queued bytes through Preview and the repository, and Deploy Public releases the new snapshot. [Working generation](Builder.md#working-rebuild) · [Discovery refresh owner](../../docs-viewer/services/docs_discovery_refresh.py)
 
 ## Collection List Preparation
 

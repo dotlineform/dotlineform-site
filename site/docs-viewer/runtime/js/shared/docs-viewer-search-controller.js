@@ -42,10 +42,14 @@ export function initDocsViewerSearchController(context) {
     return Boolean(context[feature + "Enabled"] && results && more);
   }
 
+  function hasSearchScope(owner) {
+    return owner && (owner.collectionType === "manage-only" || COLLECTION_SEARCH_SCOPES.has(owner.collection));
+  }
+
   function collectionScope(target = context.currentDocumentTarget()) {
     var config = context.workspaceConfig.activeConfig;
-    var id = target?.collection || config?.collectionsByReportHostId.get(target?.doc_id)?.collection;
-    return COLLECTION_SEARCH_SCOPES.has(id) && config?.collectionsById.has(id) ? id : "";
+    var owner = target?.collection ? config?.collectionsById.get(target.collection) : config?.collectionsByReportHostId.get(target?.doc_id);
+    return hasSearchScope(owner) ? owner.collection : "";
   }
 
   function preferredScope(collection = collectionScope()) {
@@ -511,7 +515,7 @@ export function initDocsViewerSearchController(context) {
 
   function selectIndexTarget(target) {
     var scope = collectionScope(target);
-    if (!REFERENCE_SEARCH_SCOPES.has(scope)) return;
+    if (!REFERENCE_SEARCH_SCOPES.has(scope) && context.workspaceConfig.activeConfig?.collectionsById.get(scope)?.collectionType !== "manage-only") return;
     portfolioSelected = false;
     if (context.hasActiveQuery()) {
       setSearchInputs(searchRecent.searchQuery, scope);
@@ -525,7 +529,7 @@ export function initDocsViewerSearchController(context) {
   function applyRoute(query, scope, target) {
     var nextQuery = enabled("search") ? String(query || "").trim() : "";
     var validScope = scope === PORTFOLIO_SEARCH_SCOPE
-      || COLLECTION_SEARCH_SCOPES.has(scope) && context.workspaceConfig.activeConfig.collectionsById.has(scope);
+      || hasSearchScope(context.workspaceConfig.activeConfig.collectionsById.get(scope));
     portfolioSelected = validScope && scope === PORTFOLIO_SEARCH_SCOPE;
     var nextScope = nextQuery ? (validScope ? scope : preferredScope(collectionScope(target))) : "";
     setSearchInputs(nextQuery, nextScope);
