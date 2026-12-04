@@ -23,16 +23,11 @@
         "metadata_lines": [
           "2020",
           "video",
-          "06:52",
+          "06:43",
           "",
           "cat. 05058"
         ],
         "resources": [
-          {
-            "kind": "link",
-            "label": "by the river, 06:43 [Vimeo]",
-            "url": "https://vimeo.com/428614196"
-          },
           {
             "kind": "link",
             "label": "by the river (soundtrack), 06:43 [Bandcamp]",
@@ -40,11 +35,12 @@
           }
         ]
       },
+      "video": "05058/master.m3u8",
       "image": {
         "alt": "by the river",
-        "width_px": 3544,
-        "height_px": 1507,
-        "version": 1,
+        "width_px": 1920,
+        "height_px": 816,
+        "version": 2,
         "default": "05058-primary-800.webp",
         "candidates": [
           {
@@ -66,6 +62,11 @@
         {
           "id": "328",
           "label": "by the river",
+          "relation": "direct"
+        },
+        {
+          "id": "363",
+          "label": "video",
           "relation": "direct"
         }
       ]
