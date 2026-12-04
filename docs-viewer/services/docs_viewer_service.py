@@ -694,6 +694,14 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
         try:
             path, media_class = media_storage.local_asset_path_from_route(self.repo_root, request_path)
             etag, body = http_cache.read_file_response(path, self.headers.get("If-None-Match"))
+        except FileNotFoundError as error:
+            self.send_json({"ok": False, "error": str(error)}, HTTPStatus.NOT_FOUND)
+            return
+        except ValueError as error:
+            self.send_json({"ok": False, "error": str(error)}, HTTPStatus.BAD_REQUEST)
+            return
+
+        try:
             if not self.begin_cached_response(
                 etag, http_cache.media_cache_control(path, work_primary, query), cors=True,
             ):
@@ -710,10 +718,8 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-        except FileNotFoundError as error:
-            self.send_json({"ok": False, "error": str(error)}, HTTPStatus.NOT_FOUND)
-        except ValueError as error:
-            self.send_json({"ok": False, "error": str(error)}, HTTPStatus.BAD_REQUEST)
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
 
     def send_external_collection_payload(self, request_path: str) -> None:
         try:
