@@ -12,6 +12,7 @@ import {
 } from "./catalogue-media-preview.js";
 import { normalizeText } from "./catalogue-work-fields.js";
 import { workPixelsToCm } from "./catalogue-work-image-preview.js";
+import { isVideoMedium } from "./catalogue-work-medium-data.js";
 
 const BULK_PREVIEW_LIMIT = 12;
 
@@ -84,9 +85,9 @@ export function renderWorkCurrentPreview(state) {
   };
   const caption = transient ? transient.filename : buildWorkRecordSummary(record);
   const dimensions = transient ? (transient.status === "ready" ? transient : null) : record;
-  const hasDimensions = dimensions?.width_px != null && dimensions?.height_px != null;
-  const dimensionCaption = hasDimensions ? buildWorkImageDimensionSummary(dimensions) : "";
-  const cmCaption = hasDimensions
+  const showDimensions = !isVideoMedium(state.draft.medium) && dimensions?.width_px != null && dimensions?.height_px != null;
+  const dimensionCaption = showDimensions ? buildWorkImageDimensionSummary(dimensions) : "";
+  const cmCaption = showDimensions
     ? `${workPixelsToCm(dimensions.height_px).toFixed(1)} × ${workPixelsToCm(dimensions.width_px).toFixed(1)} cm at 300 dpi`
     : "";
   const canShowGenerated = Boolean(preview.src);

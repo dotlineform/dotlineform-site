@@ -1,5 +1,7 @@
 /** Transient selected-image state; Save alone owns persistent media. */
 
+import { isVideoMedium } from "./catalogue-work-medium-data.js";
+
 export function workPixelsToCm(pixels) {
   return Math.round(pixels * 2.54 / 300 * 10) / 10;
 }
@@ -27,6 +29,22 @@ export function noteManualWorkDimension(state, key) {
   state.automaticDimensionFields.delete(key);
 }
 
+export function syncWorkImageDimensions(state) {
+  if (isVideoMedium(state.draft.medium)) {
+    clearAutomaticWorkDimensions(state);
+    return;
+  }
+  const preview = state.imagePreview;
+  if (preview?.status !== "ready") return;
+  for (const [key, pixels] of [["width_cm", preview.width_px], ["height_cm", preview.height_px]]) {
+    if (state.manualDimensionFields.has(key) || state.draft[key] !== "") continue;
+    const value = workPixelsToCm(pixels).toFixed(1);
+    state.draft[key] = value;
+    state.fieldNodes.get(key).value = value;
+    state.automaticDimensionFields.add(key);
+  }
+}
+
 /** Apply only the current selection's result; metadata remains editable while awaiting it. */
 export async function prepareWorkImagePreview(state, selection, { requestPreview, onStateChange }) {
   clearWorkImagePreview(state);
@@ -46,13 +64,7 @@ export async function prepareWorkImagePreview(state, selection, { requestPreview
     preview.width_px = result.width_px;
     preview.height_px = result.height_px;
     preview.status = "ready";
-    for (const [key, pixels] of [["width_cm", result.width_px], ["height_cm", result.height_px]]) {
-      if (state.manualDimensionFields.has(key) || state.draft[key] !== "") continue;
-      const value = workPixelsToCm(pixels).toFixed(1);
-      state.draft[key] = value;
-      state.fieldNodes.get(key).value = value;
-      state.automaticDimensionFields.add(key);
-    }
+    syncWorkImageDimensions(state);
   } catch (error) {
     if (state.imagePreview !== preview) return;
     preview.status = "error";

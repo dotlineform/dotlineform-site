@@ -32,9 +32,10 @@ def entry_metadata_lines(work: dict[str, Any], work_id: str) -> list[str]:
         lines.append(work["medium"])
     if work.get("duration"):
         lines.append(work["duration"])
-    dimensions = [work[key] for key in ("height_cm", "width_cm", "depth_cm") if work.get(key) is not None]
-    if dimensions:
-        lines.append(" × ".join(str(int(value)) if value == int(value) else str(value) for value in dimensions) + " cm")
+    if (work.get("medium") or "").strip().lower() != "video":
+        dimensions = [work[key] for key in ("height_cm", "width_cm", "depth_cm") if work.get(key) is not None]
+        if dimensions:
+            lines.append(" × ".join(str(int(value)) if value == int(value) else str(value) for value in dimensions) + " cm")
     lines.extend(["", f"cat. {work_id}"])
     return lines
 

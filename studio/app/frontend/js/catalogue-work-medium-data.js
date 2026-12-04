@@ -1,5 +1,9 @@
 const SORTER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
+export function isVideoMedium(medium) {
+  return medium?.trim().toLowerCase() === "video";
+}
+
 /** Prepare exact saved suggestions and derived search text once per supplied vocabulary. */
 export function prepareWorkMediumSuggestions(values) {
   return values.map(value => ({ value, search: value.toLocaleLowerCase("en") }))

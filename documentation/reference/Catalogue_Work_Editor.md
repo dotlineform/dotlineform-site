@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-04"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -57,7 +57,9 @@ Work Delete confirms the exact saved Work or selected batch. It removes canonica
 
 ### Image Preview And Dimensions
 
-**Choose image** uses the current draft folder, or the highest-ID cached Work with a folder in the displayed Series as a provisional starting point. Cancel leaves the draft intact. Confirm requests a temporary still WebP at up to 512px on its long edge, without generating persistent renditions. Original pixel dimensions fill initially blank physical fields using `round(pixels × 2.54 ÷ 300, 1)`. Existing or manually edited values, including a deliberate clear, take precedence. The loaded Work can display the 300dpi suggestion without another request.
+**Choose image** uses the current draft folder, or the highest-ID cached Work with a folder in the displayed Series as a provisional starting point. Cancel leaves the draft intact. Confirm requests a temporary still WebP at up to 512px on its long edge, without generating persistent renditions. For still images, the preview shows the pixel dimensions and a print size at 300 dpi. Original pixel dimensions fill initially blank physical fields using `round(pixels × 2.54 ÷ 300, 1)`. Existing or manually edited values, including a deliberate clear, take precedence.
+
+When **Medium** is **video**, Studio omits both size lines below the poster and skips the print-size autofill. Setting the medium after choosing a poster clears any size suggestions from that selection. The Catalogue entry omits physical dimensions for video Works, including films linked through Vimeo or YouTube. Poster pixel dimensions still determine the image renditions.
 
 ### Persistent Media
 

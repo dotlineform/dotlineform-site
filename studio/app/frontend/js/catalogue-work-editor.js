@@ -4,7 +4,7 @@ import { createWorkEditorLayout } from "./catalogue-work-layout.js";
 import { editWorkDefinition, offerEmptyGalleryCleanup } from "./catalogue-work-definitions.js";
 import { applyWorkRecordMutation } from "./catalogue-work-action-records.js";
 import { prepareWorkMediumSuggestions } from "./catalogue-work-medium-data.js";
-import { clearWorkImagePreview, noteManualWorkDimension, prepareWorkImagePreview } from "./catalogue-work-image-preview.js";
+import { clearWorkImagePreview, noteManualWorkDimension, prepareWorkImagePreview, syncWorkImageDimensions } from "./catalogue-work-image-preview.js";
 import {
   applyCatalogueEditorMediaAttrs
 } from "./catalogue-editor-shell-media.js";
@@ -376,6 +376,7 @@ function onFieldInput(state, fieldKey) {
   clearActionMessages(state);
   state.draft[fieldKey] = getFieldNodeValue(node);
   noteManualWorkDimension(state, fieldKey);
+  if (fieldKey === "medium") syncWorkImageDimensions(state);
   if (state.mode === "bulk") state.bulkTouchedFields.add(fieldKey);
   updateEditorState(state);
 }
