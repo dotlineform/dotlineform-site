@@ -80,6 +80,7 @@ WORK_TEXT_FIELDS = set(WORK_FIELDS) - {
 WORK_PRESERVED_VALUE_FIELDS = frozenset({
     "work_id", "series_id", "title", "medium", "duration", "storage_location",
     "year", "year_display", "height_cm", "width_cm", "depth_cm", "width_px", "height_px",
+    "video_package",
 })
 OMIT_EMPTY_SOURCE_FIELDS = {
     "series_id",
@@ -257,7 +258,7 @@ def normalize_source_record(
             elif not is_empty(value):
                 out[field] = normalize_text(value)
         elif is_work and field in WORK_PRESERVED_VALUE_FIELDS:
-            # The UI owns authored values; Save measures intrinsic pixels from the file.
+            # Keep authored metadata and completed media fields in their native types.
             if value is not None or field not in OMIT_EMPTY_SOURCE_FIELDS:
                 out[field] = value
         elif isinstance(value, list):
