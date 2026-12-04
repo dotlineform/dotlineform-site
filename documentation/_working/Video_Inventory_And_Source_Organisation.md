@@ -24,18 +24,25 @@ When you register a distinct cut, give it its own Work ID. A short cut and a lon
 
 ## Table In The Project Note
 
-Keep the note in the project root using the existing `_<project folder name>.md` convention. For example, `by the river/` contains `_by the river.md`. The underscore makes the note easy to spot in Finder when sorted by name. The note keeps its location as video and soundtrack files move between subfolders. Update the relative paths in its table when files move.
+Keep the inventory in the project's document in Manage’s **Project Notes** collection, below the **Project folder** link and source description. Record video and soundtrack paths relative to the linked folder. Update the paths if files move.
 
-After the source description, use one row per cut under review. Use file names relative to the project folder, including subfolders where needed. Record the video file's dimensions in pixels as width × height, for example `1280 × 720`. Fill the soundtrack column when a separate source audio file exists. Add the Work ID when the cut is registered and link it to the exact dotlineform Catalogue page where available. List the Vimeo and YouTube URLs for that cut in the same cell. Leave unknown fields blank and record the open question in the notes.
+Use one row per local video file under review and number the files within the project starting at 1. Two exports of the same cut each get a File ID and can share a Catalogue Work ID. Record dimensions in pixels as width × height and the measured local file size in decimal MB. Fill the soundtrack column when a separate audio file is confirmed to match. Link the Work ID to the Catalogue page for the registered cut and list its Vimeo and YouTube links together under **External URLs**. Leave unknown fields blank.
 
 ```md
-| Video file | Duration | Dimensions | Soundtrack file | Title | Work ID | External URLs | Publish notes | Source notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | |
+## Video inventory
+
+<!-- dotlineform:table shade-first-column small-text -->
+<!-- dotlineform:table-detail title="Project title" -->
+| ID | Video file | Duration | Dimensions | File size (MB) | Soundtrack file | Work ID | External URLs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | | | | | | | |
+
+### Notes by file ID
+
+1. **Duration and version.** Publication details, source details and any open question for this file.
 ```
 
-- **Publish notes** record what readers can actually see or play. For example, “Catalogue Work shows the poster and links to Vimeo” or “Video plays on dotlineform and YouTube.”
-- **Source notes** record where the file came from, whether it matches the published cut, and any work still needed. For example, “2011 HandBrake export, confirmed match to Vimeo,” “Vimeo-generated download, local original unconfirmed” or “Needs content review and conversion for playback.” Keep alternate candidate files in the source description until you choose one for the row.
+Immediately below the table, give each file one numbered note in File ID order. Start with its duration and a short version label, for example **10:15 Vimeo download.** Combine what is known about publication (where readers can watch the cut) with source details (which export or download it is, how the match was checked and what still needs review). If a platform reports a different size, identify that figure as the platform’s. For a known upload with no local file yet, keep its URL and the open question in the source description until a file is available to inventory.
 
 ## Review In Manage
 
@@ -55,7 +62,7 @@ Start with these examples to settle how we identify distinct cuts and choose a s
 | --- | --- |
 | **nerve forms** | Identify the finished cuts among the exports and extracts. Work `00581` describes the print. Work `00008`, the book *nerve*, has a Vimeo link labelled *nerve forms*. |
 | **by the river** | The project note records separate **6:43** and **6:52** cuts with separate Vimeo links. Confirm which cut Work `05058` represents, since it records **6:52** and links to the video labelled **6:43**. Register the other cut as its own Work if you choose to include it in the Catalogue, then group them in a Gallery. |
-| **a world of non-linearity** | The project note lists a local **33:20** file labelled *original* and a **10:15** Vimeo cut. Confirm whether a matching local file exists for the cut linked by Work `04968`. |
+| **a world of non-linearity** | File 1 is the **10:15** Vimeo download linked by Work `04968`. File 2 is its **33:20** picture source. For the nerve cut, compare the **10:19** local export (File 3) with the Vimeo upload linked by Work `04980` to confirm they are the same cut. |
 
 ## Proposed Projects Layout
 
