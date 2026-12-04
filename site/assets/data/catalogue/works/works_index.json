@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-11-28T11:39:56Z"
+    "generated_at_utc": "2026-12-04T14:02:50Z"
   },
   "works": {
     "00001": {
@@ -18978,7 +18978,7 @@
     },
     "04813": {
       "work_id": "04813",
-      "title": "balance machine 1"
+      "title": "balance machine 1 (light composite)"
     },
     "04814": {
       "work_id": "04814",
