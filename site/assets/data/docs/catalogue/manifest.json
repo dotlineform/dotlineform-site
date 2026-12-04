@@ -6787,16 +6787,16 @@
       "last_updated": "2026-10-01"
     },
     {
-      "doc_id": "04813",
-      "title": "balance machine 1",
-      "added_date": "2026-10-23",
-      "last_updated": "2026-10-23"
-    },
-    {
       "doc_id": "05248",
       "title": "balance machine 1",
       "added_date": "2026-11-26",
       "last_updated": "2026-11-26"
+    },
+    {
+      "doc_id": "04813",
+      "title": "balance machine 1 (light composite)",
+      "added_date": "2026-10-23",
+      "last_updated": "2026-12-04"
     },
     {
       "doc_id": "04814",

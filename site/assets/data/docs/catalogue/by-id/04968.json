@@ -27,19 +27,14 @@
           "",
           "cat. 04968"
         ],
-        "resources": [
-          {
-            "kind": "link",
-            "label": "a world of non-linearity, 10:15 [Vimeo]",
-            "url": "https://vimeo.com/dotlineform/a-world-of-non-linearity"
-          }
-        ]
+        "resources": []
       },
+      "video": "04968/master.m3u8",
       "image": {
         "alt": "a world of non-linearity",
-        "width_px": 3543,
-        "height_px": 1993,
-        "version": 1,
+        "width_px": 1280,
+        "height_px": 720,
+        "version": 2,
         "default": "04968-primary-800.webp",
         "candidates": [
           {
@@ -52,7 +47,7 @@
           },
           {
             "identity": "04968-primary-1600.webp",
-            "width_px": 1600
+            "width_px": 1280
           }
         ]
       },
@@ -61,6 +56,11 @@
         {
           "id": "321",
           "label": "a world of non-linearity",
+          "relation": "direct"
+        },
+        {
+          "id": "363",
+          "label": "video",
           "relation": "direct"
         }
       ]

@@ -1,8 +1,8 @@
 {
   "doc_id": "04813",
-  "title": "balance machine 1",
+  "title": "balance machine 1 (light composite)",
   "added_date": "2026-10-23 08:58:50",
-  "last_updated": "2026-10-23 08:58:50",
+  "last_updated": "2026-12-04 19:31:16",
   "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
@@ -30,10 +30,10 @@
         "resources": []
       },
       "image": {
-        "alt": "balance machine 1",
+        "alt": "balance machine 1 (light composite)",
         "width_px": 5906,
         "height_px": 3543,
-        "version": 1,
+        "version": 2,
         "default": "04813-primary-800.webp",
         "candidates": [
           {
