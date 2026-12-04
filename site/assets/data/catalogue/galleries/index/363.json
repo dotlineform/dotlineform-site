@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-04T19:26:29Z",
+    "generated_at_utc": "2026-12-04T20:45:21Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -12,6 +12,10 @@
     {
       "work_id": "04968",
       "title": "a world of non-linearity"
+    },
+    {
+      "work_id": "04980",
+      "title": "a world of non-linearity (nerve)"
     },
     {
       "work_id": "05248",

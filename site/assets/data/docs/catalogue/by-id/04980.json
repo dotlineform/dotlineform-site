@@ -27,19 +27,14 @@
           "",
           "cat. 04980"
         ],
-        "resources": [
-          {
-            "kind": "link",
-            "label": "a world of non-linearity (nerve), 10:19 [Vimeo]",
-            "url": "https://vimeo.com/26130177"
-          }
-        ]
+        "resources": []
       },
+      "video": "04980/master.m3u8",
       "image": {
         "alt": "a world of non-linearity (nerve)",
-        "width_px": 3544,
-        "height_px": 1998,
-        "version": 1,
+        "width_px": 1280,
+        "height_px": 720,
+        "version": 2,
         "default": "04980-primary-800.webp",
         "candidates": [
           {
@@ -52,7 +47,7 @@
           },
           {
             "identity": "04980-primary-1600.webp",
-            "width_px": 1600
+            "width_px": 1280
           }
         ]
       },
@@ -61,6 +56,11 @@
         {
           "id": "321",
           "label": "a world of non-linearity",
+          "relation": "direct"
+        },
+        {
+          "id": "363",
+          "label": "video",
           "relation": "direct"
         }
       ]
