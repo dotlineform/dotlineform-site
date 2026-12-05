@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-10-10T17:00:02Z",
+    "generated_at_utc": "2026-12-05T00:16:21Z",
     "gallery_id": "106"
   },
   "gallery": {
@@ -27,6 +27,10 @@
     },
     {
       "work_id": "00581",
+      "title": "nerve forms (series)"
+    },
+    {
+      "work_id": "05249",
       "title": "nerve forms"
     }
   ]

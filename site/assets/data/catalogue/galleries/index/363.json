@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-04T22:46:32Z",
+    "generated_at_utc": "2026-12-05T00:16:21Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -24,6 +24,10 @@
     {
       "work_id": "05248",
       "title": "balance machine 1"
+    },
+    {
+      "work_id": "05249",
+      "title": "nerve forms"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "doc_id": "00581",
-  "title": "nerve forms",
+  "title": "nerve forms (series)",
   "added_date": "2026-09-17 21:55:33",
-  "last_updated": "2026-10-01 13:15:09",
+  "last_updated": "2026-12-05 00:16:44",
   "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
@@ -30,7 +30,7 @@
         "resources": []
       },
       "image": {
-        "alt": "nerve forms",
+        "alt": "nerve forms (series)",
         "width_px": 8975,
         "height_px": 5905,
         "version": 2,

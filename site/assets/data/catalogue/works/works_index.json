@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-04T14:02:50Z"
+    "generated_at_utc": "2026-12-05T00:16:21Z"
   },
   "works": {
     "00001": {
@@ -2290,7 +2290,7 @@
     },
     "00581": {
       "work_id": "00581",
-      "title": "nerve forms"
+      "title": "nerve forms (series)"
     },
     "00582": {
       "work_id": "00582",
@@ -20719,6 +20719,10 @@
     "05248": {
       "work_id": "05248",
       "title": "balance machine 1"
+    },
+    "05249": {
+      "work_id": "05249",
+      "title": "nerve forms"
     }
   }
 }
