@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-05T22:14:40Z"
+    "generated_at_utc": "2026-12-05T22:52:46Z"
   },
   "works": {
     "00001": {
@@ -20759,6 +20759,14 @@
     "05258": {
       "work_id": "05258",
       "title": "fault line compression"
+    },
+    "05259": {
+      "work_id": "05259",
+      "title": "fireworks particle traces (00-20 version)"
+    },
+    "05260": {
+      "work_id": "05260",
+      "title": "fireworks particle traces (01-00 version)"
     }
   }
 }

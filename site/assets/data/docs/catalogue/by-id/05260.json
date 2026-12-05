@@ -1,0 +1,66 @@
+{
+  "doc_id": "05260",
+  "title": "fireworks particle traces (01-00 version)",
+  "added_date": "2026-12-05 22:52:51",
+  "last_updated": "2026-12-05 22:52:51",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05260"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "051",
+      "entry": {
+        "metadata_lines": [
+          "2023",
+          "video",
+          "01:00",
+          "",
+          "cat. 05260"
+        ],
+        "resources": []
+      },
+      "video": "05260/master.m3u8",
+      "image": {
+        "alt": "fireworks particle traces (01-00 version)",
+        "width_px": 720,
+        "height_px": 720,
+        "version": 1,
+        "default": "05260-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05260-primary-800.webp",
+            "width_px": 720
+          }
+        ]
+      },
+      "full_image": "05260-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "051",
+          "label": "fireworks form",
+          "relation": "direct"
+        },
+        {
+          "id": "363",
+          "label": "video",
+          "relation": "direct"
+        },
+        {
+          "id": "247",
+          "label": "fireworks particles",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}

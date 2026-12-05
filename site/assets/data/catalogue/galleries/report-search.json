@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_gallery_report_search_v1",
-    "generated_at_utc": "2026-12-05T22:14:40Z"
+    "generated_at_utc": "2026-12-05T22:52:46Z"
   },
   "galleries": {
     "001": "10,000",
@@ -15786,6 +15786,14 @@
     ],
     "05258": [
       "366"
+    ],
+    "05259": [
+      "051",
+      "363"
+    ],
+    "05260": [
+      "051",
+      "363"
     ]
   },
   "presentation_by_gallery": {

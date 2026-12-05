@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-05T22:13:20Z",
+    "generated_at_utc": "2026-12-05T22:52:46Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -56,6 +56,14 @@
     {
       "work_id": "05257",
       "title": "fault line"
+    },
+    {
+      "work_id": "05259",
+      "title": "fireworks particle traces (00-20 version)"
+    },
+    {
+      "work_id": "05260",
+      "title": "fireworks particle traces (01-00 version)"
     }
   ]
 }

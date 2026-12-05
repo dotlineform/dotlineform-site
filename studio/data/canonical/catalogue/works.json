@@ -82270,6 +82270,71 @@
       "medium": "digital c-type print",
       "width_px": 5906,
       "height_px": 5906
+    },
+    "05259": {
+      "work_id": "05259",
+      "series_id": "051",
+      "project_folder": "fireworks form",
+      "project_subfolder": "frames",
+      "project_filename": "fireworks particle traces (00-20 version) - poster.png",
+      "video_source": "fireworks form/video/fireworks particle traces (00-20 version).mp4",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "fireworks particle traces (00-20 version)",
+      "year": 2023,
+      "year_display": "2023",
+      "medium": "video",
+      "duration": "0:20",
+      "width_px": 720,
+      "height_px": 720,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "master.m3u8"
+        ]
+      }
+    },
+    "05260": {
+      "work_id": "05260",
+      "series_id": "051",
+      "project_folder": "fireworks form",
+      "project_subfolder": "frames",
+      "project_filename": "fireworks particle traces (01-00 version) - poster.png",
+      "video_source": "fireworks form/video/fireworks particle traces (01-00 version).mp4",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "fireworks particle traces (01-00 version)",
+      "year": 2023,
+      "year_display": "2023",
+      "medium": "video",
+      "duration": "01:00",
+      "width_px": 720,
+      "height_px": 720,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "720p/segment-0004.m4s",
+          "720p/segment-0005.m4s",
+          "720p/segment-0006.m4s",
+          "720p/segment-0007.m4s",
+          "720p/segment-0008.m4s",
+          "720p/segment-0009.m4s",
+          "720p/segment-0010.m4s",
+          "master.m3u8"
+        ]
+      }
     }
   }
 }

@@ -11983,6 +11983,18 @@
       "last_updated": "2026-10-01"
     },
     {
+      "doc_id": "05259",
+      "title": "fireworks particle traces (00-20 version)",
+      "added_date": "2026-12-05",
+      "last_updated": "2026-12-05"
+    },
+    {
+      "doc_id": "05260",
+      "title": "fireworks particle traces (01-00 version)",
+      "added_date": "2026-12-05",
+      "last_updated": "2026-12-05"
+    },
+    {
       "doc_id": "01050",
       "title": "fireworks particles",
       "added_date": "2026-09-17",
