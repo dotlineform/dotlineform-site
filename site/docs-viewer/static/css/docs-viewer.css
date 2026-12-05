@@ -1266,21 +1266,21 @@ body.docs-viewer-service{
   vertical-align: 0.1em;
 }
 
-.docsViewer__content :where(a:not(.docsViewer__imageDetailControl, .docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):link,
+.docsViewer__content :where(a:not(.docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):link,
 .docsViewer__relatedLinksBody :where(a):link,
 .docsViewer__infoPanelTitle :where(a):link{
   color: var(--docs-viewer-content-link);
   text-decoration: none;
 }
 
-.docsViewer__content :where(a:not(.docsViewer__imageDetailControl, .docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):visited,
+.docsViewer__content :where(a:not(.docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):visited,
 .docsViewer__relatedLinksBody :where(a):visited,
 .docsViewer__infoPanelTitle :where(a):visited{
   color: var(--docs-viewer-content-link-visited);
   text-decoration: none;
 }
 
-.docsViewer__content :where(a:not(.docsViewer__imageDetailControl, .docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):link:hover,
+.docsViewer__content :where(a:not(.docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):link:hover,
 .docsViewer__relatedLinksBody :where(a):link:hover,
 .docsViewer__infoPanelTitle :where(a):link:hover{
   color: var(--docs-viewer-content-link);
@@ -1288,7 +1288,7 @@ body.docs-viewer-service{
   text-underline-offset: 2px;
 }
 
-.docsViewer__content :where(a:not(.docsViewer__imageDetailControl, .docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):visited:hover,
+.docsViewer__content :where(a:not(.docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):visited:hover,
 .docsViewer__relatedLinksBody :where(a):visited:hover,
 .docsViewer__infoPanelTitle :where(a):visited:hover{
   color: var(--docs-viewer-content-link-visited);
@@ -1296,7 +1296,7 @@ body.docs-viewer-service{
   text-underline-offset: 2px;
 }
 
-.docsViewer__content :where(a:not(.docsViewer__imageDetailControl, .docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):focus-visible,
+.docsViewer__content :where(a:not(.docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):focus-visible,
 .docsViewer__relatedLinksBody :where(a):focus-visible,
 .docsViewer__infoPanelTitle :where(a):focus-visible{
   outline: 2px solid var(--docs-viewer-focus-ring);
@@ -1451,34 +1451,6 @@ body.docs-viewer-service{
   margin-bottom: 0;
 }
 
-.docsViewer__imageFrame{
-  box-sizing: border-box;
-  display: block;
-  max-width: 100%;
-  margin-block: 1rem;
-}
-
-.docsViewer__imageViewport{
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.docsViewer__imageViewport > img{
-  display: block;
-  margin: 0;
-}
-
-.docsViewer__imageDetailControl + .docsViewer__imageViewport > img{
-  cursor: zoom-in;
-}
-
-.docsViewer__imageDetailControl{
-  --docs-viewer-control-height: 2rem;
-  display: flex;
-  margin: 0 0 var(--docs-viewer-space-2) auto;
-}
-
 .docsViewer__contentDetailIcon{
   width: 1rem;
   height: 1rem;
@@ -1488,40 +1460,6 @@ body.docs-viewer-service{
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
-}
-
-.docsViewer:is([data-docs-viewer-app-kind="manage"], [data-docs-viewer-app-kind="review"]) .docsViewer__imageDetailControl,
-.docsViewer:is([data-docs-viewer-app-kind="manage"], [data-docs-viewer-app-kind="review"]) .docsViewer__imageDetailControl:visited{
-  opacity: 0.58;
-  transition: opacity 120ms ease;
-}
-
-.docsViewer:is([data-docs-viewer-app-kind="manage"], [data-docs-viewer-app-kind="review"]) .docsViewer__imageFrame:hover .docsViewer__imageDetailControl,
-.docsViewer:is([data-docs-viewer-app-kind="manage"], [data-docs-viewer-app-kind="review"]) .docsViewer__imageFrame:focus-within .docsViewer__imageDetailControl,
-.docsViewer:is([data-docs-viewer-app-kind="manage"], [data-docs-viewer-app-kind="review"]) .docsViewer__imageDetailControl:hover,
-.docsViewer:is([data-docs-viewer-app-kind="manage"], [data-docs-viewer-app-kind="review"]) .docsViewer__imageDetailControl:focus-visible{
-  opacity: 1;
-}
-
-@media (hover: hover) and (pointer: fine){
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__imageDetailControl,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__imageDetailControl:visited{
-    opacity: 0.58;
-    transition: opacity 120ms ease;
-  }
-
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__imageFrame:hover .docsViewer__imageDetailControl,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__imageFrame:focus-within .docsViewer__imageDetailControl,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__imageDetailControl:hover,
-  .docsViewer[data-docs-viewer-app-kind="public"] .docsViewer__imageDetailControl:focus-visible{
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce){
-  .docsViewer__imageDetailControl{
-    transition: none;
-  }
 }
 
 .docsViewer__content table{
@@ -2050,7 +1988,6 @@ body.docs-viewer-service{
 }
 
 .docsViewer__content .docsViewerFigure > img,
-.docsViewer__content .docsViewerFigure > .docsViewer__imageFrame > .docsViewer__imageViewport > img,
 .docsViewer__content .docsViewerFigure > .docsViewerFigure__imageLink > img{
   display: block;
   width: 100%;
@@ -2060,8 +1997,11 @@ body.docs-viewer-service{
   margin: 0;
 }
 
-.docsViewer__content .docsViewerFigure > .docsViewerFigure__imageLink,
-.docsViewer__content .docsViewerFigure > .docsViewer__imageFrame{
+.docsViewerFigure__imageLink > img[data-docs-image-detail]{
+  cursor: zoom-in;
+}
+
+.docsViewer__content .docsViewerFigure > .docsViewerFigure__imageLink{
   display: block;
   width: 100%;
   max-width: 100%;
@@ -2069,8 +2009,7 @@ body.docs-viewer-service{
 }
 
 .docsViewer__content .docsViewerFigure--natural-width > img,
-.docsViewer__content .docsViewerFigure--natural-width > .docsViewerFigure__imageLink,
-.docsViewer__content .docsViewerFigure--natural-width > .docsViewer__imageFrame{
+.docsViewer__content .docsViewerFigure--natural-width > .docsViewerFigure__imageLink{
   width: auto;
   justify-self: start;
 }
@@ -2122,7 +2061,7 @@ body.docs-viewer-service{
   width: min(100%, var(--docs-viewer-thumbnail-width));
 }
 
-.docsViewer__content .docsViewerFigure--left-thumbnail > :is(img, .docsViewer__imageFrame){
+.docsViewer__content .docsViewerFigure--left-thumbnail > img{
   max-width: min(100%, var(--docs-viewer-thumbnail-width));
 }
 
@@ -2131,15 +2070,13 @@ body.docs-viewer-service{
 }
 
 .docsViewer__content .docsViewerFigure--image-right > img,
-.docsViewer__content .docsViewerFigure--image-right > .docsViewerFigure__imageLink,
-.docsViewer__content .docsViewerFigure--image-right > .docsViewer__imageFrame{
+.docsViewer__content .docsViewerFigure--image-right > .docsViewerFigure__imageLink{
   grid-column: 2;
   grid-row: 1;
 }
 
 .docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > img,
-.docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > .docsViewerFigure__imageLink,
-.docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > .docsViewer__imageFrame{
+.docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > .docsViewerFigure__imageLink{
   justify-self: end;
 }
 
@@ -2159,13 +2096,13 @@ body.docs-viewer-service{
     gap: var(--docs-viewer-space-3);
   }
 
-  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right > :is(img, .docsViewerFigure__imageLink, .docsViewer__imageFrame, figcaption){
+  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right > :is(img, .docsViewerFigure__imageLink, figcaption){
     grid-column: 1;
     grid-row: auto;
     text-align: left;
   }
 
-  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right.docsViewerFigure--natural-width > :is(img, .docsViewerFigure__imageLink, .docsViewer__imageFrame){
+  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right.docsViewerFigure--natural-width > :is(img, .docsViewerFigure__imageLink){
     justify-self: start;
   }
 }

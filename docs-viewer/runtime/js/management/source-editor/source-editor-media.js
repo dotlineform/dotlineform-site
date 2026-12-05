@@ -7,7 +7,6 @@ import {
   mountImagePresentation,
   readImagePresentation
 } from "./source-editor-image-presentation.js";
-import { imageDetailAtOccurrence, planImageDetailReplacement } from "./image-detail-directive.js";
 import { serializeImageToken } from "./image-token-parser.js";
 import { parseSourceTokens, sourceTokenAtSelection } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
@@ -46,10 +45,10 @@ function chooseSourceMedia(root, kind, mediaOptions, draft) {
         '<input class="docsViewer__fieldInput" id="docsViewerMediaLabel" data-role="media-label" type="text" required>' +
       '</div>' +
       (kind === "image" ? imagePresentationHtml() : "") +
-      (kind === "image" && (!editing || draft.imageDetail)
+      (kind === "image"
         ? '<label class="docsViewer__field docsViewer__field--checkbox">' +
             '<input class="docsViewer__checkboxInput" data-role="image-detail" type="checkbox"' +
-              (draft?.imageDetail && draft.imageDetail.directiveStart !== null ? ' checked' : '') + '>' +
+              (draft?.detail ? ' checked' : '') + '>' +
             '<span class="docsViewer__fieldLabel">Image detail</span>' +
           '</label>'
         : "") +
@@ -142,7 +141,7 @@ function chooseSourceMedia(root, kind, mediaOptions, draft) {
         confirmed: true, file: selectedFile || pendingFile, label: label,
         mediaPath: editing ? draft.mediaPath : "",
         preserveResolution: preserveResolution,
-        imageDetail: Boolean(imageDetailToggle && imageDetailToggle.checked)
+        detail: Boolean(imageDetailToggle && imageDetailToggle.checked)
       });
     }
   }).then(function (result) { return result && result.confirmed ? result : null; });
@@ -203,10 +202,8 @@ export async function prepareAndInsertSourceMedia(options = {}) {
   var action = kind === "file" ? captureSourceFileEdit(options.source, options.action.capture) || options.action : options.action;
   var capture = action.capture;
   var initialToken = action.token;
-  var imageDetail = kind === "image" && initialToken ? imageDetailAtOccurrence(options.source, capture) : null;
   var draft = initialToken ? Object.assign({}, initialToken, {
-    label: kind === "image" ? initialToken.alt : initialToken.label, addCaption: Boolean(initialToken.caption),
-    imageDetail: imageDetail
+    label: kind === "image" ? initialToken.alt : initialToken.label, addCaption: Boolean(initialToken.caption)
   }) : null;
   var existing = initialToken && adapter.pendingSourceMedia(initialToken.mediaPath);
   if (draft && existing) {
@@ -224,14 +221,10 @@ export async function prepareAndInsertSourceMedia(options = {}) {
   }
   var markdown = kind === "image" ? serializeImageToken({
     mediaPath: mediaPath, alt: choice.label, caption: choice.addCaption ? choice.caption : "",
-    summary: choice.summary, placement: choice.placement, fillWidth: choice.fillWidth, leftSize: choice.leftSize
+    summary: choice.summary, placement: choice.placement, fillWidth: choice.fillWidth, leftSize: choice.leftSize,
+    detail: choice.detail
   }) : fileLink(choice.label, mediaPath);
   if (!markdown) throw new Error("Image fields are invalid.");
-  if (kind === "image") {
-    var replacement = planImageDetailReplacement(options.source, capture, markdown, imageDetail, choice.imageDetail);
-    capture = replacement.capture;
-    markdown = replacement.markdown;
-  }
   if (!choice.file) {
     var updated = { markdown: markdown, summary_text: "Media reference updated." };
     if (!adapter.insertSourceMedia(capture, updated)) throw new Error("The Source occurrence changed.");

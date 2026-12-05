@@ -3,29 +3,23 @@ draft: false
 doc_id: d-20261018-191000-687cad
 title: Document Image Detail
 added_date: "2026-10-18 19:10:00"
-last_updated: "2026-12-02"
-summary: Opt-in opening for standalone raster and SVG document images through Content Detail.
+last_updated: "2026-12-05"
+summary: Open a document image in Content Detail with a click, tap or keyboard.
 parent_id: d-20260424-000000-50b63f
 ---
 # Document Image Detail
 
-Use Source **Directives → Image detail** immediately before a standalone Markdown image or Docs-owned image token. **Add image → Image detail** inserts the same comment before a new raster or SVG image. In **Edit image**, the checkbox shows whether the standalone image has that directive. **Apply** adds or removes the comment and updates the image token in the source buffer. **Save** persists the edit.
+In Source, select **Image detail** in **Add image** or **Edit image** to let readers open that raster or SVG image. The checkbox adds `detail=true` to the end of the Docs-owned image token. Clearing it removes the field. **Save** applies the choice to the document.
 
 ```md
-<!-- dotlineform:image-detail -->
-
-![Description]([[media:docs/img/<doc_id>/example.webp]])
+[[image:docs/img/example.webp|alt=Evening%20light&placement=full&fill_width=true&detail=true]]
 ```
-
-## Scope And Association
-
-The reader associates the comment with the immediately following standalone image, including the builder's Docs-owned image figure. Blank lines are allowed. Prose, multiple images, a link wrapper or another block interrupt the association. Literal code and comments in preformatted/script/style/textarea/SVG elements do not activate it. An unmatched directive remains invisible. Catalogue images use their own Media View opening control. [Catalogue Media View](Catalogue_Media_View.md)
 
 ## Viewer And Lifecycle
 
-Click or tap the inline image or use **Open image** to move the loaded image into the shared Content Detail viewport. Its alt text supplies the title, falling back to the HTML title or `Image N`. Back restores the image and scroll position and returns keyboard focus to **Open image**. **Open in new tab** uses the loaded image URL. Manage and Public share this adapter, while Docs Review keeps its read-only package view.
+Click or tap the image, or focus it and press Enter or Space. The reader moves the loaded image into Content Detail and uses its alt text as the title. **Back to document** restores the image and scroll position and returns focus to the image button. **Open in new tab** uses the loaded image URL. Catalogue images use the opening destination selected in **Add Catalogue reference**. [Catalogue Media View](Catalogue_Media_View.md)
 
-Raster detail can display only the stored resolution. Choose **Preserve original resolution** at Add/Edit when the image needs that detail. Save or rebuild to regenerate an authored directive, then Publish for Public. Runtime/CSS changes follow the public code projection. The shared stylesheet keeps the button within the figure's ordinary width and alignment rules and centres the detail controls in the header. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail adapter](../../docs-viewer/runtime/js/shared/docs-viewer-image-detail.js)
+Raster detail displays the stored resolution. Choose **Preserve original resolution** when adding a raster that readers need to inspect closely. The builder marks the selected image in its figure. Manage and Public use that mark to make the image a button. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail adapter](../../docs-viewer/runtime/js/shared/docs-viewer-image-detail.js)
 
 ## Theme-aware SVG images
 

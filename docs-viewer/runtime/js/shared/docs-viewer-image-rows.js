@@ -19,7 +19,6 @@ export function groupWrappedImages(root, catalogueReferences) {
     let last;
     let side;
     let count = 0;
-    let imageDetail = null;
     function finishRow() {
       if (count > 1) {
         const range = root.ownerDocument.createRange();
@@ -34,19 +33,14 @@ export function groupWrappedImages(root, catalogueReferences) {
     }
     for (const node of [...parent.childNodes]) {
       if (node.nodeType === Node.TEXT_NODE && !node.data.trim()) continue;
-      if (node.nodeType === Node.COMMENT_NODE && node.data.trim() === "dotlineform:image-detail") {
-        imageDetail = node;
-        continue;
-      }
       const nextSide = wrappedSide(node);
       if (side !== nextSide) finishRow();
       if (nextSide) {
-        if (!count) first = imageDetail || node;
+        if (!count) first = node;
         last = node;
         count++;
       }
       side = nextSide;
-      imageDetail = null;
     }
     finishRow();
   }

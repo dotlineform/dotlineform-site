@@ -19,7 +19,7 @@ LEFT_IMAGE_SIZE_CLASSES = {
     "third": "docsViewerFigure--left-third",
     "thumbnail": "docsViewerFigure--left-thumbnail",
 }
-IMAGE_FIELDS = frozenset({"alt", "caption", "summary", "placement", "fill_width", "left_size"})
+IMAGE_FIELDS = frozenset({"alt", "caption", "summary", "placement", "fill_width", "left_size", "detail"})
 TEXT_SPACE = re.compile(r"[\t\n\v\f\r \x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 IMAGE_PATH = re.compile(r"docs/(?:collections/[a-z0-9][a-z0-9-]*/)?(?P<media_type>img|svg)/.+")
 
@@ -35,6 +35,7 @@ class ImageToken:
     placement: str
     fill_width: bool
     left_size: str = ""
+    detail: bool = False
 
     @property
     def media_type(self) -> str:
@@ -95,13 +96,13 @@ def decode_image_value(value: str, *, path: bool = False) -> str | None:
 
 def serialize_image_token(
     *, media_path: Any, alt: Any, caption: Any = "", summary: Any = "",
-    placement: Any, fill_width: Any, left_size: str = "",
+    placement: Any, fill_width: Any, left_size: str = "", detail: bool = False,
 ) -> str:
     """Return the one canonical source form, or empty text for invalid fields."""
     if (
         not isinstance(media_path, str) or not valid_image_path(media_path)
         or not all(isinstance(value, str) for value in (alt, caption, summary, placement))
-        or type(fill_width) is not bool
+        or type(fill_width) is not bool or type(detail) is not bool
     ):
         return ""
     alt_text = image_text(alt)
@@ -121,6 +122,8 @@ def serialize_image_token(
     fields.extend((("placement", placement_text), ("fill_width", "true" if fill_width else "false")))
     if left_size:
         fields.append(("left_size", left_size))
+    if detail:
+        fields.append(("detail", "true"))
     try:
         query = "&".join(f"{key}={encode_image_value(value)}" for key, value in fields)
         return f"[[image:{encode_image_path(media_path)}|{query}]]"
@@ -150,9 +153,10 @@ def parse_image_token(raw: str) -> ImageToken | None:
     token = ImageToken(
         media_path, fields["alt"], fields.get("caption", ""), fields.get("summary", ""),
         fields["placement"], fields["fill_width"] == "true", fields.get("left_size", ""),
+        detail=fields.get("detail") == "true",
     )
     canonical = serialize_image_token(
         media_path=token.media_path, alt=token.alt, caption=token.caption, summary=token.summary,
-        placement=token.placement, fill_width=token.fill_width, left_size=token.left_size,
+        placement=token.placement, fill_width=token.fill_width, left_size=token.left_size, detail=token.detail,
     )
     return token if canonical == raw else None

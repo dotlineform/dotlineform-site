@@ -1,30 +1,3 @@
-const IMAGE_DETAIL_DIRECTIVE = "dotlineform:image-detail";
-const IMAGE_FRAME_SELECTOR = ".docsViewer__imageFrame";
-
-function followingImage(marker) {
-  var next = marker.nextSibling;
-  while (next && next.nodeType === 3 && !next.textContent.trim()) next = next.nextSibling;
-  if (!next || next.nodeType !== 1) return null;
-  if (next.tagName === "IMG") return next;
-  if (next.tagName === "P" && next.children.length === 1 && !next.textContent.trim()) {
-    return next.firstElementChild.tagName === "IMG" ? next.firstElementChild : null;
-  }
-  if (next.matches("figure.docsViewerFigure")) return next.querySelector(":scope > img");
-  return null;
-}
-
-function directiveImages(root, documentRef) {
-  var images = new Set();
-  var comments = documentRef.createTreeWalker(root, 128 /* SHOW_COMMENT */);
-  for (var marker = comments.nextNode(); marker; marker = comments.nextNode()) {
-    if (marker.data.trim() !== IMAGE_DETAIL_DIRECTIVE
-      || marker.parentElement.closest("pre, code, script, style, textarea, svg")) continue;
-    var image = followingImage(marker);
-    if (image) images.add(image);
-  }
-  return images;
-}
-
 function cleanString(value) {
   return String(value == null ? "" : value).trim();
 }
@@ -61,41 +34,7 @@ function imageTarget(image) {
   return cleanString(image.currentSrc || image.getAttribute("src"));
 }
 
-function imageLabel(surface, occurrence) {
-  var label = cleanString(surface.getAttribute("alt")) || cleanString(surface.getAttribute("title"));
-  return label || "Image " + occurrence;
-}
-
-function createDetailControl(documentRef) {
-  var control = documentRef.createElement("button");
-  control.className = "docsViewer__toolbarIconButton docsViewer__imageDetailControl";
-  control.type = "button";
-  control.setAttribute("aria-label", "Open image");
-  control.setAttribute("title", "Open image");
-  control.innerHTML = [
-    '<svg class="docsViewer__contentDetailIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">',
-    '  <path d="M14 5h5v5M19 5l-8 8M19 13v6H5V5h6"></path>',
-    "</svg>"
-  ].join("");
-  return control;
-}
-
-function decorateImageSurface(documentRef, surface) {
-  if (surface.closest(IMAGE_FRAME_SELECTOR)) return null;
-  var frame = documentRef.createElement("span");
-  frame.className = "docsViewer__imageFrame";
-
-  var viewport = documentRef.createElement("span");
-  viewport.className = "docsViewer__imageViewport";
-
-  surface.before(frame);
-  viewport.appendChild(surface);
-  var control = createDetailControl(documentRef);
-  frame.append(control, viewport);
-  return { control: control, frame: frame, viewport: viewport };
-}
-
-/** Own directive-selected raster and SVG images for one document mount. */
+/** Bind the document’s opted-in raster and SVG images for one mount. */
 export function createDocsViewerImageDetailAdapter(options) {
   var settings = options || {};
   var warn = typeof settings.warn === "function" ? settings.warn : defaultWarning;
@@ -111,8 +50,7 @@ export function createDocsViewerImageDetailAdapter(options) {
       nextOccurrence: 0,
       presentations: new Set(),
       records: new Map(),
-      requestContentDetail: context.requestContentDetail,
-      root: root
+      requestContentDetail: context.requestContentDetail
     };
     stateByRoot.set(root, state);
     return state;
@@ -149,30 +87,28 @@ export function createDocsViewerImageDetailAdapter(options) {
     return record && root.contains(record.surface) ? { record: record, state: state } : null;
   }
 
-  function registerRecord(state, surface, decoration, target) {
-    state.nextOccurrence += 1;
-    var occurrence = state.nextOccurrence;
-    var record = {
-      control: decoration.control,
-      frame: decoration.frame,
-      handleClick: null,
+  function registerRecord(state, surface, documentRef, target) {
+    const occurrence = ++state.nextOccurrence;
+    const control = documentRef.createElement("button");
+    control.type = "button";
+    control.className = "docsViewer__mediaImageLink docsViewerFigure__imageLink";
+    control.setAttribute("aria-label", "Open image: " + surface.alt);
+    surface.before(control);
+    control.appendChild(surface);
+
+    const record = {
+      control,
       id: "image-" + (occurrence - 1),
-      label: imageLabel(surface, occurrence),
-      occurrence: occurrence,
+      label: surface.alt,
+      occurrence,
       presentations: new Set(),
-      sourceViewport: decoration.viewport,
-      surface: surface,
-      target: target
+      surface,
+      target
     };
-    record.handleClick = function (event) {
-      if (event.target !== record.surface && !record.control.contains(event.target)) return;
-      var targetContext = immutableTargetContext(state, record);
-      if (!resolveRecord(state.root, targetContext)) return;
-      state.requestContentDetail(targetContext);
-    };
-    record.frame.addEventListener("click", record.handleClick);
+    const targetContext = immutableTargetContext(state, record);
+    record.handleClick = () => state.requestContentDetail(targetContext);
+    control.addEventListener("click", record.handleClick);
     state.records.set(record.id, record);
-    return record;
   }
 
   function releaseState(root, state) {
@@ -182,8 +118,8 @@ export function createDocsViewerImageDetailAdapter(options) {
     });
     var released = 0;
     state.records.forEach(function (record) {
-      record.frame.removeEventListener("click", record.handleClick);
-      record.control.remove();
+      record.control.removeEventListener("click", record.handleClick);
+      record.control.replaceWith(record.surface);
       released += 1;
     });
     state.records.clear();
@@ -211,13 +147,11 @@ export function createDocsViewerImageDetailAdapter(options) {
     }
 
     var state = stateFor(root, context);
-    var images = Array.from(directiveImages(root, documentRef));
+    var images = Array.from(root.querySelectorAll(".docsViewerFigure > img[data-docs-image-detail]"));
     var decorated = images.reduce(function (count, image) {
       var target = imageTarget(image);
       if (!target) return count;
-      var decoration = decorateImageSurface(documentRef, image);
-      if (!decoration) return count;
-      registerRecord(state, image, decoration, target);
+      registerRecord(state, image, documentRef, target);
       return count + 1;
     }, 0);
     return {
@@ -235,7 +169,7 @@ export function createDocsViewerImageDetailAdapter(options) {
 
     var record = resolved.record;
     var state = resolved.state;
-    if (record.presentations.size || record.surface.parentElement !== record.sourceViewport) {
+    if (record.presentations.size || record.surface.parentElement !== record.control) {
       throw new Error("Image detail target is already active or unavailable.");
     }
     var documentRef = context.document || root.ownerDocument;
@@ -281,7 +215,7 @@ export function createDocsViewerImageDetailAdapter(options) {
         released = true;
         if (themed) documentRef.removeEventListener("dlf:theme-applied", refreshThemeTarget);
         presentation.projectNewTabTarget = null;
-        if (record.sourceViewport) record.sourceViewport.appendChild(record.surface);
+        record.control.appendChild(record.surface);
         section.remove();
         record.presentations.delete(presentation);
         state.presentations.delete(presentation);

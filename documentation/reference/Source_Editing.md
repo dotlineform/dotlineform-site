@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-01"
+last_updated: "2026-12-05"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -48,12 +48,11 @@ The menu captures the current adapter, selection and revision before moving focu
 
 | Control | Effect in source |
 | --- | --- |
-| **Add image** / **Edit image** | When Directives opens, the item reads **Edit image** if the caret is inside an authored image token or the selection covers that token exactly. Edit opens the image dialog with the token’s current fields and the **Image detail** setting for a standalone image. Other selections show **Add image**. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail](Document_Image_Detail.md) |
+| **Add image** / **Edit image** | When Directives opens, the item reads **Edit image** if the caret is inside an authored image token or the selection covers that token exactly. Edit loads the token’s fields, including its **Image detail** checkbox. Other selections show **Add image**. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail](Document_Image_Detail.md) |
 | **Add file** | Insert or edit an exact download reference. The editor holds a new File until Save. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) |
 | **Add Catalogue reference** / **Edit Catalogue reference** | When Directives opens, the item reads **Edit Catalogue reference** if the caret is inside a supported Catalogue token or the selection covers that token exactly. Edit restores its saved fields. Choose a Work, then **Image**, **Inline link**, **Related Links only** or **Hidden**. For **Image** and **Inline link**, choose **Catalogue entry** under **Opens** to link to the Work document. The inline choice inserts an ordinary Markdown link using **Link text**. **Related Links only** adds a Catalogue entry row to the document’s generated section. **This Work in Media View** is the default for a new Work. Selecting a Gallery directly offers Inline link or Hidden. [Catalogue source forms](Document_And_Catalogue_References.md#supported-source-forms) |
 | **Insert doc link** | **Inline link** inserts a Markdown link using the selected document’s title. **Related Links only** inserts a document reference at the caret or after the selected prose. Save records the relationship. Place `[[links|]]` where its row should appear. [Picker request](#get-docsdocument-link-targets) |
 | **Table options** | Edit the selected table’s column widths and text styles, rules, header row, shading, text size and detail view. [Table options](#table-options) |
-| **Image detail** | Insert the comment before the selected standalone image. [Image detail](Document_Image_Detail.md) |
 | **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
 | **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |

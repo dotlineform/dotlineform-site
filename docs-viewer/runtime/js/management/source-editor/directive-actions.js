@@ -2,7 +2,6 @@ import { createDocsViewerToolbarIcon } from "../../shared/docs-viewer-toolbar-ic
 import { DOCS_VIEWER_ACTION_IDS as ACTION_IDS } from "../docs-viewer-action-definitions.js";
 import { openCatalogueMediaModal } from "./catalogue-media-modal.js";
 import { openDocumentLinkModal } from "./document-link-contribution.js";
-import { IMAGE_DETAIL_COMMENT } from "./image-detail-directive.js";
 import { captureMediaTokenActions } from "./media-token-contribution.js";
 
 export const DIRECTIVE_ACTIONS_CONTROL_ID = "source-directives";
@@ -22,13 +21,6 @@ const SOURCE_ACTIONS = [
 ];
 
 export const DIRECTIVE_ACTIONS = Object.freeze([
-  Object.freeze({
-    artwork: "docsViewer__icon--image",
-    id: "image-detail",
-    label: "Image detail",
-    source: IMAGE_DETAIL_COMMENT,
-    blankLines: true
-  }),
   Object.freeze({
     artwork: "docsViewer__icon--waypoints",
     id: "insert-related-links",

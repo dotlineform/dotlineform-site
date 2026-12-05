@@ -48,6 +48,7 @@ class SourceTokenOccurrence:
     placement: str = ""
     fill_width: bool | None = None
     left_size: str = ""
+    detail: bool = False
     media_path: str = ""
     alt: str = ""
     caption: str = ""
@@ -199,7 +200,7 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
             raw=raw, family="image", target_type=image.media_type, target_id=image.media_path,
             title="", start=0, end=len(raw), presentation="image",
             media_path=image.media_path, alt=image.alt, caption=image.caption, summary=image.summary,
-            placement=image.placement, fill_width=image.fill_width, left_size=image.left_size,
+            placement=image.placement, fill_width=image.fill_width, left_size=image.left_size, detail=image.detail,
         )
     if not raw.startswith("[[") or not raw.endswith("]]") or "\n" in raw or "\r" in raw:
         return None
@@ -352,9 +353,10 @@ def render_image_reference(token: SourceTokenOccurrence, src: str | None) -> str
         summary_html = render_summary_inline(token.summary, math=True)
         blocks.append(f'<span class="docsViewerFigure__summary">{summary_html}</span>')
     caption = f'<figcaption>{"".join(blocks)}</figcaption>' if blocks else ""
+    detail_attr = " data-docs-image-detail" if token.detail else ""
     return (
         f'<figure class="{classes}">'
-        f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(token.alt, quote=True)}">'
+        f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(token.alt, quote=True)}"{detail_attr}>'
         f'{caption}</figure>'
     )
 

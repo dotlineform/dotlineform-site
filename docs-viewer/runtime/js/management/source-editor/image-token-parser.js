@@ -1,7 +1,7 @@
 import { decodeImageValue, encodeImageValue } from "./source-token-parser.js";
 import { IMAGE_PLACEMENTS, validImageLeftSize } from "./image-placement.js";
 
-var FIELDS = new Set(["alt", "caption", "summary", "placement", "fill_width", "left_size"]);
+var FIELDS = new Set(["alt", "caption", "summary", "placement", "fill_width", "left_size", "detail"]);
 var TEXT_SPACE = /[\t\n\v\f\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+/g;
 
 function imageText(value, multiline) {
@@ -35,7 +35,7 @@ export function serializeImageToken(options = {}) {
   var summary = options.summary === undefined ? "" : options.summary;
   if (typeof options.mediaPath !== "string" || !validPath(options.mediaPath)
     || [options.alt, caption, summary, options.placement].some(function (value) { return typeof value !== "string"; })
-    || typeof options.fillWidth !== "boolean") return "";
+    || typeof options.fillWidth !== "boolean" || (options.detail !== undefined && typeof options.detail !== "boolean")) return "";
   var alt = imageText(options.alt, false);
   var placement = imageText(options.placement, false).toLowerCase();
   var leftSize = options.leftSize === undefined ? "" : options.leftSize;
@@ -47,6 +47,7 @@ export function serializeImageToken(options = {}) {
   if (summary) fields.push(["summary", summary]);
   fields.push(["placement", placement], ["fill_width", options.fillWidth ? "true" : "false"]);
   if (leftSize) fields.push(["left_size", leftSize]);
+  if (options.detail) fields.push(["detail", "true"]);
   try {
     return "[[image:" + encodePath(options.mediaPath) + "|" + fields.map(function (field) {
       return field[0] + "=" + encodeImageValue(field[1]);
@@ -79,7 +80,8 @@ export function parseImageToken(raw, options = {}) {
   if (!["true", "false"].includes(fields.fill_width)) return null;
   var token = {
     mediaPath: mediaPath, alt: fields.alt, caption: fields.caption || "", summary: fields.summary || "",
-    placement: fields.placement, fillWidth: fields.fill_width === "true", leftSize: fields.left_size || ""
+    placement: fields.placement, fillWidth: fields.fill_width === "true", leftSize: fields.left_size || "",
+    detail: fields.detail === "true"
   };
   if (serializeImageToken(token) !== raw) return null;
   var start = Number.isInteger(options.start) ? options.start : 0;
