@@ -48,7 +48,7 @@ Further observations in live use include explicit native HLS on iPhone, desktop 
 
 ## Video Inventory And Hosting Estimates
 
-Use about 22 MB per film minute as an initial estimate for similar 720p sources encoded with these two renditions. The [Video Inventory And Source Organisation](../_working/Video_Inventory_And_Source_Organisation.md) delivery owns the local cuts and runtimes for planning a wider R2 rollout.
+Use about 22 MB per film minute as an initial estimate for similar 720p sources encoded with these two renditions. Each project’s video inventory records the local cuts and runtimes. [Video inventory recipe](../recipes/Create_A_Video_Contact_Sheet.md#review-the-videos-in-project-notes)
 
 ## Retirement
 
