@@ -2172,6 +2172,7 @@ body.docs-viewer-service{
 
 /* Float a standalone image figure or its Catalogue slot in the Markdown text flow. */
 :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage):has(
+  > .docsViewerImageRow,
   > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
   > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right)
 ){
@@ -2255,6 +2256,73 @@ body.docs-viewer-service{
     [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right))
   ) ~ :is(h1, h2, h3, h4, h5, h6){
     clear: both;
+  }
+}
+
+/* Size a run against its reading column, including when that column is a Concept passage. */
+.docsViewerImageRow{
+  --image-row-gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--image-row-gap);
+  width: max-content;
+  max-width: 100%;
+  clear: both;
+  margin-block: 0.45em var(--docs-viewer-space-3);
+}
+
+.docsViewer__content .docsViewerImageRow .docsViewerFigure{
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.docsViewer__content .docsViewerImageRow > *{
+  --image-row-preferred: calc((100cqw - var(--image-row-gap)) / 2);
+  flex: 3 1 0px;
+  width: var(--image-row-preferred);
+  min-width: min(100%, 11rem);
+  max-width: var(--image-row-preferred);
+}
+
+.docsViewer__content .docsViewerImageRow > :is(.docsViewerFigure--left-third, [data-docs-catalogue-ref]:has(> .docsViewerFigure--left-third)){
+  --image-row-preferred: calc((100cqw - 2 * var(--image-row-gap)) / 3);
+  flex-grow: 2;
+}
+
+.docsViewer__content .docsViewerImageRow > :is(.docsViewerFigure--left-thumbnail, [data-docs-catalogue-ref]:has(> .docsViewerFigure--left-thumbnail)){
+  flex: 0 0 auto;
+  width: var(--docs-viewer-thumbnail-width);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.docsViewerImageRow[data-placement="wrap-right"]{
+  justify-content: flex-end;
+}
+
+.docsViewerImageRow ~ :is(h1, h2, h3, h4, h5, h6){
+  clear: both;
+}
+
+@container docs-image-layout (min-width: 36rem){
+  .docsViewerImageRow[data-placement="wrap-left"]{
+    float: left;
+    margin-right: var(--image-row-gap);
+  }
+  .docsViewerImageRow[data-placement="wrap-right"]{
+    float: right;
+    margin-left: var(--image-row-gap);
+  }
+}
+
+@container docs-image-layout (width < 36rem){
+  .docsViewerImageRow{
+    width: 100%;
+  }
+  .docsViewer__content .docsViewerImageRow > *{
+    --image-row-preferred: 100%;
+    max-width: 100%;
   }
 }
 

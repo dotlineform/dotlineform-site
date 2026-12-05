@@ -47,6 +47,8 @@ In a paired Concept, image sizes are relative to the passage containing the toke
 
 Choose a left or right placement and **Wrap body text** to serialize `wrap-left` or `wrap-right`. Put the token on its own line with a blank line before prose. A new heading starts at full width, and narrow reading columns stack the image and text. The other placements are `full`, `left` and `right`. Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
 
+Consecutive images with **Wrap body text** on the same side share a row in source order. You can mix document images and Catalogue images. Each caption sits under its image, followed by its optional summary in the same column. The row uses the chosen widths where space allows and shrinks the columns to fit, with an 8px gap between them. Thumbnails keep their size. A narrow reading column lets items continue on the next line. Following prose can wrap beside a partial row. A paragraph, heading, unwrapped image or change of side ends the group.
+
 ### Docs-Owned Images
 
 ```text
