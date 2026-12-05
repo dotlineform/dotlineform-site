@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-05T19:36:17Z",
+    "generated_at_utc": "2026-12-05T21:42:32Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -16,6 +16,10 @@
     {
       "work_id": "04980",
       "title": "a world of non-linearity (nerve)"
+    },
+    {
+      "work_id": "04985",
+      "title": "boundary conditions (by the river)"
     },
     {
       "work_id": "05058",
