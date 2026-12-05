@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260927-223812-8042fc
 title: Catalogue Save And Refresh
 added_date: "2026-09-27 22:38:12"
-last_updated: "2026-11-18"
+last_updated: "2026-12-05"
 summary: Current Catalogue Save, local Refresh, reader freshness and recovery boundaries.
 ui_status: stable
 parent_id: d-20260519-000000-a0da45
@@ -38,6 +38,8 @@ The editor owns the draft, field completion, membership choices and selected ima
 ### Prepare Video
 
 Save persists the Projects-relative `video_source` independently of the poster. **Prepare video** encodes the selected saved Work into a complete HLS package and selects its exact files for Refresh. Studio shows elapsed preparation time and reports the film duration on success or the phase that failed. The saved `video_package` records the prepared files and whether they are in staging. [Preparation owner](../../studio/services/catalogue/catalogue_work_video.py)
+
+Both the 360p and 720p renditions use the source’s first audio track, encoded as stereo AAC. A source without an audio track produces two video-only renditions. [Catalogue video encoder](../../bin/prepare-catalogue-video)
 
 Refresh copies the selected files into Working and clears their staging state. Regenerate adopts the prepared playlist reference into the Work's Catalogue Entry and queues the files. Publish applies them to Preview and R2 through the normal Work transfer, with the master playlist after the rendition files. A replacement uses the same Work paths. The approved image serves as the inline player's poster and supplies the normal thumbnail. Unused files from a shorter encode can be reviewed separately. [Video package decision and cleanup](../deliveries/Catalogue_R2_Video_Delivery.md#video-segment-cleanup-follow-on)
 
