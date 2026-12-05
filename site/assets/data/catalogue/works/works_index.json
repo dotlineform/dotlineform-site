@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-05T11:05:42Z"
+    "generated_at_utc": "2026-12-05T11:14:27Z"
   },
   "works": {
     "00001": {
@@ -20731,6 +20731,14 @@
     "05251": {
       "work_id": "05251",
       "title": "10000 (1) - 57-22 - 10 minute extract"
+    },
+    "05252": {
+      "work_id": "05252",
+      "title": "10000 (1) - 44-26"
+    },
+    "05253": {
+      "work_id": "05253",
+      "title": "10000 (1) - 57-22"
     }
   }
 }

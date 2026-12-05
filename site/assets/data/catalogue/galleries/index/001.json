@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-05T11:05:42Z",
+    "generated_at_utc": "2026-12-05T11:14:27Z",
     "gallery_id": "001"
   },
   "gallery": {
@@ -72,6 +72,14 @@
     {
       "work_id": "05251",
       "title": "10000 (1) - 57-22 - 10 minute extract"
+    },
+    {
+      "work_id": "05252",
+      "title": "10000 (1) - 44-26"
+    },
+    {
+      "work_id": "05253",
+      "title": "10000 (1) - 57-22"
     }
   ]
 }

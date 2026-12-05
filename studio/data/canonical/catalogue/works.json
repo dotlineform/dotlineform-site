@@ -82686,6 +82686,38 @@
           "master.m3u8"
         ]
       }
+    },
+    "05252": {
+      "work_id": "05252",
+      "series_id": "001",
+      "project_folder": "10000",
+      "project_subfolder": "frames",
+      "project_filename": "10000 (1) - 44-26 - poster.png",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "10000 (1) - 44-26",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "44:26",
+      "width_px": 1920,
+      "height_px": 1080
+    },
+    "05253": {
+      "work_id": "05253",
+      "series_id": "001",
+      "project_folder": "10000",
+      "project_subfolder": "frames",
+      "project_filename": "10000 (1) - 57-22 - poster.png",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "10000 (1) - 57-22",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "57:22",
+      "width_px": 1920,
+      "height_px": 1080
     }
   }
 }
