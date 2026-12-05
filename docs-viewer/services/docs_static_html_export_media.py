@@ -124,6 +124,13 @@ class _HtmlUrlAttributeRewriter(HTMLParser):
                 attrs = [(name, value) for name, value in attrs if name not in {"srcset", "sizes", "width", "height"}]
             if not closed and source_tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
                 self.elements.append((source_tag, target, tag))
+        detail = None
+        if tag == "img" and "data-docs-image-primary" in dict(attrs):
+            detail = dict(attrs).get("data-docs-image-target")
+            attrs = [(name, value) for name, value in attrs if not name.startswith("data-docs-image-")]
+            if detail:
+                href = self.transform("a", "href", detail)
+                self.parts.append(f'<a href="{html.escape(href, quote=True)}">')
         self.parts.append(f"<{tag}")
         for name, value in attrs:
             self.parts.append(f" {name}")
@@ -132,6 +139,8 @@ class _HtmlUrlAttributeRewriter(HTMLParser):
             rewritten = _transform_attribute_value(tag, name, value, self.transform)
             self.parts.append(f'="{html.escape(rewritten, quote=True)}"')
         self.parts.append("/>" if closed else ">")
+        if detail:
+            self.parts.append("</a>")
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._start_tag(tag, attrs, closed=False)

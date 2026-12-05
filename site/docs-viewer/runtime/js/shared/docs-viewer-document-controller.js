@@ -528,7 +528,7 @@ export function initDocsViewerDocumentController(context) {
     releaseMediaDetails();
     releaseTableDetails();
     releaseImageDetails();
-    mountDocumentContent(content, payload);
+    const mountResponsiveImages = mountDocumentContent(content, payload);
     record.readingPages = mountDocsViewerReadingPages(content, context.replaceReadingPage);
     groupWrappedImages(content, payload.catalogue?.references || []);
     record.readingPages?.setPage(readingPage);
@@ -551,6 +551,7 @@ export function initDocsViewerDocumentController(context) {
     var mediaMount = mountMediaDetails(doc, payload, mountGeneration);
     if (waitForLayout && !await revealCatalogueLayout(record, mediaMount, mountGeneration)) return;
     mountImageDetails(doc, payload, mountGeneration);
+    record.lifetime.unsubscribers.push(...mountResponsiveImages());
     mountDocumentExtras(doc, payload, mountGeneration, options);
     document.title = (payload.title || target.doc_id) + " | dotlineform";
     setStatus("", false);
@@ -594,7 +595,7 @@ export function initDocsViewerDocumentController(context) {
   }
 
   function mountDocumentContent(node, payload) {
-    mountDocsContentHtml(node, payload.content_html, {
+    return mountDocsContentHtml(node, payload.content_html, {
       mediaRoot: workspaceConfigState.activeConfig?.mediaRoot,
       viewerBaseUrl: workspaceConfigState.activeConfig?.viewerBaseUrl
     });

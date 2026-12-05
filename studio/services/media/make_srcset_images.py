@@ -29,6 +29,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 from display_paths import format_display_command, format_display_path
 
 from catalogue_media_paths import configured_catalogue_media_root
+from webp_renditions import encode_webp
 from pipeline_config import (
     env_var_value,
     env_var_name,
@@ -60,11 +61,6 @@ THUMB_SUFFIX = str(PIPELINE_CONFIG["variants"]["thumb"]["suffix"])
 PRIMARY_OUTPUT_SUBDIR = str(PIPELINE_CONFIG["variants"]["primary"]["output_subdir"])
 THUMB_OUTPUT_SUBDIR = str(PIPELINE_CONFIG["variants"]["thumb"]["output_subdir"])
 OUTPUT_FORMAT = str(PIPELINE_CONFIG["encoding"]["format"])
-ENCODER_CODEC = str(PIPELINE_CONFIG["encoding"]["codec"])
-WEBP_PRESET = str(PIPELINE_CONFIG["encoding"]["preset"])
-PRIMARY_Q = int(PIPELINE_CONFIG["encoding"]["primary_quality"])
-THUMB_Q = int(PIPELINE_CONFIG["encoding"]["thumb_quality"])
-COMPRESSION_LEVEL = int(PIPELINE_CONFIG["encoding"]["compression_level"])
 
 
 @dataclass
@@ -144,10 +140,6 @@ def output_path(output_dir: Path, variant_subdir: str, item_id: str, variant_lab
     return output_dir / variant_subdir / f"{item_id}-{variant_label}.{OUTPUT_FORMAT}"
 
 
-def run_ffmpeg(cmd: Sequence[str]) -> None:
-    subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL)
-
-
 def timestamp_now() -> str:
     return time.strftime("%H:%M:%S")
 
@@ -182,31 +174,7 @@ def make_thumb(src: Path, size: int, out: Path, dry_run: bool, result: ProcessRe
         result.dry_counts[label] = result.dry_counts.get(label, 0) + 1
         return
 
-    run_ffmpeg(
-        [
-            "ffmpeg",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-nostdin",
-            "-y",
-            "-i",
-            str(src),
-            "-map_metadata",
-            "-1",
-            "-vf",
-            f"scale='if(gt(iw,ih),-1,{size})':'if(gt(iw,ih),{size},-1)':flags=lanczos,format=yuv420p|yuva420p,crop={size}:{size}",
-            "-c:v",
-            ENCODER_CODEC,
-            "-preset",
-            WEBP_PRESET,
-            "-q:v",
-            str(THUMB_Q),
-            "-compression_level",
-            str(COMPRESSION_LEVEL),
-            str(out),
-        ]
-    )
+    encode_webp(src, out, "thumb", size, PIPELINE_CONFIG["encoding"])
     result.messages.append(f"Wrote thumb: {display_filename(out)}")
     result.written_counts[label] = result.written_counts.get(label, 0) + 1
 
@@ -218,31 +186,7 @@ def make_primary(src: Path, width: int, out: Path, dry_run: bool, result: Proces
         result.dry_counts[label] = result.dry_counts.get(label, 0) + 1
         return
 
-    run_ffmpeg(
-        [
-            "ffmpeg",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-nostdin",
-            "-y",
-            "-i",
-            str(src),
-            "-map_metadata",
-            "-1",
-            "-vf",
-            f"scale=w='min(iw,{width})':h=-2:flags=lanczos",
-            "-c:v",
-            ENCODER_CODEC,
-            "-preset",
-            WEBP_PRESET,
-            "-q:v",
-            str(PRIMARY_Q),
-            "-compression_level",
-            str(COMPRESSION_LEVEL),
-            str(out),
-        ]
-    )
+    encode_webp(src, out, "primary", width, PIPELINE_CONFIG["encoding"])
     result.messages.append(f"Wrote {label}: {display_filename(out)}")
     result.written_counts[label] = result.written_counts.get(label, 0) + 1
 
@@ -438,6 +382,9 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
+    except RuntimeError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
     except subprocess.CalledProcessError as exc:
         print(
             "Error: command failed with exit code "

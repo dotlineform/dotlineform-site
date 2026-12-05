@@ -18,6 +18,7 @@ from docs_import_common import (
     MARKDOWN_INLINE_RASTER_IMAGE_PATTERN,
     normalize_space,
 )
+from docs_source_image_conversion import prepare_image_renditions
 from docs_image_tokens import serialize_image_token
 from docs_workspace_config import (
     DocsManagedMediaConfig, DocsStageConfig, DocsCollectionConfig,
@@ -75,13 +76,15 @@ def sanitize_inline_svg_markup(markup: str) -> SanitizedSvg:
     return sanitize_svg_bytes(escaped)
 
 
-def next_inline_media_filename(staging_root: Path, extension: str, used_filenames: set[str]) -> str:
+def next_inline_media_filename(staging_root: Path, extension: str, used_names: set[str]) -> str:
     safe_extension = INLINE_RASTER_EXTENSIONS.get(extension.lower(), extension.lower()).lstrip(".")
     index = 1
     while True:
-        filename = f"image-{index:02d}.{safe_extension}"
-        if filename not in used_filenames and not (staging_root / filename).exists():
-            used_filenames.add(filename)
+        stem = f"image-{index:02d}"
+        filename = f"{stem}.{safe_extension}"
+        key = filename if safe_extension == "svg" else stem
+        if key not in used_names and not (staging_root / filename).exists():
+            used_names.add(key)
             return filename
         index += 1
 
@@ -151,11 +154,7 @@ def apply_inline_raster_media_plans(
 
     existing_plans = summary.get("media_plans")
     plans: list[dict[str, Any]] = list(existing_plans) if isinstance(existing_plans, list) else []
-    used_filenames: set[str] = {
-        str(plan.get("source_path") or "")
-        for plan in plans
-        if isinstance(plan, dict) and str(plan.get("source_path") or "")
-    }
+    used_stems = {Path(plan["source_path"]).stem for plan in plans if plan.get("media_class") == "img"}
     inline_plans: list[dict[str, Any]] = []
     warnings = summary.setdefault("warnings", [])
 
@@ -172,7 +171,7 @@ def apply_inline_raster_media_plans(
             warnings.append(f"Could not decode inline image data for {alt or 'an imported image'}; left the data URL inline.")
             return match.group(0)
 
-        filename = next_inline_media_filename(staging_root, extension, used_filenames)
+        filename = next_inline_media_filename(staging_root, extension, used_stems)
         title = alt or f"Inline image {len(inline_plans) + 1:02d}"
         plan = inline_media_plan(
             filename,
@@ -191,6 +190,7 @@ def apply_inline_raster_media_plans(
             media_path=plan["media_path"], alt=standalone_alts.get(match.start()),
             placement="full", fill_width=False,
         )
+        plan["image_token"] = bool(token)
         return token or f"![{match.group('alt')}]({plan['media_token']})"
 
     normalized = MARKDOWN_INLINE_RASTER_IMAGE_PATTERN.sub(replace, markdown)
@@ -318,7 +318,7 @@ def materialize_import_media(
     import_preview: dict[str, Any],
     inline_bytes: dict[tuple[str, str], bytes],
     config: DocsStageConfig | DocsCollectionConfig,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], dict]:
     plans: list[dict[str, Any]] = []
     raw_plans = import_preview.get("media_plans")
     if isinstance(raw_plans, list):
@@ -327,7 +327,7 @@ def materialize_import_media(
     if isinstance(raw_plan, dict):
         plans.append(raw_plan)
     if not plans:
-        return []
+        return [], {}
 
     return publish_import_media(
         repo_root,
@@ -347,9 +347,10 @@ def publish_import_media(
     plans: list[dict[str, Any]],
     inline_bytes: dict[tuple[str, str], bytes],
     config: DocsStageConfig | DocsCollectionConfig,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], dict]:
     """Prepare one import record's complete media set and publish before its source write."""
 
+    image_updates = {}
     prepared: list[tuple[dict[str, Any], Path, Path, dict[str, Any]]] = []
     with tempfile.TemporaryDirectory(prefix="docs-media-publish-") as temp_dir:
         temp_root = Path(temp_dir).resolve()
@@ -369,11 +370,6 @@ def publish_import_media(
             elif source_kind == "markdown_package_image":
                 package_source = package_media_source_path(source_path, plan)
                 prepared_path = temp_root / media_class / filename
-                conversion_result = convert_package_image_to_webp(
-                    package_source,
-                    prepared_path,
-                    max_width=int((plan.get("conversion") or {}).get("max_width") or 800),
-                )
                 prepared_root = temp_root
             elif source_kind == "markdown_package_attachment":
                 package_source = package_media_source_path(source_path, plan)
@@ -386,6 +382,28 @@ def publish_import_media(
                     raise ValueError("Staged Docs media source does not match its publication plan")
                 prepared_path = source_path.resolve()
                 prepared_root = staging_root.resolve()
+            if plan.get("image_token"):
+                identity = plan["artifact_identity"]
+                original = package_source if source_kind == "markdown_package_image" else prepared_path
+                result = prepare_image_renditions(
+                    original, identity, temp_root / "renditions" / filename, preserve_resolution=False,
+                    allow_animation=source_kind == "inline_data_url",
+                )
+                if result is not None:
+                    facts, files = result
+                    image_updates[identity.split("/", 1)[1]] = facts
+                    for name, encoded_path in files.items():
+                        path = encoded_path.with_name(Path(name).name)
+                        if path != encoded_path:
+                            # The import transfer owns exact basenames. Equal-size targets share temporary bytes.
+                            path.hardlink_to(encoded_path)
+                        variant = build_media_plan(media_class, path, plan["title"],
+                                                   media_config=managed_media_config(config, media_class), artifact_identity=name)
+                        prepared.append(({**plan, **variant}, path, temp_root, facts))
+                    if not plan.get("direct_image"):
+                        continue
+            if source_kind == "markdown_package_image":
+                conversion_result = convert_package_image_to_webp(package_source, prepared_path)
             prepared.append((plan, prepared_path, prepared_root, conversion_result))
 
         media_files = [
@@ -429,7 +447,7 @@ def publish_import_media(
                 ],
             }
             for plan, prepared_path, _prepared_root, conversion in prepared
-        ]
+        ], image_updates
 
 
 def build_media_plan(

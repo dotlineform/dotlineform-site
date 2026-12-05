@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260424-000000-fc8b5d
 title: Docs Import
 added_date: "2026-04-24 00:00:00"
-last_updated: "2026-11-19"
+last_updated: "2026-12-05"
 summary: Import one native document or select Data Sharing sources and packages for a configured Docs Viewer collection.
 parent_id: d-20260424-000000-50b63f
 
@@ -35,7 +35,7 @@ Choose the trusted candidate from its owning collection. Inspect the complete ov
 
 ## Import Media Preparation
 
-Native intake sees only the selected file. Converters can extract embedded Word images, inline raster data URLs or supported inline SVG. Markdown folders can supply local images, normally converted to WebP up to 800 px, and supported attachments. Import prepares document-owned references and ready bytes together. Unreadable or unsupported media may be omitted with warnings. Use Source to add an individual image or download to an existing document. [Import materialization](Media_And_Asset_Handling.md#import-materialization)
+Native intake sees only the selected file. Converters can extract embedded Word images, inline raster data URLs or supported inline SVG. Standalone static rasters that become image tokens use the shared 800, 1200 and 1600 WebP targets and 96px square thumbnail. For a Markdown folder that also links the same source inline, Import keeps the directly linked file alongside the renditions. Embedded animations keep their single file. Import prepares document-owned references and ready bytes together. Unreadable or unsupported media may be omitted with warnings. Use Source to add an individual image or download to an existing document. [Import materialization](Media_And_Asset_Handling.md#import-materialization)
 
 Import emits an editable `[[image:…]]` token for a new raster image in its own top-level paragraph. The token preserves the imported alt text and uses the image's natural width. Images in prose and references with empty alt text or an explicit Markdown image title retain their Markdown form. [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
 

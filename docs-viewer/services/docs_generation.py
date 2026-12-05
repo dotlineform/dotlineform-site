@@ -50,6 +50,7 @@ def generate_documents(
 
     collection = getattr(builder, "collection_id", "")
     working_book = builder.config.stage == "working" and is_curated_book(builder.media_owner)
+    builder.image_record_cache.update({key: change.image_records for key, change in (media_changes or {}).items() if change.image_records is not None})
     builder.warnings = []
     if not collection and parent_ids is None:
         parent_ids = tree_parent_ids(read_index_order(index_order_path(builder.config)))

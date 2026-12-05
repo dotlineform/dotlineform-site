@@ -31,6 +31,7 @@ from docs_document_packages.workspace import marker_path
 
 MEDIA_PLAN_FIELDS = (
     "source",
+    "image_token",
     "source_path",
     "staging_path",
     "media_path",

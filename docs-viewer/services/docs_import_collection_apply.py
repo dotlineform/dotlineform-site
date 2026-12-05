@@ -22,6 +22,7 @@ from docs_import_document import (
     apply_import_document_source,
     import_document_event,
     materialize_import_document_media,
+    persist_import_image_records,
 )
 from docs_management_document_target import ManagedDocumentCollection
 from docs_write_rebuild import (
@@ -283,6 +284,7 @@ def apply_import_content_collection(
             result["inline_media_written"] = list(apply_result.inline_media_written)
             try:
                 apply_import_document_source(document_plan)
+                persist_import_image_records(document_plan, apply_result.media_change)
             except Exception as exc:
                 result["status"] = "failed"
                 result["error"] = _safe_error_message(exc, repo_root, workspace_root)
@@ -293,7 +295,8 @@ def apply_import_content_collection(
             )
             result["committed_document"] = {"target": {"doc_id": document_plan.doc_id, **({"collection": document_plan.collection} if document_plan.collection else {})}, "record": dict(document_plan.committed_record)}
             docs_doc_ids.extend(document_plan.docs_doc_ids)
-            media_changes.extend(document_plan.media_changes)
+            if apply_result.media_change is not None:
+                media_changes.append((document_plan.doc_id, document_plan.document_config, apply_result.media_change))
             prepared_documents.append(document_plan.prepared_document)
             event_name, event_details = import_document_event(
                 repo_root,
@@ -547,6 +550,7 @@ def _apply_import_content_collection_atomic(
 
     for index, document_plan in enumerate(document_plans):
         assert document_plan is not None
+        persist_import_image_records(document_plan, document_plan.media_change)
         results[index]["committed_document"] = {"target": {"doc_id": document_plan.doc_id, **({"collection": document_plan.collection} if document_plan.collection else {})}, "record": dict(document_plan.committed_record)}
         event_name, event_details = import_document_event(
             repo_root,

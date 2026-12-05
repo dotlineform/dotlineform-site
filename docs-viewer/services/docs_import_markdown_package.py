@@ -298,13 +298,17 @@ def rewrite_markdown_package_media_links(
                 placement="full", fill_width=False,
             )
             if token:
+                plan["image_token"] = True
                 return token
+        plan["direct_image"] = True
         return f"![{match['alt']}]({plan['media_token']}{title})"
 
     def replace_link(match: re.Match[str]) -> str:
         plan = plan_for_attachment(match.group("target"), match.group("label"))
         if not plan:
             return match.group(0)
+        if plan.get("kind") == "image":
+            plan["direct_image"] = True
         return f"[{match.group('label')}]({plan['media_token']}{match.group('title') or ''})"
 
     markdown = MARKDOWN_IMAGE_REWRITE_PATTERN.sub(replace_image, markdown)

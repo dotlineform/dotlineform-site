@@ -43,7 +43,7 @@ Work image fields use canonical percent encoding and field order. The required f
 
 ### Wrap Body Text
 
-In a paired Concept, image sizes are relative to the passage containing the token. A document or Catalogue image set to **Wrap left, 33%** gets one third of the passage width after the gutter. Prose flows beside it when the passage is at least 18rem wide. Below that width the image keeps its size and the prose starts underneath. Other wrapped figures and side-by-side image captions stack below 36rem. [Concept paired readings](Source_Editing.md#concept-paired-readings)
+With **Thumbnail** and **Wrap body text** selected, prose flows beside a single 96px thumbnail in reading columns at least 18rem wide. In a paired Concept, each passage supplies its own reading width. A single image set to **Wrap left, 33%** in a Concept passage also wraps at 18rem and takes one third of the passage width after the gutter. Below 18rem the prose starts underneath. The other wrapped layouts use a 36rem threshold. [Concept paired readings](Source_Editing.md#concept-paired-readings)
 
 Choose a left or right placement and **Wrap body text** to serialize `wrap-left` or `wrap-right`. Put the token on its own line with a blank line before prose. A new heading starts at full width, and narrow reading columns stack the image and text. The other placements are `full`, `left` and `right`. Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
 

@@ -34,6 +34,7 @@ from docs_recent_exclusions import recent_exclusions_path  # noqa: E402
 from docs_document_rebuild import rebuild_prepared_document  # noqa: E402
 from docs_source_media_service import source_media_options, prepare_source_media, write_prepared_source_media  # noqa: E402
 from docs_source_media_upload import SourceMediaUpload  # noqa: E402
+from docs_image_renditions import write_records  # noqa: E402
 from docs_document_media_ownership import compare_document_media  # noqa: E402
 from docs_source_media_adoption import prepare_source_media_adoption  # noqa: E402
 from docs_report_source import ReportDescriptor  # noqa: E402
@@ -217,8 +218,8 @@ def save_source_document(
         candidate = prepare_source_candidate(repo_root, request_target, body["source_text"], resolved)
     except (ValueError, OSError, RuntimeError) as error:
         raise ValueError(f"Source {resolved.doc_id} candidate preparation failed: {error}") from error
-    writes, notes = prepare_source_media(repo_root, resolved, body["media"], media_uploads)
-    adopted_body, adopted_writes = prepare_source_media_adoption(repo_root, resolved, candidate.body, writes, doc_id=resolved.doc_id)
+    writes, notes, image_updates = prepare_source_media(repo_root, resolved, body["media"], media_uploads)
+    adopted_body, adopted_writes, adopted_images = prepare_source_media_adoption(repo_root, resolved, candidate.body, writes, doc_id=resolved.doc_id)
     writes.extend(adopted_writes)
     prepared, source_changed = finish_source_candidate(resolved, candidate, adopted_body, dry_run=dry_run)
     target = resolved.document
@@ -226,7 +227,7 @@ def save_source_document(
     media_change = compare_document_media(
         resolved.document_config, target.doc_id,
         previous_body=target.body,
-        body=prepared.body,
+        body=prepared.body, image_updates={**adopted_images, **image_updates},
     )
 
     payload = {
@@ -258,6 +259,9 @@ def save_source_document(
                 source_model.write_text_atomic(target.path, next_source_text)
             payload["source_saved"] = True
             payload["committed_document"] = committed
+            if media_change.records_changed:
+                phase = "image record persistence"
+                write_records(resolved.document_config, target.doc_id, media_change.image_records)
             phase = "document generation"
             media_writes = {kind: set(names) for kind, names in media_change.added.items()}
             ready_media: dict[str, list[str]] = {}

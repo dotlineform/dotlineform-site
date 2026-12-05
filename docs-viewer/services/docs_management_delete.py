@@ -14,6 +14,7 @@ from docs_publication_paths import confined
 from docs_publication_preparation import PublicationHandoffError, PublicationPreparation, load_preparation
 from docs_selected_documents import read_selected, selected_path, selected_text
 from docs_source_model import write_text_atomic
+from docs_image_renditions import record_path
 from docs_workspace_config import is_curated_book, require_document_authoring
 from docs_write_rebuild import complete_document_deletion
 
@@ -164,6 +165,9 @@ def delete_documents(repo_root: Path, body: dict[str, Any], *, dry_run: bool = F
             publication=publication, book_order=book_order,
         )
         payload.update(generation_complete=True, publication_handoff_complete=True, phase="Working media folder removal")
+        if owner.document_config.media is not None:
+            for doc_id in delete_ids:
+                record_path(owner.document_config, doc_id).unlink(missing_ok=True)
         for directory in media_directories:
             directory.rmdir()
         payload["media_deleted"] = True

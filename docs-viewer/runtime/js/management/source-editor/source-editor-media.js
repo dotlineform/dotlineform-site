@@ -218,6 +218,10 @@ export async function prepareAndInsertSourceMedia(options = {}) {
     mediaPath = reuse ? existing.mediaPath : (await provider.prepareSourceMedia(Object.assign({}, options.target, {
       media_kind: kind, filename: choice.file.name
     }))).media_identity;
+    if (kind === "image" && initialToken && mediaPath.endsWith(".webp")
+        && initialToken.mediaPath.replace(/\.[^/.]+$/, ".webp") === mediaPath) {
+      mediaPath = initialToken.mediaPath;
+    }
   }
   var markdown = kind === "image" ? serializeImageToken({
     mediaPath: mediaPath, alt: choice.label, caption: choice.addCaption ? choice.caption : "",

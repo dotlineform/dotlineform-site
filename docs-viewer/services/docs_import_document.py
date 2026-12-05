@@ -46,6 +46,7 @@ from docs_workspace_config import DocsStageConfig, DocsCollectionConfig, is_cura
 from docs_index_order import index_order_path, index_order_text, insert_node, read_index_order, tree_parent_ids  # noqa: E402
 from markdown_renderer import normalize_markdown_blank_lines  # noqa: E402
 from docs_report_source import RETIRED_REPORT_KEYS, parse_report_source  # noqa: E402
+from docs_image_renditions import write_records  # noqa: E402
 from docs_document_media_ownership import DocumentMediaChange, compare_document_media  # noqa: E402
 from docs_book_tree import book_order_path, book_order_text, read_book_order  # noqa: E402
 
@@ -113,6 +114,7 @@ class ImportDocumentPlan:
 
 @dataclass(frozen=True)
 class ImportDocumentApplyResult:
+    media_change: DocumentMediaChange | None = None
     inline_media_written: tuple[dict[str, Any], ...] = ()
     interactive_html_written: tuple[dict[str, Any], ...] = ()
     parent_ids: dict[str, str] | None = None
@@ -376,7 +378,7 @@ def plan_import_document(
         target=target,
         media_change=compare_document_media(
             document_config, record.doc_id, previous_body=target.body, body=candidate_body,
-        ) if target is not None else None,
+        ) if target is not None and not preview.get("media_plans") else None,
     )
 
 
@@ -400,6 +402,7 @@ def apply_import_document(
         media_context=media_context,
     )
     tree = apply_import_document_source(plan)
+    persist_import_image_records(plan, apply_result.media_change)
     if order_path is not None:
         write_text_atomic(order_path, book_order_text(order))
     return replace(apply_result, parent_ids=tree_parent_ids(tree) if tree is not None else None, book_order=order)
@@ -415,8 +418,9 @@ def materialize_import_document_media(
 
     inline_media_written: list[dict[str, Any]] = []
     interactive_html_written: list[dict[str, Any]] = []
+    image_updates = {}
     if media_context is not None:
-        inline_media_written = materialize_import_media(
+        inline_media_written, image_updates = materialize_import_media(
             repo_root,
             staging_root=media_context.staging_root,
             source_path=media_context.source_path,
@@ -431,10 +435,22 @@ def materialize_import_document_media(
             config=plan.document_config,
             allow_overwrite=media_context.allow_interactive_html_overwrite,
         )
+    change = plan.media_change
+    if image_updates or (plan.target is not None and change is None):
+        change = compare_document_media(
+            plan.document_config, plan.doc_id, previous_body=plan.target.body if plan.target else "",
+            body=plan.prepared_document.body, image_updates=image_updates, previous_records=None if plan.target else {},
+        )
     return ImportDocumentApplyResult(
+        media_change=change,
         inline_media_written=tuple(inline_media_written),
         interactive_html_written=tuple(interactive_html_written),
     )
+
+
+def persist_import_image_records(plan: ImportDocumentPlan, change: DocumentMediaChange | None) -> None:
+    if change is not None and change.records_changed:
+        write_records(plan.document_config, plan.doc_id, change.image_records)
 
 
 def apply_import_document_source(plan: ImportDocumentPlan) -> list[dict[str, Any]] | None:

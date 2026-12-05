@@ -90,7 +90,7 @@ class PublicationPreparation:
         for doc in docs:
             change = (media_changes or {}).get(doc.doc_id)
             media = dict(change.current) if change is not None else document_media_references(
-                builder.media_owner, doc_id=doc.doc_id, body=doc.body_markdown,
+                builder.media_owner, doc_id=doc.doc_id, body=doc.body_markdown, image_cache=builder.image_record_cache,
             )
             if doc.has_thumbnail:
                 media["thumbs"] = [document_thumbnail_filename(doc.doc_id)]

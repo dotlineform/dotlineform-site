@@ -7,9 +7,11 @@ from typing import Any
 
 from docs_document_images import document_thumbnail_filename, supports_document_thumbnail
 from docs_media_inventory import parsed_source_media_references
+from docs_image_renditions import read_records
 
 
-def document_media_references(owner: Any, *, doc_id: str, body: str) -> dict[str, list[str]]:
+def document_media_references(owner: Any, *, doc_id: str, body: str, image_cache: dict | None = None,
+                              selected_images: set | None = None) -> dict[str, list[str]]:
     """Extract body media; independent artwork belongs to publication metadata."""
     if owner.media is None:
         return {}
@@ -18,7 +20,7 @@ def document_media_references(owner: Any, *, doc_id: str, body: str) -> dict[str
     references: dict[str, set[str]] = {}
     for reference in parsed_source_media_references(
         owner, body, body_start=0,
-        source_tokens=parse_source_tokens(body), doc_id=doc_id,
+        source_tokens=parse_source_tokens(body), doc_id=doc_id, image_cache=image_cache, selected_images=selected_images,
     ):
         references.setdefault(reference.media_type, set()).add(reference.identity)
     return {kind: sorted(names) for kind, names in references.items()}
@@ -51,12 +53,33 @@ class DocumentMediaChange:
     removed: dict[str, list[str]]
     added: dict[str, list[str]]
     ready: dict[str, list[str]] = field(default_factory=dict)
+    image_records: dict | None = None
+    records_changed: bool = False
 
 
-def compare_document_media(owner: Any, doc_id: str, *, previous_body: str, body: str) -> DocumentMediaChange:
+def compare_document_media(owner: Any, doc_id: str, *, previous_body: str, body: str,
+                           image_updates: dict | None = None, previous_records: dict | None = None) -> DocumentMediaChange:
     """Compare body-file ownership; Thumb owns independent artwork differences."""
-    before = document_media_references(owner, doc_id=doc_id, body=previous_body)
-    current = document_media_references(owner, doc_id=doc_id, body=body)
-    return DocumentMediaChange(current, removed_files(
-        owned_document_files(doc_id, owner, before), owned_document_files(doc_id, owner, current),
-    ), {kind: sorted(added) for kind, names in current.items() if (added := set(names) - set(before.get(kind, [])))})
+    original = {} if previous_records is None else {doc_id: previous_records}
+    before = document_media_references(owner, doc_id=doc_id, body=previous_body, image_cache=original)
+    if previous_body == body and not image_updates:
+        return DocumentMediaChange(before, {}, {}, image_records=original.get(doc_id))
+    cache = original
+    if image_updates:
+        if doc_id not in original:
+            original[doc_id] = read_records(owner, doc_id)
+        cache = {**original, doc_id: {**original[doc_id], **image_updates}}
+    selected = set()
+    current = document_media_references(owner, doc_id=doc_id, body=body, image_cache=cache, selected_images=selected)
+    records = None
+    if doc_id in cache:
+        records = {key: cache[doc_id][key] for key in sorted(selected)}
+        if image_updates and len({key.rsplit(".", 1)[0].casefold() for key in records}) != len(records):
+            raise FileExistsError("Two raster images share a rendition name. Choose distinct image basenames.")
+    return DocumentMediaChange(
+        current=current,
+        removed=removed_files(owned_document_files(doc_id, owner, before), owned_document_files(doc_id, owner, current)),
+        added={kind: sorted(added) for kind, names in current.items() if (added := set(names) - set(before.get(kind, [])))},
+        image_records=records,
+        records_changed=records is not None and records != original[doc_id],
+    )

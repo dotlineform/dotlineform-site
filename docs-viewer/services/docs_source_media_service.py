@@ -15,7 +15,7 @@ from docs_management_document_target import (
     ManagedDocumentTarget, managed_document_target_request, normalize_managed_document_target,
     resolve_managed_document_collection,
 )
-from docs_source_image_conversion import convert_source_image_to_webp, validate_static_raster
+from docs_source_image_conversion import prepare_image_renditions
 from docs_source_media_upload import MAX_MEDIA_BYTES, MAX_METADATA_BYTES, SourceMediaUpload, validate_upload_filename
 from docs_svg_sanitizer import sanitize_svg_bytes
 from docs_workspace_config import DocsStageConfig, DocsCollectionConfig, managed_media_config, require_document_authoring, require_document_media
@@ -114,20 +114,21 @@ def prepare_source_media_identity(repo_root: Path, body: dict[str, Any]) -> dict
 
 def prepare_source_media(
     repo_root: Path, resolved: ManagedDocumentTarget, selections: list[dict[str, Any]], uploads: list[SourceMediaUpload],
-) -> tuple[list[PreparedSourceMediaWrite], list[dict[str, Any]]]:
+) -> tuple[list[PreparedSourceMediaWrite], list[dict[str, Any]], dict]:
     """Process supplied files once and compare only their selected exact destinations.
 
     The upload boundary owns envelopes, sizes and matched file fields; the browser owns final-buffer
     membership and replacement intent. All preparation precedes permanent writes.
     """
     if not selections:
-        return [], []
+        return [], [], {}
     config = resolved.document_config
     require_document_media(config)
     adapters = {}
     writes = []
     notes = []
     targets = set()
+    image_updates = {}
 
     def output(media_type: str, identity: str, data: bytes, replace: bool) -> None:
         key = media_type, identity
@@ -144,19 +145,27 @@ def prepare_source_media(
         for index, (selection, upload) in enumerate(zip(selections, uploads)):
             try:
                 if (not isinstance(selection, dict)
-                        or set(selection) != {"media_kind", "replace", "preserve_resolution"}
-                        or any(type(selection[key]) is not bool for key in ("replace", "preserve_resolution"))):
+                        or set(selection) - {"media_kind", "replace", "preserve_resolution", "image_name", "image_use"}
+                        or "media_kind" not in selection
+                        or any(type(selection.get(key)) is not bool for key in ("replace", "preserve_resolution"))):
                     raise ValueError("Invalid selected media outputs or replacement intent")
                 identity = source_media_identity(config, resolved.doc_id, upload.filename, selection["media_kind"])
                 if identity.media_type == "img":
+                    name = validate_upload_filename(selection.get("image_name"))
+                    if Path(name).stem != Path(identity.identity).stem or Path(name).suffix.lower() not in RASTER_IMAGE_STAGED_SUFFIXES:
+                        raise ValueError("Replacement must address the selected image basename")
                     source = root / str(index) / upload.filename
                     source.parent.mkdir()
                     source.write_bytes(upload.data)
-                if identity.media_type == "img":
-                    validate_static_raster(source)
-                    converted = root / f"{index}-display.webp"
-                    convert_source_image_to_webp(source, converted, preserve_resolution=selection["preserve_resolution"])
-                    output("img", identity.identity, converted.read_bytes(), selection["replace"])
+                    facts, prepared = prepare_image_renditions(
+                        source, f"{resolved.doc_id}/{name}", source.parent / "outputs",
+                        preserve_resolution=selection["preserve_resolution"], image_use=selection.get("image_use"),
+                    )
+                    if facts is not None:
+                        image_updates[name] = facts
+                    encoded = {path: path.read_bytes() for path in set(prepared.values())}
+                    for name, path in prepared.items():
+                        output("img", name, encoded[path], selection["replace"])
                 elif identity.media_type == "svg" and selection["media_kind"] == "image":
                     sanitized = sanitize_svg_bytes(upload.data)
                     output("svg", identity.identity, sanitized.bytes, selection["replace"])
@@ -166,7 +175,7 @@ def prepare_source_media(
                     output(identity.media_type, identity.identity, upload.data, selection["replace"])
             except (ValueError, OSError, RuntimeError) as error:
                 raise ValueError(f"Media preparation for {upload.filename} failed: {error}") from error
-    return writes, notes
+    return writes, notes, image_updates
 
 
 def write_prepared_source_media(writes: list[PreparedSourceMediaWrite], effects: list[dict[str, Any]]) -> None:

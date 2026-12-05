@@ -16,6 +16,7 @@ from catalogue_work_media_sources import (
     resolve_work_media_source_id,
     resolve_work_media_source_root,
 )
+from webp_renditions import encode_webp
 from pipeline_config import (
     env_var_name,
     env_var_value,
@@ -31,12 +32,6 @@ THUMB_SUFFIX = str(PIPELINE_CONFIG["variants"]["thumb"]["suffix"])
 PRIMARY_WIDTHS = sorted({int(value) for value in PIPELINE_CONFIG["variants"]["primary"]["widths"]})
 PRIMARY_SUFFIX = str(PIPELINE_CONFIG["variants"]["primary"]["suffix"])
 ASSET_FORMAT = str(PIPELINE_CONFIG["encoding"]["format"])
-ENCODER_CODEC = str(PIPELINE_CONFIG["encoding"]["codec"])
-WEBP_PRESET = str(PIPELINE_CONFIG["encoding"]["preset"])
-THUMB_Q = int(PIPELINE_CONFIG["encoding"]["thumb_quality"])
-PRIMARY_Q = int(PIPELINE_CONFIG["encoding"]["primary_quality"])
-COMPRESSION_LEVEL = int(PIPELINE_CONFIG["encoding"]["compression_level"])
-
 
 
 def detect_projects_base_dir(env: Dict[str, str] | None = None) -> Path:
@@ -196,62 +191,6 @@ def build_local_media_task(
     }
 
 
-def run_ffmpeg_thumb(src: Path, size: int, dest: Path) -> tuple[int, str]:
-    cmd = [
-        "ffmpeg",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-nostdin",
-        "-y",
-        "-i",
-        str(src),
-        "-map_metadata",
-        "-1",
-        "-vf",
-        f"scale='if(gt(iw,ih),-1,{size})':'if(gt(iw,ih),{size},-1)':flags=lanczos,format=yuv420p|yuva420p,crop={size}:{size}",
-        "-c:v",
-        ENCODER_CODEC,
-        "-preset",
-        WEBP_PRESET,
-        "-q:v",
-        str(THUMB_Q),
-        "-compression_level",
-        str(COMPRESSION_LEVEL),
-        str(dest),
-    ]
-    proc = subprocess.run(cmd, text=True, capture_output=True)
-    return proc.returncode, (proc.stderr or proc.stdout or "").strip()
-
-
-def run_ffmpeg_primary(src: Path, width: int, dest: Path) -> tuple[int, str]:
-    cmd = [
-        "ffmpeg",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-nostdin",
-        "-y",
-        "-i",
-        str(src),
-        "-map_metadata",
-        "-1",
-        "-vf",
-        f"scale=w='min(iw,{width})':h=-2:flags=lanczos",
-        "-c:v",
-        ENCODER_CODEC,
-        "-preset",
-        WEBP_PRESET,
-        "-q:v",
-        str(PRIMARY_Q),
-        "-compression_level",
-        str(COMPRESSION_LEVEL),
-        str(dest),
-    ]
-    proc = subprocess.run(cmd, text=True, capture_output=True)
-    return proc.returncode, (proc.stderr or proc.stdout or "").strip()
-
-
 def prepare_local_media_task(task: Mapping[str, Any], temporary_root: Path) -> tuple[dict[Path, bytes], bool]:
     """Convert into operation-owned temporary files; do not change assets or canonical data.
 
@@ -261,18 +200,13 @@ def prepare_local_media_task(task: Mapping[str, Any], temporary_root: Path) -> t
     """
     if task["status"] == "current":
         return {}, False
-    if shutil.which("ffmpeg") is None:
-        raise ValueError("ffmpeg is required for local media generation")
     source = Path(task["source_abs_path"])
     prepared = {}
     changed = False
     for output in task["outputs"]:
         destination = output["path"]
         temporary = temporary_root / destination.name
-        runner = run_ffmpeg_thumb if output["variant"] == "thumb" else run_ffmpeg_primary
-        code, error = runner(source, output["size"], temporary)
-        if code or not temporary.is_file() or not temporary.stat().st_size:
-            raise RuntimeError(f"Local media generation failed for {task['id']}: {error or 'empty rendition'}")
+        encode_webp(source, temporary, output["variant"], output["size"], PIPELINE_CONFIG["encoding"])
         data = temporary.read_bytes()
         comparison = output["comparison_path"]
         if comparison.is_file() and comparison.read_bytes() != data:

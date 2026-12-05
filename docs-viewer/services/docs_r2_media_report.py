@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 from docs_artifact_locations import R2_PROVIDER, ArtifactLocation, authenticated_remote_client_for_locations
 from docs_document_identity import is_immutable_doc_id
 from docs_document_images import document_thumbnail_filename, has_document_thumbnail
+from docs_image_renditions import lookup_record, rendition_files
 from docs_image_tokens import parse_image_token
 from docs_publication_queue import read_queue
 from docs_source_token_scan import token_opening_is_escaped
@@ -118,7 +119,10 @@ class ReferenceKeys:
         if family is not None:
             self.protected.add(family.key(document_thumbnail_filename(doc_id)))
 
-    def scan_source(self, body: str) -> None:
+    def scan_source(self, body: str, owner) -> None:
+        cache = {}
+        raster = owner.media.types.get("img") if owner.media else None
+        prefix = raster.reference_prefix.as_posix() + "/" if raster else None
         for start, end in active_reference_ranges(body):
             for match in SOURCE_REFERENCE.finditer(body, start, end):
                 kind = match.lastgroup
@@ -127,6 +131,13 @@ class ReferenceKeys:
                 if kind == "image":
                     image = parse_image_token(match[0])
                     if image is not None:
+                        if prefix and image.media_path.startswith(prefix):
+                            identity = image.media_path.removeprefix(prefix)
+                            facts = lookup_record(owner, identity, cache)
+                            if facts is not None:
+                                for name in rendition_files(identity, facts):
+                                    self.add_path(prefix + name)
+                                continue
                         self.add_path(image.media_path)
                 else:
                     value = match[kind].removeprefix("/") if kind == "token" else match[kind]
@@ -140,7 +151,7 @@ class HtmlMediaReferences(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
-            if value and name in {"src", "href", "poster", "data", "xlink:href"}:
+            if value and name in {"src", "href", "poster", "data", "xlink:href", "data-docs-image-target", "data-docs-image-primary"}:
                 self.keys.add_url(value)
             elif value and name == "srcset":
                 for url in re.split(r"[\s,]+", value):
@@ -224,7 +235,7 @@ def build_report(repo_root: Path, workspace) -> dict:
         for path in paths:
             document = read_inspection_source(root, path, collection=collection)
             titles[collection, document.doc_id] = document.title
-            keys.scan_source(document.body)
+            keys.scan_source(document.body, owner)
 
     queue = read_queue(workspace)
     lookup = {(family.collection, family.kind): family for family in families}

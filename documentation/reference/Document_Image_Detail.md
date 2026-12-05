@@ -17,9 +17,9 @@ In Source, select **Image detail** in **Add image** or **Edit image** to let rea
 
 ## Viewer And Lifecycle
 
-Click or tap the image, or focus it and press Enter or Space. The reader moves the loaded image into Content Detail and uses its alt text as the title. **Back to document** restores the image and scroll position and returns focus to the image button. **Open in new tab** uses the loaded image URL. Catalogue images use the opening destination selected in **Add Catalogue reference**. [Catalogue Media View](Catalogue_Media_View.md)
+Click or tap the image, or focus it and press Enter or Space. Content Detail uses its alt text as the title. Opening a prepared raster loads the largest display rendition or its preserved original-resolution WebP. A square thumbnail opens the whole frame. **Open in new tab** uses the same target. **Back to document** restores the passage, scroll position and keyboard focus. [Catalogue Media View](Catalogue_Media_View.md)
 
-Raster detail displays the stored resolution. Choose **Preserve original resolution** when adding a raster that readers need to inspect closely. The builder marks the selected image in its figure. Manage and Public use that mark to make the image a button. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail adapter](../../docs-viewer/runtime/js/shared/docs-viewer-image-detail.js)
+Choose **Preserve original resolution** when adding or replacing a raster wider than 1600px that readers need to inspect closely. The generated figure carries its detail target when **Image detail** is selected. Manage and Public fetch it when the reader opens the image. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail adapter](../../docs-viewer/runtime/js/shared/docs-viewer-image-detail.js)
 
 ## Theme-aware SVG images
 

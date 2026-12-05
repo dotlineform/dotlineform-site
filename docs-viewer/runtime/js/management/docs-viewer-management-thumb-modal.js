@@ -13,8 +13,8 @@ const CATALOGUE_SELECTION_HINT = "Choose a Work to copy its current thumbnail.";
 
 function documentImages(mount, mediaRoot) {
   const mediaPrefix = mediaRoot.replace(/\/+$/, "") + "/";
-  return Array.from(mount.querySelectorAll("img[src]")).filter((image) => {
-    const src = image.getAttribute("src");
+  return Array.from(mount.querySelectorAll("img[src], img[data-docs-image-primary]")).filter((image) => {
+    const src = image.dataset.docsImagePrimary || image.getAttribute("src");
     return (src.startsWith(mediaPrefix) && DOCUMENT_IMAGE_PATH.test(src.slice(mediaPrefix.length)))
       || image.matches("[data-docs-catalogue-ref] img[data-docs-media-image]");
   });
@@ -27,7 +27,7 @@ function imageChoices(images) {
       const label = image.alt.trim() || "Image " + (index + 1);
       return '<label class="docsViewerThumb__image">'
         + '<input type="radio" name="thumb-image">'
-        + '<img src="' + escapeHtml(image.currentSrc || image.src) + '" alt="" loading="lazy">'
+        + '<img data-primary="' + escapeHtml(image.dataset.docsImagePrimary || "") + '" src="' + escapeHtml(image.currentSrc || image.getAttribute("src") || image.dataset.docsImagePrimary) + '" alt="" loading="lazy">'
         + '<span>' + escapeHtml(label) + '</span></label>';
     }).join("") + '</fieldset>';
 }
@@ -246,7 +246,9 @@ export function openDocumentThumbModal(options) {
       if (source === "file") return save({ image_png: state.filePixels });
       const selected = api.host.querySelector('input[name="thumb-image"]:checked');
       const preview = selected.closest("label").querySelector("img");
-      return save({ image_png: await thumbnailPixels(preview) });
+      const image = preview.dataset.primary ? preview.ownerDocument.createElement("img") : preview;
+      if (image !== preview) image.src = preview.dataset.primary;
+      return save({ image_png: await thumbnailPixels(image) });
     }
   }).finally(() => {
     state.disposed = true;

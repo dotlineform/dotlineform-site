@@ -31,7 +31,7 @@ function defaultWarning(message, error) {
 }
 
 function imageTarget(image) {
-  return cleanString(image.currentSrc || image.getAttribute("src"));
+  return cleanString(image.dataset.docsImageTarget || image.currentSrc || image.getAttribute("src"));
 }
 
 /** Bind the document’s opted-in raster and SVG images for one mount. */
@@ -182,7 +182,13 @@ export function createDocsViewerImageDetailAdapter(options) {
     viewport.tabIndex = 0;
     viewport.setAttribute("role", "region");
     viewport.setAttribute("aria-label", record.label);
-    viewport.appendChild(record.surface);
+    var detailImage = record.surface;
+    if (record.surface.dataset.docsImageTarget) {
+      detailImage = documentRef.createElement("img");
+      detailImage.alt = record.label;
+      detailImage.src = record.target;
+    }
+    viewport.appendChild(detailImage);
     section.appendChild(viewport);
 
     var themed = record.surface.hasAttribute("data-docs-theme-src");
@@ -215,7 +221,7 @@ export function createDocsViewerImageDetailAdapter(options) {
         released = true;
         if (themed) documentRef.removeEventListener("dlf:theme-applied", refreshThemeTarget);
         presentation.projectNewTabTarget = null;
-        record.control.appendChild(record.surface);
+        if (detailImage === record.surface) record.control.appendChild(record.surface);
         section.remove();
         record.presentations.delete(presentation);
         state.presentations.delete(presentation);

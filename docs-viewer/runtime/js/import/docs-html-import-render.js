@@ -99,7 +99,7 @@ function resultRowsForPayload(payload, includeFilename) {
     const title = normalizeText(item && item.title) || sourcePath;
     const kind = normalizeText(item && item.kind) || (normalizeText(item && item.media_path).includes("/files/") ? "attachment" : "image");
     const conversion = item && item.conversion && typeof item.conversion === "object" ? item.conversion : {};
-    const typeText = kind === "image" && normalizeText(conversion.format)
+    const typeText = item.image_token ? "image token" : kind === "image" && normalizeText(conversion.format)
       ? `image, ${normalizeText(conversion.format).toUpperCase()} <= ${Number(conversion.max_width || 800)}px`
       : "attachment";
     const mediaPath = normalizeText(item && (item.media_path || item.media_link || item.media_token));

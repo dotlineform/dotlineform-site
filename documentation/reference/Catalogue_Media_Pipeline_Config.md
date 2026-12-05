@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260331-154730-b019e0
 title: Catalogue Media Pipeline Config
 added_date: "2026-03-31 15:47:30"
-last_updated: "2026-11-19"
+last_updated: "2026-12-05"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -22,11 +22,11 @@ Normal Save calls `catalogue_build_media.py` to prepare the selected original's 
 
 The editor reads staged bytes when `image_staged` or the download's `staged` flag is true. Refresh hands those exact selected bytes to Working, clears flags and removes the copied staging files. Regenerate and Publish carry the completed version and selection onward. [Save trace](Catalogue_Services.md#follow-a-work-save-and-refresh) · [Media/version lifecycle](Catalogue_Save_And_Refresh.md#work-media-authoring)
 
-`variants.primary.widths` supplies the primary widths for generation, the reader policy and media transfer. The checked widths are 800, 1200 and 1600 px, with a 96 px thumbnail and WebP encoding. A change to variants can affect generation, filenames, browser references and public transfers, so trace those owners together.
+`variants.primary.widths` supplies the primary widths for generation, the reader policy and media transfer. The checked widths are 800, 1200 and 1600 px, with a 96 px thumbnail and WebP encoding. Catalogue Save, Studio’s derivative utility and Docs raster intake call the [shared WebP encoder](../../studio/shared/python/webp_renditions.py) with these settings. Each workflow owns its file selection, destinations and publication. A change to variants can affect generation, filenames, browser references and public transfers, so trace those owners together.
 
 ## Thumbnail Colour Conversion
 
-Both active `catalogue_build_media.run_ffmpeg_thumb` and the standalone `make_srcset_images.make_thumb` choose `yuv420p|yuva420p` between Lanczos scaling and the square crop. This avoids the BGRA intermediate involved in the recorded green tint and retains the alpha-capable path. Existing affected images require deliberate image confirmation, Save and Refresh before normal publication. [Converters](../../studio/services/catalogue/catalogue_build_media.py) · [Diagnosis and evidence](../deliveries/Studio_And_Catalogue_Ownership_Review.md#thumbnail-colour-diagnosis)
+The shared encoder selects `yuv420p|yuva420p` between Lanczos scaling and the square crop. This avoids the BGRA intermediate involved in the recorded green tint and retains the alpha-capable path. Existing affected Work images require deliberate image confirmation, Save and Refresh before normal publication. [Shared encoder](../../studio/shared/python/webp_renditions.py) · [Diagnosis and evidence](../deliveries/Studio_And_Catalogue_Ownership_Review.md#thumbnail-colour-diagnosis)
 
 ## Derivative Builder
 

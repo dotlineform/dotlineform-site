@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Callable, Iterable
 
 from .summary_formatting import render_summary_inline, render_summary_paragraphs
+from docs_image_renditions import THUMB, image_presentation, lookup_record
 from docs_document_identity import is_document_id
 from docs_image_tokens import (
     FIGURE_PLACEMENT_CLASSES,
@@ -340,7 +341,7 @@ def catalogue_reference_slot(reference: dict[str, Any]) -> str:
     return f'<{tag} data-docs-catalogue-ref="{reference["reference_id"]}"></{tag}>'
 
 
-def render_image_reference(token: SourceTokenOccurrence, src: str | None) -> str:
+def render_image_reference(token: SourceTokenOccurrence, src: str | None, attributes: dict | None = None) -> str:
     """Render static Docs-owned image presentation without media writes or lookups."""
     if src is None:
         caption = f"<p>{html.escape(token.caption)}</p>" if token.caption else ""
@@ -354,14 +355,38 @@ def render_image_reference(token: SourceTokenOccurrence, src: str | None) -> str
         blocks.append(f'<span class="docsViewerFigure__summary">{summary_html}</span>')
     caption = f'<figcaption>{"".join(blocks)}</figcaption>' if blocks else ""
     detail_attr = " data-docs-image-detail" if token.detail else ""
+    image_attrs = "".join(f' {name}="{html.escape(str(value), quote=True)}"' for name, value in (attributes or {}).items())
     return (
         f'<figure class="{classes}">'
-        f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(token.alt, quote=True)}"{detail_attr}>'
+        f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(token.alt, quote=True)}"{detail_attr}{image_attrs}>'
         f'{caption}</figure>'
     )
 
 
 class SourceTokensMixin:
+    def render_document_image(self, token: SourceTokenOccurrence) -> str:
+        path = token.media_path
+        src = self.image_token_media_url(path)
+        if self.config.stage == "review" or token.target_type != "img":
+            return render_image_reference(token, src)
+
+        media = self.media_owner.media.types["img"]
+        identity = path.removeprefix(media.reference_prefix.as_posix() + "/")
+        facts = lookup_record(self.media_owner, identity, self.image_record_cache)
+        if facts is None:
+            return render_image_reference(token, src)
+
+        candidates, thumb, detail = image_presentation(src, facts)
+        primary = next(iter(candidates.values()))
+        attrs = {"data-docs-image-primary": primary}
+        if token.detail:
+            attrs["data-docs-image-target"] = detail
+        if token.left_size == "thumbnail":
+            size = THUMB["sizes"][0]
+            return render_image_reference(token, thumb, {**attrs, "width": size, "height": size})
+        srcset = ", ".join(f"{url} {width}w" for width, url in candidates.items())
+        return render_image_reference(token, primary, {**attrs, "width": facts["width"], "height": facts["height"], "srcset": srcset})
+
     def restore_source_token_html(self, content_html: str) -> str:
         """Restore built fragments after Markdown so authored labels stay literal."""
         for marker, fragment in self._source_token_html.items():
@@ -386,9 +411,7 @@ class SourceTokensMixin:
             if token.family == "doc":
                 return ""
             if token.family == "image":
-                fragment = render_image_reference(
-                    token, self.image_token_media_url(token.media_path),
-                )
+                fragment = self.render_document_image(token)
             elif self.config.stage == "review":
                 if not token.visible:
                     return ""

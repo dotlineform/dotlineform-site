@@ -9,6 +9,7 @@ from urllib.parse import quote, unquote
 
 from docs_artifact_locations import ArtifactLocationAdapter, artifact_location_adapter
 from docs_document_identity import is_immutable_doc_id
+from docs_image_renditions import lookup_record, rendition_files
 from docs_image_tokens import encode_image_path, parse_image_token
 from docs_management_document_target import ManagedDocumentCollection, ManagedDocumentTarget
 from docs_source_token_scan import active_source_ranges, token_opening_is_escaped
@@ -42,14 +43,14 @@ def active_reference_ranges(body: str) -> Iterator[tuple[int, int]]:
 def prepare_source_media_adoption(
     repo_root: Path, owner: ManagedDocumentCollection | ManagedDocumentTarget, body: str,
     pending_writes: list[PreparedSourceMediaWrite], *, doc_id: str,
-) -> tuple[str, list[PreparedSourceMediaWrite]]:
+) -> tuple[str, list[PreparedSourceMediaWrite], dict]:
     """Read only distinct selected foreign files; preserve completed managed bytes.
 
     Source documents and directories are not discovered. A deleted source document
     is immaterial while its exact configured media file still exists.
     """
     if owner.document_config.media is None:
-        return body, []
+        return body, [], {}
     owners = (owner.parent_config, *owner.parent_config.media_collections)
     prefixes = [
         (prefix + "/", source_owner, media_type, representation)
@@ -61,7 +62,9 @@ def prepare_source_media_adoption(
     ]
     adapters = {(owner.collection, item.media_type): item.adapter for item in pending_writes}
     prepared = {(item.media_type, item.identity): item for item in pending_writes}
-    adopted: dict[tuple[str, str, str], str] = {}
+    adopted = {}
+    record_caches = {}
+    image_updates = {}
     writes = []
     edits = []
 
@@ -95,24 +98,31 @@ def prepare_source_media_adoption(
                 if (not separator or not is_immutable_doc_id(source_doc_id)
                         or (collection == owner.collection and source_doc_id == doc_id)):
                     break
-                source_key = collection, media_type, identity
+                source_key = collection, media_type, identity, kind == "image"
                 destination_media = managed_media_config(owner.document_config, media_type)
                 if source_key not in adopted:
                     destination = f"{doc_id}/{relative_path}"
                     try:
-                        data = adapter_for(source_owner, collection, media_type).read(identity)
-                        key = media_type, destination
-                        existing = prepared.get(key)
-                        if existing is not None:
-                            if existing.data != data:
-                                raise FileExistsError(f"Competing media at {media_type}/{destination}; choose another filename")
-                        else:
-                            item = prepare_source_media_write(
-                                adapter_for(owner.document_config, owner.collection, media_type),
-                                media_type, destination, data, replace=False,
-                            )
-                            prepared[key] = item
-                            writes.append(item)
+                        facts = None
+                        if kind == "image" and media_type == "img":
+                            facts = lookup_record(source_owner, identity, record_caches.setdefault(collection, {}))
+                        names = rendition_files(identity, facts) if facts is not None else [identity]
+                        if facts is not None:
+                            image_updates[relative_path] = facts
+                        for name in names:
+                            output = f"{doc_id}/{name.partition('/')[2]}"
+                            data = adapter_for(source_owner, collection, media_type).read(name)
+                            key = media_type, output
+                            existing = prepared.get(key)
+                            if existing is not None:
+                                if existing.data != data:
+                                    raise FileExistsError(f"Competing media at {media_type}/{output}; choose another filename")
+                            else:
+                                item = prepare_source_media_write(
+                                    adapter_for(owner.document_config, owner.collection, media_type), media_type, output, data, replace=False,
+                                )
+                                prepared[key] = item
+                                writes.append(item)
                     except (ValueError, OSError, RuntimeError) as error:
                         raise ValueError(f"Source {doc_id}: media adoption for {path} failed: {error}") from error
                     adopted[source_key] = destination
@@ -131,4 +141,4 @@ def prepare_source_media_adoption(
     for start, end, replacement in edits:
         parts.extend((body[offset:start], replacement))
         offset = end
-    return "".join(parts) + body[offset:], writes
+    return "".join(parts) + body[offset:], writes, image_updates

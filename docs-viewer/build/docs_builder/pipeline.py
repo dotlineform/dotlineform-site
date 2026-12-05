@@ -48,6 +48,7 @@ class DocsDataBuilder(
     ) -> None:
         self.repo_root = repo_root.resolve()
         self.config = config
+        self.image_record_cache = {}
         self.media_owner = getattr(self, "collection_config", config)
         self.workspace = load_docs_workspace_config(self.repo_root) if workspace is None else workspace
         self.report_source_contract = None

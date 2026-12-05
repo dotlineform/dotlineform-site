@@ -6,24 +6,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+from webp_renditions import primary_candidates, primary_names
 from docs_artifact_locations import ArtifactLocation
 from docs_catalogue_media import read_catalogue_media_config
 from docs_publication_paths import confined, working_owner
 from docs_workspace_config import DocsWorkspaceConfig, generated_documents_path
-
-
-def catalogue_renditions(work_id: str, width_px: int, policy: dict[str, Any]) -> tuple[dict[int, str], str]:
-    """Select filename identities and deduplicate equal intrinsic width descriptors."""
-    primary = policy["primary"]
-    widths = sorted(set(primary["widths"]))
-
-    def rendition(width: int) -> str:
-        return f"{work_id}-{primary['suffix']}-{width}.{policy['format']}"
-
-    candidates = {}
-    for width in widths:
-        candidates.setdefault(min(width, width_px), rendition(width))
-    return candidates, rendition(widths[-1])
 
 
 def entry_metadata_lines(work: dict[str, Any], work_id: str) -> list[str]:
@@ -43,12 +30,13 @@ def entry_metadata_lines(work: dict[str, Any], work_id: str) -> list[str]:
 def prepare_work_image(
     work_id: str, image: dict[str, Any], policy: dict[str, Any],
 ) -> tuple[dict[str, Any], str]:
-    candidates, full_image = catalogue_renditions(work_id, image["width_px"], policy)
+    names = primary_names(work_id, policy["primary"], policy["format"])
+    candidates = primary_candidates(names, image["width_px"])
     return {
         **image,
         "default": next(iter(candidates.values())),
         "candidates": [{"identity": identity, "width_px": width} for width, identity in candidates.items()],
-    }, full_image
+    }, names[max(names)]
 
 
 def adopt_catalogue_work(

@@ -11,6 +11,7 @@ from typing import Iterable
 
 from docs_artifact_locations import list_filesystem_artifact_identities
 from docs_workspace_config import DocsStageConfig, DocsCollectionConfig
+from docs_image_renditions import lookup_record, rendition_files
 from docs_source_model import parse_source_text
 
 BUILD_DIR = Path(__file__).resolve().parents[1] / "build"
@@ -64,12 +65,16 @@ def parsed_source_media_references(
     body_start: int,
     source_tokens: Iterable[SourceTokenOccurrence],
     doc_id: str,
+    image_cache: dict | None = None,
+    selected_images: set | None = None,
 ) -> tuple[DocsMediaReference, ...]:
     """Extract body media using completed token parsing; artwork is independent."""
 
     if config.media is None:
         return ()
     found: set[tuple[str, str, str]] = set()
+    if image_cache is None:
+        image_cache = {}
     media_types = {
         media_type: media for media_type, media in config.media.types.items()
         if media_type != "thumbs"
@@ -86,7 +91,15 @@ def parsed_source_media_references(
         for media_type, media in media_types.items():
             prefix = media.reference_prefix.as_posix() + "/"
             if media_type in {"img", "svg"} and token.media_path.startswith(prefix):
-                found.add((media_type, token.media_path.removeprefix(prefix), token.media_path))
+                identity = token.media_path.removeprefix(prefix)
+                facts = lookup_record(config, identity, image_cache) if media_type == "img" else None
+                if facts is not None:
+                    if selected_images is not None and identity.startswith(doc_id + "/"):
+                        selected_images.add(identity.split("/", 1)[1])
+                    for name in rendition_files(identity, facts):
+                        found.add((media_type, name, prefix + name))
+                else:
+                    found.add((media_type, identity, token.media_path))
     # New token fields and inactive examples must not leak into legacy path scans.
     if surrounding:
         source = " ".join([*surrounding, source[offset:]])
