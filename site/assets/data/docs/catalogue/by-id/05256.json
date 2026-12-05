@@ -1,0 +1,69 @@
+{
+  "doc_id": "05256",
+  "title": "architectural 3",
+  "added_date": "2026-12-05 19:36:23",
+  "last_updated": "2026-12-05 19:36:23",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05256"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "149",
+      "entry": {
+        "metadata_lines": [
+          "2012",
+          "video",
+          "00:54",
+          "",
+          "cat. 05256"
+        ],
+        "resources": []
+      },
+      "video": "05256/master.m3u8",
+      "image": {
+        "alt": "architectural 3",
+        "width_px": 1920,
+        "height_px": 1080,
+        "version": 1,
+        "default": "05256-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05256-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05256-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05256-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05256-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "316",
+          "label": "architecture",
+          "relation": "direct"
+        },
+        {
+          "id": "363",
+          "label": "video",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

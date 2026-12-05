@@ -82816,6 +82816,53 @@
           "master.m3u8"
         ]
       }
+    },
+    "05256": {
+      "work_id": "05256",
+      "series_id": "149",
+      "project_folder": "architecture",
+      "project_subfolder": "frames",
+      "project_filename": "architectural 3 - poster.png",
+      "video_source": "architecture/video/architectural 3.mp4",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "architectural 3",
+      "year": 2012,
+      "year_display": "2012",
+      "medium": "video",
+      "duration": "00:54",
+      "width_px": 1920,
+      "height_px": 1080,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "360p/index.m3u8",
+          "360p/init_0.mp4",
+          "360p/segment-0000.m4s",
+          "360p/segment-0001.m4s",
+          "360p/segment-0002.m4s",
+          "360p/segment-0003.m4s",
+          "360p/segment-0004.m4s",
+          "360p/segment-0005.m4s",
+          "360p/segment-0006.m4s",
+          "360p/segment-0007.m4s",
+          "360p/segment-0008.m4s",
+          "360p/segment-0009.m4s",
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "720p/segment-0004.m4s",
+          "720p/segment-0005.m4s",
+          "720p/segment-0006.m4s",
+          "720p/segment-0007.m4s",
+          "720p/segment-0008.m4s",
+          "720p/segment-0009.m4s",
+          "master.m3u8"
+        ]
+      }
     }
   }
 }
