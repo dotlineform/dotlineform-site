@@ -1,0 +1,21 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-05T22:14:40Z",
+    "gallery_id": "366"
+  },
+  "gallery": {
+    "gallery_id": "366",
+    "title": "fault line"
+  },
+  "member_works": [
+    {
+      "work_id": "05257",
+      "title": "fault line"
+    },
+    {
+      "work_id": "05258",
+      "title": "fault line compression"
+    }
+  ]
+}

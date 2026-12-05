@@ -1,0 +1,65 @@
+{
+  "doc_id": "05257",
+  "title": "fault line",
+  "added_date": "2026-12-05 22:14:46",
+  "last_updated": "2026-12-05 22:14:46",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05257"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "186",
+      "entry": {
+        "metadata_lines": [
+          "2000, 2011",
+          "video",
+          "3:03",
+          "",
+          "cat. 05257"
+        ],
+        "resources": []
+      },
+      "video": "05257/master.m3u8",
+      "image": {
+        "alt": "fault line",
+        "width_px": 1050,
+        "height_px": 576,
+        "version": 1,
+        "default": "05257-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05257-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05257-primary-1200.webp",
+            "width_px": 1050
+          }
+        ]
+      },
+      "full_image": "05257-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "363",
+          "label": "video",
+          "relation": "direct"
+        },
+        {
+          "id": "366",
+          "label": "fault line",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

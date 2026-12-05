@@ -82198,6 +82198,78 @@
           "master.m3u8"
         ]
       }
+    },
+    "05257": {
+      "work_id": "05257",
+      "series_id": "186",
+      "project_folder": "fault line",
+      "project_subfolder": "frames",
+      "project_filename": "fault line - poster.png",
+      "video_source": "fault line/video/fault line.mov",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "fault line",
+      "year": 2011,
+      "year_display": "2000, 2011",
+      "medium": "video",
+      "duration": "3:03",
+      "width_px": 1050,
+      "height_px": 576,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "720p/segment-0004.m4s",
+          "720p/segment-0005.m4s",
+          "720p/segment-0006.m4s",
+          "720p/segment-0007.m4s",
+          "720p/segment-0008.m4s",
+          "720p/segment-0009.m4s",
+          "720p/segment-0010.m4s",
+          "720p/segment-0011.m4s",
+          "720p/segment-0012.m4s",
+          "720p/segment-0013.m4s",
+          "720p/segment-0014.m4s",
+          "720p/segment-0015.m4s",
+          "720p/segment-0016.m4s",
+          "720p/segment-0017.m4s",
+          "720p/segment-0018.m4s",
+          "720p/segment-0019.m4s",
+          "720p/segment-0020.m4s",
+          "720p/segment-0021.m4s",
+          "720p/segment-0022.m4s",
+          "720p/segment-0023.m4s",
+          "720p/segment-0024.m4s",
+          "720p/segment-0025.m4s",
+          "720p/segment-0026.m4s",
+          "720p/segment-0027.m4s",
+          "720p/segment-0028.m4s",
+          "720p/segment-0029.m4s",
+          "720p/segment-0030.m4s",
+          "master.m3u8"
+        ]
+      }
+    },
+    "05258": {
+      "work_id": "05258",
+      "series_id": "186",
+      "project_folder": "fault line",
+      "project_filename": "fault line compression.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "fault line compression",
+      "width_cm": 50,
+      "height_cm": 50,
+      "year": 2026,
+      "year_display": "2000, 2026",
+      "medium": "digital c-type print",
+      "width_px": 5906,
+      "height_px": 5906
     }
   }
 }

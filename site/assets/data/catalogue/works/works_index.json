@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-05T19:36:17Z"
+    "generated_at_utc": "2026-12-05T22:14:40Z"
   },
   "works": {
     "00001": {
@@ -20751,6 +20751,14 @@
     "05256": {
       "work_id": "05256",
       "title": "architectural 3"
+    },
+    "05257": {
+      "work_id": "05257",
+      "title": "fault line"
+    },
+    "05258": {
+      "work_id": "05258",
+      "title": "fault line compression"
     }
   }
 }

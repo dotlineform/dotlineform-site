@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-11-28T10:23:50Z"
+    "generated_at_utc": "2026-12-05T22:13:20Z"
   },
   "galleries": {
     "001": {
@@ -783,6 +783,10 @@
     "365": {
       "gallery_id": "365",
       "title": "writing"
+    },
+    "366": {
+      "gallery_id": "366",
+      "title": "fault line"
     }
   }
 }
