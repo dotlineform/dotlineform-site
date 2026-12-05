@@ -3,14 +3,24 @@ draft: false
 doc_id: d-20261122-131045-1f936c
 title: Video Inventory And Source Organisation
 added_date: "2026-11-22 13:10:45"
-last_updated: "2026-12-04"
-summary: Reconcile Catalogue film Works, local video sources and published cuts, and agree a consistent Projects layout.
-ui_status: proposed
+last_updated: "2026-12-05"
+summary: Track the published Catalogue films, their source inventories in Project Notes and the remaining videos to review.
+ui_status: in_progress
 parent_id: d-20261118-235100-64ad2e
 ---
 # Video Inventory And Source Organisation
 
 Review the videos project by project before choosing cuts for the Catalogue. Establish which local files match the Vimeo and YouTube uploads, which local sources are still missing or unconfirmed, and where to keep confirmed files in Projects. The inventory supplies source sizes and runtimes for a wider R2 rollout. The completed HLS pilot established the first source for Catalogue video. [Catalogue HLS Video Pilot](../deliveries/Catalogue_HLS_Video_Pilot.md)
+
+## Progress
+
+As of 5 December 2026, the first three projects have video inventories in Manage’s [Project Notes](/docs/?doc=d-20261204-144322-afb19b). Four selected film Works from these projects have been published and deployed. Total R2 storage now stands at approximately **3 GB**.
+
+| Project inventory | Deployed Catalogue Works | Source decisions |
+| --- | --- | --- |
+| [a world of non-linearity](/docs/?collection=project-notes&doc=d-20261204-144454-ff53fb) | [04968](/docs/?collection=catalogue&doc=04968) (10:15) and [04980](/docs/?collection=catalogue&doc=04980) (10:19 nerve cut) | The 10:15 cut uses the 720p Vimeo download. The local nerve export matches its Vimeo upload in title and runtime. The note leaves the picture and sound comparison open. |
+| [by the river](/docs/?collection=project-notes&doc=d-20261204-144454-442505) | [05058](/docs/?collection=catalogue&doc=05058) · 6:43 original loop | The streaming source is the cropped original loop. The note identifies the separate 6:52 *about time mix* on Vimeo and records the source footage and soundtracks. |
+| [nerve forms](/docs/?collection=project-notes&doc=d-20261204-144454-9bab0d) | [05249](/docs/?collection=catalogue&doc=05249) · 17:17 | The silent `nerve forms.mp4` matches the Vimeo upload. The five later exports appear to be unpublished experiments. |
 
 ## Where The Inventory Lives
 
@@ -56,26 +66,19 @@ Use **Catalogue Medium** to find registered film Works and **Work Links** to rev
 2. Match by film and cut. Use titles, durations and variant notes to narrow the candidates, then compare the picture and soundtrack when the match is ambiguous. Confirm the best available local source for each cut, including a finished export where it is the surviving copy. Update the Work for a cut already registered, or create its Work when you decide to register it. A cut published on both platforms can carry both links on its Work.
 3. For a published cut with no confirmed local source, record the open question and platform URLs in the project note. If the cut is registered, keep its reader-facing platform links on the Work and leave the local video source blank. Check the platform's download options and record whether a recovered file is the source upload or a platform-generated copy when known. [Vimeo source file storage](https://help.vimeo.com/hc/en-us/articles/46427284891537-Store-your-source-files-on-Vimeo)
 
-Start with these examples to settle how we identify distinct cuts and choose a source. The durations below come from saved project notes and Catalogue metadata.
-
-| Project | First review |
-| --- | --- |
-| **nerve forms** | Identify the finished cuts among the exports and extracts. Work `00581` describes the print. Work `00008`, the book *nerve*, has a Vimeo link labelled *nerve forms*. |
-| **by the river** | The project note records separate **6:43** and **6:52** cuts with separate Vimeo links. Confirm which cut Work `05058` represents, since it records **6:52** and links to the video labelled **6:43**. Register the other cut as its own Work if you choose to include it in the Catalogue, then group them in a Gallery. |
-| **a world of non-linearity** | File 1 is the **10:15** Vimeo download linked by Work `04968`. File 2 is its **33:20** picture source. For the nerve cut, compare the **10:19** local export (File 3) with the Vimeo upload linked by Work `04980` to confirm they are the same cut. |
-
 ## Proposed Projects Layout
 
 Start with the convention already used in *by the river*. Use `<project>/video/` for finished copies and `<project>/source video/` for source footage where it exists. Keep filenames that distinguish meaningful cuts. Confirm the file-to-Work matches before agreeing moves or renames, then update the affected Catalogue paths to point to the selected files. [Configured Work media roots](../reference/Catalogue_Media_Pipeline_Config.md#work-media-sources)
 
 ## 1080p Playback Assessment
 
-The current HLS encoder tops out at 1280 × 720. Use the recorded source dimensions and runtimes to identify confirmed 1080p or larger originals and shortlist cuts where fine detail is visible at the intended viewing size. [Current cap and player sizing](../deliveries/Catalogue_Video_In_Media_View.md#player-sizing)
+Playback quality looks satisfactory on the deployed films. Continue preparing the remaining videos at 360p and up to 720p. Defer the 1080p assessment until those videos are done. [Current cap and player sizing](../deliveries/Catalogue_Video_In_Media_View.md#player-sizing)
 
-If a higher rendition looks worthwhile, compare 720p and 1080p encodes of a representative cut. Assess the visible benefit at desktop or fullscreen size, preparation time, added package bytes per minute, and the bitrate required for playback. Use the candidate runtimes to estimate the additional R2 storage. Check seeking and quality switching on desktop and phone before deciding which cuts warrant an extra rendition. [Measured 360p and 720p baseline](../deliveries/Catalogue_HLS_Video_Pilot.md#local-preparation)
+When the review resumes, use the inventories to choose a representative 1080p or larger source where fine detail matters. Compare 720p and 1080p at desktop or fullscreen size, then weigh any visible improvement against preparation time, playback bitrate and the additional R2 storage over the selected films’ runtimes. Check seeking and quality switching on desktop and phone if an extra rendition is being considered. [Measured 360p and 720p baseline](../deliveries/Catalogue_HLS_Video_Pilot.md#local-preparation)
 
 ## Completion Gates
 
-- [ ] Reconcile the first three projects using the current Projects report and the project-note table. Agree the folder and naming convention and decide whether a video-specific report would help before broadening the review.
+- [x] Inventory the first three projects in Project Notes and publish and deploy their four selected film Works.
+- [ ] Settle the folder and naming convention for the wider review and decide whether a video-specific report would help.
 - [ ] Review the remaining local projects and both platform libraries. Keep cut decisions and unresolved sources in the project notes, save confirmed sources and reader-facing links for registered cuts on their own Works, and group related cuts with a Gallery.
 - [ ] Measure the confirmed local source file sizes directly when totalling the inventory. Use the total bytes, combined runtime of the selected cuts and unresolved source count to plan the wider R2 rollout. [Measured pilot estimate](../deliveries/Catalogue_HLS_Video_Pilot.md#video-inventory-and-hosting-estimates)
