@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-05T11:05:42Z",
+    "generated_at_utc": "2026-12-05T16:14:32Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -36,6 +36,10 @@
     {
       "work_id": "05251",
       "title": "10000 (1) - 57-22 - 10 minute extract"
+    },
+    {
+      "work_id": "05254",
+      "title": "architectural 1"
     }
   ]
 }

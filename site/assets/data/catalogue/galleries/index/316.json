@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-10-23T07:10:13Z",
+    "generated_at_utc": "2026-12-05T16:14:32Z",
     "gallery_id": "316"
   },
   "gallery": {
@@ -108,6 +108,10 @@
     {
       "work_id": "04812",
       "title": "architecture source"
+    },
+    {
+      "work_id": "05254",
+      "title": "architectural 1"
     }
   ]
 }

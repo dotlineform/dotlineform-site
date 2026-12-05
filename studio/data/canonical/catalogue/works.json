@@ -82718,6 +82718,39 @@
       "duration": "57:22",
       "width_px": 1920,
       "height_px": 1080
+    },
+    "05254": {
+      "work_id": "05254",
+      "series_id": "149",
+      "project_folder": "architecture",
+      "project_subfolder": "frames",
+      "project_filename": "architectural 1 - poster.png",
+      "video_source": "architecture/video/architectural 1.mp4",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "architectural 1",
+      "year": 2007,
+      "year_display": "2007",
+      "medium": "video",
+      "duration": "00:13",
+      "width_px": 1920,
+      "height_px": 1080,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "360p/index.m3u8",
+          "360p/init_0.mp4",
+          "360p/segment-0000.m4s",
+          "360p/segment-0001.m4s",
+          "360p/segment-0002.m4s",
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "master.m3u8"
+        ]
+      }
     }
   }
 }

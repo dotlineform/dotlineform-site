@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-05T11:14:27Z"
+    "generated_at_utc": "2026-12-05T16:14:32Z"
   },
   "works": {
     "00001": {
@@ -20739,6 +20739,10 @@
     "05253": {
       "work_id": "05253",
       "title": "10000 (1) - 57-22"
+    },
+    "05254": {
+      "work_id": "05254",
+      "title": "architectural 1"
     }
   }
 }
