@@ -26,4 +26,4 @@ The [10,000 Project Note](/docs/?collection=project-notes&doc=d-20261205-101858-
 
 ## 1080p playback
 
-Current Catalogue preparation produces 360p and up to 720p. The author found playback satisfactory on the deployed films. A 1080p rendition is a separate future delivery only if a film shows a need for it. A useful first comparison would be fine detail in the same scene at 720p and 1080p in fullscreen, weighed against bitrate and storage. [Current cap and player sizing](Catalogue_Video_In_Media_View.md#player-sizing) · [Measured HLS baseline](Catalogue_HLS_Video_Pilot.md#local-preparation)
+The author found playback satisfactory on the deployed films and chose a single rendition up to 720p. A 1080p rendition is a separate future delivery only if a film shows a need for it. A useful first comparison would be fine detail in the same scene at 720p and 1080p in fullscreen, weighed against bitrate and storage. [Current cap and player sizing](Catalogue_Video_In_Media_View.md#player-sizing) · [720p cutover](Catalogue_R2_Video_Delivery.md#720p-cutover)

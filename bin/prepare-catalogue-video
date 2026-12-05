@@ -25,29 +25,26 @@ fi
 stream_headers=$(ffmpeg -nostdin -loglevel error -i "$source_video" \
   -map 0:v:0 -map '0:a:0?' -c copy -frames:v 0 -frames:a 0 -f framecrc -)
 if [[ "$stream_headers" == *"#media_type 1: audio"* ]]; then
-  stream_options=(-map '[vlow]' -map 0:a:0 -map '[vhigh]' -map 0:a:0 -c:a aac -b:a 128k -ac 2)
-  variant_map='v:0,a:0,name:360p v:1,a:1,name:720p'
+  stream_options=(-map 0:v:0 -map 0:a:0 -c:a aac -b:a 128k -ac 2)
+  variant_map='v:0,a:0,name:720p'
 else
-  stream_options=(-map '[vlow]' -map '[vhigh]')
-  variant_map='v:0,name:360p v:1,name:720p'
+  stream_options=(-map 0:v:0)
+  variant_map='v:0,name:720p'
 fi
 
 mkdir -p -- "$(dirname "$output_directory")"
 mkdir -- "$output_directory"
 
-# Use one timeline and a closed GOP with a keyframe at each segment boundary.
 frame_rate=25
 segment_seconds=6
+# Retain init_1.mp4 so subsequent prepares replace the existing 720p initialization file.
 ffmpeg -hide_banner -nostdin -nostats -loglevel warning -xerror -i "$source_video" \
-  -filter_complex "[0:v:0]fps=$frame_rate,split=2[low][high];
-    [low]scale='min(iw,640)':'min(ih,360)':force_original_aspect_ratio=decrease:force_divisible_by=2[vlow];
-    [high]scale='min(iw,1280)':'min(ih,720)':force_original_aspect_ratio=decrease:force_divisible_by=2[vhigh]" \
   "${stream_options[@]}" \
+  -vf "fps=$frame_rate,scale='min(iw,1280)':'min(ih,720)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:v libx264 -preset medium -pix_fmt yuv420p -g "$((frame_rate * segment_seconds))" -sc_threshold 0 -flags +cgop \
-  -b:v:0 650k -maxrate:v:0 850k -bufsize:v:0 1300k \
-  -b:v:1 2400k -maxrate:v:1 2800k -bufsize:v:1 4800k \
+  -b:v 2400k -maxrate:v 2800k -bufsize:v 4800k \
   -f hls -hls_playlist_type vod -hls_segment_type fmp4 \
-  -hls_time "$segment_seconds" -hls_flags independent_segments -hls_fmp4_init_filename init.mp4 \
+  -hls_time "$segment_seconds" -hls_flags independent_segments -hls_fmp4_init_filename init_1.mp4 \
   -var_stream_map "$variant_map" \
   -hls_segment_filename "$output_directory/%v/segment-%04d.m4s" \
   -master_pl_name master.m3u8 "$output_directory/%v/index.m3u8"

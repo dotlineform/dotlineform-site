@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261126-160014-0d93bf
 title: Catalogue Video In Media View
 added_date: "2026-11-26 16:00:14"
-last_updated: "2026-11-26"
+last_updated: "2026-12-05"
 summary: Delivered playback of the selected Catalogue film in Media View using the Work's existing poster and HLS package.
 ui_status: done
 parent_id: d-20260419-000000-d2e47b
@@ -20,7 +20,7 @@ Use the player’s fullscreen control for larger playback on the film’s own Ca
 
 The saved poster dimensions set the player’s maximum size and aspect ratio. A smaller player displays at that size when there is room. Larger players scale down proportionally to fit the media pane and available viewport height. The frame stays stable when HLS switches quality. Work `05248` has a 1280 × 720 poster matching its largest rendition. If future posters differ from their films and exact video sizing matters, carry the prepared video dimensions with the Work. [Current Media View image sizing](../../docs-viewer/static/css/docs-viewer.css)
 
-**Current encoding cap.** Prepare video produces HLS renditions up to 640 × 360 and 1280 × 720. A 1080p source currently plays at up to 720p. The same responsive sizing rule applies if a 1080p rendition is added later. [Encoder settings](../../bin/prepare-catalogue-video) · [1080p playback decision](Video_Inventory_And_Source_Organisation.md#1080p-playback)
+**Current encoding cap.** Prepare video produces one HLS rendition up to 1280 × 720. The same responsive sizing rule applies if a 1080p rendition is added later. [Encoder settings](../../bin/prepare-catalogue-video) · [1080p playback decision](Video_Inventory_And_Source_Organisation.md#1080p-playback)
 
 ## Delivered Workflow
 

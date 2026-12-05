@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261126-124843-51565b
 title: Catalogue R2 Video Delivery
 added_date: "2026-11-26 12:48:43"
-last_updated: "2026-11-26"
+last_updated: "2026-12-05"
 summary: Published and accepted the first Catalogue film with inline R2 playback and in-place package replacement.
 ui_status: done
 parent_id: d-20260419-000000-d2e47b
@@ -19,7 +19,7 @@ parent_id: d-20260419-000000-d2e47b
 
 ## Prepared Package Identity And Replacement
 
-The film's Work ID identifies one HLS package containing both playback renditions. Its public master playlist is `works/video/<work-id>/master.m3u8` on the configured R2 media host. Successful preparation selects a complete package for that Work. Publishing a replacement writes its files to the same Work paths during the normal per-Work media transfer. Files a replacement playlist no longer references follow the existing manual cleanup policy for unreferenced Work media. Revisit uninterrupted playback during replacement if site readership warrants it. [Work media publication](../reference/Catalogue_Save_And_Refresh.md#storage-and-selection)
+The film's Work ID identifies its HLS package. Its public master playlist is `works/video/<work-id>/master.m3u8` on the configured R2 media host. Successful preparation selects a complete package for that Work. Publishing a replacement writes its files to the same Work paths during the normal per-Work media transfer. Files a replacement playlist no longer references follow the existing manual cleanup policy for unreferenced Work media. Revisit uninterrupted playback during replacement if site readership warrants it. [Work media publication](../reference/Catalogue_Save_And_Refresh.md#storage-and-selection)
 
 ## Delivered Workflow
 
@@ -44,11 +44,17 @@ The author confirmed the timer during a second preparation from the same origina
 
 Prepare resolves only the chosen Projects source and records the files from its fresh encode directory. Refresh and Regenerate carry those exact files through the existing queues. Publish uses the existing confined media paths and selected-transfer verification. Replacement adds no R2 inventory scan or automatic orphan cleanup. Poster-only and metadata-only edits keep their existing preparation path.
 
+## 720p Cutover
+
+On 5 December 2026 the Catalogue adopted one HLS rendition up to 720p. The ten published film Works kept their master URLs and existing 720p media. Their Catalogue package records and Working, Preview and R2 masters now select only that rendition. After all ten public masters and their 720p media paths were verified, the cleanup removed 742 retired 360p objects totalling 374,527,564 bytes from R2 and the matching copies from Working and Preview. All 742 retained R2 rendition files kept their original ETags.
+
+**Code review.** The encoder owns the change. Studio already reads duration from the 720p playlist, and the player follows the master. The stream-header read selects the correct FFmpeg map for sound or silence. The encoder keeps the existing 720p initialization filename for later replacements. The one-time inventory and deletion belong to this cutover. Future prepares continue to process just the selected source. Short excerpts of an audio-bearing film and a silent film were encoded and decoded through their new single-rendition masters.
+
 ## Live Review
 
 Record broader browser coverage, audio and motion observations, and bandwidth drop and recovery during live use as devices and conditions are available. Use Work `05248` for Catalogue playback checks.
 
-Use the runtimes in each project’s video inventory to estimate package storage for selected cuts. The measured pilot used about 22 MB per minute across both renditions. [Video inventory recipe](../recipes/Create_A_Video_Contact_Sheet.md#review-the-videos-in-project-notes)
+Use the runtimes in each project’s video inventory to estimate package storage. At the encoder targets, allow approximately 18 MB per minute for the video and another 1 MB per minute for films with audio. Actual sizes depend on the material. [Video inventory recipe](../recipes/Create_A_Video_Contact_Sheet.md#review-the-videos-in-project-notes)
 
 [Catalogue Video In Media View](Catalogue_Video_In_Media_View.md) records the accepted playback in the selected Work pane and the decisions for a later inline player in ordinary documents. Revisit controls beyond the browser's standard controls as live use informs them.
 
