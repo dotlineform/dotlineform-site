@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-6fbb0f630d04dd36097d38befea4a694",
-    "generated_at_utc": "2026-12-02T12:14:02Z",
+    "version": "blake2b-2c2c837fee49b62884d0c6299c7eb17f",
+    "generated_at_utc": "2026-12-05T18:50:05Z",
     "count": 336
   },
   "fields": [
@@ -1681,8 +1681,8 @@
     {
       "id": "d-20260727-225608-c844db",
       "title": "certainty",
-      "last_updated": "2026-12-01",
-      "display_meta": "2026-12-01 • Concepts",
+      "last_updated": "2026-12-05",
+      "display_meta": "2026-12-05 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
