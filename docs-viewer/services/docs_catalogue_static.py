@@ -9,16 +9,10 @@ import re
 from typing import Any
 from urllib.parse import quote, urlencode, urlsplit
 
-from docs_image_tokens import FIGURE_NATURAL_WIDTH_CLASS, FIGURE_PLACEMENT_CLASSES
+from docs_image_tokens import image_figure_classes
 from docs_catalogue_projection import catalogue_preparation_inputs
 from docs_publication_media import catalogue_public_thumbnail_location
 from docs_workspace_config import DocsWorkspaceConfig
-
-
-LEFT_IMAGE_SIZE_CLASSES = {
-    "third": "docsViewerFigure--left-third",
-    "thumbnail": "docsViewerFigure--left-thumbnail",
-}
 
 
 @dataclass(frozen=True)
@@ -135,19 +129,14 @@ def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | N
         entry_href=entry_href,
     )
     if mode == "image":
-        modifiers = [FIGURE_PLACEMENT_CLASSES[options["placement"]]]
-        if not options["fill_width"]:
-            modifiers.append(FIGURE_NATURAL_WIDTH_CLASS)
-        left_size = options.get("left_size")
-        if left_size:
-            modifiers.append(LEFT_IMAGE_SIZE_CLASSES[left_size])
+        classes = image_figure_classes(options["placement"], options["fill_width"], options.get("left_size", ""))
         blocks = []
         if options["use_work_title_caption"]:
             blocks.append(f'<span class="docsViewerFigure__caption">{html.escape(presentation["label"])}</span>')
         if options["summary_html"]:
             blocks.append(f'<span class="docsViewerFigure__summary">{options["summary_html"]}</span>')
         caption = f'<figcaption>{"".join(blocks)}</figcaption>' if blocks else ""
-        return f'<figure class="docsViewerFigure {" ".join(modifiers)}"{attrs}>{image}{caption}</figure>'
+        return f'<figure class="{classes}"{attrs}>{image}{caption}</figure>'
     entry = presentation["entry"]
     metadata = "<br>".join(html.escape(line) for line in entry["metadata_lines"])
     resources = []

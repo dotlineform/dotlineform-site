@@ -1,7 +1,7 @@
 import { decodeImageValue, encodeImageValue } from "./source-token-parser.js";
-import { IMAGE_PLACEMENTS } from "./image-placement.js";
+import { IMAGE_PLACEMENTS, validImageLeftSize } from "./image-placement.js";
 
-var FIELDS = new Set(["alt", "caption", "summary", "placement", "fill_width"]);
+var FIELDS = new Set(["alt", "caption", "summary", "placement", "fill_width", "left_size"]);
 var TEXT_SPACE = /[\t\n\v\f\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+/g;
 
 function imageText(value, multiline) {
@@ -38,13 +38,15 @@ export function serializeImageToken(options = {}) {
     || typeof options.fillWidth !== "boolean") return "";
   var alt = imageText(options.alt, false);
   var placement = imageText(options.placement, false).toLowerCase();
+  var leftSize = options.leftSize === undefined ? "" : options.leftSize;
   caption = imageText(caption, false);
   summary = imageText(summary, true);
-  if (!alt || !IMAGE_PLACEMENTS.has(placement)) return "";
+  if (!alt || !IMAGE_PLACEMENTS.has(placement) || !validImageLeftSize(leftSize, placement, options.fillWidth)) return "";
   var fields = [["alt", alt]];
   if (caption) fields.push(["caption", caption]);
   if (summary) fields.push(["summary", summary]);
   fields.push(["placement", placement], ["fill_width", options.fillWidth ? "true" : "false"]);
+  if (leftSize) fields.push(["left_size", leftSize]);
   try {
     return "[[image:" + encodePath(options.mediaPath) + "|" + fields.map(function (field) {
       return field[0] + "=" + encodeImageValue(field[1]);
@@ -77,7 +79,7 @@ export function parseImageToken(raw, options = {}) {
   if (!["true", "false"].includes(fields.fill_width)) return null;
   var token = {
     mediaPath: mediaPath, alt: fields.alt, caption: fields.caption || "", summary: fields.summary || "",
-    placement: fields.placement, fillWidth: fields.fill_width === "true"
+    placement: fields.placement, fillWidth: fields.fill_width === "true", leftSize: fields.left_size || ""
   };
   if (serializeImageToken(token) !== raw) return null;
   var start = Number.isInteger(options.start) ? options.start : 0;

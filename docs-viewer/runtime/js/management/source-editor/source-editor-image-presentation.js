@@ -1,4 +1,4 @@
-import { imageWrapCheckboxHtml, mountImagePlacement, readImagePlacement } from "./image-placement.js";
+import { imageLayoutHtml, mountImageLayout, readImageLayout } from "./image-placement.js";
 
 function cleanString(value) {
   return String(value == null ? "" : value).trim();
@@ -24,32 +24,11 @@ export function imagePresentationHtml(options = {}) {
         '<input class="docsViewer__fieldInput" id="' + idPrefix + 'Caption" data-role="media-caption-text" type="text" required>' +
       "</label>" +
     "</div>" +
-      '<label class="docsViewer__field docsViewer__field--textarea" for="' + idPrefix + 'Summary">' +
-        '<span class="docsViewer__fieldLabel">Summary</span>' +
-        '<textarea class="docsViewer__fieldInput docsViewer__fieldInput--textarea" id="' + idPrefix + 'Summary" data-role="media-summary" rows="3"></textarea>' +
-      "</label>" +
-      '<div class="docsViewerSourceEditorMedia__placement" role="group" aria-labelledby="' + idPrefix + 'PlacementLabel">' +
-        '<span class="docsViewer__fieldLabel" id="' + idPrefix + 'PlacementLabel">Placement</span>' +
-        '<div class="docsViewerSourceEditorMedia__placementOptions">' +
-          '<label class="docsViewerSourceEditorMedia__placementOption">' +
-            '<input class="docsViewerSourceEditorMedia__radioInput" data-role="image-placement" type="radio" name="' + idPrefix + 'Placement" value="full" checked>' +
-            '<span>Full column</span>' +
-          "</label>" +
-          '<label class="docsViewerSourceEditorMedia__placementOption">' +
-            '<input class="docsViewerSourceEditorMedia__radioInput" data-role="image-placement" type="radio" name="' + idPrefix + 'Placement" value="left">' +
-            '<span>Image left</span>' +
-          "</label>" +
-          '<label class="docsViewerSourceEditorMedia__placementOption">' +
-            '<input class="docsViewerSourceEditorMedia__radioInput" data-role="image-placement" type="radio" name="' + idPrefix + 'Placement" value="right">' +
-            '<span>Image right</span>' +
-          "</label>" +
-        "</div>" +
-        imageWrapCheckboxHtml() +
-      "</div>" +
-      '<label class="docsViewer__field docsViewer__field--checkbox">' +
-        '<input class="docsViewer__checkboxInput" data-role="media-fill-width" type="checkbox" checked>' +
-        '<span class="docsViewer__fieldLabel">Fill available width</span>' +
-      "</label>";
+    '<label class="docsViewer__field docsViewer__field--textarea" for="' + idPrefix + 'Summary">' +
+      '<span class="docsViewer__fieldLabel">Summary</span>' +
+      '<textarea class="docsViewer__fieldInput docsViewer__fieldInput--textarea" id="' + idPrefix + 'Summary" data-role="media-summary" rows="3"></textarea>' +
+    "</label>" +
+    imageLayoutHtml(idPrefix);
 }
 
 export function mountImagePresentation(host, values = {}) {
@@ -57,12 +36,10 @@ export function mountImagePresentation(host, values = {}) {
   var captionInput = host.querySelector('[data-role="media-caption-text"]');
   var captionField = host.querySelector('[data-role="media-presentation"]');
   var summaryInput = host.querySelector('[data-role="media-summary"]');
-  var fillWidthInput = host.querySelector('[data-role="media-fill-width"]');
   captionToggle.checked = booleanValue(values.addCaption, true);
   captionInput.value = cleanString(values.caption);
   summaryInput.value = String(values.summary == null ? "" : values.summary).trim();
-  fillWidthInput.checked = booleanValue(values.fillWidth, true);
-  mountImagePlacement(host, cleanString(values.placement) || "full");
+  mountImageLayout(host, values);
 
   function projectCaption() {
     captionField.hidden = captionInput.disabled = !captionToggle.checked;
@@ -75,12 +52,10 @@ export function readImagePresentation(host) {
   var captionToggle = host.querySelector('[data-role="media-caption"]');
   var captionInput = host.querySelector('[data-role="media-caption-text"]');
   var summaryInput = host.querySelector('[data-role="media-summary"]');
-  var fillWidthInput = host.querySelector('[data-role="media-fill-width"]');
   return {
     addCaption: captionToggle.checked,
     caption: captionInput.value.trim(),
     summary: summaryInput.value.trim(),
-    placement: readImagePlacement(host),
-    fillWidth: fillWidthInput.checked
+    ...readImageLayout(host)
   };
 }

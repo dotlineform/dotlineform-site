@@ -9,11 +9,12 @@ from typing import Any, Callable, Iterable
 from .summary_formatting import render_summary_inline, render_summary_paragraphs
 from docs_document_identity import is_document_id
 from docs_image_tokens import (
-    FIGURE_NATURAL_WIDTH_CLASS,
     FIGURE_PLACEMENT_CLASSES,
     decode_image_value,
     encode_image_value,
+    image_figure_classes,
     parse_image_token,
+    valid_image_left_size,
 )
 from docs_source_token_scan import active_source_ranges, source_token_spans
 from docs_workspace_config import COLLECTION_ID_PATTERN
@@ -113,11 +114,7 @@ def serialize_catalogue_image_token(
     placement_value = normalize_plain_text(placement, required=True).lower()
     if placement_value not in FIGURE_PLACEMENT_CLASSES:
         return ""
-    if left_size != "" and (
-        left_size not in ("third", "thumbnail")
-        or placement_value not in ("left", "wrap-left")
-        or (left_size == "thumbnail" and fill_width)
-    ):
+    if not valid_image_left_size(left_size, placement_value, fill_width):
         return ""
     fields: list[tuple[str, str]] = [
         ("use_work_title_caption", "true" if use_work_title_caption else "false"),
@@ -202,7 +199,7 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
             raw=raw, family="image", target_type=image.media_type, target_id=image.media_path,
             title="", start=0, end=len(raw), presentation="image",
             media_path=image.media_path, alt=image.alt, caption=image.caption, summary=image.summary,
-            placement=image.placement, fill_width=image.fill_width,
+            placement=image.placement, fill_width=image.fill_width, left_size=image.left_size,
         )
     if not raw.startswith("[[") or not raw.endswith("]]") or "\n" in raw or "\r" in raw:
         return None
@@ -347,9 +344,7 @@ def render_image_reference(token: SourceTokenOccurrence, src: str | None) -> str
     if src is None:
         caption = f"<p>{html.escape(token.caption)}</p>" if token.caption else ""
         return caption + render_summary_paragraphs(token.summary, math=True)
-    modifiers = [FIGURE_PLACEMENT_CLASSES[token.placement]]
-    if not token.fill_width:
-        modifiers.append(FIGURE_NATURAL_WIDTH_CLASS)
+    classes = image_figure_classes(token.placement, token.fill_width, token.left_size)
     blocks = []
     if token.caption:
         blocks.append(f'<span class="docsViewerFigure__caption">{html.escape(token.caption)}</span>')
@@ -358,7 +353,7 @@ def render_image_reference(token: SourceTokenOccurrence, src: str | None) -> str
         blocks.append(f'<span class="docsViewerFigure__summary">{summary_html}</span>')
     caption = f'<figcaption>{"".join(blocks)}</figcaption>' if blocks else ""
     return (
-        f'<figure class="docsViewerFigure {" ".join(modifiers)}">'
+        f'<figure class="{classes}">'
         f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(token.alt, quote=True)}">'
         f'{caption}</figure>'
     )

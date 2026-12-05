@@ -224,7 +224,7 @@ export async function prepareAndInsertSourceMedia(options = {}) {
   }
   var markdown = kind === "image" ? serializeImageToken({
     mediaPath: mediaPath, alt: choice.label, caption: choice.addCaption ? choice.caption : "",
-    summary: choice.summary, placement: choice.placement, fillWidth: choice.fillWidth
+    summary: choice.summary, placement: choice.placement, fillWidth: choice.fillWidth, leftSize: choice.leftSize
   }) : fileLink(choice.label, mediaPath);
   if (!markdown) throw new Error("Image fields are invalid.");
   if (kind === "image") {

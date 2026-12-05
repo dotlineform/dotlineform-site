@@ -18,6 +18,7 @@
   --docs-viewer-line-loose: 1.7;
   --docs-viewer-font-body: var(--docs-viewer-text-md);
   --docs-viewer-font-caption: var(--docs-viewer-text-xs);
+  --docs-viewer-thumbnail-width: 96px;
   /* Document heading sizes are shared by every viewer host. */
   --docs-viewer-font-heading-1: 1.75rem;
   --docs-viewer-font-heading-2: 1.25rem;
@@ -2121,6 +2122,10 @@ body.docs-viewer-service{
   width: min(100%, var(--docs-viewer-thumbnail-width));
 }
 
+.docsViewer__content .docsViewerFigure--left-thumbnail > :is(img, .docsViewer__imageFrame){
+  max-width: min(100%, var(--docs-viewer-thumbnail-width));
+}
+
 .docsViewer__content .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail > figcaption{
   overflow-wrap: anywhere;
 }
@@ -2175,16 +2180,22 @@ body.docs-viewer-service{
   --docs-viewer-wrapped-image-width: calc((100% - var(--docs-viewer-space-5)) / 2);
 }
 
-:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third){
+:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
+  .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
+  [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third)
+){
   --docs-viewer-wrapped-image-width: calc((100% - var(--docs-viewer-space-5)) / 3);
 }
 
 /* A third-width image leaves room for prose even in one of the paired columns. */
 @container docs-image-layout (width < 36rem){
-  .docsViewer__conceptPassage > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third){
+  .docsViewer__conceptPassage > :is(
+    .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
+    [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third)
+  ){
     width: var(--docs-viewer-wrapped-image-width);
 
-    &:has(> .docsViewerFigure--natural-width){
+    &.docsViewerFigure--natural-width, &:has(> .docsViewerFigure--natural-width){
       width: fit-content;
       max-width: var(--docs-viewer-wrapped-image-width);
     }
@@ -2232,7 +2243,10 @@ body.docs-viewer-service{
     margin: 0;
   }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
+    .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail,
+    [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail)
+  ){
     width: var(--docs-viewer-thumbnail-width);
   }
 

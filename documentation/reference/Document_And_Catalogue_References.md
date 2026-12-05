@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-01"
+last_updated: "2026-12-05"
 summary: Explain current Catalogue media and image tokens, authoring, document relationships, and the public boundary.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -43,7 +43,7 @@ Work image fields use canonical percent encoding and field order. The required f
 
 ### Wrap Body Text
 
-In a paired Concept, image sizes are relative to the passage containing the token. A Catalogue image set to **Wrap left, 33%** gets one third of the passage width after the gutter. Prose flows beside it when the passage is at least 18rem wide. Below that width the image keeps its size and the prose starts underneath. Other wrapped figures and side-by-side image captions stack below 36rem. [Concept paired readings](Source_Editing.md#concept-paired-readings)
+In a paired Concept, image sizes are relative to the passage containing the token. A document or Catalogue image set to **Wrap left, 33%** gets one third of the passage width after the gutter. Prose flows beside it when the passage is at least 18rem wide. Below that width the image keeps its size and the prose starts underneath. Other wrapped figures and side-by-side image captions stack below 36rem. [Concept paired readings](Source_Editing.md#concept-paired-readings)
 
 Choose a left or right placement and **Wrap body text** to serialize `wrap-left` or `wrap-right`. Put the token on its own line with a blank line before prose. A new heading starts at full width, and narrow reading columns stack the image and text. The other placements are `full`, `left` and `right`. Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
 
@@ -53,7 +53,9 @@ Choose a left or right placement and **Wrap body text** to serialize `wrap-left`
 [[image:docs/img/example.jpg|alt=Evening%20light&placement=full&fill_width=true]]
 ```
 
-Use the exact registered `img` or `svg` logical path under the document's owner. Slash separators stay literal. Segments and fields use canonical UTF-8 percent encoding with uppercase escapes. Field order is required `alt`, optional `caption`, optional `summary`, required `placement` and required `fill_width`. Optional text fields are independent. Build emits an escaped figure with no caption block when both optional fields are empty. **Thumb** separately assigns document thumbnails. [Image grammar](../../docs-viewer/services/docs_image_tokens.py) · [Media and asset handling](Media_And_Asset_Handling.md#assigned-document-thumbnails)
+In **Add image** or **Edit image**, choose **Left** to set **Image width** to **50%** (the default), **33%** or **Thumbnail**. All three support **Wrap body text**. **Thumbnail** caps the displayed image at 96 CSS pixels wide and hides **Fill available width**. Turn on **Image detail** to let readers open the same asset at a larger size. [Document image detail](Document_Image_Detail.md)
+
+Use the exact registered `img` or `svg` logical path under the document's owner. Slash separators stay literal. Segments and fields use canonical UTF-8 percent encoding with uppercase escapes. Field order is required `alt`, optional `caption`, optional `summary`, required `placement`, required `fill_width` and optional `left_size`. A left or wrap-left placement may end in `left_size=third` or `left_size=thumbnail`. Thumbnail uses `fill_width=false`. The default half width omits `left_size`. Optional text fields are independent. Build emits an escaped figure with no caption block when both optional fields are empty. **Thumb** separately assigns document thumbnails. [Image grammar](../../docs-viewer/services/docs_image_tokens.py) · [Media and asset handling](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
 ## Source editing
 

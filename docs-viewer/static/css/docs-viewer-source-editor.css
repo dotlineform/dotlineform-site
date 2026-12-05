@@ -386,18 +386,19 @@
   transform: translateY(-50%);
 }
 
-.docsViewerCatalogueImageModal__layoutControls{
+.docsViewerSourceEditorMedia__layoutControls{
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem;
   min-width: 0;
 }
 
-.docsViewerCatalogueImageModal__layoutControls > .docsViewer__field--checkbox{
+.docsViewerSourceEditorMedia__layoutControls > .docsViewer__field--checkbox{
   flex: 0 0 auto;
 }
 
-.docsViewerCatalogueImageModal__leftSize{
+.docsViewerSourceEditorMedia__leftSize{
   grid-column: 2;
   justify-self: start;
 }

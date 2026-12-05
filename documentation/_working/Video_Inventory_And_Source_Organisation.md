@@ -47,7 +47,7 @@ Use one row per local video file under review and number the files within the pr
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | | | | | | | |
 
-### Notes by file ID
+### Notes
 
 1. **Duration and version.** Publication details, source details and any open question for this file.
 ```

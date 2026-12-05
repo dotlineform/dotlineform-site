@@ -1,4 +1,4 @@
-import { IMAGE_PLACEMENTS } from "./image-placement.js";
+import { IMAGE_PLACEMENTS, validImageLeftSize } from "./image-placement.js";
 
 var IMAGE_FIELDS = new Set(["use_work_title_caption", "summary", "placement", "fill_width", "left_size", "gallery_label", "open_entry"]);
 var CATALOGUE_TARGET_ID_PATTERNS = { work: /^[0-9]{5}$/, gallery: /^(?:[0-9]{3}|[1-9][0-9]{3,})$/ };
@@ -118,11 +118,7 @@ export function serializeCatalogueImageToken(options = {}) {
   var placement = cleanString(options.placement).toLowerCase();
   if (!IMAGE_PLACEMENTS.has(placement)) return "";
   var leftSize = options.leftSize === undefined ? "" : options.leftSize;
-  if (leftSize !== "" && (
-    (leftSize !== "third" && leftSize !== "thumbnail")
-    || (placement !== "left" && placement !== "wrap-left")
-    || (leftSize === "thumbnail" && options.fillWidth)
-  )) return "";
+  if (!validImageLeftSize(leftSize, placement, options.fillWidth)) return "";
   var fields = [
     ["use_work_title_caption", options.useWorkTitleCaption ? "true" : "false"]
   ];

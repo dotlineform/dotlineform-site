@@ -15,8 +15,11 @@ FIGURE_PLACEMENT_CLASSES = {
     "wrap-left": "docsViewerFigure--wrap-left",
     "wrap-right": "docsViewerFigure--wrap-right",
 }
-FIGURE_NATURAL_WIDTH_CLASS = "docsViewerFigure--natural-width"
-IMAGE_FIELDS = frozenset({"alt", "caption", "summary", "placement", "fill_width"})
+LEFT_IMAGE_SIZE_CLASSES = {
+    "third": "docsViewerFigure--left-third",
+    "thumbnail": "docsViewerFigure--left-thumbnail",
+}
+IMAGE_FIELDS = frozenset({"alt", "caption", "summary", "placement", "fill_width", "left_size"})
 TEXT_SPACE = re.compile(r"[\t\n\v\f\r \x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 IMAGE_PATH = re.compile(r"docs/(?:collections/[a-z0-9][a-z0-9-]*/)?(?P<media_type>img|svg)/.+")
 
@@ -31,10 +34,28 @@ class ImageToken:
     summary: str
     placement: str
     fill_width: bool
+    left_size: str = ""
 
     @property
     def media_type(self) -> str:
         return IMAGE_PATH.fullmatch(self.media_path).group("media_type")
+
+
+def valid_image_left_size(left_size: str, placement: str, fill_width: bool) -> bool:
+    return left_size == "" or (
+        placement in ("left", "wrap-left")
+        and (left_size == "third" or (left_size == "thumbnail" and not fill_width))
+    )
+
+
+def image_figure_classes(placement: str, fill_width: bool, left_size: str) -> str:
+    """Render the authored layout for either image family."""
+    classes = ["docsViewerFigure", FIGURE_PLACEMENT_CLASSES[placement]]
+    if not fill_width:
+        classes.append("docsViewerFigure--natural-width")
+    if left_size:
+        classes.append(LEFT_IMAGE_SIZE_CLASSES[left_size])
+    return " ".join(classes)
 
 
 def image_text(value: str, *, multiline: bool = False) -> str:
@@ -74,7 +95,7 @@ def decode_image_value(value: str, *, path: bool = False) -> str | None:
 
 def serialize_image_token(
     *, media_path: Any, alt: Any, caption: Any = "", summary: Any = "",
-    placement: Any, fill_width: Any,
+    placement: Any, fill_width: Any, left_size: str = "",
 ) -> str:
     """Return the one canonical source form, or empty text for invalid fields."""
     if (
@@ -87,7 +108,10 @@ def serialize_image_token(
     caption_text = image_text(caption)
     summary_text = image_text(summary, multiline=True)
     placement_text = image_text(placement).lower()
-    if not alt_text or placement_text not in FIGURE_PLACEMENT_CLASSES:
+    if (
+        not alt_text or placement_text not in FIGURE_PLACEMENT_CLASSES
+        or not valid_image_left_size(left_size, placement_text, fill_width)
+    ):
         return ""
     fields = [("alt", alt_text)]
     if caption_text:
@@ -95,6 +119,8 @@ def serialize_image_token(
     if summary_text:
         fields.append(("summary", summary_text))
     fields.extend((("placement", placement_text), ("fill_width", "true" if fill_width else "false")))
+    if left_size:
+        fields.append(("left_size", left_size))
     try:
         query = "&".join(f"{key}={encode_image_value(value)}" for key, value in fields)
         return f"[[image:{encode_image_path(media_path)}|{query}]]"
@@ -121,9 +147,12 @@ def parse_image_token(raw: str) -> ImageToken | None:
         fields[key] = value
     if not {"alt", "placement", "fill_width"}.issubset(fields) or fields["fill_width"] not in {"true", "false"}:
         return None
-    token = ImageToken(media_path, fields["alt"], fields.get("caption", ""), fields.get("summary", ""), fields["placement"], fields["fill_width"] == "true")
+    token = ImageToken(
+        media_path, fields["alt"], fields.get("caption", ""), fields.get("summary", ""),
+        fields["placement"], fields["fill_width"] == "true", fields.get("left_size", ""),
+    )
     canonical = serialize_image_token(
         media_path=token.media_path, alt=token.alt, caption=token.caption, summary=token.summary,
-        placement=token.placement, fill_width=token.fill_width,
+        placement=token.placement, fill_width=token.fill_width, left_size=token.left_size,
     )
     return token if canonical == raw else None
