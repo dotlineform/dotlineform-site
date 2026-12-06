@@ -1,0 +1,69 @@
+{
+  "doc_id": "05275",
+  "title": "home is a long way away",
+  "added_date": "2026-12-06 10:27:01",
+  "last_updated": "2026-12-06 10:27:01",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05275"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "188",
+      "entry": {
+        "metadata_lines": [
+          "2024",
+          "video",
+          "6:04",
+          "",
+          "cat. 05275"
+        ],
+        "resources": []
+      },
+      "video": "05275/master.m3u8",
+      "image": {
+        "alt": "home is a long way away",
+        "width_px": 1920,
+        "height_px": 1080,
+        "version": 1,
+        "default": "05275-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05275-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05275-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05275-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05275-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "363",
+          "label": "video",
+          "relation": "direct"
+        },
+        {
+          "id": "368",
+          "label": "home is where the light is",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

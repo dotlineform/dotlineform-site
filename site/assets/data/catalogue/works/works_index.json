@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T09:43:59Z"
+    "generated_at_utc": "2026-12-06T10:39:13Z"
   },
   "works": {
     "00001": {
@@ -20823,6 +20823,30 @@
     "05274": {
       "work_id": "05274",
       "title": "formlinedot - random sort (9:40)"
+    },
+    "05275": {
+      "work_id": "05275",
+      "title": "home is a long way away"
+    },
+    "05276": {
+      "work_id": "05276",
+      "title": "home is where the light is (still)"
+    },
+    "05277": {
+      "work_id": "05277",
+      "title": "home is where the light is - home forms"
+    },
+    "05278": {
+      "work_id": "05278",
+      "title": "home is where the light is"
+    },
+    "05279": {
+      "work_id": "05279",
+      "title": "my home (rain I)"
+    },
+    "05280": {
+      "work_id": "05280",
+      "title": "my home"
     }
   }
 }

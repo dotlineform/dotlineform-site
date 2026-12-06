@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-06T09:43:59Z"
+    "generated_at_utc": "2026-12-06T10:40:42Z"
   },
   "galleries": {
     "001": {
@@ -791,6 +791,10 @@
     "367": {
       "gallery_id": "367",
       "title": "formlinedot"
+    },
+    "368": {
+      "gallery_id": "368",
+      "title": "home is where the light is"
     }
   }
 }

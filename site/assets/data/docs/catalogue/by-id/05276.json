@@ -1,0 +1,63 @@
+{
+  "doc_id": "05276",
+  "title": "home is where the light is (still)",
+  "added_date": "2026-12-06 10:41:09",
+  "last_updated": "2026-12-06 10:41:09",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05276"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "188",
+      "entry": {
+        "metadata_lines": [
+          "2024",
+          "video",
+          "17:04",
+          "",
+          "cat. 05276"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "home is where the light is (still)",
+        "width_px": 3994,
+        "height_px": 2535,
+        "version": 1,
+        "default": "05276-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05276-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05276-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05276-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05276-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "368",
+          "label": "home is where the light is",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

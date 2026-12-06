@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-06T09:43:59Z",
+    "generated_at_utc": "2026-12-06T10:40:42Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -72,6 +72,26 @@
     {
       "work_id": "05271",
       "title": "formlinedot - random sort (9:40) - first 2 minutes"
+    },
+    {
+      "work_id": "05275",
+      "title": "home is a long way away"
+    },
+    {
+      "work_id": "05277",
+      "title": "home is where the light is - home forms"
+    },
+    {
+      "work_id": "05278",
+      "title": "home is where the light is"
+    },
+    {
+      "work_id": "05279",
+      "title": "my home (rain I)"
+    },
+    {
+      "work_id": "05280",
+      "title": "my home"
     }
   ]
 }
