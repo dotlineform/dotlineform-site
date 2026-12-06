@@ -83429,6 +83429,29 @@
       "duration": "21:14",
       "width_px": 4010,
       "height_px": 2535
+    },
+    "05286": {
+      "work_id": "05286",
+      "series_id": "189",
+      "project_folder": "memory",
+      "project_filename": "memory.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "memory",
+      "width_cm": 33.9,
+      "height_cm": 18.6,
+      "year": 2025,
+      "year_display": "2025",
+      "medium": "digital c-type print",
+      "credit": "source photographs by [Aya C](https://annewong.mypixieset.com)",
+      "width_px": 4000,
+      "height_px": 2202,
+      "links": [
+        {
+          "url": "https://www.behance.net/gallery/232676957/-MEMORY-2025",
+          "label": "MEMORY [Behance]"
+        }
+      ]
     }
   }
 }

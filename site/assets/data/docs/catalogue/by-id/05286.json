@@ -1,0 +1,78 @@
+{
+  "doc_id": "05286",
+  "title": "memory",
+  "added_date": "2026-12-06 17:14:24",
+  "last_updated": "2026-12-06 17:14:24",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05286"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "189",
+      "entry": {
+        "metadata_lines": [
+          "2025",
+          "digital c-type print",
+          "18.6 × 33.9 cm",
+          "",
+          "cat. 05286"
+        ],
+        "resources": [
+          {
+            "kind": "link",
+            "label": "MEMORY [Behance]",
+            "url": "https://www.behance.net/gallery/232676957/-MEMORY-2025"
+          }
+        ],
+        "credit": [
+          {
+            "text": "source photographs by "
+          },
+          {
+            "text": "Aya C",
+            "url": "https://annewong.mypixieset.com"
+          }
+        ]
+      },
+      "image": {
+        "alt": "memory",
+        "width_px": 4000,
+        "height_px": 2202,
+        "version": 1,
+        "default": "05286-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05286-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05286-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05286-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05286-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "369",
+          "label": "memory",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}
