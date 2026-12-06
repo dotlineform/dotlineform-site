@@ -42,6 +42,8 @@ The Content Detail host owns the outer **Back** and **Open in new tab** controls
 
 ## Film Playback
 
+A film playing in a Catalogue entry pauses when you return to the Catalogue index or navigate to another document. This also applies when the reader keeps the entry available for Back.
+
 A film opens in Media View on its poster with the browser’s controls. The player preserves the poster’s aspect ratio and scales down as needed for the pane width and viewport height. One player is mounted for the selected Work. Returning to the grid, changing Works or closing Media View stops playback. If a film is playing in the underlying Catalogue document when Media View opens, it pauses. **Open in new tab** opens the film’s full-size poster. [Shared player](../../docs-viewer/runtime/js/shared/docs-viewer-catalogue-video.js) · [Media View lifecycle](../../docs-viewer/runtime/js/shared/docs-viewer-media-detail.js)
 
 ## Discovery Grid

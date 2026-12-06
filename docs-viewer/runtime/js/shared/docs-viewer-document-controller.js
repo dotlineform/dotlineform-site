@@ -3,6 +3,7 @@ import { mountDocsContentHtml } from "./docs-viewer-asset-url.js";
 import { createCollectionNavigation, registerBookTocLinks } from "./docs-viewer-collection-navigation.js";
 import { mountDocsViewerReadingPages } from "./docs-viewer-reading-pages.js";
 import { groupWrappedImages } from "./docs-viewer-image-rows.js";
+import { pauseCatalogueEntryVideo } from "./docs-viewer-catalogue-video.js";
 
 export function initDocsViewerDocumentController(context) {
   var routeSession = context.routeSession;
@@ -61,10 +62,16 @@ export function initDocsViewerDocumentController(context) {
     return true;
   }
 
+  function hideActiveDocument() {
+    if (!activeRecord?.root) return;
+    if (activeRecord.payload?.catalogue?.work?.video) pauseCatalogueEntryVideo(activeRecord.root);
+    activeRecord.root.hidden = true;
+  }
+
   async function activate(record) {
     var waitForLayout = waitsForCatalogueLayout(record.payload);
     if (transientContent) { transientContent.remove(); transientContent = null; }
-    retained.forEach(function (item) { item.root.hidden = item !== record; });
+    if (activeRecord !== record) hideActiveDocument();
     if (content === outerContent) outerContent.replaceChildren();
     content = record.root;
     activeRecord = record;
@@ -445,9 +452,9 @@ export function initDocsViewerDocumentController(context) {
   function renderDocumentStatus(message, isError, options) {
     var settings = options || {};
     var mountGeneration = nextDocumentMountGeneration();
+    hideActiveDocument();
     activeRecord = { target: selectedDocument.documentTarget, error: message, root: null };
     clearDisplayedDocument();
-    retained.forEach(function (record) { record.root.hidden = true; });
     if (transientContent) transientContent.remove();
     content = document.createElement("div");
     transientContent = content;
@@ -490,7 +497,7 @@ export function initDocsViewerDocumentController(context) {
     var committedRecord = previous && previous.committedRecord && JSON.stringify(payload) === JSON.stringify(previous.payload) ? previous.committedRecord : null;
     if (committedRecord) doc = Object.assign({}, doc, committedRecord, target);
     var mountGeneration = nextDocumentMountGeneration();
-    retained.forEach(function (record) { record.root.hidden = true; });
+    hideActiveDocument();
     if (previous) {
       content = previous.root;
       releaseRecordViews(previous);
@@ -577,7 +584,7 @@ export function initDocsViewerDocumentController(context) {
   }
 
   function renderDocLoadingState(target) {
-    retained.forEach(function (record) { record.root.hidden = true; });
+    hideActiveDocument();
     activeRecord = null;
     clearDisplayedDocument();
     if (content === outerContent) outerContent.replaceChildren();

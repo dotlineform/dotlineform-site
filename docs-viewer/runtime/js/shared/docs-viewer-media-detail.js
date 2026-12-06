@@ -5,7 +5,7 @@ import {
 } from "./docs-viewer-media-presentation.js";
 import { CATALOGUE_MEDIA_BACKLINK_COLLECTIONS, catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
 import { catalogueCreditMarkup, mountCatalogueDocument } from "./docs-viewer-catalogue-rendering.js";
-import { mountCatalogueVideo } from "./docs-viewer-catalogue-video.js";
+import { mountCatalogueVideo, pauseCatalogueEntryVideo } from "./docs-viewer-catalogue-video.js";
 import { mountDocsViewerResponsiveImage } from "./docs-viewer-responsive-image.js";
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
 import { buildViewerUrl, SEARCH_SCOPE_PARAM } from "./docs-viewer-router.js";
@@ -895,8 +895,7 @@ export function createDocsViewerMediaDetailAdapter() {
       root: section,
       activate: function (activationContext) {
         if (released) return;
-        var inlineVideo = root.querySelector("video[data-docs-catalogue-entry-video]");
-        if (inlineVideo && !inlineVideo.paused) inlineVideo.pause();
+        pauseCatalogueEntryVideo(root);
         controls = activationContext;
         projectControls();
       },
