@@ -78295,21 +78295,6 @@
       "project_subfolder": "frames",
       "project_filename": "by the river (cropped) - poster.jpg",
       "video_source": "by the river/video/by the river (cropped).mp4",
-      "media_version": 2,
-      "image_staged": false,
-      "title": "by the river",
-      "year": 2020,
-      "year_display": "2020",
-      "medium": "video",
-      "duration": "06:43",
-      "width_px": 1920,
-      "height_px": 816,
-      "links": [
-        {
-          "url": "https://dotlineform.bandcamp.com/album/by-the-river",
-          "label": "by the river (soundtrack), 06:43 [Bandcamp]"
-        }
-      ],
       "video_package": {
         "staged": false,
         "files": [
@@ -78385,7 +78370,23 @@
           "720p/segment-0067.m4s",
           "master.m3u8"
         ]
-      }
+      },
+      "media_version": 2,
+      "image_staged": false,
+      "title": "by the river",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "video",
+      "duration": "06:43",
+      "credit": "looping VFX by [Av Bains](https://meafabula.co.uk/)",
+      "width_px": 1920,
+      "height_px": 816,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/by-the-river",
+          "label": "by the river (soundtrack), 06:43 [Bandcamp]"
+        }
+      ]
     },
     "05059": {
       "work_id": "05059",
