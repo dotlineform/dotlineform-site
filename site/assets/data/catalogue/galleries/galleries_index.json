@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-06T17:14:17Z"
+    "generated_at_utc": "2026-12-06T19:08:34Z"
   },
   "galleries": {
     "001": {
@@ -799,6 +799,10 @@
     "369": {
       "gallery_id": "369",
       "title": "memory"
+    },
+    "370": {
+      "gallery_id": "370",
+      "title": "natural kaleidoscope"
     }
   }
 }

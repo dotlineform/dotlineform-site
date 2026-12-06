@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-06T18:04:15Z",
+    "generated_at_utc": "2026-12-06T19:10:53Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -116,6 +116,14 @@
     {
       "work_id": "05289",
       "title": "memory 2"
+    },
+    {
+      "work_id": "05290",
+      "title": "natural kaleidoscope (dublin 13s edit)"
+    },
+    {
+      "work_id": "05291",
+      "title": "natural kaleidoscope (dublin 17s edit)"
     }
   ]
 }

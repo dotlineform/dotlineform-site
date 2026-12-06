@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T18:04:15Z"
+    "generated_at_utc": "2026-12-06T19:10:53Z"
   },
   "works": {
     "00001": {
@@ -20883,6 +20883,14 @@
     "05289": {
       "work_id": "05289",
       "title": "memory 2"
+    },
+    "05290": {
+      "work_id": "05290",
+      "title": "natural kaleidoscope (dublin 13s edit)"
+    },
+    "05291": {
+      "work_id": "05291",
+      "title": "natural kaleidoscope (dublin 17s edit)"
     }
   }
 }

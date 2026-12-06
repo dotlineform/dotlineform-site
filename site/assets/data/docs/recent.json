@@ -1,7 +1,7 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-06T17:33:30Z",
+  "generated_at": "2026-12-06T19:11:39Z",
   "docs": [
     {
       "kind": "catalogue-gallery",
@@ -19,6 +19,12 @@
       "kind": "catalogue-gallery",
       "id": "369",
       "title": "memory",
+      "timestamp": "2026-12-06"
+    },
+    {
+      "kind": "catalogue-gallery",
+      "id": "370",
+      "title": "natural kaleidoscope",
       "timestamp": "2026-12-06"
     },
     {
@@ -142,14 +148,6 @@
     {
       "doc_id": "d-20261129-111733-298290",
       "title": "noise",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-4864c2",
-      "title": "origin",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
