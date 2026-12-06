@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T17:14:17Z"
+    "generated_at_utc": "2026-12-06T18:04:15Z"
   },
   "works": {
     "00001": {
@@ -20871,6 +20871,18 @@
     "05286": {
       "work_id": "05286",
       "title": "memory"
+    },
+    "05287": {
+      "work_id": "05287",
+      "title": "memory 0"
+    },
+    "05288": {
+      "work_id": "05288",
+      "title": "memory 1"
+    },
+    "05289": {
+      "work_id": "05289",
+      "title": "memory 2"
     }
   }
 }

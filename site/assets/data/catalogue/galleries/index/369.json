@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-06T17:14:17Z",
+    "generated_at_utc": "2026-12-06T18:04:15Z",
     "gallery_id": "369"
   },
   "gallery": {
@@ -12,6 +12,18 @@
     {
       "work_id": "05286",
       "title": "memory"
+    },
+    {
+      "work_id": "05287",
+      "title": "memory 0"
+    },
+    {
+      "work_id": "05288",
+      "title": "memory 1"
+    },
+    {
+      "work_id": "05289",
+      "title": "memory 2"
     }
   ]
 }
