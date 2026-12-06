@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-06T19:08:34Z"
+    "generated_at_utc": "2026-12-06T21:36:11Z"
   },
   "series_galleries": {
     "001": [
@@ -1131,6 +1131,12 @@
       {
         "gallery_id": "370",
         "title": "natural kaleidoscope"
+      }
+    ],
+    "191": [
+      {
+        "gallery_id": "371",
+        "title": "rain"
       }
     ]
   }

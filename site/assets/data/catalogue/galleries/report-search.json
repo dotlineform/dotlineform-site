@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_gallery_report_search_v1",
-    "generated_at_utc": "2026-12-06T20:27:23Z"
+    "generated_at_utc": "2026-12-06T21:38:23Z"
   },
   "galleries": {
     "001": "10,000",
@@ -203,7 +203,8 @@
     "367": "formlinedot",
     "368": "home is where the light is",
     "369": "memory",
-    "370": "natural kaleidoscope"
+    "370": "natural kaleidoscope",
+    "371": "rain"
   },
   "gallery_ids_by_work": {
     "00001": [
@@ -15928,6 +15929,14 @@
     "05298": [
       "113",
       "363"
+    ],
+    "05299": [
+      "363",
+      "371"
+    ],
+    "05300": [
+      "363",
+      "371"
     ]
   },
   "presentation_by_gallery": {
@@ -16142,6 +16151,7 @@
     "367": "2026-12-06",
     "368": "2026-12-06",
     "369": "2026-12-06",
-    "370": "2026-12-06"
+    "370": "2026-12-06",
+    "371": "2026-12-06"
   }
 }

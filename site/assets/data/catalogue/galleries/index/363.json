@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-06T20:27:23Z",
+    "generated_at_utc": "2026-12-06T21:38:23Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -128,6 +128,14 @@
     {
       "work_id": "05298",
       "title": "pi particles"
+    },
+    {
+      "work_id": "05299",
+      "title": "rain droplets"
+    },
+    {
+      "work_id": "05300",
+      "title": "rain (02:00 edit)"
     }
   ]
 }
