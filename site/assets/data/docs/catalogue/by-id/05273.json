@@ -1,0 +1,63 @@
+{
+  "doc_id": "05273",
+  "title": "formlinedot - colour sort (8:09)",
+  "added_date": "2026-12-06 09:44:03",
+  "last_updated": "2026-12-06 09:44:03",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05273"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "187",
+      "entry": {
+        "metadata_lines": [
+          "2024",
+          "video",
+          "08:09",
+          "",
+          "cat. 05273"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "formlinedot - colour sort (8:09)",
+        "width_px": 4032,
+        "height_px": 2528,
+        "version": 1,
+        "default": "05273-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05273-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05273-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05273-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05273-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "367",
+          "label": "formlinedot",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-05T22:13:20Z"
+    "generated_at_utc": "2026-12-06T09:43:59Z"
   },
   "series_galleries": {
     "001": [
@@ -1107,6 +1107,12 @@
       {
         "gallery_id": "366",
         "title": "fault line"
+      }
+    ],
+    "187": [
+      {
+        "gallery_id": "367",
+        "title": "formlinedot"
       }
     ]
   }

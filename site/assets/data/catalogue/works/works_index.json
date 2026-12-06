@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-05T22:52:46Z"
+    "generated_at_utc": "2026-12-06T09:43:59Z"
   },
   "works": {
     "00001": {
@@ -20767,6 +20767,62 @@
     "05260": {
       "work_id": "05260",
       "title": "fireworks particle traces (01-00 version)"
+    },
+    "05261": {
+      "work_id": "05261",
+      "title": "formlinedot"
+    },
+    "05262": {
+      "work_id": "05262",
+      "title": "formlinedot moment"
+    },
+    "05263": {
+      "work_id": "05263",
+      "title": "formlinedot [grid] 1"
+    },
+    "05264": {
+      "work_id": "05264",
+      "title": "formlinedot [grid] 2"
+    },
+    "05265": {
+      "work_id": "05265",
+      "title": "formlinedot [grid] 3"
+    },
+    "05266": {
+      "work_id": "05266",
+      "title": "formlinedot [grid ^2] - source I"
+    },
+    "05267": {
+      "work_id": "05267",
+      "title": "formlinedot [grid ^2] - source II"
+    },
+    "05268": {
+      "work_id": "05268",
+      "title": "formlinedot [grid ^2] I"
+    },
+    "05269": {
+      "work_id": "05269",
+      "title": "formlinedot [grid ^2] II"
+    },
+    "05270": {
+      "work_id": "05270",
+      "title": "formlinedot - colour sort (32:34) - first 2 minutes"
+    },
+    "05271": {
+      "work_id": "05271",
+      "title": "formlinedot - random sort (9:40) - first 2 minutes"
+    },
+    "05272": {
+      "work_id": "05272",
+      "title": "formlinedot - colour sort (32:34)"
+    },
+    "05273": {
+      "work_id": "05273",
+      "title": "formlinedot - colour sort (8:09)"
+    },
+    "05274": {
+      "work_id": "05274",
+      "title": "formlinedot - random sort (9:40)"
     }
   }
 }

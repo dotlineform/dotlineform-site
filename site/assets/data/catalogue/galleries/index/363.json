@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-05T22:52:46Z",
+    "generated_at_utc": "2026-12-06T09:43:59Z",
     "gallery_id": "363"
   },
   "gallery": {
@@ -64,6 +64,14 @@
     {
       "work_id": "05260",
       "title": "fireworks particle traces (01-00 version)"
+    },
+    {
+      "work_id": "05270",
+      "title": "formlinedot - colour sort (32:34) - first 2 minutes"
+    },
+    {
+      "work_id": "05271",
+      "title": "formlinedot - random sort (9:40) - first 2 minutes"
     }
   ]
 }

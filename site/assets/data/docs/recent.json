@@ -1,8 +1,14 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-05T22:53:09Z",
+  "generated_at": "2026-12-06T09:46:13Z",
   "docs": [
+    {
+      "kind": "catalogue-gallery",
+      "id": "367",
+      "title": "formlinedot",
+      "timestamp": "2026-12-06"
+    },
     {
       "kind": "catalogue-gallery",
       "id": "366",
@@ -148,14 +154,6 @@
     {
       "doc_id": "d-20261129-111733-93d968",
       "title": "question",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-93d6eb",
-      "title": "reflect",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
