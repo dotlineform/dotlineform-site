@@ -33,7 +33,9 @@ Below the project folder link and a short project description, add a **Video inv
 1. **Duration and version.** Describe the source, its relationship to other cuts, and any open question.
 ```
 
-Link the **Work ID** to the Catalogue entry for that cut. You can use the same Work ID for two encodes of the same edit. Add a separate **Soundtrack file** only when you can match it to the film. Put known Vimeo or YouTube links in **External URLs** and leave unknown fields blank.
+If there are `source videos`, list them in a separate table with their own notes.
+
+Link any **Work ID** to the Catalogue entry for that cut. You can use the same Work ID for two encodes of the same edit. Add a separate **Soundtrack file** only when you can match it to the film. Put known Vimeo or YouTube links in **External URLs** and leave unknown fields blank.
 
 In **Notes**, use the same numbers as the table so each finding stays attached to its file. Record what distinguishes the cut, such as the extract’s start and end in the longer source, a different soundtrack, a crop, or a held title or ending. When matching a published upload, use the title and runtime to find candidates, then compare picture or sound if the identity is uncertain. Say what you could confirm and what remains open. If an upload has no known local copy, keep its link and that question in the note. [Example · by the river](</docs/?collection=project-notes&doc=d-20261204-144454-442505>)
 
