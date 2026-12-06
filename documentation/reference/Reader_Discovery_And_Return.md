@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-04"
+last_updated: "2026-12-06"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -12,7 +12,7 @@ parent_id: d-20260424-000000-50b63f
 
 Manage and Public share the reader. Manage reads saved Working data through local configuration and services. Public reads the deployed `site/` snapshot plus its configured media. Each browse surface loads the data it needs for its list, then opens the selected document by exact identity. [Find and read things](../guide/Find_And_Read_Things.md) · [Generated data contracts](Generated_Data_Contracts.md)
 
-In document text, a small ↗ after a link means its destination is an external website. Screen readers get the words “external link”. A Library title or another dotlineform reference appears as an ordinary link, even when written as a full dotlineform URL. Tapping either kind of link opens it in the current tab. The reader adds the cue when displaying the document, so authors use ordinary Markdown links.
+In document text, links display their authored labels. For an external website, the reader adds “external link” to the label for screen readers. A Library title or another dotlineform reference counts as internal, even when written as a full dotlineform URL. Ordinary Markdown links open in the current tab.
 
 ## Retained Index Views
 

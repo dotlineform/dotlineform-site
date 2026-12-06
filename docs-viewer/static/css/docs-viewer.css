@@ -1260,12 +1260,6 @@ body.docs-viewer-service{
   overflow-wrap: anywhere;
 }
 
-.docsViewer__externalLinkArrow{
-  font-size: inherit;
-  line-height: 1;
-  vertical-align: 0.1em;
-}
-
 .docsViewer__content :where(a:not(.docsViewer__contentDetailOpenNewTab, .docsViewerReport__cellLink)):link,
 .docsViewer__relatedLinksBody :where(a):link,
 .docsViewer__infoPanelTitle :where(a):link{

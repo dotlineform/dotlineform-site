@@ -42,14 +42,10 @@ function markExternalTextLink(link, href, ownerDocument) {
   if (!/^(?:https?:)?\/\//i.test(href.trim()) || !link.textContent.trim()) return;
   var url = URL.parse(href, ownerDocument.baseURI);
   if (!url || url.hostname === ownerDocument.location.hostname || /(^|\.)dotlineform\.com\.?$/.test(url.hostname)) return;
-  var arrow = ownerDocument.createElement("span");
-  arrow.className = "docsViewer__externalLinkArrow";
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "\u202f↗\ufe0e";
   var cue = ownerDocument.createElement("span");
   cue.className = "visually-hidden";
   cue.textContent = " (external link)";
-  link.append(arrow, cue);
+  link.append(cue);
 }
 
 export function mountDocsContentHtml(node, htmlText, options) {
