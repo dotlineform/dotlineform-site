@@ -134,7 +134,6 @@ Paths start at the configured `projects/` folder. Read each path as Project / Cu
 | `train moments` | Project root | `train moments 0-19_aion1_apo8.mp4` | 15:21.67 | 1920 × 1080 | 950.2 |
 | `train moments` | Project root | `train moments 0-29_aion1_apo8_15-21 hq.mp4` | 15:21.50 | 1920 × 1080 | 322.3 |
 | `train moments` | Project root | `train moments.mp4` | 15:21.50 | 1920 × 1080 | 322.3 |
-| `tree` | `working` | `Tree processing video.mov` | 0:06.67 | 568 × 320 | 0.7 |
 | `trees` | `videos` | `tree (still life version).mp4` | 4:30.84 | 1920 × 1080 | 58.8 |
 | `trees` | `videos` | `tree at night.mp4` | 6:14.43 | 1920 × 1080 | 61.7 |
 | `trees` | `videos` | `tree.mov` | 0:32.84 | 3840 × 2160 | 215.6 |
