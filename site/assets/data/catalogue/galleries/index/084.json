@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-10-24T16:19:22Z",
+    "generated_at_utc": "2026-12-06T16:34:35Z",
     "gallery_id": "084"
   },
   "gallery": {
@@ -88,6 +88,22 @@
     {
       "work_id": "03073",
       "title": "kylie structure 4.2"
+    },
+    {
+      "work_id": "05282",
+      "title": "kylie structure 3 (dark) - edit"
+    },
+    {
+      "work_id": "05283",
+      "title": "kylie structure 3 (dark)"
+    },
+    {
+      "work_id": "05284",
+      "title": "kylie structure 4 (light) - edit"
+    },
+    {
+      "work_id": "05285",
+      "title": "kylie structure 4 (light)"
     }
   ]
 }

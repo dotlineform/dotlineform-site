@@ -1,0 +1,63 @@
+{
+  "doc_id": "05283",
+  "title": "kylie structure 3 (dark)",
+  "added_date": "2026-12-06 16:34:43",
+  "last_updated": "2026-12-06 16:34:43",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05283"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "084",
+      "entry": {
+        "metadata_lines": [
+          "2024",
+          "video",
+          "21:14",
+          "",
+          "cat. 05283"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "kylie structure 3 (dark)",
+        "width_px": 3986,
+        "height_px": 2499,
+        "version": 1,
+        "default": "05283-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05283-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05283-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05283-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05283-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "084",
+          "label": "kylie structures",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

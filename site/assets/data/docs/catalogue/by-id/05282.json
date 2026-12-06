@@ -1,0 +1,69 @@
+{
+  "doc_id": "05282",
+  "title": "kylie structure 3 (dark) - edit",
+  "added_date": "2026-12-06 16:34:43",
+  "last_updated": "2026-12-06 16:34:43",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05282"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "084",
+      "entry": {
+        "metadata_lines": [
+          "2024",
+          "video",
+          "1:15",
+          "",
+          "cat. 05282"
+        ],
+        "resources": []
+      },
+      "video": "05282/master.m3u8",
+      "image": {
+        "alt": "kylie structure 3 (dark) - edit",
+        "width_px": 1908,
+        "height_px": 1062,
+        "version": 1,
+        "default": "05282-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05282-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05282-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05282-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05282-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "084",
+          "label": "kylie structures",
+          "relation": "direct"
+        },
+        {
+          "id": "363",
+          "label": "video",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

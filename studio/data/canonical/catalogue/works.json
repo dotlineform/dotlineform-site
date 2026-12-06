@@ -83321,6 +83321,114 @@
           "master.m3u8"
         ]
       }
+    },
+    "05282": {
+      "work_id": "05282",
+      "series_id": "084",
+      "project_folder": "kylie structures",
+      "project_subfolder": "frames",
+      "project_filename": "kylie structure 3 (dark) - edit - poster.png",
+      "video_source": "kylie structures/video/kylie structure 3 (dark) - edit.mp4",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "kylie structure 3 (dark) - edit",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "1:15",
+      "width_px": 1908,
+      "height_px": 1062,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "720p/segment-0004.m4s",
+          "720p/segment-0005.m4s",
+          "720p/segment-0006.m4s",
+          "720p/segment-0007.m4s",
+          "720p/segment-0008.m4s",
+          "720p/segment-0009.m4s",
+          "720p/segment-0010.m4s",
+          "720p/segment-0011.m4s",
+          "720p/segment-0012.m4s",
+          "master.m3u8"
+        ]
+      }
+    },
+    "05283": {
+      "work_id": "05283",
+      "series_id": "084",
+      "project_folder": "kylie structures",
+      "project_subfolder": "frames",
+      "project_filename": "kylie structure 3 (dark) - frames.png",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "kylie structure 3 (dark)",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "21:14",
+      "width_px": 3986,
+      "height_px": 2499
+    },
+    "05284": {
+      "work_id": "05284",
+      "series_id": "084",
+      "project_folder": "kylie structures",
+      "project_subfolder": "frames",
+      "project_filename": "kylie structure 4 (light) - edit - poster.png",
+      "video_source": "kylie structures/video/kylie structure 4 (light) - edit.mp4",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "kylie structure 4 (light) - edit",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "1:15",
+      "width_px": 1920,
+      "height_px": 1080,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "720p/segment-0004.m4s",
+          "720p/segment-0005.m4s",
+          "720p/segment-0006.m4s",
+          "720p/segment-0007.m4s",
+          "720p/segment-0008.m4s",
+          "720p/segment-0009.m4s",
+          "720p/segment-0010.m4s",
+          "720p/segment-0011.m4s",
+          "720p/segment-0012.m4s",
+          "master.m3u8"
+        ]
+      }
+    },
+    "05285": {
+      "work_id": "05285",
+      "series_id": "084",
+      "project_folder": "kylie structures",
+      "project_subfolder": "frames",
+      "project_filename": "kylie structure 4 (light) - frames.png",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "kylie structure 4 (light)",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "21:14",
+      "width_px": 4010,
+      "height_px": 2535
     }
   }
 }

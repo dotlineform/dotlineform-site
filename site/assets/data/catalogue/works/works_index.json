@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T11:16:53Z"
+    "generated_at_utc": "2026-12-06T16:34:35Z"
   },
   "works": {
     "00001": {
@@ -20851,6 +20851,22 @@
     "05281": {
       "work_id": "05281",
       "title": "k particles (33:18)"
+    },
+    "05282": {
+      "work_id": "05282",
+      "title": "kylie structure 3 (dark) - edit"
+    },
+    "05283": {
+      "work_id": "05283",
+      "title": "kylie structure 3 (dark)"
+    },
+    "05284": {
+      "work_id": "05284",
+      "title": "kylie structure 4 (light) - edit"
+    },
+    "05285": {
+      "work_id": "05285",
+      "title": "kylie structure 4 (light)"
     }
   }
 }
