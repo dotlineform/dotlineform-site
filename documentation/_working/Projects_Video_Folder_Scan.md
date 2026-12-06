@@ -78,9 +78,6 @@ Paths start at the configured `projects/` folder. Read each path as Project / Cu
 | `kylie structures` | Project root | `kylie structure 3.mp4` | 21:14.38 | 1908 × 1062 | 819.0 |
 | `kylie structures` | Project root | `kylie structure 4 (light version).mp4` | 21:13.71 | 1920 × 1080 | 141.5 |
 | `kylie structures` | Project root | `kylie structure 4.mp4` | 21:13.71 | 1920 × 1080 | 249.5 |
-| `lights` | `videos` | `2012-08-04 - 10-21-31.mov` | 0:17.94 | 1920 × 1080 | 47.3 |
-| `lights` | `videos` | `lights_2_aion1.mp4` | 4:46.75 | 1920 × 1080 | 105.8 |
-| `lights` | `videos` | `lights_9-33.mp4` | 9:33.27 | 1920 × 1080 | 188.8 |
 | `memory` | Project root | `memory 0.mp4` | 19:52.04 | 1868 × 1052 | 268.3 |
 | `memory` | Project root | `memory 1.mp4` | 4:31.77 | 1920 × 1080 | 75.1 |
 | `memory` | Project root | `memory 2.mp4` | 4:46.76 | 1920 × 1080 | 65.2 |
