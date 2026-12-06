@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T19:21:13Z"
+    "generated_at_utc": "2026-12-06T20:27:23Z"
   },
   "works": {
     "00001": {
@@ -20915,6 +20915,10 @@
     "05297": {
       "work_id": "05297",
       "title": "natural kaleidoscope (17s - 06:00)"
+    },
+    "05298": {
+      "work_id": "05298",
+      "title": "pi particles"
     }
   }
 }
