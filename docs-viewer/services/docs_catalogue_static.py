@@ -110,6 +110,21 @@ def image_control(presentation: dict[str, Any], *, entry: bool, destination_labe
     )
 
 
+def credit_markup(parts: list[dict[str, str]]) -> str:
+    content = []
+    for part in parts:
+        label = html.escape(part["text"])
+        if "url" in part:
+            try:
+                href = html.escape(resource_url(part["url"]), quote=True)
+            except ValueError:
+                pass
+            else:
+                label = f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>'
+        content.append(label)
+    return "".join(content)
+
+
 def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | None, inputs: CatalogueStaticInputs) -> str:
     target, options = reference["target"], reference["options"]
     entry_href = ""
@@ -139,6 +154,8 @@ def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | N
         return f'<figure class="{classes}"{attrs}>{image}{caption}</figure>'
     entry = presentation["entry"]
     metadata = "<br>".join(html.escape(line) for line in entry["metadata_lines"])
+    if entry.get("credit"):
+        metadata += "<br><br>" + credit_markup(entry["credit"])
     resources = []
     for resource in entry["resources"]:
         icon = inputs.icon("file" if resource["kind"] == "download" else "link")
@@ -200,7 +217,7 @@ def prepare_catalogue_document(
         if mode == "entry":
             entry = work["entry"]
             presentation["entry"] = {
-                "metadata_lines": entry["metadata_lines"],
+                **entry,
                 "resources": [
                     {**resource, "url": select(inputs.download(resource["identity"]))}
                     if resource["kind"] == "download" else resource

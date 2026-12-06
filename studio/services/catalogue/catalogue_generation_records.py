@@ -21,7 +21,7 @@ def build_work_record_projection(work_record: Mapping[str, Any]) -> Dict[str, An
     for field in ("width_px", "height_px", "height_cm", "width_cm", "depth_cm"):
         if field in work_record:
             fm[field] = work_record[field]
-    for field in ("medium", "duration"):
+    for field in ("medium", "duration", "credit"):
         if field in work_record:
             fm[field] = work_record[field]
     fm["media_version"] = coerce_int(work_record.get("media_version"))

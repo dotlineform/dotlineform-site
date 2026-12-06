@@ -4,7 +4,7 @@ import {
   normalizeDocsViewerCatalogueGroupTarget
 } from "./docs-viewer-media-presentation.js";
 import { CATALOGUE_MEDIA_BACKLINK_COLLECTIONS, catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
-import { mountCatalogueDocument } from "./docs-viewer-catalogue-rendering.js";
+import { catalogueCreditMarkup, mountCatalogueDocument } from "./docs-viewer-catalogue-rendering.js";
 import { mountCatalogueVideo } from "./docs-viewer-catalogue-video.js";
 import { mountDocsViewerResponsiveImage } from "./docs-viewer-responsive-image.js";
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
@@ -695,6 +695,11 @@ export function createDocsViewerMediaDetailAdapter() {
       catalogueLink.textContent = work.target.id;
       catalogueNumber.append("cat. ", catalogueLink);
       caption.appendChild(catalogueNumber);
+      if (work.credit?.length) {
+        var credit = documentRef.createElement("p");
+        credit.innerHTML = catalogueCreditMarkup(work.credit);
+        caption.appendChild(credit);
+      }
       var groups = work.galleries.slice();
       if (supplied.gallery && !groups.some(function (entry) { return sameMediaTarget(entry.target, supplied.gallery.target); })) {
         var firstSeriesLink = groups.findIndex(function (entry) { return entry.relation === "series"; });

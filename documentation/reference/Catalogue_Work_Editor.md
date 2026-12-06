@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-04"
+last_updated: "2026-12-06"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -22,6 +22,8 @@ Member rows sort by title, with numeric title parts in natural order. Click sele
 New Work defaults to the displayed Series, when one is open. The suggested Work ID is above the highest saved ID; a valid unused five-digit ID can be entered for an individual creation. Series, Title, Year and Year display are required, with Work ID additionally required in New mode. Confirming an image fills an empty New title from the filename stem. Source and saved data preserve authored text. Series changes in an open list do not silently overwrite the draft.
 
 Save becomes available after a field change, an attachment selection or an explicit image confirmation. The browser validates the form and its loaded choices and sends the exact authored intent. Save returns completed canonical records and any incomplete local effects. The editor can adopt a saved Work even when media preparation fails. Repair that Work using its reported ID. [Write phase and recovery](Catalogue_Save_And_Refresh.md#save-boundary)
+
+Use **Credit** for a short attribution. Enter plain text or link a name within the sentence, for example `Photographs by [Aya C](https://example.org). Video production by dotlineform.` Replace the example address with the contributor’s public website. A credit can include several linked names. Clearing the field removes the credit. After Save, Refresh and Catalogue Regenerate, the credit appears with the Work metadata in the Catalogue entry and in the Media View caption.
 
 ## Import A Project Subfolder
 

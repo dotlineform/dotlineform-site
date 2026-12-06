@@ -19,6 +19,19 @@ function resourceUrl(value) {
   return value;
 }
 
+/** Render prepared credit text and website links at the browser markup boundary. */
+export function catalogueCreditMarkup(parts) {
+  return parts.map(function (part) {
+    var label = escape(part.text);
+    if (!part.url) return label;
+    try {
+      return '<a href="' + escape(resourceUrl(part.url)) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+    } catch {
+      return label;
+    }
+  }).join("");
+}
+
 function imageControl(presentation, entry, destinationLabel, entryHref) {
   var image = presentation.image;
   var title = escape(presentation.label);
@@ -107,7 +120,8 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHre
   }).join("");
   return '<article class="docsViewerCatalogueEntry"><div class="docsViewerCatalogueEntry__record"><h1>' + escape(presentation.label)
     + '</h1><figure class="docsViewerCatalogueEntry__image"' + attrs + ">" + image + '</figure><p class="docsViewerCatalogueEntry__metadata">'
-    + entry.metadata_lines.map(escape).join("<br>") + "</p></div>"
+    + entry.metadata_lines.map(escape).join("<br>") + (entry.credit?.length ? "<br><br>" + catalogueCreditMarkup(entry.credit) : "")
+    + "</p></div>"
     + (rows ? '<div class="docsViewerCatalogueEntry__resources"><section data-catalogue-resource="links"><ul>' + rows + "</ul></section></div>" : "")
     + galleryLinksMarkup(presentation.galleries) + "</article>";
 }

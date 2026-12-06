@@ -54,6 +54,7 @@ export function catalogueDocumentWorkPresentation(payload, workId, primaryBase, 
   return {
     schema_version: "docs_media_view_v2", target: catalogueMediaTarget(workId),
     label: work.image.alt, image: catalogueDocumentImage(work.image, primaryBase),
+    credit: work.entry.credit,
     ...(work.video ? { video_url: videoUrl(work.video) } : {}),
     new_tab_target: versionedImageUrl(primaryBase, work.full_image, work.image.version),
     galleries: work.galleries.map(function (gallery) {

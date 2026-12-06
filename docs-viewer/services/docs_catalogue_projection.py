@@ -6,11 +6,33 @@ import json
 from pathlib import Path
 from typing import Any
 
+from markdown_it import MarkdownIt
 from webp_renditions import primary_candidates, primary_names
 from docs_artifact_locations import ArtifactLocation
 from docs_catalogue_media import read_catalogue_media_config
 from docs_publication_paths import confined, working_owner
 from docs_workspace_config import DocsWorkspaceConfig, generated_documents_path
+
+
+_CREDIT_MARKDOWN = MarkdownIt("zero").enable(["link", "escape"])
+
+
+def credit_parts(credit: str) -> list[dict[str, str]]:
+    """Prepare text and named website links once for the entry, Media View and static output."""
+    parts = []
+    url = None
+    for token in _CREDIT_MARKDOWN.parseInline(credit)[0].children:
+        if token.type == "link_open":
+            href = token.attrs["href"]
+            url = href if href.lower().startswith(("https://", "http://")) else None
+        elif token.type == "link_close":
+            url = None
+        elif token.content:
+            part = {"text": token.content}
+            if url:
+                part["url"] = url
+            parts.append(part)
+    return parts
 
 
 def entry_metadata_lines(work: dict[str, Any], work_id: str) -> list[str]:
@@ -68,6 +90,8 @@ def adopt_catalogue_work(
             for link in work.get("links", [])
         ],
     }
+    if work.get("credit"):
+        entry["credit"] = credit_parts(work["credit"])
     return {
         **({"series_id": work["series_id"]} if "series_id" in work else {}),
         "entry": entry,

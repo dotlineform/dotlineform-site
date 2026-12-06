@@ -52,6 +52,7 @@ WORK_FIELDS = [
     "medium",
     "storage_location",
     "duration",
+    "credit",
     "depth_cm",
     "width_px",
     "height_px",
@@ -78,7 +79,7 @@ WORK_TEXT_FIELDS = set(WORK_FIELDS) - {
     MEDIA_VERSION_FIELD,
 }
 WORK_PRESERVED_VALUE_FIELDS = frozenset({
-    "work_id", "series_id", "title", "medium", "duration", "storage_location",
+    "work_id", "series_id", "title", "medium", "duration", "credit", "storage_location",
     "year", "year_display", "height_cm", "width_cm", "depth_cm", "width_px", "height_px",
     "video_package",
 })
@@ -94,6 +95,7 @@ OMIT_EMPTY_SOURCE_FIELDS = {
     "medium",
     "storage_location",
     "duration",
+    "credit",
     "width_cm",
     "height_cm",
     "depth_cm",

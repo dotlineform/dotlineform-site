@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260519-000000-a0da45
 title: Catalogue Source Model
 added_date: "2026-05-19 00:00:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-06"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -32,7 +32,9 @@ Series–Gallery relevance is authored independently. It makes a Gallery relevan
 
 ## Metadata And Ordering
 
-Work fields are defined in `catalogue_source.py`. They include identity and Series, Title, Year/Year display, Medium, Duration, Storage location, physical dimensions, original-media location, intrinsic pixel dimensions, `media_version`, `image_staged`, downloads and links. A Work's `media_source_id` is omitted for the configured default and names an exact non-default root when supplied. [Field definition](../../studio/services/catalogue/catalogue_source.py) · [Media roots](Catalogue_Media_Pipeline_Config.md#work-media-sources)
+Work fields are defined in `catalogue_source.py`. They include identity and Series, Title, Year/Year display, Medium, Duration, Credit, Storage location, physical dimensions, original-media location, intrinsic pixel dimensions, `media_version`, `image_staged`, downloads and links. A Work's `media_source_id` is omitted for the configured default and names an exact non-default root when supplied. [Field definition](../../studio/services/catalogue/catalogue_source.py) · [Media roots](Catalogue_Media_Pipeline_Config.md#work-media-sources)
+
+The optional `credit` string holds the authored attribution, including any inline website links. Refresh carries it into the selected Work record. Regenerate prepares its text and linked names for the reader and static exports. [Credit authoring](Catalogue_Work_Editor.md#create-and-save)
 
 The browser owns nonblank Title, whole-Year/Year-display completion, numeric physical fields and loaded Series/Gallery choices. Persistence preserves authored metadata and source-path spelling. Optional scalar fields follow serializer omission rules. Height, width and depth remain Work metadata, while Save measures intrinsic pixels from the original image.
 

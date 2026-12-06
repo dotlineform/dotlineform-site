@@ -104,6 +104,7 @@ function normalizeWorkPresentation(value) {
     schemaVersion: "docs_media_view_v2",
     target: Object.freeze({ kind: targetKind, id: targetId }),
     label: suppliedTextField(value.label, "Work title"),
+    credit: value.credit,
     image: Object.freeze({
       src: imageSrc,
       srcset: srcset,

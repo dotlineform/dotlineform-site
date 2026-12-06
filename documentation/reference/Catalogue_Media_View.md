@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260903-154141-7c9e4b
 title: Catalogue Media View
 added_date: "2026-09-03 15:41:41"
-last_updated: "2026-11-26"
+last_updated: "2026-12-06"
 summary: Exact Work and Gallery links, responsive images and film playback, Gallery navigation and static-consumer boundaries.
 ui_status: done
 parent_id: d-20260519-000000-a0da45
@@ -13,6 +13,8 @@ parent_id: d-20260519-000000-a0da45
 Media View opens an exact Catalogue Work or Gallery in the Docs Viewer main pane. Working and public use the same view and read Catalogue data for their own route. [Reader workflow](../guide/Find_And_Read_Things.md) · [Generated data contracts](Generated_Data_Contracts.md#catalogue-reference-and-presentation)
 
 ## What links appear
+
+A Work’s optional credit appears below its catalogue number in both the entry and Media View. A linked contributor name opens their website in a new tab. [Credit authoring](Catalogue_Work_Editor.md#create-and-save)
 
 | Surface | Links and their source |
 | --- | --- |

@@ -12,6 +12,7 @@ const WORK_FIELD_DEFINITIONS = Object.freeze({
   year_display: Object.freeze({ key: "year_display", label: "year display", type: "text", required: true }),
   medium: Object.freeze({ key: "medium", label: "medium", type: "text" }),
   duration: Object.freeze({ key: "duration", label: "duration", type: "text" }),
+  credit: Object.freeze({ key: "credit", label: "credit", type: "text" }),
   height_cm: Object.freeze({ key: "height_cm", label: "height cm", type: "number", step: "any" }),
   width_cm: Object.freeze({ key: "width_cm", label: "width cm", type: "number", step: "any" }),
   depth_cm: Object.freeze({ key: "depth_cm", label: "depth cm", type: "number", step: "any" }),
@@ -34,6 +35,7 @@ const WORK_EDITABLE_FIELDS = Object.freeze([
   WORK_FIELD_DEFINITIONS.height_cm,
   WORK_FIELD_DEFINITIONS.width_cm,
   WORK_FIELD_DEFINITIONS.depth_cm,
+  WORK_FIELD_DEFINITIONS.credit,
   WORK_FIELD_DEFINITIONS.storage_location
 ]);
 
@@ -54,6 +56,7 @@ const NEW_WORK_EDITABLE_FIELDS = Object.freeze([
   WORK_FIELD_DEFINITIONS.height_cm,
   WORK_FIELD_DEFINITIONS.width_cm,
   WORK_FIELD_DEFINITIONS.depth_cm,
+  WORK_FIELD_DEFINITIONS.credit,
   WORK_FIELD_DEFINITIONS.storage_location
 ]);
 
@@ -177,6 +180,7 @@ function buildWorkRecordFromDraft(draft, options = {}) {
   record.year_display = normalizeText(draft.year_display) || null;
   record.medium = normalizeText(draft.medium) || null;
   record.duration = normalizeText(draft.duration) || null;
+  record.credit = normalizeText(draft.credit) || null;
   record.height_cm = normalizeText(draft.height_cm) ? Number(draft.height_cm) : null;
   record.width_cm = normalizeText(draft.width_cm) ? Number(draft.width_cm) : null;
   record.depth_cm = normalizeText(draft.depth_cm) ? Number(draft.depth_cm) : null;

@@ -1,7 +1,7 @@
 {
   "schema": "catalogue_field_registry_v2",
   "status": "active",
-  "last_updated": "2026-10-11",
+  "last_updated": "2026-12-06",
   "description": "Canonical and operational field ownership. Save stages media and queues known changes; Refresh, Regenerate and Publish complete their separate handoffs.",
   "artifact_families": {
     "source-json": "Canonical Studio Catalogue records.",
@@ -23,6 +23,8 @@
         "project_folder",
         "project_subfolder",
         "project_filename",
+        "video_source",
+        "video_package",
         "media_version",
         "image_staged",
         "title",
@@ -33,6 +35,7 @@
         "medium",
         "storage_location",
         "duration",
+        "credit",
         "depth_cm",
         "width_px",
         "height_px",
