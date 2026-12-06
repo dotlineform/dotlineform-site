@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-10-24T19:23:22Z",
+    "generated_at_utc": "2026-12-06T11:16:53Z",
     "gallery_id": "083"
   },
   "gallery": {
@@ -52,6 +52,10 @@
     {
       "work_id": "04320",
       "title": "k particles grid - detail 4"
+    },
+    {
+      "work_id": "05281",
+      "title": "k particles (33:18)"
     }
   ]
 }

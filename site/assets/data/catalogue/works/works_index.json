@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T10:39:13Z"
+    "generated_at_utc": "2026-12-06T11:16:53Z"
   },
   "works": {
     "00001": {
@@ -20847,6 +20847,10 @@
     "05280": {
       "work_id": "05280",
       "title": "my home"
+    },
+    "05281": {
+      "work_id": "05281",
+      "title": "k particles (33:18)"
     }
   }
 }
