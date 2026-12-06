@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-06T19:10:53Z",
+    "generated_at_utc": "2026-12-06T19:21:13Z",
     "gallery_id": "370"
   },
   "gallery": {
@@ -16,6 +16,30 @@
     {
       "work_id": "05291",
       "title": "natural kaleidoscope (dublin 17s edit)"
+    },
+    {
+      "work_id": "05292",
+      "title": "natural kaleidoscope (dublin 13s)"
+    },
+    {
+      "work_id": "05293",
+      "title": "natural kaleidoscope (dublin 17s)"
+    },
+    {
+      "work_id": "05294",
+      "title": "natural kaleidoscope (13s - 01:27)"
+    },
+    {
+      "work_id": "05295",
+      "title": "natural kaleidoscope (13s - 10:01)"
+    },
+    {
+      "work_id": "05296",
+      "title": "natural kaleidoscope (17s - 04:14)"
+    },
+    {
+      "work_id": "05297",
+      "title": "natural kaleidoscope (17s - 06:00)"
     }
   ]
 }

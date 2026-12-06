@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T19:10:53Z"
+    "generated_at_utc": "2026-12-06T19:21:13Z"
   },
   "works": {
     "00001": {
@@ -20891,6 +20891,30 @@
     "05291": {
       "work_id": "05291",
       "title": "natural kaleidoscope (dublin 17s edit)"
+    },
+    "05292": {
+      "work_id": "05292",
+      "title": "natural kaleidoscope (dublin 13s)"
+    },
+    "05293": {
+      "work_id": "05293",
+      "title": "natural kaleidoscope (dublin 17s)"
+    },
+    "05294": {
+      "work_id": "05294",
+      "title": "natural kaleidoscope (13s - 01:27)"
+    },
+    "05295": {
+      "work_id": "05295",
+      "title": "natural kaleidoscope (13s - 10:01)"
+    },
+    "05296": {
+      "work_id": "05296",
+      "title": "natural kaleidoscope (17s - 04:14)"
+    },
+    "05297": {
+      "work_id": "05297",
+      "title": "natural kaleidoscope (17s - 06:00)"
     }
   }
 }

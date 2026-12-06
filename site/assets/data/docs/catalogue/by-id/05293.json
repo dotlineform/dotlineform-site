@@ -1,0 +1,63 @@
+{
+  "doc_id": "05293",
+  "title": "natural kaleidoscope (dublin 17s)",
+  "added_date": "2026-12-06 19:17:41",
+  "last_updated": "2026-12-06 19:17:41",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05293"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "190",
+      "entry": {
+        "metadata_lines": [
+          "2024",
+          "video",
+          "4:32",
+          "",
+          "cat. 05293"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "natural kaleidoscope (dublin 17s)",
+        "width_px": 4032,
+        "height_px": 2556,
+        "version": 1,
+        "default": "05293-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05293-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05293-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05293-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05293-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "370",
+          "label": "natural kaleidoscope",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}
