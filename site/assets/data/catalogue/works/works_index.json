@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-07T21:37:08Z"
+    "generated_at_utc": "2026-12-07T22:43:15Z"
   },
   "works": {
     "00001": {
@@ -20983,6 +20983,54 @@
     "05314": {
       "work_id": "05314",
       "title": "train moments"
+    },
+    "05315": {
+      "work_id": "05315",
+      "title": "the exact location of yesterday"
+    },
+    "05316": {
+      "work_id": "05316",
+      "title": "alkine"
+    },
+    "05317": {
+      "work_id": "05317",
+      "title": "dream one"
+    },
+    "05318": {
+      "work_id": "05318",
+      "title": "an inexpensive way of travelling"
+    },
+    "05319": {
+      "work_id": "05319",
+      "title": "future"
+    },
+    "05320": {
+      "work_id": "05320",
+      "title": "residue"
+    },
+    "05321": {
+      "work_id": "05321",
+      "title": "irrational"
+    },
+    "05322": {
+      "work_id": "05322",
+      "title": "metaphysics"
+    },
+    "05323": {
+      "work_id": "05323",
+      "title": "simplicity"
+    },
+    "05324": {
+      "work_id": "05324",
+      "title": "clarity"
+    },
+    "05325": {
+      "work_id": "05325",
+      "title": "close"
+    },
+    "05326": {
+      "work_id": "05326",
+      "title": "slow motion"
     }
   }
 }

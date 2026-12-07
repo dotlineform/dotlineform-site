@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-07T21:37:08Z",
+    "generated_at_utc": "2026-12-07T22:43:15Z",
     "gallery_id": "373"
   },
   "gallery": {
@@ -12,6 +12,54 @@
     {
       "work_id": "00457",
       "title": "intuition"
+    },
+    {
+      "work_id": "05315",
+      "title": "the exact location of yesterday"
+    },
+    {
+      "work_id": "05316",
+      "title": "alkine"
+    },
+    {
+      "work_id": "05317",
+      "title": "dream one"
+    },
+    {
+      "work_id": "05318",
+      "title": "an inexpensive way of travelling"
+    },
+    {
+      "work_id": "05319",
+      "title": "future"
+    },
+    {
+      "work_id": "05320",
+      "title": "residue"
+    },
+    {
+      "work_id": "05321",
+      "title": "irrational"
+    },
+    {
+      "work_id": "05322",
+      "title": "metaphysics"
+    },
+    {
+      "work_id": "05323",
+      "title": "simplicity"
+    },
+    {
+      "work_id": "05324",
+      "title": "clarity"
+    },
+    {
+      "work_id": "05325",
+      "title": "close"
+    },
+    {
+      "work_id": "05326",
+      "title": "slow motion"
     }
   ]
 }

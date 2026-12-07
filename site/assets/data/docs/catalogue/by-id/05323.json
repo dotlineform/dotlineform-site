@@ -1,0 +1,56 @@
+{
+  "doc_id": "05323",
+  "title": "simplicity",
+  "added_date": "2026-12-07 22:43:23",
+  "last_updated": "2026-12-07 22:43:23",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05323"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "081",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "03:41",
+          "6.8 × 6.8 cm",
+          "",
+          "cat. 05323"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "simplicity",
+        "width_px": 800,
+        "height_px": 800,
+        "version": 1,
+        "default": "05323-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05323-primary-800.webp",
+            "width_px": 800
+          }
+        ]
+      },
+      "full_image": "05323-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "373",
+          "label": "intuition",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}
