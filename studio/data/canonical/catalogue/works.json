@@ -84530,6 +84530,42 @@
       "medium": "digital c-type print",
       "width_px": 5906,
       "height_px": 3322
+    },
+    "05312": {
+      "work_id": "05312",
+      "series_id": "192",
+      "project_folder": "signals",
+      "project_subfolder": "frames",
+      "project_filename": "rose signals - poster.png",
+      "video_source": "signals/video/rose signals.mov",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "rose signals",
+      "year": 2023,
+      "year_display": "2023",
+      "medium": "video",
+      "duration": "1:05",
+      "width_px": 1920,
+      "height_px": 1080,
+      "video_package": {
+        "staged": false,
+        "files": [
+          "720p/index.m3u8",
+          "720p/init_1.mp4",
+          "720p/segment-0000.m4s",
+          "720p/segment-0001.m4s",
+          "720p/segment-0002.m4s",
+          "720p/segment-0003.m4s",
+          "720p/segment-0004.m4s",
+          "720p/segment-0005.m4s",
+          "720p/segment-0006.m4s",
+          "720p/segment-0007.m4s",
+          "720p/segment-0008.m4s",
+          "720p/segment-0009.m4s",
+          "720p/segment-0010.m4s",
+          "master.m3u8"
+        ]
+      }
     }
   }
 }

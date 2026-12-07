@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-07T12:50:57Z"
+    "generated_at_utc": "2026-12-07T12:54:08Z"
   },
   "works": {
     "00001": {
@@ -20971,6 +20971,10 @@
     "05311": {
       "work_id": "05311",
       "title": "signals (15:13)"
+    },
+    "05312": {
+      "work_id": "05312",
+      "title": "rose signals"
     }
   }
 }

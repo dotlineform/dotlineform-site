@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-07T12:50:57Z",
+    "generated_at_utc": "2026-12-07T12:54:08Z",
     "gallery_id": "372"
   },
   "gallery": {
@@ -48,6 +48,10 @@
     {
       "work_id": "05311",
       "title": "signals (15:13)"
+    },
+    {
+      "work_id": "05312",
+      "title": "rose signals"
     }
   ]
 }
