@@ -1,0 +1,17 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-07T21:37:08Z",
+    "gallery_id": "373"
+  },
+  "gallery": {
+    "gallery_id": "373",
+    "title": "intuition"
+  },
+  "member_works": [
+    {
+      "work_id": "00457",
+      "title": "intuition"
+    }
+  ]
+}

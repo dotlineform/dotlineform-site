@@ -7617,17 +7617,25 @@
       "work_id": "00457",
       "series_id": "081",
       "project_folder": "intuition (2020)",
-      "project_filename": "intuition.jpg",
-      "media_version": 1,
+      "project_subfolder": "album images",
+      "project_filename": "intuition - cover.jpg",
+      "media_version": 2,
       "image_staged": false,
-      "title": "intuition (2020)",
+      "title": "intuition",
       "width_cm": 11.8,
       "height_cm": 11.8,
       "year": 2020,
-      "year_display": "c. 2001-11",
-      "medium": "audio files (mp3/FLAC/wav)",
+      "year_display": "2020",
+      "medium": "digital c-type print",
       "width_px": 3543,
       "height_px": 3543,
+      "downloads": [
+        {
+          "filename": "00457-intuition-album-booklet.pdf",
+          "label": "intuition - album booklet.pdf",
+          "staged": false
+        }
+      ],
       "links": [
         {
           "url": "https://dotlineform.bandcamp.com/album/intuition",
