@@ -3,17 +3,20 @@ draft: false
 doc_id: d-20261126-192135-02d13c
 title: Projects Video Folder Scan
 added_date: "2026-11-26 19:21:35"
-last_updated: "2026-11-26"
-summary: File-by-file scan of video in Projects for folder placement review.
-parent_id: d-20261118-235100-64ad2e
+last_updated: "2026-12-07"
+summary: November 2026 Projects video scan and the outcome of the project-by-project inventory review.
+ui_status: done
+parent_id: d-20260419-000000-d2e47b
 ---
 # Projects Video Folder Scan
 
-The 26 November 2026 scan found **111 video files in 25 project folders**, totalling **27.33 GB**. FFmpeg identified a video stream in each file and reported its duration and encoded dimensions. Formats found were 64 MP4, 44 MOV and 3 M4V. The scan includes footage, exports and working versions as separate files so each path can be reviewed.
+The project-by-project video review closed on **7 December 2026**. The author chose to skip the three videos in [porto santo](/docs/?collection=project-notes&doc=d-20261204-144454-dff1bd) and the three in [trees](/docs/?collection=project-notes&doc=d-20261204-144454-d4f029). Their six entries are preserved below. Current inventories, cut comparisons and source questions are kept in [Project Notes](/docs/?doc=d-20261204-144322-afb19b).
 
-## Current Placement
+## Folder placement on 26 November 2026
 
-| Current location within each project | Files | Folder review |
+The original scan found **111 video files in 25 project folders**, totalling **27.33 GB**. FFmpeg identified a video stream in each file and reported its duration and encoded dimensions. Formats found were 64 MP4, 44 MOV and 3 M4V. The placement totals below describe that original scan.
+
+| Location at scan date | Files | Folder review at scan date |
 | --- | ---: | --- |
 | Project root | 43 | Review each file's role before assigning it to a folder. |
 | `video/` | 10 | Proposed folder name for finished copies. |
@@ -24,11 +27,11 @@ The 26 November 2026 scan found **111 video files in 25 project folders**, total
 
 At the time of the scan, `balance machine/balance machine 1.m4v` supplied Catalogue Work `05248`. Moving a registered file also requires updating the Work’s saved video source. [Project folder convention](../recipes/Create_A_Video_Contact_Sheet.md#organise-the-project-folder)
 
-## Files
+## Files retained from the scan
 
-Paths start at the configured `projects/` folder. Read each path as Project / Current folder / File, omitting Current folder when it says Project root. Size is the file's logical size in decimal MB, rounded to one decimal place. Duration and dimensions come from the file headers.
+The retained table contains 107 entries across 23 project folders. Three entries for `lights` and one for `tree` were removed from the working list after the original scan. Paths are relative to the configured `projects/` folder and reflect the November locations. Size is the file's logical size in decimal MB, rounded to one decimal place. Duration and encoded dimensions come from the file headers.
 
-| Project | Current folder | File | Duration | Encoded dimensions (px) | Size (MB) |
+| Project | Folder at scan date | File | Duration | Encoded dimensions (px) | Size (MB) |
 | --- | --- | --- | ---: | ---: | ---: |
 | `10000` | Project root | `10000 (1) - 44-26.mp4` | 44:26.43 | 1920 × 1080 | 754.3 |
 | `10000` | Project root | `10000 (1) - 57-22.mp4` | 57:22.40 | 1920 × 1080 | 662.1 |

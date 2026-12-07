@@ -10,7 +10,9 @@ parent_id: d-20260419-000000-d2e47b
 ---
 # Video Inventory And Source Organisation
 
-Closed on 5 December 2026. Continue the remaining video reviews project by project. Each Project Note holds the file inventory, cut comparisons and open source questions. The recipe covers folder organisation, the inventory table and notes, frame selection and placement of the finished sheets. [Document project videos and create contact sheets](../recipes/Create_A_Video_Contact_Sheet.md)
+The inventory workflow closed on 5 December 2026. The project-by-project review closed on 7 December with `porto santo` and `trees` intentionally skipped. The individual Project Notes hold the inventories, cut comparisons and open source questions. [Completed Projects video folder scan](Projects_Video_Folder_Scan.md)
+
+The recipe covers folder organisation, the inventory table and notes, frame selection and placement of the finished sheets. [Document project videos and create contact sheets](../recipes/Create_A_Video_Contact_Sheet.md)
 
 ## Project evidence
 
