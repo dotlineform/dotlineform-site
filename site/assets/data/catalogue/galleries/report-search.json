@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_gallery_report_search_v1",
-    "generated_at_utc": "2026-12-07T22:43:15Z"
+    "generated_at_utc": "2026-12-07T23:25:10Z"
   },
   "galleries": {
     "001": "10,000",
@@ -16038,6 +16038,9 @@
     "365": {
       "description": "stories, poems and longer texts from across the catalogue",
       "marker": "square-library"
+    },
+    "373": {
+      "marker": "music"
     }
   },
   "added_dates_by_gallery": {

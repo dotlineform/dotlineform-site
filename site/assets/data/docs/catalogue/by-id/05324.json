@@ -28,7 +28,13 @@
           "",
           "cat. 05324"
         ],
-        "resources": []
+        "resources": [
+          {
+            "kind": "link",
+            "label": "intuition album [Bandcamp]",
+            "url": "https://dotlineform.bandcamp.com/album/intuition"
+          }
+        ]
       },
       "image": {
         "alt": "clarity",
