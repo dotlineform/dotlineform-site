@@ -57,6 +57,9 @@ const REPORT_LOADERS = {
       });
     }
   },
+  videos: {
+    load: () => import("./videos-report.js").then(module => module.mountVideosReport)
+  },
   docs_media: {
     load: function () {
       return import("./docs-media-report.js").then(function (module) {

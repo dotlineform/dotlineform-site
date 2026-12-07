@@ -100,6 +100,12 @@ export function createDocsViewerReportService(options) {
         requireOkEnvelope: true
       }));
     },
+    readVideosReport: function () {
+      return fetchReportJson("/docs/videos-report", serviceOptions);
+    },
+    refreshVideosReport: function () {
+      return fetchReportJson("/docs/videos-report", { ...serviceOptions, method: "POST", payload: {} });
+    },
     readMediaMetadata: function () {
       return fetchReportJson("/docs/media-metadata", Object.assign({}, serviceOptions, { requireOkEnvelope: true }));
     },

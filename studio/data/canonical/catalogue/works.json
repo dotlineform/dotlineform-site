@@ -82971,16 +82971,7 @@
       "project_folder": "k particles",
       "project_subfolder": "frames",
       "project_filename": "kylie particles (HandBrake HQ) - poster.png",
-      "video_source": "k particles/videos/k particles 33-18 handbrake hq.mp4",
-      "media_version": 1,
-      "image_staged": false,
-      "title": "k particles (33:18)",
-      "year": 2024,
-      "year_display": "2024",
-      "medium": "video",
-      "duration": "33:18",
-      "width_px": 1920,
-      "height_px": 1080,
+      "video_source": "k particles/video/k particles 33-18 handbrake hq.mp4",
       "video_package": {
         "staged": false,
         "files": [
@@ -83321,7 +83312,16 @@
           "720p/segment-0332.m4s",
           "master.m3u8"
         ]
-      }
+      },
+      "media_version": 1,
+      "image_staged": false,
+      "title": "k particles (33:18)",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "33:18",
+      "width_px": 1920,
+      "height_px": 1080
     },
     "05282": {
       "work_id": "05282",

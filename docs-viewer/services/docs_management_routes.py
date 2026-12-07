@@ -33,6 +33,7 @@ OPEN_RECENT_EXCLUSIONS_PATH = "/docs/open-recent-exclusions"
 OPEN_LOCAL_TARGET_PATH = "/docs/open-local-target"
 BROKEN_LINKS_PATH = "/docs/broken-links"
 PROJECT_STATE_PATH = "/docs/project-state"
+VIDEOS_REPORT_PATH = "/docs/videos-report"
 MEDIA_METADATA_PATH = "/docs/media-metadata"
 MEDIA_REFRESH_PATH = "/docs/media-refresh"
 R2_MEDIA_REPORT_PATH = "/docs/r2-media-report"
@@ -91,6 +92,7 @@ GET_PATHS = (
     R2_STORAGE_REPORT_PATH,
     BROKEN_LINKS_PATH,
     PROJECT_STATE_PATH,
+    VIDEOS_REPORT_PATH,
     UNCATALOGED_FILES_PATH,
     BOOK_COPIED_PATH,
 )
@@ -107,6 +109,7 @@ POST_PATHS = (
     OPEN_LOCAL_TARGET_PATH,
     BROKEN_LINKS_PATH,
     PROJECT_STATE_PATH,
+    VIDEOS_REPORT_PATH,
     OPEN_MEDIA_SOURCE_PATH,
     MEDIA_REFRESH_PATH,
     R2_MEDIA_REPORT_PATH,

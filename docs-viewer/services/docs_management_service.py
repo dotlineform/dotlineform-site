@@ -39,6 +39,7 @@ import docs_book_tree  # noqa: E402
 import docs_management_routes as routes  # noqa: E402
 import docs_publish  # noqa: E402
 import docs_project_state  # noqa: E402
+import docs_videos_report  # noqa: E402
 import docs_missing_source_files  # noqa: E402
 import docs_uncataloged_files  # noqa: E402
 import docs_work_downloads  # noqa: E402
@@ -194,6 +195,10 @@ def docs_management_post_response(
         if dry_run:
             raise ValueError("Projects refresh does not support dry_run")
         return HTTPStatus.OK, docs_project_state.refresh_project_state_metadata(repo_root)
+    if path == routes.VIDEOS_REPORT_PATH:
+        if body or dry_run:
+            raise ValueError("Videos refresh requires an empty request object")
+        return HTTPStatus.OK, docs_videos_report.refresh_report(repo_root)
     if path == routes.UNCATALOGED_FILES_PATH:
         if body:
             raise ValueError("Uncatalogued Images refresh requires an empty request object")

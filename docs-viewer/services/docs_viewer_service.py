@@ -458,6 +458,7 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
         if path in {
             routes.SOURCE_PATH, routes.METADATA_PATH, routes.DOCUMENT_LINK_TARGETS_PATH,
             routes.SELECTED_PATH, routes.CATALOGUE_WORKS_REPORT_PATH,
+            routes.VIDEOS_REPORT_PATH,
             routes.SAVED_SEARCHES_PATH,
         }:
             if not self.config.management_enabled:

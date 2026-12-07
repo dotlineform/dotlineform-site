@@ -16,6 +16,7 @@ import docs_media_metadata
 import docs_r2_media_report
 import docs_r2_storage_report
 import docs_project_state
+import docs_videos_report
 import docs_uncataloged_files
 from docs_management_broken_links_service import read_broken_links
 import docs_unpublishable_report
@@ -109,6 +110,10 @@ def docs_management_get_payload(repo_root: Path, path: str, params: dict[str, li
         if params:
             raise ValueError("Projects metadata reads do not accept parameters")
         return docs_project_state.read_project_state_metadata(repo_root)
+    if path == routes.VIDEOS_REPORT_PATH:
+        if params:
+            raise ValueError("Videos report reads do not accept parameters")
+        return docs_videos_report.read_report()
     if path == routes.UNCATALOGED_FILES_PATH:
         if params:
             raise ValueError("Uncatalogued Images reads do not accept parameters")

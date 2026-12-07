@@ -50,6 +50,12 @@
       "loader_id": "project_state"
     },
     {
+      "report_id": "videos",
+      "title": "Videos",
+      "description": "Lists files in project video folders and the Catalogue Works that use them as video sources.",
+      "loader_id": "videos"
+    },
+    {
       "report_id": "docs_media",
       "title": "Docs Media",
       "description": "Working shows saved media files and their document references. R2 shows saved orphan findings. Refresh updates the active view.",

@@ -295,6 +295,12 @@ def safe_relative_path(value: Any, *, field: str) -> Path:
     return path
 
 
+def videos_report_path(docs_root: Path) -> Path:
+    """Locate the private Videos manifest under the resolved Docs workspace root."""
+    root = ArtifactLocation(EXTERNAL_LOCAL_PROVIDER, docs_root)
+    return location_child(root, Path("working/generated/reports/videos/manifest.json")).path
+
+
 def resolve_external_data_marker_path(value: Any, *, field: str) -> Path:
     """Resolve a marked path only within the configured existing workspace."""
     if value == EXTERNAL_DATA_ROOT_MARKER:

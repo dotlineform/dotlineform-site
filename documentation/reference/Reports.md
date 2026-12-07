@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-12-04"
+last_updated: "2026-12-07"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -58,11 +58,14 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | `docs_broken_links`, `docs_media` | Saved audits and inventory. Their explicit refresh actions do inspection work. The Docs Media R2 tab uses its own saved orphan findings. [Broken Links](Broken_Links.md#saved-local-report) · [Working and R2 media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
 | `r2_storage_usage` | Saved private storage snapshot. Explicit Refresh lists the configured bucket and saves the completed aggregate. [Storage usage service](../../docs-viewer/services/docs_r2_storage_report.py) |
 | `project_state` | Projects joins live project folders with refreshed private Catalogue inputs and saved Docs Catalogue references under its own scan/refresh. [Projects report](../../docs-viewer/runtime/js/reports/project-state-report.js) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
+| `videos` | Refresh lists the files directly inside each project’s `video/` folder and reads the `video_source` declarations from the Working Catalogue’s private `work-sources.json`. It saves both inputs in `working/generated/reports/videos/manifest.json`. Opening the report reads that manifest. [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) · [Refresh operation](../../docs-viewer/services/docs_videos_report.py) |
 | `catalogue_works`, `catalogue_medium`, `series_galleries` | Saved private Catalogue report projections. Medium groups the exact saved values from Catalogue Works. Series and Galleries displays explicit pairs and direct-member counts. [Generated reports](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `work_downloads`, `work_links` | Refreshed Work resources. Downloads compares exact references with local ready files. Links lists authored labels and URLs. [Work resources](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `missing_source_files`, `uncataloged_files` | Refreshed Work-source registrations plus scoped Projects filesystem inspection. Missing Source Files checks expected leaves. Uncatalogued Images opens saved findings and explicitly refreshes represented folders for supported images. [Inspection owner](../../docs-viewer/services/docs_work_source_inspection.py) |
 
 ## Inspection And Consumption Boundaries
+
+In Manage, **Reports → Videos** lists one row per regular file, including files of any extension. Refresh scans only immediate project video folders and skips symlinks and Finder’s `.DS_Store` files. The browser matches each full Projects-relative path to the saved Work video sources and sorts by folder, then filename. A shared source has all its Studio Work links in one cell. An unmatched file has a blank Work cell. The UTC caption counts folders (including empty ones), files and distinct matched Works.
 
 In Manage, **Reports → Concept and Context Links** opens on Concepts. Select Context to see its documents. Every member has a row, including documents with no relationships. **Linked from** lists documents that link to the row document. **Links to** lists its outgoing document destinations. Each entry carries its collection icon, and each stack sorts by collection name and then document title. A dash marks an empty direction. Catalogue Work documents participate in these relationships. Gallery openers are separate Media View destinations. [Related Links generation](Related_Links.md#generated-data-and-freshness)
 

@@ -19,7 +19,7 @@ INPUT_SCHEMAS = {
     WORK_RESOURCES_PATH: "catalogue_work_resources_v1",
     SERIES_PATH: "catalogue_series_definitions_v1",
 }
-SOURCE_FIELDS = ("series_id", "media_source_id", "project_folder", "project_subfolder", "project_filename")
+SOURCE_FIELDS = ("series_id", "media_source_id", "project_folder", "project_subfolder", "project_filename", "video_source")
 
 
 def _source_row(record: Mapping[str, Any]) -> dict[str, Any]:
