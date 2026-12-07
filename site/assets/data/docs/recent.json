@@ -1,8 +1,14 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-06T21:39:00Z",
+  "generated_at": "2026-12-07T12:51:34Z",
   "docs": [
+    {
+      "kind": "catalogue-gallery",
+      "id": "372",
+      "title": "signals",
+      "timestamp": "2026-12-07"
+    },
     {
       "kind": "catalogue-gallery",
       "id": "367",
@@ -138,14 +144,6 @@
     {
       "doc_id": "d-20261129-111733-8ec968",
       "title": "intuition",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-e40146",
-      "title": "light",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",

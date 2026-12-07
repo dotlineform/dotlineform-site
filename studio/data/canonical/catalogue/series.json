@@ -742,6 +742,10 @@
     "191": {
       "series_id": "191",
       "title": "rain"
+    },
+    "192": {
+      "series_id": "192",
+      "title": "signals"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-06T21:47:33Z"
+    "generated_at_utc": "2026-12-07T12:50:57Z"
   },
   "works": {
     "00001": {
@@ -20931,6 +20931,46 @@
     "05301": {
       "work_id": "05301",
       "title": "rain (09:50 edit)"
+    },
+    "05302": {
+      "work_id": "05302",
+      "title": "rose signals (00:11)"
+    },
+    "05303": {
+      "work_id": "05303",
+      "title": "rose signals (00:59)"
+    },
+    "05304": {
+      "work_id": "05304",
+      "title": "signal (2020-07-20 20:21:05)"
+    },
+    "05305": {
+      "work_id": "05305",
+      "title": "signal (2020-07-20 20:21:11)"
+    },
+    "05306": {
+      "work_id": "05306",
+      "title": "signal (2021-06-12 18:38:07)"
+    },
+    "05307": {
+      "work_id": "05307",
+      "title": "signal (2021-06-18 22:38:31"
+    },
+    "05308": {
+      "work_id": "05308",
+      "title": "signals (01:03)"
+    },
+    "05309": {
+      "work_id": "05309",
+      "title": "signals (05:22)"
+    },
+    "05310": {
+      "work_id": "05310",
+      "title": "signals (09:09)"
+    },
+    "05311": {
+      "work_id": "05311",
+      "title": "signals (15:13)"
     }
   }
 }

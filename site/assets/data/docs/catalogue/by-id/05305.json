@@ -1,0 +1,63 @@
+{
+  "doc_id": "05305",
+  "title": "signal (2020-07-20 20:21:11)",
+  "added_date": "2026-12-07 12:51:02",
+  "last_updated": "2026-12-07 12:51:02",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05305"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "192",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "digital c-type print",
+          "30 × 40 cm",
+          "",
+          "cat. 05305"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "signal (2020-07-20 20:21:11)",
+        "width_px": 4725,
+        "height_px": 3544,
+        "version": 1,
+        "default": "05305-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05305-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05305-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05305-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05305-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "372",
+          "label": "signals",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

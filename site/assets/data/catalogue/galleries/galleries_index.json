@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-06T21:36:11Z"
+    "generated_at_utc": "2026-12-07T12:50:57Z"
   },
   "galleries": {
     "001": {
@@ -807,6 +807,10 @@
     "371": {
       "gallery_id": "371",
       "title": "rain"
+    },
+    "372": {
+      "gallery_id": "372",
+      "title": "signals"
     }
   }
 }

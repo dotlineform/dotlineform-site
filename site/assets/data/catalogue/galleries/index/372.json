@@ -1,0 +1,53 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-07T12:50:57Z",
+    "gallery_id": "372"
+  },
+  "gallery": {
+    "gallery_id": "372",
+    "title": "signals"
+  },
+  "member_works": [
+    {
+      "work_id": "05302",
+      "title": "rose signals (00:11)"
+    },
+    {
+      "work_id": "05303",
+      "title": "rose signals (00:59)"
+    },
+    {
+      "work_id": "05304",
+      "title": "signal (2020-07-20 20:21:05)"
+    },
+    {
+      "work_id": "05305",
+      "title": "signal (2020-07-20 20:21:11)"
+    },
+    {
+      "work_id": "05306",
+      "title": "signal (2021-06-12 18:38:07)"
+    },
+    {
+      "work_id": "05307",
+      "title": "signal (2021-06-18 22:38:31"
+    },
+    {
+      "work_id": "05308",
+      "title": "signals (01:03)"
+    },
+    {
+      "work_id": "05309",
+      "title": "signals (05:22)"
+    },
+    {
+      "work_id": "05310",
+      "title": "signals (09:09)"
+    },
+    {
+      "work_id": "05311",
+      "title": "signals (15:13)"
+    }
+  ]
+}
