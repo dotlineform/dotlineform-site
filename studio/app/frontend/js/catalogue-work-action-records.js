@@ -12,7 +12,8 @@ export function projectWorkSearchRecord(workId, record) {
     series_id: record.series_id,
     media_version: record.media_version,
     image_staged: record.image_staged,
-    gallery_ids: record.gallery_ids.slice()
+    gallery_ids: record.gallery_ids.slice(),
+    track_ids: record.track_ids
   };
 }
 
@@ -54,7 +55,7 @@ export function applyBulkWorkRecordMutations(state, items, expectedIds) {
   return items
     .map((item) => applyWorkRecordMutation(state, {
       workId: item.work_id,
-      record: { ...item.record, gallery_ids: item.gallery_ids },
+      record: { ...item.record, gallery_ids: item.gallery_ids, track_ids: item.track_ids },
       updateBulk: state.bulkRecords.has(item.work_id)
     }));
 }

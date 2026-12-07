@@ -29,6 +29,7 @@ import {
 import {
   WORK_DOWNLOAD_FIELDS as DOWNLOAD_FIELDS,
   WORK_LINK_FIELDS as LINK_FIELDS,
+  addLinkToWork,
   validateWorkEmbeddedItems
 } from "./catalogue-editor-embedded-items.js";
 import {
@@ -89,7 +90,7 @@ function setOpenInputMode(state) {
 async function loadWorkLookupRecord(workId) {
   const lookup = await loadStudioServerReadJson("catalogue_work_record", workId, { cache: "no-store" });
   if (!Array.isArray(lookup.gallery_ids)) throw new Error("Work Gallery membership is unavailable.");
-  return { ...lookup, work: { ...lookup.work, gallery_ids: lookup.gallery_ids } };
+  return { ...lookup, work: { ...lookup.work, gallery_ids: lookup.gallery_ids, track_ids: lookup.track_ids } };
 }
 
 async function openEmbeddedEntryModal(state, kind, index = null) {
@@ -107,7 +108,15 @@ async function openEmbeddedEntryModal(state, kind, index = null) {
   const result = await openWorkEmbeddedEntryModal(state, kind, index);
   if (!result || !result.confirmed) return;
   clearActionMessages(state);
-  state.draft[result.entriesKey] = result.entries;
+  if (state.mode === "bulk") {
+    for (const id of state.bulkWorkIds) {
+      const links = state.bulkLinkChanges.get(id) ?? state.bulkRecords.get(id).links ?? [];
+      const updated = addLinkToWork(links, result.entry);
+      if (updated !== links) state.bulkLinkChanges.set(id, updated);
+    }
+  } else {
+    state.draft[result.entriesKey] = result.entries;
+  }
   updateEditorState(state);
   if (!result.editing) {
     const addActionSelector = result.entriesKey === "downloads"
@@ -132,6 +141,9 @@ async function deleteEmbeddedEntry(state, kind, index) {
 
 function draftHasChanges(state) {
   if (state.pendingWorkBatch || state.pendingSourceFolder) return true;
+  if (state.mode === "bulk" && state.bulkLinkChanges.size) return true;
+  if (state.currentRecord && state.draft.track_ids !== state.baselineDraft.track_ids
+      && JSON.stringify(state.draft.track_ids) !== JSON.stringify(state.baselineDraft.track_ids)) return true;
   if (state.mode !== "bulk" && (state.regenerateImage || state.pendingAttachments.size)) return true;
   return catalogueDraftHasChanges({
     mode: state.mode,
@@ -181,9 +193,16 @@ function validateDraft(state) {
       errors.set("gallery_ids", "Select distinct existing galleries.");
     }
   }
+  if (state.mode === "single" && Object.entries(state.draft.track_ids ?? {}).some(([gid, position]) =>
+    state.draft.gallery_ids.includes(gid) && (!Number.isSafeInteger(position) || position < 1))) {
+    errors.set("track_ids", "Enter a positive whole number for Track ID or leave it blank.");
+  }
   if (state.mode !== "bulk") {
     const sources = state.workMediaSourceConfig?.mediaSourceIds || [];
     if (!sources.includes(resolvedWorkMediaSourceId(state))) errors.set("media_source_id", "Select a configured media source.");
+    if (!state.pendingWorkBatch && state.draft.audio_source && !state.draft.project_filename) {
+      errors.set("audio_source", "Choose an image for the audio Work.");
+    }
     if (!state.pendingWorkBatch && state.draft.video_source && !state.draft.project_filename) {
       errors.set("video_source", "Choose a poster image for the film.");
     }
@@ -247,7 +266,7 @@ async function runCatalogueRefresh(state) {
     const response = await requestCatalogueRefresh();
     if (!response.refresh_status || response.refresh_status.needed) throw new Error("Refresh completion was not verified.");
     for (const item of response.records) {
-      const record = { ...item.record, gallery_ids: item.gallery_ids };
+      const record = { ...item.record, gallery_ids: item.gallery_ids, track_ids: item.track_ids };
       applyWorkRecordMutation(state, {
         workId: item.work_id, record, updateBulk: state.mode === "bulk"
       });
@@ -613,6 +632,7 @@ async function init() {
     state.seriesBrowser = createWorkSeriesBrowser(state, elements, {
       draftHasChanges: () => draftHasChanges(state),
       onBrowseKindChange: () => updateEditorState(state),
+      onTrackChange: () => updateEditorState(state),
       onEditDefinition: workFormOptions(state).onEditDefinition,
       onCreateDefinition: (kind, restoreFocus) => editWorkDefinition(state, {
         ...workDefinitionOptions(state), kind, restoreFocus, createFromBrowser: true

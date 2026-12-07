@@ -89,6 +89,7 @@ function resetBulkState(state) {
   state.bulkRecords = new Map();
   state.bulkTouchedFields = new Set();
   state.bulkMixedFields = new Set();
+  state.bulkLinkChanges = new Map();
 }
 
 export function workBulkEditingPaused(state) {
@@ -170,6 +171,7 @@ export function setLoadedBulkWorks(state, workIds, recordsById, options = {}) {
   state.draft = { ...bulkDraft };
   state.bulkTouchedFields = new Set();
   state.bulkMixedFields = mixedFields;
+  state.bulkLinkChanges = new Map();
   state.pendingSourceFolder = null;
   state.searchNode.value = "";
   callback(options, "setOpenInputMode");

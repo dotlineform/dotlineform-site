@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -15,7 +15,7 @@ Start Local Studio at `/studio/catalogue-work/`. The editor searches saved Works
 
 Startup sends separate Work and Series search requests. Work search reads canonical Works and Gallery memberships, and supplies Medium suggestions from the same Work map. Series search reads the Series map. Selecting a Work requests its focused record and memberships. Save and Refresh return completed records, which the editor adopts for its search rows, previews and bulk baselines. Dirty comparison uses saved/draft values. The former response hash is retired, separate from the image's `media_version` and the generated Work record's `header.version`. [Lookup producers](../../studio/services/catalogue/catalogue_lookup.py)
 
-Member rows sort by title, with numeric title parts in natural order. Click selects a Work, Shift-click selects a range, and Command-click toggles individual selections. The list uses exact Work IDs even when titles repeat.
+Member rows sort by title, with numeric title parts in natural order. A Music Gallery uses Track ID order. Click selects a Work, Shift-click selects a range, and Command-click toggles individual selections. The list uses exact Work IDs even when titles repeat.
 
 ## Create And Save
 
@@ -33,17 +33,21 @@ In New Work, choose **Open subfolder** and confirm one direct project subfolder.
 
 Choose a Gallery by title or ID in the left-panel search. It shows direct member Works across Series. Expand the list to see Series. Gallery view keeps Series read-only and can show **Multiple Series** for a mixed selection. Switch to Series view to create a Work, change its Series or edit Series-wide Gallery relevance. Switching views preserves the draft.
 
+In a Gallery marked **Music**, select one member and enter its **Track ID** in the left panel. Save places the numbered members in ascending order (2 before 10). Equal numbers and unnumbered members use natural title order, with unnumbered members last. A Work can have a different position in each Gallery. A PDF booklet can sit at the end with its Track ID blank.
+
 ## Gallery And Series Definitions
 
 **New Series or Gallery** opens a definition dialog from the left panel. The Work form also offers **New Gallery**. **OK** saves the shared definition immediately. A Gallery created from the Work form adds a draft pill, with membership saved by the subsequent Work Save. A draft discard therefore leaves the saved definition available. A pill's × edits draft membership. Delete in Gallery Edit removes the shared definition.
 
-Gallery New/Edit accepts Title, an optional single-line Description and a brush, video or book marker. The report displays these after Refresh. The same-type duplicate-title warning uses the loaded definitions and allows saving. Series and Gallery titles may coincide. The browser owns title completion and the exact loaded Series choice. In Series view **Relates to all works in this series** changes the explicit relevance pair. The Gallery's direct membership remains a separate choice. Gallery view preserves such pairs during title or presentation edits.
+Gallery New/Edit accepts Title, an optional single-line Description and a Painting, Video, Book or Music marker. Music Galleries accept Works of any Medium. The same-type duplicate-title warning uses the loaded definitions and allows saving. Series and Gallery titles may coincide. The browser owns title completion and the exact loaded Series choice. In Series view **Relates to all works in this series** changes the explicit relevance pair. The Gallery's direct membership remains a separate choice. Gallery view preserves such pairs during title or presentation edits.
 
 Use Galleries for editorial groups and the Work's Medium for descriptive text. **Add works…** searches saved Work title, ID or Medium and can populate an empty Gallery. Save or discard a dirty Work draft first. Checked selections persist across searches. **Add selected** saves the chosen memberships in one batch, preserving each Work's Series and other memberships.
 
 ## Bulk Editing
 
-Bulk Save supports explicit changes to Series in Series view, Title, Year, Year display, Medium, Height and Width, Storage location, Gallery membership and the source-folder location. Untouched mixed values are preserved. Depth, filenames, individual images, downloads and links stay with individual editing.
+Bulk Save supports explicit changes to Series in Series view, Title, Year, Year display, Medium, Height and Width, Storage location, Gallery membership and the source-folder location. Untouched mixed values are preserved. Depth, filenames, individual images and downloads stay with individual editing.
+
+Use **Add link to selected Works** to enter a URL and label once. The modal offers **Hosts file** when every selected Work has an audio or video source. Confirming stages the changes. **Save** appends the link wherever the exact URL is missing. Where it already exists, the authored label and position are preserved. Ticking the box can mark that existing link as a host. An unticked bulk addition preserves existing ticks. Edit or remove an individual link on its Work.
 
 Both views start with the intersection of selected Works' Gallery memberships. In **Series view**, editing the pills replaces the membership set of each selected Work. For `{A, B}` and `{B, C}`, adding `D` to the shared `{B}` yields `{B, D}` for both. In **Gallery view**, the browser applies only the pill additions and removals to each Work's saved memberships. Adding `D` in the same example yields `{A, B, D}` and `{B, C, D}`. This view sends per-Work replacements for the changed IDs. [Bulk write owner](../../studio/services/catalogue/catalogue_bulk_service.py)
 
@@ -65,6 +69,8 @@ When **Medium** is **video**, Studio omits both size lines below the poster and 
 
 ### Persistent Media
 
-For a film Work, use **Choose image** for its poster and **Choose video** for the original in Projects. Save the Work, then select **Prepare video**. Studio shows elapsed time during the encode and reports the film duration and package readiness on completion. **Refresh Catalogue** hands the prepared package to Docs Viewer. Continue with **Regenerate** and **Publish** there. [Work media handoff](Catalogue_Save_And_Refresh.md#prepare-video)
+Use **Choose image** for the normal Work image, a film poster or track artwork. Use **Choose video** for a film original or **Choose audio** for a recording in Projects. The picker can replace the selected source. On the Work’s **Add link** or **Edit link** dialog, tick **Hosts file** for each URL where that file was uploaded. Several links can host one source, and replacing the source preserves those ticks. Externally hosted audio opens through the author’s listening link.
+
+To prepare self-hosted film playback, save the Work and select **Prepare video**. Studio shows elapsed time during the encode and reports the film duration and package readiness on completion. **Refresh Catalogue** hands the prepared package to Docs Viewer. Continue with **Regenerate** and **Publish** there. A film hosted externally can be saved with just its poster, source and viewing link. [Work media handoff](Catalogue_Save_And_Refresh.md#prepare-video)
 
 The picker resolves the configured Projects original. Save prepares renditions and native downloads under Projects `dotlineform-site/catalogue/media-staging/`. The editor follows the supplied staging flags and media version for display. Refresh completes the handoff to `working/assets/works/`. Open resource labels in a new tab. **Edit** changes a managed download's label and **Add file** with the same normalized identity replaces its bytes. [Work media authoring and queue](Catalogue_Save_And_Refresh.md#work-media-authoring)

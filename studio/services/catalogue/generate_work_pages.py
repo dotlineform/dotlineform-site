@@ -59,7 +59,7 @@ def catalogue_payloads(
             work["series_id"] = source["series_id"]
         if "video_package" in source:
             work["video"] = f"{wid}/master.m3u8"
-        links = [dict(link) for link in source.get("links", [])]
+        links = [{key: value for key, value in link.items() if key != "hosts_file"} for link in source.get("links", [])]
         downloads = list(source.get("downloads", []))
         if links:
             work["links"] = links

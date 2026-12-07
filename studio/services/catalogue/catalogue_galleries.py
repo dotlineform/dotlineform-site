@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
@@ -14,7 +14,7 @@ MEMBERSHIPS_FILE = "galleries-by-work.json"
 GALLERIES_SCHEMA = "catalogue_source_galleries_v1"
 MEMBERSHIPS_SCHEMA = "catalogue_source_galleries_by_work_v1"
 GALLERY_PRESENTATION_FIELDS = ("description", "marker")
-GALLERY_MARKERS = frozenset({"brush", "video", "square-library"})
+GALLERY_MARKERS = frozenset({"brush", "video", "square-library", "music"})
 
 
 def gallery_identity(record: Mapping[str, str]) -> dict[str, str]:
@@ -31,6 +31,7 @@ def gallery_presentation(record: Mapping[str, str]) -> dict[str, str]:
 class CatalogueGalleries:
     galleries: dict[str, dict[str, str]]
     works: dict[str, list[str]]
+    track_ids: dict[str, dict[str, int]] = field(default_factory=dict)
 
     def definitions_payload(self) -> dict[str, Any]:
         return {
@@ -39,20 +40,15 @@ class CatalogueGalleries:
         }
 
     def memberships_payload(self) -> dict[str, Any]:
-        return gallery_memberships_payload(self.works)
-
-    def payloads(self) -> dict[str, dict[str, Any]]:
-        return {
-            GALLERIES_FILE: self.definitions_payload(),
-            MEMBERSHIPS_FILE: self.memberships_payload(),
-        }
+        return gallery_memberships_payload(self.works, self.track_ids)
 
 
-def gallery_memberships_payload(works: Mapping[str, list[str]]) -> dict[str, Any]:
+def gallery_memberships_payload(works: Mapping[str, list[str]], track_ids: Mapping[str, dict[str, int]]) -> dict[str, Any]:
     """Serialize Work-owned memberships independently of Gallery definitions."""
     return {
         "header": {"schema": MEMBERSHIPS_SCHEMA},
         "works": {wid: sorted(ids) for wid, ids in sorted(works.items())},
+        **({"track_ids": track_ids} if track_ids else {}),
     }
 
 
@@ -100,6 +96,12 @@ def validate_galleries(data: CatalogueGalleries, works: Mapping[str, Any]) -> No
             if gid not in data.galleries:
                 raise ValueError(f"Work {wid} references unknown Gallery {gid!r}")
 
+    for wid, positions in data.track_ids.items():
+        if not isinstance(positions, dict) or not positions.keys() <= set(data.works.get(wid, [])):
+            raise ValueError(f"Track IDs must belong to direct memberships for {wid}")
+        if any(type(position) is not int or position < 1 for position in positions.values()):
+            raise ValueError(f"Track IDs must be positive integers for {wid}")
+
 
 def _read_map(source_dir: Path, name: str, schema: str, key: str) -> dict[str, Any]:
     payload = json.loads((source_dir / name).read_text(encoding="utf-8"))
@@ -118,20 +120,34 @@ def read_gallery_definitions(source_dir: Path) -> dict[str, dict[str, str]]:
     return _read_map(source_dir, GALLERIES_FILE, GALLERIES_SCHEMA, "galleries")
 
 
-def read_gallery_memberships(source_dir: Path) -> dict[str, list[str]]:
-    """Read memberships with a schema-only header and no Work-count requirement."""
-    return _read_map(source_dir, MEMBERSHIPS_FILE, MEMBERSHIPS_SCHEMA, "works")
+def read_gallery_memberships(source_dir: Path) -> tuple[dict[str, list[str]], dict[str, dict[str, int]]]:
+    """Read membership IDs and their optional positions from the same canonical file."""
+    payload = json.loads((source_dir / MEMBERSHIPS_FILE).read_text(encoding="utf-8"))
+    if (not isinstance(payload, dict) or set(payload) - {"header", "works", "track_ids"}
+            or payload.get("header") != {"schema": MEMBERSHIPS_SCHEMA}
+            or not isinstance(payload.get("works"), dict) or not isinstance(payload.get("track_ids", {}), dict)):
+        raise ValueError("Invalid Gallery membership envelope")
+    return payload["works"], payload.get("track_ids", {})
 
 
 def read_galleries(source_dir: Path) -> CatalogueGalleries:
     """Load both envelopes; explicit validation and maintenance own corpus audits."""
-    return CatalogueGalleries(read_gallery_definitions(source_dir), read_gallery_memberships(source_dir))
+    return CatalogueGalleries(read_gallery_definitions(source_dir), *read_gallery_memberships(source_dir))
 
 
-def with_work_memberships(
-    data: CatalogueGalleries, replacements: Mapping[str, list[str]],
-) -> CatalogueGalleries:
-    return CatalogueGalleries(data.galleries, replace_work_memberships(data.works, replacements))
+def retained_track_ids(
+    saved: dict[str, dict[str, int]], replacements: Mapping[str, list[str]],
+) -> dict[str, dict[str, int]]:
+    """Drop positions only for memberships removed by this operation."""
+    result = saved.copy()
+    for wid, ids in replacements.items():
+        if wid in saved:
+            retained = {gid: position for gid, position in saved[wid].items() if gid in ids}
+            if retained:
+                result[wid] = retained
+            else:
+                del result[wid]
+    return result
 
 
 def replace_work_memberships(

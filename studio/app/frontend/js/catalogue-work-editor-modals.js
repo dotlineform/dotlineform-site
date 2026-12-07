@@ -27,9 +27,16 @@ export function closeCatalogueWorkModal(state) {
 }
 
 export function openWorkEmbeddedEntryModal(state, kind, index = null) {
-  if (!state || (state.mode !== "new" && !state.currentRecord) || state.mode === "bulk") return Promise.resolve(null);
+  const bulk = state?.mode === "bulk";
+  if (!state || (bulk && (kind !== "link" || index !== null))) return Promise.resolve(null);
+  if (!bulk && state.mode !== "new" && !state.currentRecord) return Promise.resolve(null);
   const descriptor = buildWorkEmbeddedModalDescriptor(kind, index, state.draft);
   if (!descriptor) return Promise.resolve(null);
+  if (bulk) descriptor.title = "Add link to selected Works";
+  const hasSource = work => Boolean(work.audio_source || work.video_source);
+  descriptor.offerHosting = kind === "link" && (bulk
+    ? state.bulkWorkIds.every(id => hasSource(state.bulkRecords.get(id))) : hasSource(state.draft));
+  descriptor.hostsFile = descriptor.editing && descriptor.entries[index].hosts_file === true;
   const firstField = descriptor.fields[0];
   const secondField = descriptor.fields[1];
 
@@ -54,6 +61,7 @@ export function openWorkEmbeddedEntryModal(state, kind, index = null) {
         return false;
       }
       const nextEntry = buildWorkEmbeddedEntry(kind, firstValue, secondValue);
+      if (descriptor.offerHosting && state.modalHost.querySelector("[data-hosts-file]").checked) nextEntry.hosts_file = true;
       const nextEntries = descriptor.entries.slice();
       if (descriptor.editing) {
         nextEntries[index] = nextEntry;
@@ -112,6 +120,7 @@ export function renderWorkEmbeddedEntryModalHtml(descriptor) {
       <div class="studioForm__fields">
         ${modalFieldHtml(firstField)}
         ${modalFieldHtml(secondField)}
+        ${descriptor.offerHosting ? `<label><input type="checkbox" data-hosts-file${descriptor.hostsFile ? " checked" : ""}> Hosts file</label>` : ""}
       </div>
       <p class="studioForm__status studioModal__status" data-role="modal-status" id="${escapeHtml(descriptor.statusId)}" hidden></p>
     `,

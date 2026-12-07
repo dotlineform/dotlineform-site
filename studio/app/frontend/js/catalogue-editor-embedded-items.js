@@ -18,7 +18,7 @@ const EMBEDDED_ITEM_DEFINITIONS = Object.freeze({
   }),
   link: Object.freeze({
     entriesKey: "links",
-    fields: Object.freeze(["url", "label"]),
+    fields: Object.freeze(["url", "label", "hosts_file"]),
     firstKey: "url",
     secondKey: "label",
     titleId: "catalogueWorkLinkModalTitle",
@@ -97,6 +97,16 @@ export function buildWorkEmbeddedEntry(kind, firstValue, secondValue) {
     [definition.firstKey]: normalizeText(firstValue),
     [definition.secondKey]: normalizeText(secondValue)
   };
+}
+
+/** Bulk Add preserves the existing label, order and any previous hosting declaration. */
+export function addLinkToWork(links, entry) {
+  const existing = links.find(link => link.url === entry.url);
+  if (!existing) return [...links, entry];
+  if (entry.hosts_file && !existing.hosts_file) {
+    return links.map(link => link === existing ? { ...link, hosts_file: true } : link);
+  }
+  return links;
 }
 
 export function buildWorkEmbeddedDeleteConfirmation(kind, draft, index) {

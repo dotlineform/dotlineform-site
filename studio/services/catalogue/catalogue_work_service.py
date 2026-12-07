@@ -8,8 +8,7 @@ from typing import Any, Mapping
 from catalogue import catalogue_source_mutation as source_mutation
 from catalogue.catalogue_galleries import (
     MEMBERSHIPS_FILE,
-    read_galleries,
-    with_work_memberships,
+    gallery_memberships_payload, read_gallery_memberships, replace_work_memberships,
 )
 from catalogue import catalogue_transactions as transactions
 from catalogue.catalogue_service_context import (
@@ -42,16 +41,15 @@ def work_create_payload(
         work_id,
         work_update,
     )
-    galleries = read_galleries(context.source_dir)
-    updated_galleries = with_work_memberships(
-        galleries, {work_id: body.get("gallery_ids", [])},
-    )
-    membership_changed = galleries.works != updated_galleries.works
+    memberships, track_ids = read_gallery_memberships(context.source_dir)
+    gallery_ids = sorted(body.get("gallery_ids", []))
+    membership_changed = bool(gallery_ids)
+    updated_memberships = replace_work_memberships(memberships, {work_id: gallery_ids}) if membership_changed else memberships
     changed_fields = mutation_plan.changed_fields + (["gallery_ids"] if membership_changed else [])
     target_path = context.works_path.resolve()
     writes = {target_path: mutation_plan.payload}
     if membership_changed:
-        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = updated_galleries.payloads()[MEMBERSHIPS_FILE]
+        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(updated_memberships, track_ids)
     if not set(writes).issubset(context.allowed_write_paths):
         raise ValueError("write target not allowlisted")
     transactions.execute_source_json_write(
@@ -67,10 +65,10 @@ def work_create_payload(
         "changed": True,
         "changed_fields": changed_fields,
         "record": mutation_plan.updated_record,
-        "gallery_ids": updated_galleries.works.get(work_id, []),
-        "affected_gallery_ids": updated_galleries.works.get(work_id, []),
+        "gallery_ids": gallery_ids,
+        "affected_gallery_ids": gallery_ids,
         "_shared_changes": work_shared_changes(
-            works, {**works, work_id: mutation_plan.updated_record}, galleries.works, updated_galleries.works, [work_id],
+            works, mutation_plan.payload["works"], memberships, updated_memberships, [work_id],
         ),
     }
     if context.dry_run:
@@ -108,21 +106,39 @@ def work_save_payload(
     current_record = works.get(work_id)
     if not isinstance(current_record, dict):
         raise ValueError(f"work_id not found: {work_id}")
-    galleries = read_galleries(context.source_dir)
-    updated_galleries = galleries
-    if "gallery_ids" in body:
-        updated_galleries = with_work_memberships(galleries, {work_id: body["gallery_ids"]})
+    memberships, track_ids = read_gallery_memberships(context.source_dir)
+    previous_ids = memberships.get(work_id, [])
+    gallery_ids = sorted(body["gallery_ids"]) if "gallery_ids" in body else previous_ids
+    membership_changed = previous_ids != gallery_ids
+    updated_memberships = replace_work_memberships(memberships, {work_id: gallery_ids}) if membership_changed else memberships
+    previous_positions = track_ids.get(work_id, {})
+    positions = previous_positions
+    if "track_ids" in body:
+        positions = body["track_ids"]
+        if not isinstance(positions, dict) or not positions.keys() <= set(gallery_ids):
+            raise ValueError("Track IDs must address memberships of this Work")
+        if any(type(value) is not int for value in positions.values()):
+            raise ValueError("Track IDs must be integers")
+    elif membership_changed:
+        positions = {gid: pos for gid, pos in previous_positions.items() if gid in gallery_ids}
+    positions_changed = positions != previous_positions
+    if positions_changed:
+        if positions:
+            track_ids[work_id] = positions
+        else:
+            del track_ids[work_id]
     plan = source_mutation.plan_work_save(
         works, work_id, current_record, work_update,
     )
-    membership_changed = galleries.works != updated_galleries.works
-    changed = plan.changed or membership_changed
+    changed = plan.changed or membership_changed or positions_changed
     changed_fields = plan.changed_fields + (["gallery_ids"] if membership_changed else [])
+    if positions_changed:
+        changed_fields.append("track_ids")
     writes = {}
     if plan.changed:
         writes[context.works_path.resolve()] = plan.payload
-    if membership_changed:
-        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = updated_galleries.payloads()[MEMBERSHIPS_FILE]
+    if membership_changed or positions_changed:
+        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(updated_memberships, track_ids)
     if not set(writes).issubset(context.allowed_write_paths):
         raise ValueError("write target not allowlisted")
     if writes:
@@ -132,10 +148,10 @@ def work_save_payload(
     payload: dict[str, Any] = {
         "ok": True, "work_id": work_id, "changed": changed,
         "changed_fields": changed_fields, "record": plan.updated_record,
-        "gallery_ids": sorted(updated_galleries.works.get(work_id, [])),
-        "affected_gallery_ids": sorted(set(galleries.works.get(work_id, [])) | set(updated_galleries.works.get(work_id, []))),
+        "gallery_ids": gallery_ids, "track_ids": positions,
+        "affected_gallery_ids": sorted(set(previous_ids) | set(gallery_ids)),
         "_shared_changes": work_shared_changes(
-            works, {**works, work_id: plan.updated_record}, galleries.works, updated_galleries.works, [work_id],
+            works, plan.payload["works"], memberships, updated_memberships, [work_id],
         ),
     }
     if source_folder is not None:

@@ -113,7 +113,8 @@ export async function openSelectedWorks(state, workIds, context) {
     }
     const record = loaded?.[workId];
     if (!record || typeof record !== "object") throw new Error(`Work source missing record for ${workId}`);
-    records.set(workId, { ...record, gallery_ids: state.workSearchById.get(workId).gallery_ids.slice() });
+    const { gallery_ids, track_ids } = state.workSearchById.get(workId);
+    records.set(workId, { ...record, gallery_ids: gallery_ids.slice(), track_ids });
   }
   context.setLoadedBulkWorks(workIds, records);
 }

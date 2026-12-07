@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 from typing import Any
 
-from catalogue.catalogue_galleries import CatalogueGalleries, GALLERIES_FILE, MEMBERSHIPS_FILE
+from catalogue.catalogue_galleries import CatalogueGalleries, GALLERIES_FILE, read_gallery_memberships
 from catalogue.catalogue_report_inputs import SERIES_PATH, WORK_RESOURCES_PATH, WORK_SOURCES_PATH
 from catalogue.catalogue_series_galleries import CatalogueSeriesGalleries, SERIES_GALLERIES_FILE
 from catalogue.catalogue_shared_changes import GALLERY_REPORT_SEARCH, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, WORK_INDEX
@@ -56,8 +56,9 @@ def read_refresh_inputs(
         works=works,
         series=_read_map(source_dir, SOURCE_FILES["series"], "series") if series_needed else {},
     )
+    memberships, track_ids = read_gallery_memberships(source_dir) if memberships_needed else ({}, {})
     galleries = CatalogueGalleries(
         galleries=_read_map(source_dir, GALLERIES_FILE, "galleries") if galleries_needed else {},
-        works=_read_map(source_dir, MEMBERSHIPS_FILE, "works") if memberships_needed else {},
+        works=memberships, track_ids=track_ids,
     )
     return records, galleries, pairs

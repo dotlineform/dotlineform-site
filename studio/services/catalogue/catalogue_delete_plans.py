@@ -56,7 +56,7 @@ def build_delete_apply_plan(
                 raise ValueError(f"Work not found: {work_id}")
             if original.get("series_id"):
                 series_ids.add(original["series_id"])
-        memberships = read_gallery_memberships(source_dir)
+        memberships, track_ids = read_gallery_memberships(source_dir)
         deleted_work_ids = set(record_ids)
         membership_changed = bool(deleted_work_ids & memberships.keys())
         remaining_memberships = (
@@ -66,7 +66,9 @@ def build_delete_apply_plan(
         current = replace(source, works=works)
         payloads[(source_dir / SOURCE_FILES["works"]).resolve()] = payload_for_map("works", works)
         if membership_changed:
-            payloads[(source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(remaining_memberships)
+            payloads[(source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(
+                remaining_memberships, {wid: positions for wid, positions in track_ids.items() if wid not in deleted_work_ids},
+            )
         affected = {"works": record_ids, "series": sorted(series_ids)}
         shared = work_shared_changes(source.works, works, memberships, remaining_memberships, record_ids)
     elif kind == "series" and len(record_ids) == 1:

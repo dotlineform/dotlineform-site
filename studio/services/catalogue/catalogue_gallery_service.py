@@ -72,14 +72,19 @@ def mutate_gallery_payload(
         raise ValueError(f"gallery_id not found: {gallery_id}")
 
     memberships = {}
+    track_ids = {}
     members = []
     updated_pairs = pairs
     if operation == "delete":
-        memberships = read_gallery_memberships(context.source_dir)
+        memberships, track_ids = read_gallery_memberships(context.source_dir)
         members = sorted(wid for wid, ids in memberships.items() if gallery_id in ids)
         del definitions[gallery_id]
         updated_pairs, previous_related_series = without_gallery(pairs, gallery_id)
         for wid in members:
+            if wid in track_ids and gallery_id in track_ids[wid]:
+                del track_ids[wid][gallery_id]
+                if not track_ids[wid]:
+                    del track_ids[wid]
             remaining = [gid for gid in memberships[wid] if gid != gallery_id]
             if remaining:
                 memberships[wid] = remaining
@@ -114,7 +119,7 @@ def mutate_gallery_payload(
     if title_changed or relations_changed:
         affected_series = set(previous_related_series) | set(saved_related_series)
         if operation == "save":
-            memberships = read_gallery_memberships(context.source_dir)
+            memberships, track_ids = read_gallery_memberships(context.source_dir)
             members = sorted(wid for wid, ids in memberships.items() if gallery_id in ids)
         if members or affected_series:
             works = load_works_payload(context.works_path)["works"]
@@ -123,7 +128,7 @@ def mutate_gallery_payload(
                 affected_works.update(
                     wid for wid, record in works.items() if record.get("series_id") in affected_series
                 )
-    updated = CatalogueGalleries(definitions, memberships)
+    updated = CatalogueGalleries(definitions, memberships, track_ids)
     writes = {}
     if definitions_changed:
         writes[(context.source_dir / GALLERIES_FILE).resolve()] = updated.definitions_payload()

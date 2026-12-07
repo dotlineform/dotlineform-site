@@ -9,6 +9,7 @@ import { syncWorkRouteBusyState, workBulkEditingPaused } from "./catalogue-work-
 function removeGalleryMembership(record, galleryId) {
   if (Array.isArray(record?.gallery_ids)) {
     record.gallery_ids = record.gallery_ids.filter(id => id !== galleryId);
+    if (record.track_ids) delete record.track_ids[galleryId];
   }
 }
 

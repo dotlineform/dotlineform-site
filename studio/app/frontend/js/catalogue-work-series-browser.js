@@ -35,7 +35,7 @@ function getBrowseMatches(seriesById, galleriesById, rawQuery) {
 export function createWorkSeriesBrowser(state, elements, options) {
   const { seriesBrowseSearch: search, seriesBrowsePopup: popup, seriesBrowseMembers: members,
     seriesBrowseStatus: status, seriesBrowseCount: count, seriesBrowseEdit: edit,
-    browseNew: newButton, galleryShortcuts, galleryAddWorks: addWorksButton, editorPane, summaryPanelNode } = elements;
+    browseNew: newButton, trackField, trackInput, galleryShortcuts, galleryAddWorks: addWorksButton, editorPane, summaryPanelNode } = elements;
   let browseTarget = null;
   let list = null;
   let visibleIds = new Set();
@@ -87,9 +87,31 @@ export function createWorkSeriesBrowser(state, elements, options) {
     searchController.close();
   }
 
+  function selectedTrackGallery() {
+    if (browseTarget?.kind === "gallery" && browsedDefinition()?.marker === "music"
+      && state.mode === "single" && state.currentRecord?.gallery_ids.includes(browseTarget.id)
+      && state.draft.gallery_ids.includes(browseTarget.id)) return browseTarget.id;
+    return "";
+  }
+
+  trackInput.addEventListener("input", () => {
+    const gid = selectedTrackGallery();
+    if (!gid) return;
+    const positions = { ...state.draft.track_ids };
+    if (trackInput.value === "") delete positions[gid];
+    else positions[gid] = /^\d+$/.test(trackInput.value) ? Number(trackInput.value) : trackInput.value;
+    state.draft.track_ids = positions;
+    options.onTrackChange();
+  });
+
   function syncAvailability() {
     const unavailable = busy();
     const browsingGallery = browseTarget?.kind === "gallery";
+    const trackGallery = selectedTrackGallery();
+    trackField.hidden = !trackGallery;
+    trackInput.disabled = unavailable || !trackGallery;
+    const position = trackGallery ? String(state.draft.track_ids[trackGallery] ?? "") : "";
+    if (trackInput.value !== position) trackInput.value = position;
     search.disabled = unavailable;
     edit.disabled = unavailable || !getSelectedSeriesId();
     newButton.disabled = unavailable;
@@ -130,14 +152,23 @@ export function createWorkSeriesBrowser(state, elements, options) {
       ? record.gallery_ids.includes(browseTarget.id)
       : record.series_id === browseTarget.id) : [];
     const galleryTitles = new Map();
+    const music = browsingGallery && browsedDefinition()?.marker === "music";
     const records = memberWorks
-      .sort((a, b) => browseCollator.compare(a.title, b.title))
+      .sort((a, b) => {
+        if (music) {
+          const left = a.track_ids?.[browseTarget.id] ?? Infinity;
+          const right = b.track_ids?.[browseTarget.id] ?? Infinity;
+          if (left !== right) return left - right;
+        }
+        return browseCollator.compare(a.title, b.title) || browseCollator.compare(a.work_id, b.work_id);
+      })
       .map(record => {
         const preview = buildWorkThumbPreview(state.mediaConfig, record.work_id, {
           mediaVersion: record.media_version, imageStaged: record.image_staged
         });
+        const position = music ? record.track_ids?.[browseTarget.id] : undefined;
         return {
-          workId: record.work_id, title: record.title,
+          workId: record.work_id, title: position === undefined ? record.title : `${position}. ${record.title}`,
           titleTooltip: `${record.title}\nYear: ${record.year}\nYear display: ${record.year_display}`,
           association: browsingGallery ? state.seriesById.get(record.series_id).title
             : record.gallery_ids.map(id => {
@@ -149,7 +180,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
         };
       });
     renderGalleryShortcuts(galleryTitles);
-    const membersKey = JSON.stringify([browseTarget, records.map(({ association: _association, ...record }) => record)]);
+    const membersKey = JSON.stringify([browseTarget, music, records.map(({ association: _association, ...record }) => record)]);
     if (list && membersKey === renderedMembersKey) {
       const updates = records.filter((record, index) => record.association !== list.options.records[index].association)
         .map(record => ({ id: record.workId, values: { association: record.association } }));

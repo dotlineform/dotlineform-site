@@ -11,6 +11,7 @@ import {
   buildWorkPrimaryPreview
 } from "./catalogue-media-preview.js";
 import { normalizeText } from "./catalogue-work-fields.js";
+import { workBulkEditingPaused } from "./catalogue-work-route-state.js";
 import { workPixelsToCm } from "./catalogue-work-image-preview.js";
 import { isVideoMedium } from "./catalogue-work-medium-data.js";
 
@@ -147,7 +148,8 @@ function buildWorkResourceRows(state, options = {}) {
 export function updateWorkResourcesSection(state, options = {}) {
   if (!state.resourcesResultsNode || !state.resourcesMetaNode) return;
   clearRecordListActions(state, "resourcesActionsController", state.resourcesActionsNode);
-  if (!state.currentWorkId && state.mode !== "new") {
+  const bulk = state.mode === "bulk";
+  if (!state.currentWorkId && state.mode !== "new" && !bulk) {
     state.resourcesMetaNode.textContent = "";
     state.resourcesResultsNode.innerHTML = "";
     return;
@@ -160,9 +162,10 @@ export function updateWorkResourcesSection(state, options = {}) {
   const error = errors.join(" ");
   if (error) state.resourcesMetaNode.dataset.state = "error";
   else delete state.resourcesMetaNode.dataset.state;
-  state.resourcesMetaNode.textContent = error;
-  const actionDisabled = state.isSaving || state.isBuilding || state.isDeleting || state.mode === "bulk";
-  const addDisabled = (state.mode !== "new" && !state.currentRecord) || actionDisabled || !state.serverAvailable;
+  state.resourcesMetaNode.textContent = error || (bulk && state.bulkLinkChanges.size
+    ? `Pending link changes for ${state.bulkLinkChanges.size} Works` : "");
+  const actionDisabled = state.isSaving || state.isBuilding || state.isDeleting;
+  const addDisabled = (state.mode !== "new" && !state.currentRecord && !bulk) || actionDisabled || workBulkEditingPaused(state) || !state.serverAvailable;
   state.resourcesResultsNode.innerHTML = `
     <section class="catalogueWorkResources__section">
       <div class="catalogueWorkResources__rows" data-role="catalogue-work-resources-list"></div>
@@ -223,7 +226,7 @@ export function updateWorkResourcesSection(state, options = {}) {
     list,
     actions: [
       ...rowActions,
-      {
+      ...(bulk ? [] : [{
         key: "new-download",
         className: "studioUi__iconButton",
         iconClass: "studioUi__icon studioUi__icon--paperclip",
@@ -232,13 +235,13 @@ export function updateWorkResourcesSection(state, options = {}) {
         appearance: "icon",
         requiresSelection: false,
         disabled: () => addDisabled
-      },
+      }]),
       {
         key: "new-link",
         className: "studioUi__iconButton",
         iconClass: "studioUi__icon studioUi__icon--link",
-        title: "Add link",
-        ariaLabel: "Add link",
+        title: bulk ? "Add link to selected Works" : "Add link",
+        ariaLabel: bulk ? "Add link to selected Works" : "Add link",
         appearance: "icon",
         requiresSelection: false,
         disabled: () => addDisabled
@@ -314,7 +317,8 @@ export function updateWorkSummary(state, options = {}) {
         <div class="studioUi__input studioUi__input--readonlyDisplay catalogueWorkSummary__series">${escapeHtml(seriesTitle)}</div>
       </div>
     `;
-    if (state.resourcesPanelNode) state.resourcesPanelNode.hidden = true;
+    if (state.resourcesPanelNode) state.resourcesPanelNode.hidden = false;
+    updateWorkResourcesSection(state, options);
     renderWorkCurrentPreview(state);
     return;
   }

@@ -41,6 +41,7 @@ WORK_FIELDS = [
     "project_subfolder",
     "project_filename",
     "video_source",
+    "audio_source",
     "video_package",
     MEDIA_VERSION_FIELD,
     "image_staged",
@@ -90,6 +91,7 @@ OMIT_EMPTY_SOURCE_FIELDS = {
     "project_subfolder",
     "project_filename",
     "video_source",
+    "audio_source",
     "video_package",
     MEDIA_VERSION_FIELD,
     "medium",
@@ -246,7 +248,7 @@ def normalize_source_record(
             entries = work_resource_entries(record, field)
             if entries:
                 out[field] = [dict(entry) for entry in entries]
-        elif field == "video_source":
+        elif field in {"video_source", "audio_source"}:
             if value is not None and value != "":
                 out[field] = work_media_relative_path(value).as_posix()
         elif field in {"project_folder", "project_subfolder", "project_filename"}:
@@ -368,6 +370,8 @@ def validate_source_records(
         validate_record_fields(errors, kind="works", key=key, record=record, allowed_fields=WORK_FIELDS)
         validate_work_media_source(errors, key=key, record=record)
         validate_media_version(errors, kind="works", key=key, record=record)
+        if record.get("audio_source") and record.get("video_source"):
+            errors.append(f"works {key}: select one audio or video source")
         if type(record.get("image_staged")) is not bool:
             errors.append(f"works {key}: image_staged must be an explicit boolean")
         try:
@@ -414,6 +418,10 @@ def validate_source_records(
                         continue
                     if is_empty(link.get("url")):
                         errors.append(f"works {key}: links item {idx} missing url")
+                    if "hosts_file" in link and type(link["hosts_file"]) is not bool:
+                        errors.append(f"works {key}: links item {idx} hosts_file must be a boolean")
+                    if link.get("hosts_file") is True and not (record.get("audio_source") or record.get("video_source")):
+                        errors.append(f"works {key}: links item {idx} hosts_file requires an audio or video source")
 
     for key, record in records.series.items():
         validate_record_fields(errors, kind="series", key=key, record=record, allowed_fields=SERIES_FIELDS)

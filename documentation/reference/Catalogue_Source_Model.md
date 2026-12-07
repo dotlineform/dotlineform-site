@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260519-000000-a0da45
 title: Catalogue Source Model
 added_date: "2026-05-19 00:00:00"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -19,7 +19,7 @@ The five canonical stores live in `studio/data/canonical/catalogue/`. Studio own
 | `works.json` | `catalogue_source_works_v2` | Work map keyed by exact five-digit `work_id`. |
 | `series.json` | `catalogue_source_series_v2` | Series map with `series_id` and `title`. |
 | `galleries.json` | `catalogue_source_galleries_v1` | Gallery definitions with `gallery_id`, `title` and optional creation `added_date`, `description` and `marker`. |
-| `galleries-by-work.json` | `catalogue_source_galleries_by_work_v1` | Work IDs mapped to direct Gallery ID arrays. |
+| `galleries-by-work.json` | `catalogue_source_galleries_by_work_v1` | `works` maps Work IDs to direct Gallery ID arrays. The optional `track_ids` map stores positions by Work ID and Gallery ID. |
 | `series-galleries.json` | `catalogue_source_series_galleries_v1` | `pairs_by_series` maps Series to explicitly relevant Gallery IDs. |
 
 Headers carry schema identity. The serializers own stable field and record order. [Work and Series source](../../studio/services/catalogue/catalogue_source.py) · [Gallery source](../../studio/services/catalogue/catalogue_galleries.py) · [Relevance source](../../studio/services/catalogue/catalogue_series_galleries.py)
@@ -38,13 +38,15 @@ The optional `credit` string holds the authored attribution, including any inlin
 
 The browser owns nonblank Title, whole-Year/Year-display completion, numeric physical fields and loaded Series/Gallery choices. Persistence preserves authored metadata and source-path spelling. Optional scalar fields follow serializer omission rules. Height, width and depth remain Work metadata, while Save measures intrinsic pixels from the original image.
 
-Downloads and links are optional arrays of objects. An absent field means no entries. Explicit null or malformed array/object representation fails. Downloads retain their filename and label with a server-owned `staged` flag. Links retain label and URL. Empty arrays are omitted on serialization. The editor owns resource authoring feedback, browser consumers own URL safety, and file owners retain upload/path/required-byte checks.
+The Work image can stand alone, serve as the poster for a Projects-relative `video_source`, or accompany a Projects-relative `audio_source`. The author selects at most one of those sources. Selecting audio records its path. Video preparation remains a separate action.
+
+Downloads and links are optional arrays of objects. An absent field means no entries. Explicit null or malformed array/object representation fails. Downloads retain their filename and label with a server-owned `staged` flag. Links retain label and URL. An optional `hosts_file: true` records the author's confirmation that this URL hosts the Work's selected source. Empty arrays are omitted on serialization. The editor owns resource authoring feedback, browser consumers own URL safety, and file owners retain upload/path/required-byte checks.
 
 An omitted update preserves a value; clearing an optional scalar sends request null and removes its canonical key. Preserve supplied zero/false and authored text literally, including source-path components, resource labels and filenames. Consumer formatting may escape output and derive query/sort values, but does not trim, coerce, repair or substitute fallback content. Optional resource groups may be absent; their explicit values must remain arrays of objects.
 
 Physical height, width and depth are independently optional. Display supplied values in that order without requiring a pair or applying a second range/completeness rule downstream. Save's file-measured pixels and server staging/media versions have separate ownership from authored dimensions.
 
-Series definitions contain ID and Title. Gallery descriptions are optional nonempty trimmed single lines, and markers are `brush`, `video` or `square-library`. Repeated titles are allowed. Selection uses IDs. The editor sorts its member list by title, while generated membership lists use Work ID order. [Editor selection](Catalogue_Work_Editor.md#work-lookup-and-selection)
+Series definitions contain ID and Title. Gallery descriptions are optional nonempty trimmed single lines, and markers are `brush`, `video`, `square-library` or `music`. Repeated titles are allowed. Selection uses IDs. A Track ID is an optional positive integer on a direct membership. Removing that membership removes its position. In Studio, Music Galleries sort numbered members first, then unnumbered members by title. Other Studio lists use natural title order. Generated membership lists currently use Work ID order. [Editor selection](Catalogue_Work_Editor.md#browse-galleries)
 
 ## Save And Delete
 

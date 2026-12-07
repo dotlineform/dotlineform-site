@@ -4,7 +4,8 @@ import { activateStudioModalFrame, renderStudioModalFrame } from "./studio-modal
 const galleryMarkers = [
   { icon: "brush", label: "Brush" },
   { icon: "video", label: "Video" },
-  { icon: "square-library", label: "Book" }
+  { icon: "square-library", label: "Book" },
+  { icon: "music", label: "Music" }
 ];
 
 function titleComparisonKey(value) {

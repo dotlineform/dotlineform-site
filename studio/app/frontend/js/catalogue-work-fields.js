@@ -6,6 +6,7 @@ const WORK_FIELD_DEFINITIONS = Object.freeze({
   project_folder: Object.freeze({ key: "project_folder", label: "project folder", type: "text" }),
   project_subfolder: Object.freeze({ key: "project_subfolder", label: "project subfolder", type: "text" }),
   project_filename: Object.freeze({ key: "project_filename", label: "project filename", type: "text" }),
+  audio_source: Object.freeze({ key: "audio_source", label: "audio source", type: "audio-source" }),
   video_source: Object.freeze({ key: "video_source", label: "video source", type: "video-source" }),
   title: Object.freeze({ key: "title", label: "title", type: "text", required: true }),
   year: Object.freeze({ key: "year", label: "year", type: "number", step: "1", required: true }),
@@ -27,6 +28,7 @@ const WORK_EDITABLE_FIELDS = Object.freeze([
   WORK_FIELD_DEFINITIONS.project_subfolder,
   WORK_FIELD_DEFINITIONS.project_filename,
   WORK_FIELD_DEFINITIONS.video_source,
+  WORK_FIELD_DEFINITIONS.audio_source,
   WORK_FIELD_DEFINITIONS.title,
   WORK_FIELD_DEFINITIONS.year,
   WORK_FIELD_DEFINITIONS.year_display,
@@ -49,6 +51,7 @@ const NEW_WORK_EDITABLE_FIELDS = Object.freeze([
   WORK_FIELD_DEFINITIONS.project_subfolder,
   WORK_FIELD_DEFINITIONS.project_filename,
   WORK_FIELD_DEFINITIONS.video_source,
+  WORK_FIELD_DEFINITIONS.audio_source,
   WORK_FIELD_DEFINITIONS.year,
   WORK_FIELD_DEFINITIONS.year_display,
   WORK_FIELD_DEFINITIONS.medium,
@@ -157,6 +160,7 @@ function buildWorkDraftFromRecord(record, options = {}) {
   const draft = Object.fromEntries(fields.filter(field => field.key !== "gallery_ids").map(field => [field.key,
     draftScalarValue(field, record?.[field.key])
   ]));
+  draft.track_ids = { ...record?.track_ids };
   draft.gallery_ids = galleryIds === undefined ? [] : galleryIds.slice().sort();
   if (options.downloadFields) draft.downloads = cloneEmbeddedEntries(record?.downloads, options.downloadFields);
   if (options.linkFields) draft.links = cloneEmbeddedEntries(record?.links, options.linkFields);
@@ -175,6 +179,7 @@ function buildWorkRecordFromDraft(draft, options = {}) {
   record.project_subfolder = draft.project_subfolder || null;
   record.project_filename = draft.project_filename || null;
   record.video_source = draft.video_source || null;
+  record.audio_source = draft.audio_source || null;
   record.title = normalizeText(draft.title) || null;
   record.year = normalizeText(draft.year) ? Number(draft.year) : null;
   record.year_display = normalizeText(draft.year_display) || null;
@@ -195,9 +200,9 @@ function buildWorkRecordFromDraft(draft, options = {}) {
   return record;
 }
 
-function buildCreateWorkPayload(draft) {
+function buildCreateWorkPayload(draft, options) {
   const workId = normalizeWorkId(draft.work_id);
-  return { work_id: workId, record: buildWorkRecordFromDraft(draft, { includeWorkId: true, workId }), gallery_ids: draft.gallery_ids.slice() };
+  return { work_id: workId, record: buildWorkRecordFromDraft(draft, { ...options, includeWorkId: true, workId }), gallery_ids: draft.gallery_ids.slice() };
 }
 
 function suggestNextWorkId(workItems) {

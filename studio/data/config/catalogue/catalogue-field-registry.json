@@ -24,6 +24,7 @@
         "project_subfolder",
         "project_filename",
         "video_source",
+        "audio_source",
         "video_package",
         "media_version",
         "image_staged",

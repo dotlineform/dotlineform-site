@@ -32,8 +32,8 @@ The public inventory contains Gallery records and named system files. Work by-ID
 
 | Input and schema | Rows and consumers |
 | --- | --- |
-| `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series, primary source declarations and the Projects-relative `video_source` when present. Used by Projects, Videos, Uncataloged Images and Missing Source Files. |
-| `work-resources.json` / `catalogue_work_resources_v1` | `works` map with exact Work identity/title, authored-order links and download filenames. Work Links and Work Downloads. |
+| `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series, primary source declarations and the Projects-relative `video_source` or `audio_source` when present. Used by Projects, Videos, Uncataloged Images and Missing Source Files. |
+| `work-resources.json` / `catalogue_work_resources_v1` | `works` map with exact Work identity/title, authored-order links including any `hosts_file` declaration, and download filenames. Work Links and Work Downloads. |
 | `series.json` / `catalogue_series_definitions_v1` | `series` map with all definitions, including Series without Works. Projects. |
 
 The shared inputs preserve the saved declarations independently of filesystem existence. Their headers hold schema and generation time. Selected Refresh merges affected rows and keeps unchanged bytes and time. Missing required saved inputs call for explicit maintenance. `catalogue_works_report_metadata_v3` carries a schema header and Work map. The private `catalogue_series_galleries_report_v3` carries exact Series/Gallery rows with a Gallery direct-member count and placeholders for empty Series or unassociated Galleries. The public Series–Gallery relationship index carries links without counts. [Report inputs](../../studio/services/catalogue/catalogue_report_inputs.py) · [Repair commands](Catalogue_Save_And_Refresh.md#private-report-input-maintenance) · [Reports](Reports.md)

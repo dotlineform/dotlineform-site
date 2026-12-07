@@ -19,7 +19,7 @@ INPUT_SCHEMAS = {
     WORK_RESOURCES_PATH: "catalogue_work_resources_v1",
     SERIES_PATH: "catalogue_series_definitions_v1",
 }
-SOURCE_FIELDS = ("series_id", "media_source_id", "project_folder", "project_subfolder", "project_filename", "video_source")
+SOURCE_FIELDS = ("series_id", "media_source_id", "project_folder", "project_subfolder", "project_filename", "video_source", "audio_source")
 
 
 def _source_row(record: Mapping[str, Any]) -> dict[str, Any]:
@@ -30,7 +30,7 @@ def _resource_row(record: Mapping[str, Any]) -> dict[str, Any]:
     """Project resource references with the UI-authored labels unchanged."""
     return {
         "work_id": record["work_id"], "title": record["title"],
-        "links": [{"label": item["label"], "url": item["url"]} for item in record.get("links", [])],
+        "links": record.get("links", []),
         "download_filenames": [item["filename"] for item in record.get("downloads", [])],
     }
 

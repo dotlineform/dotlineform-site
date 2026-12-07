@@ -362,7 +362,8 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                     for source in staged_sources:
                         source.unlink()
                     editor_records.append({"work_id": work_id, "record": dict(record),
-                                           "gallery_ids": galleries.works.get(work_id, [])})
+                                           "gallery_ids": galleries.works.get(work_id, []),
+                                           "track_ids": galleries.track_ids.get(work_id, {})})
                 phase = "readiness"
                 entry["refreshed"] = True
                 persist_pending_queue(queue_path, pending, progress="refreshed")

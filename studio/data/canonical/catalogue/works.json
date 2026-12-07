@@ -7639,7 +7639,7 @@
       "links": [
         {
           "url": "https://dotlineform.bandcamp.com/album/intuition",
-          "label": "Bandcamp"
+          "label": "intuition album [Bandcamp]"
         }
       ]
     },
@@ -84940,6 +84940,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "1 - the exact location of yesterday.jpg",
+      "audio_source": "intuition (2020)/music/the exact location of yesterday.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "the exact location of yesterday",
@@ -84950,7 +84951,14 @@
       "medium": "music",
       "duration": "04:00",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05316": {
       "work_id": "05316",
@@ -84958,6 +84966,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "2 - alkine.jpg",
+      "audio_source": "intuition (2020)/music/alkine.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "alkine",
@@ -84968,7 +84977,14 @@
       "medium": "music",
       "duration": "03:08",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05317": {
       "work_id": "05317",
@@ -84976,6 +84992,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "3 - dream one.jpg",
+      "audio_source": "intuition (2020)/music/dream one.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "dream one",
@@ -84983,10 +85000,17 @@
       "height_cm": 6.8,
       "year": 2020,
       "year_display": "2020",
+      "medium": "music",
       "duration": "05:53",
       "width_px": 800,
       "height_px": 800,
-      "medium": "music"
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05318": {
       "work_id": "05318",
@@ -84994,6 +85018,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "4 - an inexpensive way of travelling.jpg",
+      "audio_source": "intuition (2020)/music/an inexpensive way of travelling.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "an inexpensive way of travelling",
@@ -85004,7 +85029,14 @@
       "medium": "music",
       "duration": "05:38",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05319": {
       "work_id": "05319",
@@ -85012,6 +85044,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "5 - future.jpg",
+      "audio_source": "intuition (2020)/music/future.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "future",
@@ -85022,7 +85055,14 @@
       "medium": "music",
       "duration": "03:21",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05320": {
       "work_id": "05320",
@@ -85030,6 +85070,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "6 - residue.jpg",
+      "audio_source": "intuition (2020)/music/residue.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "residue",
@@ -85040,7 +85081,14 @@
       "medium": "music",
       "duration": "05:35",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05321": {
       "work_id": "05321",
@@ -85048,6 +85096,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "7 - irrational.jpg",
+      "audio_source": "intuition (2020)/music/irrational.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "irrational",
@@ -85058,7 +85107,14 @@
       "medium": "music",
       "duration": "01:40",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05322": {
       "work_id": "05322",
@@ -85066,6 +85122,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "8 - metaphysics.jpg",
+      "audio_source": "intuition (2020)/music/metaphysics.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "metaphysics",
@@ -85076,7 +85133,14 @@
       "medium": "music",
       "duration": "02:45",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05323": {
       "work_id": "05323",
@@ -85084,6 +85148,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "9 - simplicity.jpg",
+      "audio_source": "intuition (2020)/music/simplicity.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "simplicity",
@@ -85094,7 +85159,14 @@
       "medium": "music",
       "duration": "03:41",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05324": {
       "work_id": "05324",
@@ -85102,6 +85174,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "10 - clarity.jpg",
+      "audio_source": "intuition (2020)/music/clarity.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "clarity",
@@ -85112,7 +85185,14 @@
       "medium": "music",
       "duration": "01:39",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05325": {
       "work_id": "05325",
@@ -85120,6 +85200,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "11 - close.jpg",
+      "audio_source": "intuition (2020)/music/close.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "close",
@@ -85130,7 +85211,14 @@
       "medium": "music",
       "duration": "02:40",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     },
     "05326": {
       "work_id": "05326",
@@ -85138,6 +85226,7 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "12 - slow motion.jpg",
+      "audio_source": "intuition (2020)/music/slow motion.wav",
       "media_version": 1,
       "image_staged": false,
       "title": "slow motion",
@@ -85148,7 +85237,14 @@
       "medium": "music",
       "duration": "05:57",
       "width_px": 800,
-      "height_px": 800
+      "height_px": 800,
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/intuition",
+          "label": "intuition album [Bandcamp]",
+          "hosts_file": true
+        }
+      ]
     }
   }
 }

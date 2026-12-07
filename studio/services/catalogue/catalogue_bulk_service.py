@@ -10,6 +10,7 @@ from catalogue.catalogue_galleries import (
     gallery_memberships_payload,
     read_gallery_memberships,
     replace_work_memberships,
+    retained_track_ids,
 )
 from catalogue.catalogue_service_context import (
     CatalogueWriteContext,
@@ -59,9 +60,10 @@ def bulk_save_payload(
     works_payload = load_works_payload(context.works_path)
     works_map = works_payload["works"]
     previous = CatalogueSourceRecords(works=works_map, series={})
-    memberships = read_gallery_memberships(context.source_dir)
+    memberships, track_ids = read_gallery_memberships(context.source_dir)
     replacements = request["gallery_ids_by_work"]
     updated_memberships = replace_work_memberships(memberships, replacements) if replacements else memberships
+    track_ids = retained_track_ids(track_ids, replacements) if replacements else track_ids
     updated_works = dict(works_map)
     metadata_changed = False
     memberships_changed = False
@@ -71,7 +73,10 @@ def bulk_save_payload(
         if not isinstance(current_record, dict):
             raise ValueError(f"work_id not found: {work_id}")
         updated_record = dict(current_record)
-        for field, value in set_fields.items():
+        patches = set_fields
+        if work_id in request["links_by_work"]:
+            patches = {**set_fields, "links": request["links_by_work"][work_id]}
+        for field, value in patches.items():
             if value is None and field in {
                 "medium", "height_cm", "width_cm", "storage_location", "media_source_id", "project_subfolder",
             }:
@@ -79,7 +84,7 @@ def bulk_save_payload(
             else:
                 updated_record[field] = value
         fields_changed = [
-            field for field in set_fields
+            field for field in patches
             if (field in current_record) != (field in updated_record)
             or current_record.get(field) != updated_record.get(field)
         ]
@@ -94,7 +99,7 @@ def bulk_save_payload(
                 affected_gallery_ids.update(gallery_ids)
         record_payloads.append({
             "work_id": work_id, "record": updated_record,
-            "gallery_ids": gallery_ids,
+            "gallery_ids": gallery_ids, "track_ids": track_ids.get(work_id, {}),
         })
         if not fields_changed:
             continue
@@ -112,7 +117,7 @@ def bulk_save_payload(
     if metadata_changed:
         writes[context.works_path.resolve()] = payload_for_map("works", updated_works)
     if memberships_changed:
-        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(updated_memberships)
+        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(updated_memberships, track_ids)
     if not set(writes).issubset(context.allowed_write_paths):
         raise ValueError("write target not allowlisted")
     if writes:
@@ -183,7 +188,7 @@ def _finish_bulk_payload(
 
 def extract_bulk_save_request(body: Mapping[str, Any]) -> dict[str, Any]:
     """Validate the request envelope and allowed fields; the UI validates values."""
-    unknown_request_fields = sorted(set(body) - {"kind", "ids", "set_fields", "gallery_ids", "gallery_ids_by_work", "source_folder"})
+    unknown_request_fields = sorted(set(body) - {"kind", "ids", "set_fields", "gallery_ids", "gallery_ids_by_work", "source_folder", "links_by_work"})
     if unknown_request_fields:
         raise ValueError(f"bulk save contains unsupported request fields: {', '.join(unknown_request_fields)}")
     kind = body.get("kind")
@@ -205,6 +210,13 @@ def extract_bulk_save_request(body: Mapping[str, Any]) -> dict[str, Any]:
     if unknown_fields:
         raise ValueError(f"bulk save contains unsupported fields: {', '.join(unknown_fields)}")
 
+    links_by_work = body.get("links_by_work", {})
+    if not isinstance(links_by_work, dict) or not links_by_work.keys() <= set(raw_ids):
+        raise ValueError("links_by_work must address selected Works")
+    for entries in links_by_work.values():
+        if not isinstance(entries, list) or not entries or any(not isinstance(entry, dict) for entry in entries):
+            raise ValueError("Bulk link additions require per-Work link lists")
+
     if "gallery_ids_by_work" in body:
         if "gallery_ids" in body:
             raise ValueError("bulk save accepts one Gallery membership form")
@@ -222,6 +234,7 @@ def extract_bulk_save_request(body: Mapping[str, Any]) -> dict[str, Any]:
         "kind": kind,
         "ids": raw_ids,
         "set_fields": raw_set_fields,
+        "links_by_work": links_by_work,
         "gallery_ids_by_work": replacements,
         "source_folder": extract_source_folder(body),
     }

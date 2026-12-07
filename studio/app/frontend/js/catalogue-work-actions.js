@@ -42,6 +42,9 @@ function prepareWorkSave(state) {
   if (state.mode !== "bulk") {
     const record = buildWorkRecordFromDraft(state.draft, { downloadFields: DOWNLOAD_FIELDS, linkFields: LINK_FIELDS });
     const payload = { work_id: state.currentWorkId, record, gallery_ids: state.draft.gallery_ids.slice() };
+    if (state.draft.track_ids !== state.baselineDraft.track_ids) {
+      payload.track_ids = Object.fromEntries(Object.entries(state.draft.track_ids).filter(([gid]) => state.draft.gallery_ids.includes(gid)));
+    }
     if (state.pendingSourceFolder) {
       payload.source_folder = { ...state.pendingSourceFolder };
       for (const key of Object.keys(payload.source_folder)) delete record[key];
@@ -51,6 +54,7 @@ function prepareWorkSave(state) {
   const payload = {
     kind: "works", ids: state.bulkWorkIds.slice()
   };
+  if (state.bulkLinkChanges.size) payload.links_by_work = Object.fromEntries(state.bulkLinkChanges);
   const setFields = {};
   for (const field of BULK_WORK_METADATA_FIELDS) {
     if (!state.bulkTouchedFields.has(field.key)) continue;
@@ -209,7 +213,7 @@ export async function saveCurrentWork(state, context) {
       savedResponse = response;
       context.noteCatalogueSaved(response);
       const record = response && response.record && typeof response.record === "object" && Array.isArray(response.gallery_ids)
-        ? { ...response.record, gallery_ids: response.gallery_ids }
+        ? { ...response.record, gallery_ids: response.gallery_ids, track_ids: response.track_ids }
         : null;
       if (!record) {
         throw new Error("save response missing record");
@@ -259,13 +263,13 @@ async function saveNewWork(state, context) {
 
   let savedResponse = null;
   try {
-    const createPayload = buildCreateWorkPayload(state.draft);
+    const createPayload = buildCreateWorkPayload(state.draft, { downloadFields: DOWNLOAD_FIELDS, linkFields: LINK_FIELDS });
     const response = await createCatalogueWork(createPayload, workMediaRequest(state));
     savedResponse = response;
     context.noteCatalogueSaved(response);
     const workId = normalizeWorkId(response && response.work_id);
     const record = response && response.record && typeof response.record === "object" && Array.isArray(response.gallery_ids)
-      ? { ...response.record, gallery_ids: response.gallery_ids } : null;
+      ? { ...response.record, gallery_ids: response.gallery_ids, track_ids: response.track_ids } : null;
     if (workId !== createPayload.work_id || !record) {
       throw new Error("create response does not match the new Work");
     }

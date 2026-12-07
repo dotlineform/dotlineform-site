@@ -227,23 +227,24 @@ export async function openProjectMediaPickerForCurrentDraft(state, options = {})
   return result;
 }
 
-/** Video uses the Projects root and has its own source selection, separate from the poster. */
-export async function chooseWorkVideoSource(state, options) {
+/** Audio and video use Projects-relative paths, independently of the image source root. */
+export async function chooseWorkMediaSource(state, kind, options) {
+  const key = kind + "_source";
   const scope = state.workMediaSourceConfig.defaultMediaSourceId;
-  const parts = state.draft.video_source ? state.draft.video_source.split("/") : [];
+  const parts = state.draft[key] ? state.draft[key].split("/") : [];
   const filename = parts.pop() || "";
   const usePosterFolder = !filename && options.getMediaSourceId() === scope;
   const folder = usePosterFolder ? state.draft.project_folder : parts.shift() || "";
-  const subfolder = usePosterFolder ? state.draft.project_subfolder : parts.join("/");
+  const subfolder = usePosterFolder ? (kind === "video" ? state.draft.project_subfolder : "") : parts.join("/");
   const result = await openProjectMediaModal(state, {
     ...options,
-    mediaKind: "video",
-    filePickerConfig: { text: { modalTitle: "Choose video" } },
+    mediaKind: kind,
+    filePickerConfig: { text: { modalTitle: "Choose " + kind } },
     initialSelection: { scope, folder, subfolder, filename }
   });
   if (result?.confirmed) {
     const selected = result.selection;
-    setDraftField(state, "video_source", [selected.project_folder, selected.project_subfolder, selected.project_filename].filter(Boolean).join("/"), options);
+    setDraftField(state, key, [selected.project_folder, selected.project_subfolder, selected.project_filename].filter(Boolean).join("/"), options);
   }
 }
 

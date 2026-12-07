@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Mapping
 
-from catalogue.catalogue_galleries import MEMBERSHIPS_FILE, read_galleries, with_work_memberships
+from catalogue.catalogue_galleries import MEMBERSHIPS_FILE, gallery_memberships_payload, read_gallery_memberships, replace_work_memberships
 from catalogue.catalogue_shared_changes import work_shared_changes
 from catalogue.catalogue_media_files import IMAGE_EXTENSIONS
 from catalogue.catalogue_service_context import CatalogueWriteContext, load_works_payload, log_event, utc_now
@@ -75,7 +75,7 @@ def work_batch_create_payload(
     # Read each authority once; no per-image create requests or Catalogue rewrites.
     works = load_works_payload(context.works_path)["works"]
     previous = CatalogueSourceRecords(works=works, series={})
-    galleries = read_galleries(context.source_dir)
+    memberships, track_ids = read_gallery_memberships(context.source_dir)
     next_work_number = max((int(work_id) for work_id in works), default=0) + 1
     if next_work_number + len(filenames) - 1 > 99999:
         raise ValueError("Not enough five-digit Work IDs above the highest current Work ID for this batch")
@@ -91,12 +91,11 @@ def work_batch_create_payload(
         record["title"] = Path(filename).stem
         additions[work_id] = record
     current = replace(previous, works={**works, **additions})
-    updated_galleries = with_work_memberships(
-        galleries, {work_id: body.get("gallery_ids", []) for work_id in additions},
-    )
+    gallery_ids = sorted(body.get("gallery_ids", []))
+    updated_memberships = replace_work_memberships(memberships, dict.fromkeys(additions, gallery_ids)) if gallery_ids else memberships
     writes = {context.works_path.resolve(): payload_for_map("works", current.works)}
-    if galleries.works != updated_galleries.works:
-        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = updated_galleries.payloads()[MEMBERSHIPS_FILE]
+    if gallery_ids:
+        writes[(context.source_dir / MEMBERSHIPS_FILE).resolve()] = gallery_memberships_payload(updated_memberships, track_ids)
     if not set(writes).issubset(context.allowed_write_paths):
         raise ValueError("write target not allowlisted")
     execute_source_json_write(writes, dry_run=context.dry_run, repo_root=context.repo_root)
@@ -106,11 +105,11 @@ def work_batch_create_payload(
         "created_ids": created_ids, "created_count": len(created_ids), "changed_work_ids": created_ids,
         "records": [{
             "work_id": work_id, "record": record,
-            "gallery_ids": updated_galleries.works.get(work_id, []),
+            "gallery_ids": gallery_ids,
         } for work_id, record in additions.items()],
-        "affected_gallery_ids": sorted(body.get("gallery_ids", [])),
+        "affected_gallery_ids": gallery_ids,
         "_shared_changes": work_shared_changes(
-            previous.works, current.works, galleries.works, updated_galleries.works, additions,
+            previous.works, current.works, memberships, updated_memberships, additions,
         ),
     }
     if context.dry_run:

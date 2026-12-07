@@ -169,14 +169,18 @@ def catalogue_read_payload(repo_root: Path, query: Mapping[str, list[str]]) -> d
         if not work_id:
             raise ValueError("record_id is required for work lookup reads")
         payload = build_work_lookup_payload(read_source_map(paths["source_dir"], "works"), work_id)
-        memberships = read_gallery_memberships(paths["source_dir"])
+        memberships, track_ids = read_gallery_memberships(paths["source_dir"])
+        payload["track_ids"] = track_ids.get(work_id, {})
         payload["gallery_ids"] = sorted(memberships.get(work_id, []))
         return payload
     if key == "catalogue_lookup_work_search":
         payload = build_work_search_payload(read_source_map(paths["source_dir"], "works"))
-        memberships = read_gallery_memberships(paths["source_dir"])
+        memberships, track_ids = read_gallery_memberships(paths["source_dir"])
         for item in payload["items"]:
-            item["gallery_ids"] = sorted(memberships.get(item["work_id"], []))
+            work_id = item["work_id"]
+            if work_id in track_ids:
+                item["track_ids"] = track_ids[work_id]
+            item["gallery_ids"] = sorted(memberships.get(work_id, []))
         return payload
     if key == "catalogue_lookup_series_search":
         return build_series_search_payload(read_source_map(paths["source_dir"], "series"))
@@ -212,9 +216,12 @@ def project_media_payload(repo_root: Path, query: Mapping[str, list[str]]) -> di
         }
     if mode == "files":
         kind = (query.get("kind") or ["image"])[0]
-        extensions = {"image": IMAGE_EXTENSIONS, "video": VIDEO_SOURCE_EXTENSIONS}.get(kind)
+        extensions = {
+            "image": IMAGE_EXTENSIONS, "video": VIDEO_SOURCE_EXTENSIONS,
+            "audio": {".aif", ".aiff", ".aifc", ".wav", ".flac", ".mp3", ".m4a", ".aac", ".ogg", ".opus"},
+        }.get(kind)
         if extensions is None:
-            raise ValueError("Project media kind must be image or video")
+            raise ValueError("Project media kind must be image, video or audio")
         project_folder = normalize_project_media_segment(
             str((query.get("project_folder") or [""])[0] or ""),
             field="project_folder",
