@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-06"
+last_updated: "2026-12-08"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -118,6 +118,8 @@ Public Library defaults to A–Z. **Shuffle** orders the loaded documents random
 ### Catalogue Collection Browsing
 
 The **Painting**, **Video** and **Writing** icons at the end of the Catalogue search toolbar open their curated Galleries directly in Media View. The report binds them to Gallery IDs `362`, `363` and `365` and loads the selected Gallery when opened. **Back to document** restores the report and returns focus to the shortcut. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
+
+The music-note **Albums** button expands a list of every Gallery marked Music, sorted by title. It shares the Gallery inventory loaded on demand for Catalogue search. Selecting an album opens its Gallery in Media View. Returning to Catalogue preserves the expanded list and the current search or discovery selection.
 
 The Catalogue host uses the Catalogue document manifest for Work IDs, titles and dates. Its **work or gallery** field searches all Works by title or Work ID and loads `galleries/report-search.json` when it needs Gallery titles and membership matches. It groups Gallery-title matches, Galleries containing matching Works, then Work results. Search pages have 20 entries. A new search defaults to **A–Z**. Within the Work results, exact title matches come first, titles starting with the query come next, and other matches follow. Each of those sets is alphabetical. **Last added** orders results by date within the two Gallery groups and the Work group. Refining a query preserves the chosen sort. [Catalogue read models](Catalogue_Indexes_And_Payloads.md#generated-read-models) · [Browsing projector](../../docs-viewer/runtime/js/shared/docs-collection-browsing.js)
 

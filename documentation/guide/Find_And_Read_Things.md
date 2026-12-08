@@ -22,7 +22,7 @@ On the public site, Concepts shows the full collection in one list. Library, Mom
 
 ## Browse the Catalogue
 
-Use the brush, video or book icon at the end of the Catalogue search toolbar to open **Painting**, **Video** or **Writing** in Media View. **Back to document** returns you to the Catalogue.
+Use the brush, video or book icon at the end of the Catalogue search toolbar to open **Painting**, **Video** or **Writing** in Media View. The music-note **Albums** button lists Music Galleries by title. Choose an album to see its tracks in order. Select a track and use **Previous / Next** to move through the album. **Back to document** returns you to Catalogue.
 
 Open **Catalogue** from the Index. The **work or gallery** field matches titles and Work IDs. It searches the full Catalogue and has its own query in the Catalogue page URL. Results group matching Gallery titles, Galleries with matching Works, then individual Works. **A–Z** puts exact titles first among Works, then titles starting with the query, then other matches. Each set is alphabetical. Choose **Last added** to order each Gallery group and the Work group by date. [Catalogue collection browsing](../reference/Reader_Discovery_And_Return.md#catalogue-collection-browsing)
 

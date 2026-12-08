@@ -18,7 +18,7 @@ Paths are relative to `working/generated/catalogue/` in the configured Docs work
 | Path | Data and consumer |
 | --- | --- |
 | `works/index/<work_id>.json` | Refreshed Work metadata, direct Galleries, Series identity, links/downloads and image facts. Working input for Regenerate. |
-| `galleries/index/<gallery_id>.json` | Exact Gallery title and lightweight `member_works` rows. Public and Working Media View consume `gallery_record_v3`. |
+| `galleries/index/<gallery_id>.json` | Exact Gallery title and lightweight `member_works` rows. Music Galleries also carry `gallery.marker` and `gallery.track_ids`, mapping numbered member Work IDs to their positions in this Gallery. Public and Working Media View consume `gallery_record_v3`. |
 | `works/works_index.json`, `galleries/galleries_index.json` | Compact ID/title maps. Gallery picker reads the Gallery index. The active Docs Source chooser gets Work rows from the adopted Catalogue management manifest. |
 | `galleries/report-search.json` | Gallery titles, optional descriptions and markers, and direct Gallery memberships by Work. Used by Catalogue collection browsing and search. |
 | `series-galleries-index.json` | Exact Series-to-Gallery IDs and current titles including Series with no associations. Used in Work adoption and available in Public. |
@@ -40,7 +40,7 @@ The shared inputs preserve the saved declarations independently of filesystem ex
 
 ## Work And Gallery Projections
 
-Gallery records preserve the producer's Work-ID order. Media View sorts already-loaded rows by title for browsing. A title/membership mutation can select exact changed member rows. Existing Gallery Refresh preserves other members; a queued new Gallery projects the complete initial membership. An unchanged record keeps its generation timestamp and bytes. Gallery title and Series relevance are separate from direct membership, and a title change can require refreshing Work facts and relationship rows without rebuilding member rows. [Gallery record producer](../../studio/services/catalogue/catalogue_gallery_records.py) · [Reader behaviour](Catalogue_Media_View.md#gallery-presentations)
+Gallery records store member rows in Work-ID order. Media View sorts the loaded rows for display, using Track ID first for Music Galleries. Changing only a Track ID queues the affected Gallery. Refresh combines its existing member identities with their saved positions and forwards the Gallery record for publication. A title or membership edit can select individual member rows. A new Gallery projects its complete initial membership. An unchanged record keeps its generation timestamp and bytes. [Gallery record producer](../../studio/services/catalogue/catalogue_gallery_records.py) · [Reader behaviour](Catalogue_Media_View.md#gallery-presentations)
 
 Refresh copies authored titles, metadata, resources and source declarations as supplied by their authoring owners. Downstream projections preserve values rather than inventing defaults. Work storage and private source details stay out of public Work presentation. `header.version` compares the saved Work payload's content. `media_version` tracks changes to stored image renditions. Both remain distinct from the retired browser response hash.
 

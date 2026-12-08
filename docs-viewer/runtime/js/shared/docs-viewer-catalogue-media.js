@@ -1,7 +1,6 @@
+import { compareGalleryMembers } from "/shared/frontend/js/catalogue-gallery-order.js";
 import { docsViewerSafeMediaTarget, normalizeDocsViewerCatalogueGroupTarget } from "./docs-viewer-media-presentation.js";
 import { catalogueThumbnailSettings } from "./docs-viewer-catalogue-media-policy.js";
-
-const WORK_TITLE_ORDER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 export const CATALOGUE_MEDIA_BACKLINK_COLLECTIONS = Object.freeze(["works", "texts"]);
 
@@ -99,26 +98,22 @@ export function catalogueDiscoveryMediaPresentation(rows) {
   };
 }
 
-/** Project Gallery members in natural title order from one generated membership record. */
+/** The grid and its Work navigation share this one ordered list. */
 export function catalogueGalleryMediaPresentation(payload, galleryId, mediaPolicy, thumbnailBaseUrl) {
-  var gallery = galleryRecord(payload, galleryId);
-  return groupMediaPresentation(payload, catalogueGalleryTarget(galleryId), gallery.title, [], mediaPolicy, thumbnailBaseUrl);
-}
-
-function groupMediaPresentation(payload, target, title, metadata, mediaPolicy, thumbnailBaseUrl) {
-  var thumbnailSettings = catalogueThumbnailSettings(mediaPolicy, thumbnailBaseUrl);
-  var presentation = {
-    schema_version: "docs_media_gallery_v1", target: target,
-    gallery: { target: target, label: title, metadata: metadata,
-      members: payload.member_works.map(function (member) {
-        return { target: catalogueMediaTarget(member.work_id), label: member.title,
-          thumbnail: catalogueWorkThumbnail(member.work_id, member.title, thumbnailSettings) };
-      }).sort(function (left, right) {
-        return WORK_TITLE_ORDER.compare(left.label, right.label)
-          || WORK_TITLE_ORDER.compare(left.target.id, right.target.id);
-      }) }
+  const gallery = galleryRecord(payload, galleryId);
+  const positions = gallery.marker === "music" ? gallery.track_ids : undefined;
+  const target = catalogueGalleryTarget(galleryId);
+  const thumbnailSettings = catalogueThumbnailSettings(mediaPolicy, thumbnailBaseUrl);
+  const members = payload.member_works.slice().sort((a, b) =>
+    compareGalleryMembers(a, b, positions?.[a.work_id], positions?.[b.work_id]));
+  return {
+    schema_version: "docs_media_gallery_v1", target,
+    gallery: { target, label: gallery.title, metadata: [],
+      members: members.map(member => ({
+        target: catalogueMediaTarget(member.work_id), label: member.title,
+        thumbnail: catalogueWorkThumbnail(member.work_id, member.title, thumbnailSettings)
+      })) }
   };
-  return presentation;
 }
 
 function validatePublicRecordBase(baseUrl) {

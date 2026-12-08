@@ -121,7 +121,7 @@ def complete_saved_catalogue_edit(
         if response.get("changed") or response.get("created"):
             for field in ("changed_work_ids", "changed_ids", "affected_work_ids", "created_ids"):
                 changed_ids.update(response.get(field, []))
-            if response.get("work_id"):
+            if response.get("work_id") and response.get("changed_fields") != ["track_ids"]:
                 changed_ids.add(response["work_id"])
         image_changes = {wid for wid in image_ids if current.works[wid].get("project_filename")}
         targets = (changed_ids | image_changes | set(file_changes)) & current.works.keys()

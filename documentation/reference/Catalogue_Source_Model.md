@@ -46,7 +46,7 @@ An omitted update preserves a value; clearing an optional scalar sends request n
 
 Physical height, width and depth are independently optional. Display supplied values in that order without requiring a pair or applying a second range/completeness rule downstream. Save's file-measured pixels and server staging/media versions have separate ownership from authored dimensions.
 
-Series definitions contain ID and Title. Gallery descriptions are optional nonempty trimmed single lines, and markers are `brush`, `video`, `square-library` or `music`. Repeated titles are allowed. Selection uses IDs. A Track ID is an optional positive integer on a direct membership. Removing that membership removes its position. In Studio, Music Galleries sort numbered members first, then unnumbered members by title. Other Studio lists use natural title order. Generated membership lists currently use Work ID order. [Editor selection](Catalogue_Work_Editor.md#browse-galleries)
+Series definitions contain ID and Title. Gallery descriptions are optional nonempty trimmed single lines, and markers are `brush`, `video`, `square-library` or `music`. Repeated titles are allowed. Selection uses IDs. A Track ID is an optional positive integer on a direct membership. Removing that membership removes its position. In Studio and Media View, Music Galleries sort numbered members first, then unnumbered members by title. Generated member rows use Work ID order for storage. Each Music Gallery supplies its own positions to the reader. [Editor selection](Catalogue_Work_Editor.md#browse-galleries) · [Media View](Catalogue_Media_View.md#gallery-presentations)
 
 ## Save And Delete
 

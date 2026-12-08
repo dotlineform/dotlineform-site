@@ -418,6 +418,15 @@
   mask-image: url("../icons/square-library.svg");
 }
 
+.docsViewerReport__galleryMarker[data-marker="music"]{
+  mask-image: url("../icons/music.svg");
+}
+
+.docsViewerReport__albumList{
+  padding-block: var(--docs-viewer-space-2);
+  border-block-end: 1px solid var(--docs-viewer-border);
+}
+
 .docsViewerReport__galleryDescription,
 .docsViewerReport__galleryMatchCount{
   color: var(--docs-viewer-muted);

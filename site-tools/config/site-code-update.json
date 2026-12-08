@@ -156,6 +156,7 @@
         "list.svg",
         "menu.svg",
         "moon.svg",
+        "music.svg",
         "pin.svg",
         "search.svg",
         "sprout.svg",
@@ -168,10 +169,10 @@
       ]
     },
     {
-      "id": "shared-search-js",
+      "id": "shared-frontend-js",
       "source_root": "shared/frontend/js",
       "destination_root": "site/shared/frontend/js",
-      "files": ["search-field.js"]
+      "files": ["catalogue-gallery-order.js", "search-field.js"]
     },
     {
       "id": "shared-search-css",

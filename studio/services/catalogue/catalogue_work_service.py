@@ -145,14 +145,16 @@ def work_save_payload(
         transactions.execute_source_json_write(
             writes, dry_run=context.dry_run, repo_root=context.repo_root,
         )
+    shared = work_shared_changes(works, plan.payload["works"], memberships, updated_memberships, [work_id])
+    if positions_changed:
+        reordered = {gid for gid in previous_positions.keys() | positions.keys() if previous_positions.get(gid) != positions.get(gid)}
+        shared["current_galleries"] = sorted(set(shared["current_galleries"]) | reordered)
     payload: dict[str, Any] = {
         "ok": True, "work_id": work_id, "changed": changed,
         "changed_fields": changed_fields, "record": plan.updated_record,
         "gallery_ids": gallery_ids, "track_ids": positions,
         "affected_gallery_ids": sorted(set(previous_ids) | set(gallery_ids)),
-        "_shared_changes": work_shared_changes(
-            works, plan.payload["works"], memberships, updated_memberships, [work_id],
-        ),
+        "_shared_changes": shared,
     }
     if source_folder is not None:
         payload["_source_folder_relinks"] = [work_id]

@@ -1,3 +1,4 @@
+import { compareGalleryMembers } from "/shared/frontend/js/catalogue-gallery-order.js";
 import { createRecordList } from "/shared/frontend/js/record-list.js";
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { bindSearchList } from "/shared/frontend/js/search-list.js";
@@ -156,9 +157,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
     const records = memberWorks
       .sort((a, b) => {
         if (music) {
-          const left = a.track_ids?.[browseTarget.id] ?? Infinity;
-          const right = b.track_ids?.[browseTarget.id] ?? Infinity;
-          if (left !== right) return left - right;
+          return compareGalleryMembers(a, b, a.track_ids?.[browseTarget.id], b.track_ids?.[browseTarget.id]);
         }
         return browseCollator.compare(a.title, b.title) || browseCollator.compare(a.work_id, b.work_id);
       })

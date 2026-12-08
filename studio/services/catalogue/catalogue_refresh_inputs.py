@@ -43,13 +43,15 @@ def read_refresh_inputs(
         SERIES_PATH,
     }))
     galleries_needed = current_works or relationships or current_galleries
+    definitions = _read_map(source_dir, GALLERIES_FILE, "galleries") if galleries_needed else {}
     pairs = CatalogueSeriesGalleries({
         sid: tuple(ids) for sid, ids in _read_map(source_dir, SERIES_GALLERIES_FILE, "pairs_by_series").items()
     }) if relationships else CatalogueSeriesGalleries({})
     report_memberships = RELATIONSHIP_REPORT in outputs and (
         current_galleries or any(pairs.pairs_by_series.get(sid) for sid in pending["current_series"])
     )
-    memberships_needed = current_works or member_rows or report_memberships or (
+    music_galleries = any(definitions[gid].get("marker") == "music" for gid in pending["current_galleries"])
+    memberships_needed = current_works or member_rows or report_memberships or music_galleries or (
         GALLERY_REPORT_SEARCH in outputs and bool(current_members)
     )
     records = CatalogueSourceRecords(
@@ -58,7 +60,7 @@ def read_refresh_inputs(
     )
     memberships, track_ids = read_gallery_memberships(source_dir) if memberships_needed else ({}, {})
     galleries = CatalogueGalleries(
-        galleries=_read_map(source_dir, GALLERIES_FILE, "galleries") if galleries_needed else {},
+        galleries=definitions,
         works=memberships, track_ids=track_ids,
     )
     return records, galleries, pairs

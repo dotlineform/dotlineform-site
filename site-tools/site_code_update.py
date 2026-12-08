@@ -75,7 +75,7 @@ PROJECTION_POLICIES = {
         destination_root="site/docs-viewer/static/icons",
         suffix=".svg",
     ),
-    "shared-search-js": ProjectionPolicy(
+    "shared-frontend-js": ProjectionPolicy(
         source_root="shared/frontend/js",
         destination_root="site/shared/frontend/js",
         suffix=".js",

@@ -78,7 +78,7 @@ def catalogue_payloads(
     for gid in sorted(selected_galleries):
         source = galleries.galleries[gid]
         payloads[f"galleries/index/{gid}.json"] = projection.build_gallery_json_payload(
-            gallery_id=gid, gallery_record=gallery_identity(source),
+            gallery_id=gid, gallery_record=projection.gallery_media_definition(source, works_by_gallery[gid], galleries.track_ids),
             member_works=indexes.build_member_work_records(work_records=records.works, work_ids=works_by_gallery[gid]), generated_at_utc=timestamp,
         )
     if WORK_INDEX in shared:

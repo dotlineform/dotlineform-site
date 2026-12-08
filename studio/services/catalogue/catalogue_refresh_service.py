@@ -264,7 +264,7 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
             identity = f"galleries/index/{gid}.json"
             payload = merge_gallery_record(
                 output_path(workspace.catalogue.working, identity), gallery_id=gid, gallery_record=galleries.galleries[gid],
-                work_records=records.works, memberships=galleries.works,
+                work_records=records.works, memberships=galleries.works, track_ids=galleries.track_ids,
                 current_work_ids=current_members, deleted_work_ids=deleted_members, timestamp=timestamp,
                 initial_member_ids=initial_members.get(gid),
             )

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Mapping, Sequence
+from typing import Any, Dict, Iterable, Mapping, Sequence
+
+from catalogue.catalogue_galleries import gallery_identity
 
 from catalogue.catalogue_generation_common import (
     coerce_int,
@@ -47,6 +49,17 @@ def build_work_json_payload(
             "work": public_record,
         }
     )
+
+
+def gallery_media_definition(
+    record: Mapping[str, str], member_ids: Iterable[str], track_ids: Mapping[str, dict[str, int]],
+) -> dict[str, Any]:
+    definition = gallery_identity(record)
+    if record.get("marker") != "music":
+        return definition
+    gid = record["gallery_id"]
+    positions = {wid: track_ids[wid][gid] for wid in member_ids if gid in track_ids.get(wid, {})}
+    return {**definition, "marker": "music", "track_ids": positions}
 
 
 def build_gallery_json_payload(

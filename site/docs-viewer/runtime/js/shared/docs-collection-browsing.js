@@ -109,7 +109,7 @@ export function createCatalogueGallerySearch(payload) {
     || compareText(left.title, right.title) || compareText(left.galleryId, right.galleryId));
   const memberships = payload.gallery_ids_by_work;
   let addedOrder;
-  return function project(query, works, sortMode) {
+  function project(query, works, sortMode) {
     const counts = new Map();
     for (const work of works) {
       for (const galleryId of memberships[work.workId] || []) {
@@ -126,7 +126,8 @@ export function createCatalogueGallerySearch(payload) {
       else if (counts.has(gallery.galleryId)) memberMatches.push({ ...gallery, matchCount: counts.get(gallery.galleryId) });
     }
     return titleMatches.concat(memberMatches, works);
-  };
+  }
+  return { project, albums: galleries.filter(gallery => gallery.marker === "music") };
 }
 
 export const COLLECTION_TITLE_SORT = "title-asc";

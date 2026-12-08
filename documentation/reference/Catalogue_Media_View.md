@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260903-154141-7c9e4b
 title: Catalogue Media View
 added_date: "2026-09-03 15:41:41"
-last_updated: "2026-12-06"
+last_updated: "2026-12-08"
 summary: Exact Work and Gallery links, responsive images and film playback, Gallery navigation and static-consumer boundaries.
 ui_status: done
 parent_id: d-20260519-000000-a0da45
@@ -34,7 +34,9 @@ Choose **Directives → Add Catalogue reference** in Source. Selecting a Work de
 
 ## Gallery Presentations
 
-A Gallery reads one exact `gallery_record_v3` via `/docs/catalogue-gallery?gallery_id=…` in Working or the configured Gallery records base in Public. The browser orders the loaded members by natural, case-insensitive title with exact Work ID as the tie-breaker. Only the active page of thumbnails is mounted, with up to 64 per page. Empty Galleries show an empty state. A Work's full presentation is read by exact ID when selected. Previous and Next follow the invoking Gallery sequence. The invoking Gallery link returns to the page containing the selected Work. An unavailable or superseded selection leaves the current view in place. [Shared Media View](../../docs-viewer/runtime/js/shared/docs-viewer-media-detail.js)
+A Gallery reads one exact `gallery_record_v3` via `/docs/catalogue-gallery?gallery_id=…` in Working or the configured Gallery records base in Public. Music Galleries use the Track IDs assigned to their direct members in Studio. Numbered members come first in ascending numeric order. Equal positions and unnumbered members follow natural, case-insensitive title order with exact Work ID as the tie-breaker. Ordinary Galleries use the same title order for all members.
+
+The grid and **Previous / Next** use this sequence across page boundaries. Only the active page of thumbnails is mounted, with up to 64 per page. A Work's full presentation is read by exact ID when selected. The invoking Gallery link returns to the page containing the selected Work. Empty Galleries show an empty state. An unavailable or superseded selection leaves the current view in place. [Shared Media View](../../docs-viewer/runtime/js/shared/docs-viewer-media-detail.js)
 
 In Public, Work images and Gallery grids share a layout based on the width inside the Media View panel. At 36rem or wider, the metadata sits alongside the image or grid. In a narrower panel it follows below. Gallery thumbnails wrap to the available column width at their normal size, keeping the active page in its existing order. [Reader stylesheet](../../docs-viewer/static/css/docs-viewer.css)
 

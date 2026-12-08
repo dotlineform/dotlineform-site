@@ -250,7 +250,7 @@ function bindGalleryOpen(state, button, galleryId) {
   });
 }
 
-function appendGalleryRow(state, gallery) {
+function appendGalleryRow(state, gallery, list = state.rowsNode) {
   var row = document.createElement("li");
   row.className = "docsViewerReport__row docsViewerReport__galleryRow";
   var button = document.createElement("button");
@@ -282,10 +282,56 @@ function appendGalleryRow(state, gallery) {
   button.setAttribute("aria-label", label);
   bindGalleryOpen(state, button, gallery.galleryId);
   row.appendChild(button);
-  state.rowsNode.appendChild(row);
+  list.appendChild(row);
 }
 
-function mountCatalogueGalleryShortcuts(state) {
+function renderAlbumList(state) {
+  const list = state.albumList;
+  const search = state.gallerySearch;
+  list.replaceChildren();
+  if (search?.albums?.length) {
+    for (const album of search.albums) appendGalleryRow(state, album, list);
+  } else {
+    const status = document.createElement("li");
+    status.textContent = search?.error || (search?.albums ? "No albums." : "Loading albums…");
+    list.appendChild(status);
+  }
+}
+
+function setAlbumsOpen(state, open) {
+  state.albumButton.setAttribute("aria-expanded", String(open));
+  state.albumButton.classList.toggle("is-active", open);
+  state.albumList.hidden = !open;
+  if (open && state.gallerySearch) {
+    renderAlbumList(state);
+    loadGallerySearch(state, state.gallerySearch);
+  }
+}
+
+function mountAlbumList(state, shortcuts) {
+  const albums = document.createElement("button");
+  albums.type = "button";
+  albums.className = "docsViewer__toolbarIconButton";
+  albums.title = "Albums";
+  albums.setAttribute("aria-label", "Albums");
+  albums.setAttribute("aria-expanded", "false");
+  const music = createDocsViewerToolbarIcon(document, "docsViewerReport__galleryMarker");
+  music.dataset.marker = "music";
+  albums.appendChild(music);
+  const list = document.createElement("ul");
+  list.className = "docsViewerReport__rows docsViewerReport__albumList";
+  list.id = state.filterInputNode.id + "-albums";
+  list.setAttribute("aria-label", "Albums");
+  list.hidden = true;
+  albums.setAttribute("aria-controls", list.id);
+  albums.addEventListener("click", () => setAlbumsOpen(state, list.hidden));
+  state.albumButton = albums;
+  state.albumList = list;
+  shortcuts.appendChild(albums);
+  state.filterToolbarNode.after(list);
+}
+
+function mountCatalogueGalleryShortcuts(state, hasAlbumList) {
   var shortcuts = document.createElement("fieldset");
   shortcuts.className = "docsViewerReport__galleryShortcuts";
   shortcuts.disabled = true;
@@ -305,6 +351,7 @@ function mountCatalogueGalleryShortcuts(state) {
     bindGalleryOpen(state, button, galleryId);
     shortcuts.appendChild(button);
   }
+  if (hasAlbumList) mountAlbumList(state, shortcuts);
   state.filterToolbarNode.appendChild(shortcuts);
   return shortcuts;
 }
@@ -608,7 +655,9 @@ function loadGallerySearch(state, search) {
   search.pending = true;
   function finish() {
     search.pending = false;
-    if (state.mounted && !state.selectionActive && state.gallerySearch === search && state.root.dataset.reportState === "list"
+    if (!state.mounted || state.gallerySearch !== search) return;
+    if (state.albumList && !state.albumList.hidden) renderAlbumList(state);
+    if (!state.selectionActive && state.root.dataset.reportState === "list"
       && state.searchTimer === null && normalizeDocsCollectionFilterValue(state.query)) {
       var focused = state.rowsNode.contains(document.activeElement) && document.activeElement;
       var workId = focused && focused.closest("[data-report-subdoc-id]")?.dataset.reportSubdocId;
@@ -618,8 +667,8 @@ function loadGallerySearch(state, search) {
       }
     }
   }
-  Promise.resolve().then(search.read).then(createCatalogueGallerySearch).then(function (project) {
-    search.project = project;
+  Promise.resolve().then(search.read).then(createCatalogueGallerySearch).then(function (result) {
+    Object.assign(search, result);
     finish();
   }, function (error) {
     search.error = error.message ? "Gallery search could not load. " + error.message : "Gallery search could not load.";
@@ -734,6 +783,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
     state.filterClearNode.disabled = state.filterInputNode.disabled;
   }
   if (state.galleryShortcuts) state.galleryShortcuts.disabled = !state.manifestLoaded || locked;
+  if (state.albumList) state.albumList.inert = !state.manifestLoaded || locked;
   if (state.hexagramToggle) state.hexagramToggle.disabled = !state.hexagrams;
   if (state.tintToggle) state.tintToggle.disabled = !state.manifestLoaded;
   state.selectionControls?.setReady(selectionReady(state));
@@ -1101,6 +1151,7 @@ function reportFailure(state, error, reason) {
 function captureListControls(state) {
   var captureContribution = contributionCallback(state.contribution, "captureListState");
   return { query: state.query, sort: state.sortMode,
+    ...(state.albumList && !state.albumList.hidden ? { albumsOpen: true } : {}),
     ...(state.showHexagrams ? { hexagrams: true } : {}),
     ...(state.showPalaceTints === false ? { tints: false } : {}),
     page: state.searchTimer !== null ? 0 : state.pageIndex,
@@ -1151,6 +1202,7 @@ function restoreListControls(state, saved) {
   if (JSON.stringify(current) === JSON.stringify(saved)) return;
   cancelCollectionSearch(state);
   if (state.filterInputNode && typeof saved.query === "string") state.query = saved.query;
+  if (state.albumList?.hidden === Boolean(saved.albumsOpen)) setAlbumsOpen(state, Boolean(saved.albumsOpen));
   if (state.hexagramToggle) setConceptSymbolMode(state, saved.hexagrams === true && Boolean(state.hexagrams));
   if (state.tintToggle) setConceptTints(state, saved.tints !== false);
   if (!state.features.sortControl) {
@@ -1412,7 +1464,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     });
   }
   if (collectionIdValue === "catalogue" && typeof state.openMediaTarget === "function") {
-    state.galleryShortcuts = mountCatalogueGalleryShortcuts(state);
+    state.galleryShortcuts = mountCatalogueGalleryShortcuts(state, Boolean(readGallerySearch));
   }
   updateCollectionControls(state);
   bindFilterControls(state);
@@ -1618,6 +1670,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       if (starsRead) await starsRead;
       if (!state.mounted) return false;
       state.gallerySearch = readGallerySearch ? { read: readGallerySearch } : null;
+      if (state.albumList && !state.albumList.hidden) setAlbumsOpen(state, true);
       state.manifestLoaded = true;
       state.listNeedsRender = true;
       state.management?.inventoryChanged("documents-loaded", true);
