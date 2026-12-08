@@ -118,25 +118,29 @@
       "doc_id": "05252",
       "title": "10000 (1) - 44-26",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05250",
       "title": "10000 (1) - 44-26 - 10 minute extract",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05253",
       "title": "10000 (1) - 57-22",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05251",
       "title": "10000 (1) - 57-22 - 10 minute extract",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "04626",
@@ -5608,7 +5612,8 @@
       "doc_id": "04968",
       "title": "a world of non-linearity",
       "added_date": "2026-10-23",
-      "last_updated": "2026-10-23"
+      "last_updated": "2026-10-23",
+      "work_marker": "video"
     },
     {
       "doc_id": "04969",
@@ -5632,7 +5637,8 @@
       "doc_id": "04980",
       "title": "a world of non-linearity (nerve)",
       "added_date": "2026-10-23",
-      "last_updated": "2026-10-23"
+      "last_updated": "2026-10-23",
+      "work_marker": "video"
     },
     {
       "doc_id": "04972",
@@ -6130,7 +6136,8 @@
       "doc_id": "05316",
       "title": "alkine",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "04671",
@@ -6586,7 +6593,8 @@
       "doc_id": "05318",
       "title": "an inexpensive way of travelling",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "04648",
@@ -6604,19 +6612,22 @@
       "doc_id": "05254",
       "title": "architectural 1",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05255",
       "title": "architectural 2",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05256",
       "title": "architectural 3",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "04788",
@@ -6844,7 +6855,8 @@
       "doc_id": "05248",
       "title": "balance machine 1",
       "added_date": "2026-11-26",
-      "last_updated": "2026-11-26"
+      "last_updated": "2026-11-26",
+      "work_marker": "video"
     },
     {
       "doc_id": "04813",
@@ -8872,7 +8884,8 @@
       "doc_id": "04985",
       "title": "boundary conditions (by the river)",
       "added_date": "2026-10-23",
-      "last_updated": "2026-10-23"
+      "last_updated": "2026-10-23",
+      "work_marker": "video"
     },
     {
       "doc_id": "04986",
@@ -9190,7 +9203,8 @@
       "doc_id": "05058",
       "title": "by the river",
       "added_date": "2026-10-23",
-      "last_updated": "2026-10-23"
+      "last_updated": "2026-10-23",
+      "work_marker": "video"
     },
     {
       "doc_id": "05060",
@@ -9442,7 +9456,8 @@
       "doc_id": "05324",
       "title": "clarity",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "04375",
@@ -9466,7 +9481,8 @@
       "doc_id": "05325",
       "title": "close",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "00812",
@@ -11428,7 +11444,8 @@
       "doc_id": "05317",
       "title": "dream one",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "04652",
@@ -11914,7 +11931,8 @@
       "doc_id": "05257",
       "title": "fault line",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05258",
@@ -12016,13 +12034,15 @@
       "doc_id": "05259",
       "title": "fireworks particle traces (00-20 version)",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "05260",
       "title": "fireworks particle traces (01-00 version)",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "01050",
@@ -14278,31 +14298,36 @@
       "doc_id": "05272",
       "title": "formlinedot - colour sort (32:34)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05270",
       "title": "formlinedot - colour sort (32:34) - first 2 minutes",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05273",
       "title": "formlinedot - colour sort (8:09)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05274",
       "title": "formlinedot - random sort (9:40)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05271",
       "title": "formlinedot - random sort (9:40) - first 2 minutes",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05266",
@@ -15166,7 +15191,8 @@
       "doc_id": "05319",
       "title": "future",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "01250",
@@ -16888,25 +16914,29 @@
       "doc_id": "05275",
       "title": "home is a long way away",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05278",
       "title": "home is where the light is",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05276",
       "title": "home is where the light is (still)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05277",
       "title": "home is where the light is - home forms",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "01418",
@@ -17206,7 +17236,8 @@
       "doc_id": "05321",
       "title": "irrational",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "00319",
@@ -17350,7 +17381,8 @@
       "doc_id": "05281",
       "title": "k particles (33:18)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "04313",
@@ -17536,13 +17568,15 @@
       "doc_id": "05283",
       "title": "kylie structure 3 (dark)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05282",
       "title": "kylie structure 3 (dark) - edit",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "03070",
@@ -17566,13 +17600,15 @@
       "doc_id": "05285",
       "title": "kylie structure 4 (light)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05284",
       "title": "kylie structure 4 (light) - edit",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "03072",
@@ -18868,19 +18904,22 @@
       "doc_id": "05287",
       "title": "memory 0",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05288",
       "title": "memory 1",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05289",
       "title": "memory 2",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "01446",
@@ -18946,7 +18985,8 @@
       "doc_id": "05322",
       "title": "metaphysics",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "00159",
@@ -21976,13 +22016,15 @@
       "doc_id": "05280",
       "title": "my home",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05279",
       "title": "my home (rain I)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05294",
@@ -22012,25 +22054,29 @@
       "doc_id": "05290",
       "title": "natural kaleidoscope (dublin 13s edit)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05292",
       "title": "natural kaleidoscope (dublin 13s)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05291",
       "title": "natural kaleidoscope (dublin 17s edit)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05293",
       "title": "natural kaleidoscope (dublin 17s)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "00216",
@@ -22144,7 +22190,8 @@
       "doc_id": "05249",
       "title": "nerve forms",
       "added_date": "2026-12-05",
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-05",
+      "work_marker": "video"
     },
     {
       "doc_id": "00581",
@@ -25450,7 +25497,8 @@
       "doc_id": "05298",
       "title": "pi particles",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "01527",
@@ -26266,19 +26314,22 @@
       "doc_id": "05300",
       "title": "rain (02:00 edit)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05301",
       "title": "rain (09:50 edit)",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "05299",
       "title": "rain droplets",
       "added_date": "2026-12-06",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-06",
+      "work_marker": "video"
     },
     {
       "doc_id": "04946",
@@ -26344,7 +26395,8 @@
       "doc_id": "05320",
       "title": "residue",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "01606",
@@ -26632,7 +26684,8 @@
       "doc_id": "05312",
       "title": "rose signals",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "video"
     },
     {
       "doc_id": "05302",
@@ -26788,7 +26841,8 @@
       "doc_id": "05313",
       "title": "signals",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "video"
     },
     {
       "doc_id": "05308",
@@ -26818,7 +26872,8 @@
       "doc_id": "05323",
       "title": "simplicity",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "00007",
@@ -26902,7 +26957,8 @@
       "doc_id": "05326",
       "title": "slow motion",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "04426",
@@ -28600,7 +28656,8 @@
       "doc_id": "05315",
       "title": "the exact location of yesterday",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "music"
     },
     {
       "doc_id": "00365",
@@ -28696,7 +28753,8 @@
       "doc_id": "05314",
       "title": "train moments",
       "added_date": "2026-12-07",
-      "last_updated": "2026-12-07"
+      "last_updated": "2026-12-07",
+      "work_marker": "video"
     },
     {
       "doc_id": "03273",
