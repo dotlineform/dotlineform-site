@@ -57,8 +57,8 @@ const REPORT_LOADERS = {
       });
     }
   },
-  videos: {
-    load: () => import("./videos-report.js").then(module => module.mountVideosReport)
+  project_media_files: {
+    load: () => import("./project-media-files-report.js").then(module => module.mountProjectMediaFilesReport)
   },
   docs_media: {
     load: function () {

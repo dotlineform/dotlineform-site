@@ -18,7 +18,9 @@ function batchPayload(state) {
   const record = buildWorkRecordFromDraft(state.draft, {
     downloadFields: WORK_DOWNLOAD_FIELDS, linkFields: WORK_LINK_FIELDS
   });
-  for (const key of ["title", "media_source_id", "project_folder", "project_subfolder", "project_filename"]) delete record[key];
+  for (const key of ["title", "media_source_id", "project_folder", "project_subfolder", "project_filename", "audio_source", "video_source"]) {
+    delete record[key];
+  }
   return {
     record, gallery_ids: state.draft.gallery_ids.slice(),
     folder_selection: { ...state.pendingWorkBatch, filenames: state.pendingWorkBatch.filenames.slice() }

@@ -32,7 +32,7 @@ from catalogue.catalogue_lookup import (  # noqa: E402
     build_work_lookup_payload,
     build_work_search_payload,
 )
-from catalogue.catalogue_media_files import IMAGE_EXTENSIONS  # noqa: E402
+from catalogue.catalogue_media_files import AUDIO_EXTENSIONS, IMAGE_EXTENSIONS  # noqa: E402
 from catalogue.catalogue_source import (  # noqa: E402
     DEFAULT_SOURCE_DIR,
     SOURCE_FILES,
@@ -218,7 +218,7 @@ def project_media_payload(repo_root: Path, query: Mapping[str, list[str]]) -> di
         kind = (query.get("kind") or ["image"])[0]
         extensions = {
             "image": IMAGE_EXTENSIONS, "video": VIDEO_SOURCE_EXTENSIONS,
-            "audio": {".aif", ".aiff", ".aifc", ".wav", ".flac", ".mp3", ".m4a", ".aac", ".ogg", ".opus"},
+            "audio": AUDIO_EXTENSIONS,
         }.get(kind)
         if extensions is None:
             raise ValueError("Project media kind must be image, video or audio")

@@ -22,7 +22,7 @@ from catalogue.catalogue_build_media import PIPELINE_CONFIG
 
 PER_IMAGE_FIELDS = frozenset({
     "work_id", "title", "media_source_id", "project_folder", "project_subfolder", "project_filename",
-    "media_version", "width_px", "height_px",
+    "media_version", "width_px", "height_px", "audio_source", "video_source",
 })
 
 

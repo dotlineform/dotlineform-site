@@ -639,11 +639,13 @@ export function setModeFieldAvailability(state) {
   }
   for (const [key, controls] of state.sourceControls) {
     const other = key === "video_source" ? "audio_source" : "video_source";
-    controls.wrapper.hidden = isBulk || Boolean(state.draft[other]) || Boolean(state.pendingWorkBatch && !state.draft[key]);
+    controls.wrapper.hidden = isBulk || Boolean(state.draft[other]) || Boolean(state.pendingWorkBatch);
     controls.choose.disabled = busy || !state.serverAvailable;
   }
   state.projectMediaFolderButtons.forEach((button, fieldKey) => {
-    button.hidden = !isBulk && !state.currentRecord && !(state.mode === "new" && fieldKey === "project_subfolder");
+    button.hidden = state.mode === "new"
+      ? fieldKey !== "project_subfolder" || Boolean(state.draft.audio_source || state.draft.video_source)
+      : !isBulk && !state.currentRecord;
     button.disabled = busy || !state.serverAvailable;
     const label = state.mode === "new" ? "Open subfolder" : "Choose source folder";
     button.title = label;

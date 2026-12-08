@@ -52,8 +52,14 @@
     {
       "report_id": "videos",
       "title": "Videos",
-      "description": "Lists files in project video folders and the Catalogue Works that use them as video sources.",
-      "loader_id": "videos"
+      "description": "Lists project video files, the Catalogue Works that reference them and each Work’s recorded hosting links.",
+      "loader_id": "project_media_files"
+    },
+    {
+      "report_id": "music",
+      "title": "Music",
+      "description": "Lists finished audio files in project music folders, the Catalogue Works that reference them and each Work’s recorded hosting links.",
+      "loader_id": "project_media_files"
     },
     {
       "report_id": "docs_media",

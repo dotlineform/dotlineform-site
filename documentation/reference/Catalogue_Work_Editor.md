@@ -29,6 +29,8 @@ Use **Credit** for a short attribution. Enter plain text or link a name within t
 
 In New Work, choose **Open subfolder** and confirm one direct project subfolder. The batch uses its supported direct image files, shared authored fields and filename-stem titles. Save allocates consecutive five-digit Work IDs above the highest current ID, then prepares media. A repeated import can create another batch. Use the reported created IDs if local media work fails after canonical creation. The former Excel import is retired. [Batch save route](../../studio/services/catalogue/catalogue_write_service.py)
 
+Select each audio or video source on its individual Work. To create a batch of track Works from their artwork, import the image subfolder first, then choose the recording on each saved Work. Selecting a recording or film while creating an individual Work keeps that draft in single-Work creation.
+
 ## Browse Galleries
 
 Choose a Gallery by title or ID in the left-panel search. It shows direct member Works across Series. Expand the list to see Series. Gallery view keeps Series read-only and can show **Multiple Series** for a mixed selection. Switch to Series view to create a Work, change its Series or edit Series-wide Gallery relevance. Switching views preserves the draft.
