@@ -1,12 +1,27 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-12-07T22:43:15Z",
+    "generated_at_utc": "2026-12-08T15:10:09Z",
     "gallery_id": "373"
   },
   "gallery": {
     "gallery_id": "373",
-    "title": "intuition"
+    "title": "intuition",
+    "marker": "music",
+    "track_ids": {
+      "05315": 1,
+      "05316": 2,
+      "05317": 3,
+      "05318": 4,
+      "05319": 5,
+      "05320": 6,
+      "05321": 7,
+      "05322": 8,
+      "05323": 9,
+      "05324": 10,
+      "05325": 11,
+      "05326": 12
+    }
   },
   "member_works": [
     {
