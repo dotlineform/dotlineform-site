@@ -3,14 +3,14 @@ draft: false
 doc_id: d-20261207-183434-91ea6c
 title: Catalogue Hosted Media and Music Galleries
 added_date: "2026-12-07 18:34:34"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 summary: Identify where a Work’s audio or video source was published and use Gallery membership to sequence an album in Studio and Media View.
 ui_status: active
 parent_id: d-20261118-235100-64ad2e
 ---
 # Catalogue Hosted Media and Music Galleries
 
-**The Studio pilot is authored.** All twelve *Intuition* tracks have a WAV, a checked Bandcamp album link and a Track ID in Gallery `373`. Refresh and Regenerate carried all twelve listening links into the Working Catalogue entries. Next are Music Gallery discovery in Catalogue and track ordering in Media View. The first two positions differ between Studio and the Project Note. [Intuition Project Note](/docs/?collection=project-notes&doc=d-20261204-144454-fdc3f6)
+**The Studio pilot is authored.** All twelve *Intuition* tracks have a WAV, a checked Bandcamp album link and a Track ID in Gallery `373`. Refresh and Regenerate carried all twelve listening links into the Working Catalogue entries. The saved track order agrees with the Project Note. Next are Music Gallery discovery in Catalogue and track ordering in Media View. [Intuition Project Note](/docs/?collection=project-notes&doc=d-20261204-144454-fdc3f6)
 
 ## Work media and hosting links
 
@@ -19,8 +19,8 @@ Each Work has one of three media arrangements. The existing image selection supp
 | Work media | What the author selects | What the reader opens |
 | --- | --- | --- |
 | Image | The normal Work image. | The Catalogue image. |
-| Video with poster | The poster and one Projects-relative `video_source`. | The poster, any external viewing links and the Catalogue player when a self-hosted video package is available. |
-| Externally hosted audio with image | The image and one Projects-relative `audio_source`, selected with **Choose audio**. | The image and the external listening links. The audio original stays in Projects. |
+| Video with poster | The poster and one `video_source` relative to the Work’s project folder. | The poster, any external viewing links and the Catalogue player when a self-hosted video package is available. |
+| Externally hosted audio with image | The image and one `audio_source` relative to the Work’s project folder, selected with **Choose audio**. | The image and the external listening links. The audio original stays in Projects. |
 
 The two source fields are mutually exclusive. **Choose audio** records the original as metadata. For a film hosted on Vimeo, the author can save the poster, video source and Vimeo link and leave **Prepare video** unused. Preparing a self-hosted copy later also allows playback in Catalogue. [Current media workflow](../reference/Catalogue_Save_And_Refresh.md#prepare-video)
 
@@ -37,9 +37,9 @@ The browser applies these rules to each selected Work’s loaded links and submi
 
 ## Videos and Music reports
 
-The existing **Videos** report lists the files directly inside each project’s `video/` folder. For each file it shows every Work whose saved `video_source` matches the exact Projects-relative path. Each Work ID opens its Studio record. The Work cell stays blank when no Work references that file. Extend this report to show each matched Work’s checked hosting links alongside it. [Videos](/docs/?doc=d-20261207-140506-56108e)
+The existing **Videos** report lists the files directly inside each project’s `video/` folder. For each file it shows every Work whose project folder and saved `video_source` together match the exact Projects-relative path. Each Work ID opens its Studio record. The Work cell stays blank when no Work references that file. Extend this report to show each matched Work’s checked hosting links alongside it. [Videos](/docs/?doc=d-20261207-140506-56108e)
 
-Standardise on `music/` for finished tracks and `source audio/` for source recordings and working material. On explicit **Refresh**, the proposed private **Music** report lists audio files directly inside each project’s `music/` folder, including files with a blank Work cell. Match every Work by its exact `audio_source`, independently of Medium or Music Gallery membership. Project Notes can inventory `source audio/` separately. The original scan identifies recordings still to review in project roots, `soundtrack/` and `source/`. [Projects audio inventory](Projects_Audio_Folder_Scan.md)
+Standardise on `music/` for finished tracks and `source audio/` for source recordings and working material. On explicit **Refresh**, the proposed private **Music** report lists audio files directly inside each project’s `music/` folder, including files with a blank Work cell. Match every Work by its project folder and `audio_source`, independently of Medium or Music Gallery membership. Project Notes can inventory `source audio/` separately. The original scan identifies recordings still to review in project roots, `soundtrack/` and `source/`. [Projects audio inventory](Projects_Audio_Folder_Scan.md)
 
 In both reports, keep each Work ID and title with its own checked link labels and URLs. For a matched Work with no checked links, show **No external host recorded**. Keep the source paths in private reporting. A blank Work cell and a Work with no recorded host are both useful during review.
 
@@ -61,7 +61,8 @@ Add **Music** to the existing Gallery marker buttons alongside Painting, Video a
 - [x] **Studio readiness and implementation.** The Projects picker supplies audio files, the link modal records hosting, and bulk Add stages per-Work changes for the existing Save. The browser owns these choices and Music Gallery ordering. The write service stores source paths, links, the Gallery marker and optional positions on the existing Work–Gallery pairs. Earlier memberships open unnumbered. [Studio authoring guide](../reference/Catalogue_Work_Editor.md)
 - [x] **Studio code review and verification.** Reviewed Create, single and bulk Save, membership removal and Refresh. Create now carries the same authored links as Save. Work saves read membership data directly. Source paths use the existing Projects-relative path boundary, and bulk writes address only selected Works. Private report inputs carry sources and hosting declarations. The reader receives the ordinary listening link. The pilot picker listed twelve WAVs. Service dry runs exercised Create, single Save with Track ID 1, the Music marker and per-Work bulk links. The source audit, field registry and focused JavaScript/Python lint passed. The next two steps cover live authoring and UI acceptance. [Development checklist](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review)
 - [x] **Associate sources, hosting links and album positions in Studio.** The author bulk-added the Bandcamp album link, refreshed and regenerated Catalogue. The twelve private source and resource rows match the saved WAV paths and checked links. All twelve generated track entries carry the album URL. Gallery `373` is marked **Music** and its tracks have positions 1–12. Artwork Work `00457` is unnumbered and carries the PDF booklet and an ordinary Bandcamp link.
-- [ ] **Confirm the opening track order.** Studio places *alkine* (`05316`) first and *the exact location of yesterday* (`05315`) second. The Project Note lists them in the opposite order. Positions 3–12 agree. [Intuition Project Note](/docs/?collection=project-notes&doc=d-20261204-144454-fdc3f6)
+- [x] **Store sources within the Work’s project folder.** Migrated the 12 audio and 36 video declarations. All 48 still resolve to the same original files and produce the exact paths already held by the private report input. Review covered source selection, folder changes, video preparation and report matching. With a known project the picker loads that folder directly. Authors correct changed locations in Studio. [Source model](../reference/Catalogue_Source_Model.md#metadata-and-ordering)
+- [x] **Confirm the opening track order.** The author corrected the opening pair. Studio and the Project Note place *the exact location of yesterday* (`05315`) first and *alkine* (`05316`) second. [Intuition Project Note](/docs/?collection=project-notes&doc=d-20261204-144454-fdc3f6)
 - [ ] **Bulk link acceptance.** Check a selection where one track already has the album URL under an authored label and another lacks it. After Save, both should show the confirmed host once, with existing labels and link order preserved. Repeating the addition unticked should keep the hosting status. Include an image-only Work in a selection to check ordinary bulk linking and checkbox availability.
 - [ ] **Media View, Catalogue and reports.** Use the Music marker to list albums in Catalogue and the member positions to order the Gallery in Media View. Carry those values in the Gallery data the reader already loads. Carry the sources and checked links into the private inputs through Refresh Catalogue. On explicit Videos or Music report refresh, the service lists files in scope and saves the relevant inputs. The browser matches paths and displays each Work with its recorded hosts. [Catalogue handoff](../reference/Catalogue_Save_And_Refresh.md) · [Gallery records](../reference/Catalogue_Indexes_And_Payloads.md)
 - [ ] **Report acceptance.** In Videos and Music, check the progression from a file with a blank Work cell, to a referenced file with no recorded host, to a Work with a confirmed hosting link. Check every Work referencing a shared file, one album URL confirmed on two tracks, two hosts on one film and an ordinary related link omitted from the hosts.

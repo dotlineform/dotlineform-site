@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260519-000000-a0da45
 title: Catalogue Source Model
 added_date: "2026-05-19 00:00:00"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -38,7 +38,7 @@ The optional `credit` string holds the authored attribution, including any inlin
 
 The browser owns nonblank Title, whole-Year/Year-display completion, numeric physical fields and loaded Series/Gallery choices. Persistence preserves authored metadata and source-path spelling. Optional scalar fields follow serializer omission rules. Height, width and depth remain Work metadata, while Save measures intrinsic pixels from the original image.
 
-The Work image can stand alone, serve as the poster for a Projects-relative `video_source`, or accompany a Projects-relative `audio_source`. The author selects at most one of those sources. Selecting audio records its path. Video preparation remains a separate action.
+The Work image can stand alone, serve as a film poster or accompany a recording. The optional `video_source` or `audio_source` holds a path within the Work’s `project_folder`, such as `video/film.mp4` or `music/track.wav`. A file directly in the project uses its filename alone. The original resolves under Projects using `project_folder` and that path. The image has its own `project_subfolder`. The author selects at most one audio or video source. Video preparation remains a separate action.
 
 Downloads and links are optional arrays of objects. An absent field means no entries. Explicit null or malformed array/object representation fails. Downloads retain their filename and label with a server-owned `staged` flag. Links retain label and URL. An optional `hosts_file: true` records the author's confirmation that this URL hosts the Work's selected source. Empty arrays are omitted on serialization. The editor owns resource authoring feedback, browser consumers own URL safety, and file owners retain upload/path/required-byte checks.
 

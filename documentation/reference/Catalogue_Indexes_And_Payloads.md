@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260519-202931-b05d27
 title: Catalogue Indexes And Payloads
 added_date: "2026-05-19 20:29:31"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 parent_id: d-20260519-000000-a0da45
 
 ---
@@ -32,7 +32,7 @@ The public inventory contains Gallery records and named system files. Work by-ID
 
 | Input and schema | Rows and consumers |
 | --- | --- |
-| `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series, primary source declarations and the Projects-relative `video_source` or `audio_source` when present. Used by Projects, Videos, Uncataloged Images and Missing Source Files. |
+| `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series and primary source declarations. Refresh joins `project_folder` to the saved `video_source` or `audio_source` to provide the full Projects-relative path for inventory matching. Used by Projects, Videos, Uncataloged Images and Missing Source Files. |
 | `work-resources.json` / `catalogue_work_resources_v1` | `works` map with exact Work identity/title, authored-order links including any `hosts_file` declaration, and download filenames. Work Links and Work Downloads. |
 | `series.json` / `catalogue_series_definitions_v1` | `series` map with all definitions, including Series without Works. Projects. |
 

@@ -33,7 +33,7 @@ def prepare_work_video(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
         source_root = resolve_work_media_source_root(
             PIPELINE_CONFIG, environ=runtime_env(repo_root=repo_root), require_exists=True,
         )
-        source = resolve_work_media_path(source_root, record["video_source"], require_exists=True)
+        source = resolve_work_media_path(source_root, record["project_folder"], record["video_source"], require_exists=True)
         if not source.is_file() or source.suffix.lower() not in VIDEO_SOURCE_EXTENSIONS:
             raise ValueError("Select a Projects M4V, MOV or MP4 file")
 

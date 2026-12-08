@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260927-223812-8042fc
 title: Catalogue Save And Refresh
 added_date: "2026-09-27 22:38:12"
-last_updated: "2026-12-05"
+last_updated: "2026-12-08"
 summary: Current Catalogue Save, local Refresh, reader freshness and recovery boundaries.
 ui_status: stable
 parent_id: d-20260519-000000-a0da45
@@ -37,7 +37,7 @@ The editor owns the draft, field completion, membership choices and selected ima
 
 ### Prepare Video
 
-Save persists the Projects-relative `video_source` independently of the poster. **Prepare video** encodes the selected saved Work into a complete HLS package and selects its exact files for Refresh. Studio shows elapsed preparation time and reports the film duration on success or the phase that failed. The saved `video_package` records the prepared files and whether they are in staging. [Preparation owner](../../studio/services/catalogue/catalogue_work_video.py)
+Save stores `video_source` relative to the Work’s `project_folder`. **Prepare video** opens that file under Projects, encodes it into a complete HLS package and selects its exact files for Refresh. The poster’s subfolder belongs to the image. Studio shows elapsed preparation time and reports the film duration on success or the phase that failed. The saved `video_package` records the prepared files and whether they are in staging. [Preparation owner](../../studio/services/catalogue/catalogue_work_video.py)
 
 Prepare produces one HLS rendition at 25 fps, fitted within 1280 × 720 at the source aspect ratio. Smaller sources keep their dimensions. The video target is 2.4 Mbit/s. When present, the first audio track is encoded as stereo AAC at 128 kbit/s. Silent films produce a video-only stream. The Work’s `master.m3u8` points to `720p/index.m3u8`. [Catalogue video encoder](../../bin/prepare-catalogue-video)
 

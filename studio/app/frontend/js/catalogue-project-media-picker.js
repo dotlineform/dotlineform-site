@@ -163,6 +163,7 @@ export async function openProjectMediaModal(state, options = {}) {
     config: pickerConfig,
     selectionMode: folderMode ? "folder" : "single",
     requireSubfolder: options.requireSubfolder,
+    lockFolder: options.lockFolder,
     initialSelection,
     loadFolders: () => loadProjectFolders(state, mediaSourceId, options),
     loadFiles: async request => {
@@ -227,24 +228,26 @@ export async function openProjectMediaPickerForCurrentDraft(state, options = {})
   return result;
 }
 
-/** Audio and video use Projects-relative paths, independently of the image source root. */
+/** Store the original within the Work's project, independently of the image subfolder. */
 export async function chooseWorkMediaSource(state, kind, options) {
   const key = kind + "_source";
   const scope = state.workMediaSourceConfig.defaultMediaSourceId;
+  const folder = state.draft.project_folder;
   const parts = state.draft[key] ? state.draft[key].split("/") : [];
   const filename = parts.pop() || "";
-  const usePosterFolder = !filename && options.getMediaSourceId() === scope;
-  const folder = usePosterFolder ? state.draft.project_folder : parts.shift() || "";
-  const subfolder = usePosterFolder ? (kind === "video" ? state.draft.project_subfolder : "") : parts.join("/");
+  const subfolder = !filename && kind === "video" && options.getMediaSourceId() === scope
+    ? state.draft.project_subfolder : parts.join("/");
   const result = await openProjectMediaModal(state, {
     ...options,
     mediaKind: kind,
+    lockFolder: Boolean(folder),
     filePickerConfig: { text: { modalTitle: "Choose " + kind } },
     initialSelection: { scope, folder, subfolder, filename }
   });
   if (result?.confirmed) {
     const selected = result.selection;
-    setDraftField(state, key, [selected.project_folder, selected.project_subfolder, selected.project_filename].filter(Boolean).join("/"), options);
+    if (!folder) setDraftField(state, "project_folder", selected.project_folder, options);
+    setDraftField(state, key, [selected.project_subfolder, selected.project_filename].filter(Boolean).join("/"), options);
   }
 }
 

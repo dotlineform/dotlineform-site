@@ -23,7 +23,12 @@ SOURCE_FIELDS = ("series_id", "media_source_id", "project_folder", "project_subf
 
 
 def _source_row(record: Mapping[str, Any]) -> dict[str, Any]:
-    return {key: record[key] for key in ("work_id", "title", *SOURCE_FIELDS) if key in record}
+    """Supply Projects-relative paths for exact matches against the private file inventories."""
+    row = {key: record[key] for key in ("work_id", "title", *SOURCE_FIELDS) if key in record}
+    for field in ("video_source", "audio_source"):
+        if field in row:
+            row[field] = f"{record['project_folder']}/{row[field]}"
+    return row
 
 
 def _resource_row(record: Mapping[str, Any]) -> dict[str, Any]:

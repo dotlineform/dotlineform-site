@@ -325,6 +325,7 @@ function setPrimaryDisabled(primaryNode, disabled) {
  * @param {Object} options Loader callbacks, modal controls and initial selection.
  * @param {"single" | "multiple" | "folder"} [options.selectionMode="single"] Confirmation contract.
  * @param {boolean} [options.requireSubfolder=false] Limit folder confirmation to a direct subfolder.
+ * @param {boolean} [options.lockFolder=false] Browse only inside the supplied initial folder.
  */
 export function createFilePicker(rootNode, options = {}) {
   if (!rootNode) {
@@ -548,8 +549,9 @@ export function createFilePicker(rootNode, options = {}) {
     }
   }
 
-  mountSearchField(folderInput);
-  const searchController = bindSearchList(folderInput, folderPopup, {
+  folderInput.readOnly = Boolean(options.lockFolder);
+  if (!options.lockFolder) mountSearchField(folderInput);
+  const searchController = options.lockFolder ? null : bindSearchList(folderInput, folderPopup, {
     id: `${id}-folder-popup`,
     maxOptions: config.search.maxFolderResults,
     openOnFocus: config.search.openFolderSearchOnFocus,
@@ -611,9 +613,9 @@ export function createFilePicker(rootNode, options = {}) {
     setPrimaryDisabled(primaryNode, true);
     setListboxesDisabled(true);
     if (folderInput) folderInput.value = selected.folder;
-    const folders = await loadFolders();
+    const folders = options.lockFolder ? null : await loadFolders();
     if (!selected.folder) return;
-    if (!folders.includes(selected.folder)) {
+    if (folders && !folders.includes(selected.folder)) {
       selected.folder = "";
       selected.subfolder = "";
       selected.filename = "";
@@ -696,6 +698,10 @@ export function createFilePicker(rootNode, options = {}) {
     focusPreferred() {
       if (selected.folder && selected.filename && fileNode && fileNode.getAttribute("aria-disabled") !== "true") {
         fileNode.focus();
+        return;
+      }
+      if (options.lockFolder) {
+        subfolderNode.focus();
         return;
       }
       if (folderInput) {

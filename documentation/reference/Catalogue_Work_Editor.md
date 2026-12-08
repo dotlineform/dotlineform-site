@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -69,7 +69,9 @@ When **Medium** is **video**, Studio omits both size lines below the poster and 
 
 ### Persistent Media
 
-Use **Choose image** for the normal Work image, a film poster or track artwork. Use **Choose video** for a film original or **Choose audio** for a recording in Projects. The picker can replace the selected source. On the Work’s **Add link** or **Edit link** dialog, tick **Hosts file** for each URL where that file was uploaded. Several links can host one source, and replacing the source preserves those ticks. Externally hosted audio opens through the author’s listening link.
+Use **Choose image** for the normal Work image, a film poster or track artwork. Use **Choose video** for a film original or **Choose audio** for a recording. The picker opens inside the Work’s project in Projects. If the Work has no project folder yet, the first confirmed selection sets it. The source field shows the path within that project, for example `music/alkine.wav`. Changing the Work’s project folder also changes where Studio looks for the audio or video. If a file moves to a different subfolder, choose its new location in the editor.
+
+On the Work’s **Add link** or **Edit link** dialog, tick **Hosts file** for each URL where that file was uploaded. Several links can host one source, and replacing the source preserves those ticks. Externally hosted audio opens through the author’s listening link.
 
 To prepare self-hosted film playback, save the Work and select **Prepare video**. Studio shows elapsed time during the encode and reports the film duration and package readiness on completion. **Refresh Catalogue** hands the prepared package to Docs Viewer. Continue with **Regenerate** and **Publish** there. A film hosted externally can be saved with just its poster, source and viewing link. [Work media handoff](Catalogue_Save_And_Refresh.md#prepare-video)
 
