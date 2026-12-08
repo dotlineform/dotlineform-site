@@ -41,7 +41,7 @@ def entry_metadata_lines(work: dict[str, Any], work_id: str) -> list[str]:
         lines.append(work["medium"])
     if work.get("duration"):
         lines.append(work["duration"])
-    if (work.get("medium") or "").strip().lower() != "video":
+    if (work.get("medium") or "").strip().lower() not in ("video", "music"):
         dimensions = [work[key] for key in ("height_cm", "width_cm", "depth_cm") if work.get(key) is not None]
         if dimensions:
             lines.append(" × ".join(str(int(value)) if value == int(value) else str(value) for value in dimensions) + " cm")
@@ -94,6 +94,7 @@ def adopt_catalogue_work(
         entry["credit"] = credit_parts(work["credit"])
     return {
         **({"series_id": work["series_id"]} if "series_id" in work else {}),
+        **({"work_marker": work["medium"]} if work.get("medium") in ("video", "music") else {}),
         "entry": entry,
         **({"video": work["video"]} if "video" in work else {}),
         "image": image,

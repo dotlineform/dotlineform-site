@@ -1,7 +1,8 @@
 const SORTER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
-export function isVideoMedium(medium) {
-  return medium?.trim().toLowerCase() === "video";
+export function usesWorkImageDimensions(medium) {
+  const value = medium?.trim().toLowerCase();
+  return value !== "video" && value !== "music";
 }
 
 /** Prepare exact saved suggestions and derived search text once per supplied vocabulary. */

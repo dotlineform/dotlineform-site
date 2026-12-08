@@ -676,6 +676,22 @@ export function createDocsViewerMediaDetailAdapter() {
       var caption = documentRef.createElement("figcaption");
       caption.className = "docsViewer__mediaDetailCaption docsViewer__mediaDetailCaption--simple";
       caption.appendChild(titleElement(work.label));
+      var links = documentRef.createElement("div");
+      links.className = "docsViewer__mediaDetailLinks";
+      caption.appendChild(links);
+      var groups = work.galleries.slice();
+      if (supplied.gallery && !groups.some(function (entry) { return sameMediaTarget(entry.target, supplied.gallery.target); })) {
+        var firstSeriesLink = groups.findIndex(function (entry) { return entry.relation === "series"; });
+        groups.splice(firstSeriesLink < 0 ? groups.length : firstSeriesLink, 0,
+          { target: supplied.gallery.target, label: supplied.gallery.label, relation: "context" });
+      }
+      appendGalleryLinks(links, groups.filter(function (entry) { return entry.relation !== "series"; })
+        .concat(groups.filter(function (entry) { return entry.relation === "series"; })));
+      if (work.credit?.length) {
+        var credit = documentRef.createElement("p");
+        credit.innerHTML = catalogueCreditMarkup(work.credit);
+        caption.appendChild(credit);
+      }
       var catalogueNumber = documentRef.createElement("p");
       catalogueNumber.className = "docsViewer__mediaDetailCatalogueNumber";
       var viewerConfig = state.viewerConfig || {};
@@ -695,20 +711,7 @@ export function createDocsViewerMediaDetailAdapter() {
       catalogueLink.textContent = work.target.id;
       catalogueNumber.append("cat. ", catalogueLink);
       caption.appendChild(catalogueNumber);
-      if (work.credit?.length) {
-        var credit = documentRef.createElement("p");
-        credit.innerHTML = catalogueCreditMarkup(work.credit);
-        caption.appendChild(credit);
-      }
-      var groups = work.galleries.slice();
-      if (supplied.gallery && !groups.some(function (entry) { return sameMediaTarget(entry.target, supplied.gallery.target); })) {
-        var firstSeriesLink = groups.findIndex(function (entry) { return entry.relation === "series"; });
-        groups.splice(firstSeriesLink < 0 ? groups.length : firstSeriesLink, 0,
-          { target: supplied.gallery.target, label: supplied.gallery.label, relation: "context" });
-      }
-      appendGalleryLinks(caption, groups.filter(function (entry) { return entry.relation !== "series"; })
-        .concat(groups.filter(function (entry) { return entry.relation === "series"; })));
-      appendDocumentBacklinks(caption, work);
+      appendDocumentBacklinks(links, work);
       if (work.videoUrl) appendWorkVideo(mediaPane, work);
       else mediaPane.appendChild(imageElement(work.image, "docsViewer__mediaDetailImage"));
       if (supplied.gallery) {

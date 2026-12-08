@@ -118,6 +118,8 @@ class PublicMetadata:
             else:
                 eligible = (row for row in manifest["docs"] if collection == "catalogue" or not row["draft"])
                 fields += SUBTITLE_FIELDS
+                if collection == "catalogue":
+                    fields += ("work_marker",)
                 if collection == "concepts":
                     fields += CONCEPT_SYMBOL_FIELDS
                     payload["hexagrams"] = manifest["hexagrams"]

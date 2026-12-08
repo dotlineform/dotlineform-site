@@ -144,6 +144,13 @@ function collectionSequenceForRow(state, docId) {
 
 function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoading) {
   var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, state.collection.collectionType !== "curated-book");
+  if (doc.workId && doc.record.work_marker) {
+    const medium = doc.record.work_marker;
+    const label = document.createElement("span");
+    label.className = "visually-hidden";
+    label.textContent = ", " + medium;
+    item.titleText.append(catalogueMarker(medium), label);
+  }
   registerCollectionNavigationLink(item.link, function () { return collectionSequenceForRow(state, doc.docId); });
   if (catalogueDiscoveryActive(state)) rememberCollectionLinkFocus(item.link);
   contributeDocRow(state, item, doc);
@@ -250,6 +257,12 @@ function bindGalleryOpen(state, button, galleryId) {
   });
 }
 
+function catalogueMarker(name) {
+  const icon = createDocsViewerToolbarIcon(document, "docsViewerReport__catalogueMarker");
+  icon.dataset.marker = name;
+  return icon;
+}
+
 function appendGalleryRow(state, gallery, list = state.rowsNode) {
   var row = document.createElement("li");
   row.className = "docsViewerReport__row docsViewerReport__galleryRow";
@@ -261,9 +274,7 @@ function appendGalleryRow(state, gallery, list = state.rowsNode) {
   button.append(createDocsViewerToolbarIcon(document, "docsViewerReport__galleryIcon"), title);
   var label = "Open Gallery " + gallery.title;
   if (gallery.marker) {
-    var marker = createDocsViewerToolbarIcon(document, "docsViewerReport__galleryMarker");
-    marker.dataset.marker = gallery.marker;
-    button.appendChild(marker);
+    button.appendChild(catalogueMarker(gallery.marker));
   }
   if (gallery.description) {
     var description = document.createElement("span");
@@ -315,9 +326,7 @@ function mountAlbumList(state, shortcuts) {
   albums.title = "Albums";
   albums.setAttribute("aria-label", "Albums");
   albums.setAttribute("aria-expanded", "false");
-  const music = createDocsViewerToolbarIcon(document, "docsViewerReport__galleryMarker");
-  music.dataset.marker = "music";
-  albums.appendChild(music);
+  albums.appendChild(catalogueMarker("music"));
   const list = document.createElement("ul");
   list.className = "docsViewerReport__rows docsViewerReport__albumList";
   list.id = state.filterInputNode.id + "-albums";
@@ -345,9 +354,7 @@ function mountCatalogueGalleryShortcuts(state, hasAlbumList) {
     button.className = "docsViewer__toolbarIconButton";
     button.title = "Open " + label + " Gallery";
     button.setAttribute("aria-label", button.title);
-    var icon = createDocsViewerToolbarIcon(document, "docsViewerReport__galleryMarker");
-    icon.dataset.marker = marker;
-    button.appendChild(icon);
+    button.appendChild(catalogueMarker(marker));
     bindGalleryOpen(state, button, galleryId);
     shortcuts.appendChild(button);
   }

@@ -28,6 +28,8 @@ Paths are relative to `working/generated/catalogue/` in the configured Docs work
 
 The public inventory contains Gallery records and named system files. Work by-ID handoff JSON and private report inputs remain in Working. Public Work metadata is part of the Catalogue document. [Inventory](../../docs-viewer/config/workspace/catalogue-artifacts.json) · [Catalogue target lookup](Document_And_Catalogue_References.md#catalogue-target-lookup) · [Public payload](Generated_Data_Contracts.md#catalogue-reference-and-presentation)
 
+Catalogue Regenerate adopts an optional `work_marker` for the exact Medium values `video` and `music`. The collection build copies that value from each selected Work snapshot into its manifest row. Both the management and public manifests carry the marker, so Catalogue can draw the suffix during list browsing and title search using the rows already loaded.
+
 ## Shared Private Report Inputs
 
 | Input and schema | Rows and consumers |

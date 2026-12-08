@@ -28,6 +28,8 @@ Open **Catalogue** from the Index. The **work or gallery** field matches titles 
 
 With the field empty, List starts with up to 64 of the most recently added Works. Use **Shuffle** to browse another selection. **Switch to Gallery view** opens a rolling grid where each shuffle adds a column. Returning to List restores its selection and scroll. [Catalogue collection browsing](../reference/Reader_Discovery_And_Return.md#catalogue-collection-browsing)
 
+In the Catalogue List and its search results, a film icon after a Work title means its Medium is `video`. A music note means its Medium is `music`.
+
 A Work title or thumbnail opens its Catalogue document. **Previous** and **Next** below the document follow the order captured from the List, rolling grid or search results. Browser Back directly after opening a Work returns to your Catalogue results or browsing position. If you follow **Next** first, browser Back returns to the first Work. Use the Work document’s **index** shortcut to reopen Catalogue and resume its last browsing state, including after a direct Work link. [Collection order and return](../reference/Reader_Discovery_And_Return.md#collection-previous-and-next) · [Reader history](../reference/Reader_Discovery_And_Return.md#browser-history)
 
 ## Open and leave Media View

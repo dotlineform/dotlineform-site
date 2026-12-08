@@ -72,22 +72,13 @@ function mediaTextLink(target, label) {
     + escape(label) + "</button></span>";
 }
 
-function galleryListMarkup(galleries) {
+function galleryLinksMarkup(galleries) {
+  if (!galleries.length) return "";
   var rows = galleries.map(function (gallery) {
     var target = { kind: "catalogue-gallery", id: gallery.id };
     return "<li>" + iconMarkup("images") + " " + mediaTextLink(target, gallery.label) + "</li>";
   }).join("");
-  return "<ul>" + rows + "</ul>";
-}
-
-function galleryLinksMarkup(galleries) {
-  if (!galleries.length) return "";
-  var firstRelated = galleries.findIndex(function (gallery) { return gallery.relation === "series"; });
-  var heading = firstRelated === 0 ? "related galleries" : "galleries";
-  var lists = firstRelated > 0
-    ? galleryListMarkup(galleries.slice(0, firstRelated)) + "<p>related:</p>" + galleryListMarkup(galleries.slice(firstRelated))
-    : galleryListMarkup(galleries);
-  return '<section class="docsViewerCatalogueEntry__galleries"><h2>' + heading + "</h2>" + lists + "</section>";
+  return '<ul class="docsViewerCatalogueEntry__galleries" aria-label="Galleries">' + rows + "</ul>";
 }
 
 function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHref) {
@@ -113,17 +104,21 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHre
     return '<figure class="docsViewerFigure ' + classes + '"' + attrs + ">" + image + (blocks ? "<figcaption>" + blocks + "</figcaption>" : "") + "</figure>";
   }
   var entry = presentation.entry;
+  // The saved entry ends its metadata lines with a blank separator and the catalogue number.
+  var details = entry.metadata_lines.slice(0, -2).map(escape).join("<br>");
+  var catalogueNumber = escape(entry.metadata_lines.at(-1));
   var rows = entry.resources.map(function (resource) {
     var url = resource.kind === "download" ? downloadUrl(resource.identity) : resourceUrl(resource.url);
     var icon = resource.kind === "download" ? "file" : "link";
     return "<li>" + iconMarkup(icon) + ' <a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + escape(resource.label) + "</a></li>";
   }).join("");
   return '<article class="docsViewerCatalogueEntry"><div class="docsViewerCatalogueEntry__record"><h1>' + escape(presentation.label)
-    + '</h1><figure class="docsViewerCatalogueEntry__image"' + attrs + ">" + image + '</figure><p class="docsViewerCatalogueEntry__metadata">'
-    + entry.metadata_lines.map(escape).join("<br>") + (entry.credit?.length ? "<br><br>" + catalogueCreditMarkup(entry.credit) : "")
-    + "</p></div>"
-    + (rows ? '<div class="docsViewerCatalogueEntry__resources"><section data-catalogue-resource="links"><ul>' + rows + "</ul></section></div>" : "")
-    + galleryLinksMarkup(presentation.galleries) + "</article>";
+    + '</h1><figure class="docsViewerCatalogueEntry__image"' + attrs + ">" + image + '</figure><div class="docsViewerCatalogueEntry__metadata"><p>'
+    + details + "</p>"
+    + galleryLinksMarkup(presentation.galleries) + '</div></div><footer class="docsViewerCatalogueEntry__resources">'
+    + (rows ? '<ul data-catalogue-resource="links">' + rows + "</ul>" : "")
+    + (entry.credit?.length ? "<p>" + catalogueCreditMarkup(entry.credit) + "</p>" : "")
+    + "<p>" + catalogueNumber + "</p></footer></article>";
 }
 
 /** Mount prepared images and bind Media View openers or link to the exact Work document. */

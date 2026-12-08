@@ -20,7 +20,6 @@ from .collection_metadata import read_collection_manifest
 from docs_selected_documents import read_selected
 from .rendering_inputs import RenderingInputs
 from .source import DocRecord, DocumentIdentity
-from .write_plan import ItemProjection
 from docs_concept_symbols import concept_symbol_fields, read_hexagrams
 from docs_document_identity import doc_updated_date
 from docs_subtitles import subtitle_fields
@@ -127,14 +126,21 @@ class CollectionDocsBuilder(DocsDataBuilder):
 
     def run(
         self, *, write: bool, manifest_payload: dict[str, Any], item_payloads: dict[str, dict[str, Any]],
-        stale_item_ids: list[str], started_at: float,
-        project_item: ItemProjection | None = None,
+        stale_item_ids: list[str], started_at: float, item_text_by_id: dict[str, str], changed_item_ids: list[str],
     ) -> dict[str, Any]:
-        """Plan and write the supplied collection artifacts; return completed facts."""
+        """Write the completed manifest and the already projected, compared by-ID payloads."""
         docs_total = len(manifest_payload["docs"])
-        write_plan = self.build_collection_write_plan(
-            manifest_payload, item_payloads, stale_item_ids=stale_item_ids, project_item=project_item,
-        )
+        manifest_text = json_text(manifest_payload)
+        write_plan = {
+            "manifest_write": (
+                read_text(self.output_dir / self.manifest_filename) != manifest_text
+                if self.collection_manifest is None else self.collection_manifest != manifest_payload
+            ),
+            "manifest_text": manifest_text,
+            "changed_item_ids": changed_item_ids,
+            "stale_item_ids": sorted(stale_item_ids),
+            "item_text_by_id": item_text_by_id,
+        }
         diagnostics = self.collection_diagnostics_payload(
             docs_total=docs_total, docs_emitted=len(item_payloads), write_plan=write_plan,
             elapsed_seconds=round(monotonic_time() - started_at, 3),
@@ -148,28 +154,6 @@ class CollectionDocsBuilder(DocsDataBuilder):
         return {
             "manifest_payload": manifest_payload, "item_payloads": item_payloads,
             "write_plan": write_plan, "diagnostics": diagnostics,
-        }
-
-    def build_collection_write_plan(
-        self,
-        manifest_payload: dict[str, Any],
-        item_payloads: dict[str, dict[str, Any]],
-        *,
-        stale_item_ids: list[str],
-        project_item: ItemProjection | None = None,
-    ) -> dict[str, Any]:
-        """Compare the selected manifest and payloads; confine targeted removals."""
-        manifest_text = json_text(manifest_payload)
-        item_text_by_id, changed_item_ids = self.plan_item_writes(item_payloads, project_item)
-        return {
-            "manifest_write": (
-                read_text(self.output_dir / self.manifest_filename) != manifest_text
-                if self.collection_manifest is None else self.collection_manifest != manifest_payload
-            ),
-            "manifest_text": manifest_text,
-            "changed_item_ids": changed_item_ids,
-            "stale_item_ids": sorted(stale_item_ids),
-            "item_text_by_id": item_text_by_id,
         }
 
     def write_collection_outputs(self, write_plan: dict[str, Any], *, docs_total: int) -> None:

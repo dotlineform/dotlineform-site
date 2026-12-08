@@ -153,20 +153,25 @@ def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | N
         caption = f'<figcaption>{"".join(blocks)}</figcaption>' if blocks else ""
         return f'<figure class="{classes}"{attrs}>{image}{caption}</figure>'
     entry = presentation["entry"]
-    metadata = "<br>".join(html.escape(line) for line in entry["metadata_lines"])
-    if entry.get("credit"):
-        metadata += "<br><br>" + credit_markup(entry["credit"])
+    *details, _, catalogue_number = entry["metadata_lines"]
+    metadata = "<p>" + "<br>".join(html.escape(line) for line in details) + "</p>"
+    if presentation["galleries"]:
+        icon = inputs.icon("images")
+        gallery_rows = "".join(f'<li>{icon} {html.escape(gallery["label"])}</li>' for gallery in presentation["galleries"])
+        metadata += f'<ul class="docsViewerCatalogueEntry__galleries" aria-label="Galleries">{gallery_rows}</ul>'
     resources = []
     for resource in entry["resources"]:
         icon = inputs.icon("file" if resource["kind"] == "download" else "link")
         resources.append(f'<li>{icon} <a href="{html.escape(resource_url(resource["url"]), quote=True)}" '
                          f'target="_blank" rel="noopener noreferrer">{html.escape(resource["label"])}</a></li>')
-    resources_html = ('<div class="docsViewerCatalogueEntry__resources"><section data-catalogue-resource="links">'
-                      f'<ul>{"".join(resources)}</ul></section></div>') if resources else ""
+    resources_html = f'<ul data-catalogue-resource="links">{"".join(resources)}</ul>' if resources else ""
+    credit = "<p>" + credit_markup(entry["credit"]) + "</p>" if entry.get("credit") else ""
     return ('<article class="docsViewerCatalogueEntry"><div class="docsViewerCatalogueEntry__record">'
             f'<h1>{html.escape(presentation["label"])}</h1>'
             f'<figure class="docsViewerCatalogueEntry__image"{attrs}>{image}</figure>'
-            f'<p class="docsViewerCatalogueEntry__metadata">{metadata}</p></div>{resources_html}</article>')
+            f'<div class="docsViewerCatalogueEntry__metadata">{metadata}</div></div>'
+            f'<footer class="docsViewerCatalogueEntry__resources">{resources_html}{credit}'
+            f'<p>{html.escape(catalogue_number)}</p></footer></article>')
 
 
 def prepare_catalogue_document(
@@ -216,6 +221,7 @@ def prepare_catalogue_document(
             work_links[f"catalogue-work:{work_id}"] = primary_url
         if mode == "entry":
             entry = work["entry"]
+            presentation["galleries"] = work["galleries"]
             presentation["entry"] = {
                 **entry,
                 "resources": [

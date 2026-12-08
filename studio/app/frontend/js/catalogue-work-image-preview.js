@@ -1,6 +1,6 @@
 /** Transient selected-image state; Save alone owns persistent media. */
 
-import { isVideoMedium } from "./catalogue-work-medium-data.js";
+import { usesWorkImageDimensions } from "./catalogue-work-medium-data.js";
 
 export function workPixelsToCm(pixels) {
   return Math.round(pixels * 2.54 / 300 * 10) / 10;
@@ -30,7 +30,7 @@ export function noteManualWorkDimension(state, key) {
 }
 
 export function syncWorkImageDimensions(state) {
-  if (isVideoMedium(state.draft.medium)) {
+  if (!usesWorkImageDimensions(state.draft.medium)) {
     clearAutomaticWorkDimensions(state);
     return;
   }

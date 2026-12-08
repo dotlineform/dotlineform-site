@@ -14,13 +14,13 @@ Media View opens an exact Catalogue Work or Gallery in the Docs Viewer main pane
 
 ## What links appear
 
-A Work’s optional credit appears below its catalogue number in both the entry and Media View. A linked contributor name opens their website in a new tab. [Credit authoring](Catalogue_Work_Editor.md#create-and-save)
+A Work’s optional credit appears immediately above its catalogue number in both the Catalogue document and Media View. A linked contributor name opens their website in a new tab. [Credit authoring](Catalogue_Work_Editor.md#create-and-save)
 
 | Surface | Links and their source |
 | --- | --- |
-| **Work in Media View** | The caption shows the Work title and a `cat.` link to the exact Catalogue document in the current viewer, retaining the Index search. Gallery links list direct memberships first, then distinct Galleries explicitly related to the Work's Series. The invoking Gallery or Discovery grid also has a return link. Backlinks show Context and Texts documents whose built references name that exact Work. |
+| **Work in Media View** | The caption shows the title, Gallery links, Context and Texts backlinks, optional credit and `cat.` number, in that order. Gallery links list direct memberships first, then distinct Galleries explicitly related to the Work's Series. The invoking Gallery or Discovery grid also has a return link. The catalogue number opens the Work document in the current viewer and retains the Index search. |
 | **Gallery in Media View** | The Gallery title and member grid use the exact Gallery record. A Context or Texts document appears once if it names the Gallery through a visible or hidden Gallery token, or names a Work anywhere in its member list. Each backlink uses its collection's configured icon. |
-| **Work's Catalogue document** | Entry shows the image or film player, Work metadata and resources. A separate Gallery section uses the adopted direct and Series-related links. The generated `[[links|context]]` section lists the Work document's incoming and outgoing relationships, which can include documents in collections other than Context. A reader can pin that list in Info. [Related Links](Related_Links.md) |
+| **Work's Catalogue document** | The Work metadata lists direct Galleries first, then Series-related Galleries. Selecting a Gallery opens it in Media View. Beneath the image or film player, downloads and external links precede the `cat.` number. The generated `[[links|context]]` section lists the Work document's incoming and outgoing relationships, which can include documents in collections other than Context. A reader can pin that list in Info. [Related Links](Related_Links.md) |
 
 **If expected backlinks are missing**, check the referring document's collection and Catalogue target. A Work image or Work Media View token in Context or Texts supplies the Work ID. A Gallery-only reference supplies the Gallery ID for that Gallery's backlinks. An ordinary Markdown link to the Catalogue document contributes to its document relationships only. The `context` heading on the Catalogue document names its Related Links section and places no collection filter on that list. [Document and Catalogue references](Document_And_Catalogue_References.md) · [Related Links](Related_Links.md#generated-data-and-freshness)
 

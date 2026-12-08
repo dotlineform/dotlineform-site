@@ -153,6 +153,16 @@ def generate_documents(
         links_build = build_document_links(builder, links_plan, write=write, related_records=related_records)
     related_documents = prepare_related_links(builder, selected_docs, related_records)
 
+    project_item = None
+    if builder.config.stage == "working":
+        catalogue_owner = next((owner for owner in builder.config.collections if owner.collection == "catalogue"), None)
+        if catalogue_owner is not None:
+            projection = CatalogueDocumentProjection(
+                builder.repo_root, generated_documents_path(catalogue_owner) / "by-id",
+                builder.workspace.catalogue.working, adopted_works,
+            )
+            project_item = partial(projection.document, collection=collection)
+
     if collection:
         started_at = monotonic_time()
         builder.related_documents = related_documents
@@ -165,6 +175,12 @@ def generate_documents(
                 project_catalogue_targets(
                     backlink_rows[doc.doc_id], builder.related_works, builder.related_galleries,
                 )
+        item_text_by_id, changed_item_ids = builder.plan_item_writes(item_payloads, project_item)
+        if collection == "catalogue":
+            for row in selected_manifest_rows:
+                work = item_payloads[row["doc_id"]]["catalogue"]["work"]
+                if "work_marker" in work:
+                    row["work_marker"] = work["work_marker"]
 
     if publication is not None:
         publication.prepare(builder, selected_docs, navigation,
@@ -173,19 +189,10 @@ def generate_documents(
     if not collection and builder.config.stage == "working" and not builder.targeted_build and not builder.skip_recent:
         recent = builder.recent_payload(navigation["docs"], ignored_ids=publication.ignored, output_path=builder.output_dir / "recent.json")
 
-    project_item = None
-    if builder.config.stage == "working":
-        catalogue_owner = next((owner for owner in builder.config.collections if owner.collection == "catalogue"), None)
-        if catalogue_owner is not None:
-            projection = CatalogueDocumentProjection(
-                builder.repo_root, generated_documents_path(catalogue_owner) / "by-id",
-                builder.workspace.catalogue.working, adopted_works,
-            )
-            project_item = partial(projection.document, collection=collection)
     if collection:
         result = builder.run(
             write=write, manifest_payload=manifest, item_payloads=item_payloads, stale_item_ids=stale_item_ids,
-            started_at=started_at, project_item=project_item,
+            started_at=started_at, item_text_by_id=item_text_by_id, changed_item_ids=changed_item_ids,
         )
     else:
         toc_renderers = {}

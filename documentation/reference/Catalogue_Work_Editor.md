@@ -23,7 +23,7 @@ New Work defaults to the displayed Series, when one is open. The suggested Work 
 
 Save becomes available after a field change, an attachment selection or an explicit image confirmation. The browser validates the form and its loaded choices and sends the exact authored intent. Save returns completed canonical records and any incomplete local effects. The editor can adopt a saved Work even when media preparation fails. Repair that Work using its reported ID. [Write phase and recovery](Catalogue_Save_And_Refresh.md#save-boundary)
 
-Use **Credit** for a short attribution. Enter plain text or link a name within the sentence, for example `Photographs by [Aya C](https://example.org). Video production by dotlineform.` Replace the example address with the contributor’s public website. A credit can include several linked names. Clearing the field removes the credit. After Save, Refresh and Catalogue Regenerate, the credit appears with the Work metadata in the Catalogue entry and in the Media View caption.
+Use **Credit** for a short attribution. Enter plain text or link a name within the sentence, for example `Photographs by [Aya C](https://example.org). Video production by dotlineform.` Replace the example address with the contributor’s public website. A credit can include several linked names. Clearing the field removes the credit. After Save, Refresh and Catalogue Regenerate, the credit appears directly above the catalogue number in both the Work document and the Media View caption.
 
 ## Import A Project Subfolder
 
@@ -67,7 +67,7 @@ Work Delete confirms the exact saved Work or selected batch. It removes canonica
 
 **Choose image** uses the current draft folder, or the highest-ID cached Work with a folder in the displayed Series as a provisional starting point. Cancel leaves the draft intact. Confirm requests a temporary still WebP at up to 512px on its long edge, without generating persistent renditions. For still images, the preview shows the pixel dimensions and a print size at 300 dpi. Original pixel dimensions fill initially blank physical fields using `round(pixels × 2.54 ÷ 300, 1)`. Existing or manually edited values, including a deliberate clear, take precedence.
 
-When **Medium** is **video**, Studio omits both size lines below the poster and skips the print-size autofill. Setting the medium after choosing a poster clears any size suggestions from that selection. The Catalogue entry omits physical dimensions for video Works, including films linked through Vimeo or YouTube. Poster pixel dimensions still determine the image renditions.
+When **Medium** is **video** or **music**, Studio omits both size lines below the poster or cover image and skips print-size autofill. Choosing either medium after selecting an image clears any size suggestions from that selection. Catalogue entries for films and music tracks omit physical dimensions. The image’s pixel dimensions still determine its renditions.
 
 ### Persistent Media
 
