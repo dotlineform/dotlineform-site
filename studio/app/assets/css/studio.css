@@ -1383,6 +1383,10 @@ button.studioList__cellLink {
   margin: 0;
 }
 
+.catalogueWorkSeriesBrowser__trackId {
+  max-width: 5rem;
+}
+
 .catalogueWorkSeriesBrowser__galleryShortcuts {
   display: none;
   flex: 1;
