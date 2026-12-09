@@ -20,8 +20,8 @@ from docs_workspace_config import (
 )
 from media_files import content_type_for
 
-CATEGORIES = ("images", "video", "other")
-SCHEMA = "docs_r2_storage_report_v1"
+CATEGORIES = ("images", "video", "audio", "other")
+SCHEMA = "docs_r2_storage_report_v2"
 
 
 def _category_for_key(key: str) -> str:
@@ -30,6 +30,8 @@ def _category_for_key(key: str) -> str:
         return "images"
     if content_type.startswith("video/") or content_type == "application/vnd.apple.mpegurl":
         return "video"
+    if content_type.startswith("audio/"):
+        return "audio"
     return "other"
 
 
@@ -39,7 +41,7 @@ def _build_report(repo_root: Path, workspace: DocsWorkspaceConfig) -> dict[str, 
     catalogue = catalogue_r2_media_destinations(repo_root)
     titles: dict[str | None, str] = {"catalogue": "Catalogue", None: "Unassigned"}
     bindings = {
-        media.location.path.as_posix(): ("catalogue", {"primary": "images", "video": "video"}.get(family))
+        media.location.path.as_posix(): ("catalogue", {"primary": "images", "video": "video", "audio": "audio"}.get(family))
         for family, media in catalogue.items()
     }
     for owner, media in public_media_bindings(preview).values():
@@ -84,7 +86,7 @@ def read_report(repo_root: Path) -> dict[str, object]:
     except (OSError, ValueError) as error:
         raise ValueError("Saved R2 storage report could not be read. Use Refresh to replace it.") from error
     if not isinstance(report, dict) or report.get("schema_version") != SCHEMA:
-        raise ValueError("Saved R2 storage report is unreadable. Use Refresh to replace it.")
+        raise ValueError("Use Refresh to replace the saved R2 storage report with the current format.")
     return {"ok": True, "report": report}
 
 

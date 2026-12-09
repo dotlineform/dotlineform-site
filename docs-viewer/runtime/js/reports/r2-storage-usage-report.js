@@ -1,6 +1,6 @@
 import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.js";
 
-const CATEGORIES = ["images", "video", "other"];
+const CATEGORIES = ["images", "video", "audio", "other"];
 const BYTES_PER_MB = 1_000_000;
 const numberFormat = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 });
 
@@ -33,7 +33,7 @@ export function mountR2StorageUsageReport(context) {
     '<p class="docsViewerReport__status" role="status"></p>',
     '<div class="docsViewerTable" tabindex="0" role="region" aria-label="R2 storage usage" hidden>',
     '  <table>',
-    '    <thead><tr><th scope="col">Collection</th><th scope="col">Images (MB)</th><th scope="col">Video (MB)</th><th scope="col">Other (MB)</th><th scope="col">Total (MB)</th></tr></thead>',
+    '    <thead><tr><th scope="col">Collection</th><th scope="col">Images (MB)</th><th scope="col">Video (MB)</th><th scope="col">Audio (MB)</th><th scope="col">Other (MB)</th><th scope="col">Total (MB)</th></tr></thead>',
     '    <tbody></tbody>',
     '    <tfoot></tfoot>',
     '  </table>',
