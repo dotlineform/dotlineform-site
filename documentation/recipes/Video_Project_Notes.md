@@ -1,4 +1,4 @@
-# Document project videos and create contact sheets
+# Video Project Notes
 
 Use the project’s document in **Manage → Project Notes** to identify each video file, show what it looks like and explain how it relates to the other cuts. The finished note has an inventory table, contact sheets and numbered notes, in that order.
 

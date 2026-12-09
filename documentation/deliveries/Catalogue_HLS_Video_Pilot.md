@@ -48,7 +48,7 @@ Further observations in live use include explicit native HLS on iPhone, desktop 
 
 ## Video Inventory And Hosting Estimates
 
-The pilot used about 22 MB per film minute for its two renditions together. The Catalogue subsequently adopted a single 720p rendition. Each project’s video inventory records the local cuts and runtimes. [720p cutover](Catalogue_R2_Video_Delivery.md#720p-cutover) · [Video inventory recipe](../recipes/Create_A_Video_Contact_Sheet.md#review-the-videos-in-project-notes)
+The pilot used about 22 MB per film minute for its two renditions together. The Catalogue subsequently adopted a single 720p rendition. Each project’s video inventory records the local cuts and runtimes. [720p cutover](Catalogue_R2_Video_Delivery.md#720p-cutover) · [Video inventory recipe](../recipes/Video_Project_Notes.md#review-the-videos-in-project-notes)
 
 ## Retirement
 

@@ -25,7 +25,7 @@ The original scan found **111 video files in 25 project folders**, totalling **2
 | `source/` | 20 | Shorter variant in `assembly codes`, `boundary conditions (by the river)`, `fireworks form`, `fog` and `signals`. |
 | `working/` and `wip - memory …/working/` | 22 | Review in the context of each work-in-progress folder. |
 
-At the time of the scan, `balance machine/balance machine 1.m4v` supplied Catalogue Work `05248`. Moving a registered file also requires updating the Work’s saved video source. [Project folder convention](../recipes/Create_A_Video_Contact_Sheet.md#organise-the-project-folder)
+At the time of the scan, `balance machine/balance machine 1.m4v` supplied Catalogue Work `05248`. Moving a registered file also requires updating the Work’s saved video source. [Project folder convention](../recipes/Video_Project_Notes.md#organise-the-project-folder)
 
 ## Files retained from the scan
 

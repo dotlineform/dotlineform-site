@@ -54,7 +54,7 @@ On 5 December 2026 the Catalogue adopted one HLS rendition up to 720p. The ten p
 
 Record broader browser coverage, audio and motion observations, and bandwidth drop and recovery during live use as devices and conditions are available. Use Work `05248` for Catalogue playback checks.
 
-Use the runtimes in each project’s video inventory to estimate package storage. At the encoder targets, allow approximately 18 MB per minute for the video and another 1 MB per minute for films with audio. Actual sizes depend on the material. [Video inventory recipe](../recipes/Create_A_Video_Contact_Sheet.md#review-the-videos-in-project-notes)
+Use the runtimes in each project’s video inventory to estimate package storage. At the encoder targets, allow approximately 18 MB per minute for the video and another 1 MB per minute for films with audio. Actual sizes depend on the material. [Video inventory recipe](../recipes/Video_Project_Notes.md#review-the-videos-in-project-notes)
 
 [Catalogue Video In Media View](Catalogue_Video_In_Media_View.md) records the accepted playback in the selected Work pane and the decisions for a later inline player in ordinary documents. Revisit controls beyond the browser's standard controls as live use informs them.
 
