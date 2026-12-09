@@ -377,8 +377,7 @@ function updateEditorState(state, { recordsChanged = false } = {}) {
     const saved = state.mode === "single" && state.currentRecord;
     control.actions.hidden = !saved || (!saved[key] && !saved[control.field]);
     control.prepare.disabled = busy || dirty || !saved?.[key] || !state.serverAvailable;
-    control.remove.hidden = !saved?.[control.field];
-    control.remove.disabled = busy || dirty || !state.serverAvailable;
+    control.remove.disabled = busy || dirty || !saved?.[control.field] || !state.serverAvailable;
   }
   state.refreshButton.disabled = busy || state.isEditingDefinition || dirty || !state.serverAvailable;
   renderCatalogueRefreshStatus(state);

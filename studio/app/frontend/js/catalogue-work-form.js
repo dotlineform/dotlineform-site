@@ -393,12 +393,16 @@ function renderProjectMediaDisplayField(field, fieldsNode, state, options) {
 
     const prepare = document.createElement("button");
     prepare.type = "button";
-    prepare.className = "studioUi__button";
-    prepare.textContent = "Prepare " + kind;
+    prepare.className = "studioUi__iconButton";
+    prepare.title = "Prepare " + kind;
+    prepare.setAttribute("aria-label", prepare.title);
+    prepare.append(createStudioIcon(document, kind === "video" ? "clapperboard" : "file-music"));
     const remove = document.createElement("button");
     remove.type = "button";
-    remove.className = "studioUi__button";
-    remove.textContent = "Remove hosted " + kind;
+    remove.className = "studioUi__iconButton";
+    remove.title = "Remove hosted " + kind;
+    remove.setAttribute("aria-label", remove.title);
+    remove.append(createStudioIcon(document, "trash"));
 
     const timer = document.createElement("span");
     timer.className = "studioUi__status";
