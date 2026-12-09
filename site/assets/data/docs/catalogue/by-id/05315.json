@@ -34,8 +34,10 @@
             "label": "intuition album [Bandcamp]",
             "url": "https://dotlineform.bandcamp.com/album/intuition"
           }
-        ]
+        ],
+        "has_media_links": true
       },
+      "audio": "05315.m4a",
       "image": {
         "alt": "the exact location of yesterday",
         "width_px": 800,

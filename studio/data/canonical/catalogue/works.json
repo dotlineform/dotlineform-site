@@ -84958,7 +84958,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05316": {
       "work_id": "05316",
