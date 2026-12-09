@@ -4,8 +4,8 @@ import {
   normalizeDocsViewerCatalogueGroupTarget
 } from "./docs-viewer-media-presentation.js";
 import { CATALOGUE_MEDIA_BACKLINK_COLLECTIONS, catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
-import { catalogueCreditMarkup, mountCatalogueDocument } from "./docs-viewer-catalogue-rendering.js";
-import { mountCatalogueVideo, pauseCatalogueEntryVideo } from "./docs-viewer-catalogue-video.js";
+import { catalogueCreditMarkup, catalogueResourceUrl, mountCatalogueAudio, mountCatalogueDocument, pauseCatalogueEntryPlayback } from "./docs-viewer-catalogue-rendering.js";
+import { mountCatalogueVideo } from "./docs-viewer-catalogue-video.js";
 import { mountDocsViewerResponsiveImage } from "./docs-viewer-responsive-image.js";
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
 import { buildViewerUrl, SEARCH_SCOPE_PARAM } from "./docs-viewer-router.js";
@@ -18,6 +18,7 @@ import {
 const MEDIA_DETAIL_SELECTOR = '[data-docs-content-detail="media"]';
 const MEDIA_OPEN_SELECTOR = "[data-docs-media-open]";
 const GALLERY_ICON_URL = new URL("../../../static/icons/images.svg", import.meta.url).href;
+const LINK_ICON_URL = new URL("../../../static/icons/link.svg", import.meta.url).href;
 const MEDIA_PRESENTATION_SELECTOR = [
   'script[type="application/json"]',
   "[data-docs-media-presentation]"
@@ -343,6 +344,7 @@ export function createDocsViewerMediaDetailAdapter() {
         image: context.collectionProvider.catalogueImage,
         downloadUrl: context.collectionProvider.catalogueDownloadUrl,
         videoUrl: context.collectionProvider.catalogueVideoUrl,
+        audioUrl: context.collectionProvider.catalogueAudioUrl,
         catalogueEntryHref: function (workId) {
           return buildViewerUrl({ viewerBaseUrl: state.viewerConfig.viewerBaseUrl, docId: workId, collection: "catalogue" });
         },
@@ -687,6 +689,19 @@ export function createDocsViewerMediaDetailAdapter() {
       }
       appendGalleryLinks(links, groups.filter(function (entry) { return entry.relation !== "series"; })
         .concat(groups.filter(function (entry) { return entry.relation === "series"; })));
+      if (work.links.length) {
+        const list = documentRef.createElement("ul");
+        list.className = "docsViewer__mediaDetailGalleryLinks";
+        for (const resource of work.links) {
+          const link = documentRef.createElement("a");
+          link.href = catalogueResourceUrl(resource.url);
+          link.textContent = resource.label;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          appendLinkRow(list, link, LINK_ICON_URL);
+        }
+        links.appendChild(list);
+      }
       if (work.credit?.length) {
         var credit = documentRef.createElement("p");
         credit.innerHTML = catalogueCreditMarkup(work.credit);
@@ -713,7 +728,10 @@ export function createDocsViewerMediaDetailAdapter() {
       caption.appendChild(catalogueNumber);
       appendDocumentBacklinks(links, work);
       if (work.videoUrl) appendWorkVideo(mediaPane, work);
-      else mediaPane.appendChild(imageElement(work.image, "docsViewer__mediaDetailImage"));
+      else {
+        mediaPane.appendChild(imageElement(work.image, "docsViewer__mediaDetailImage"));
+        if (work.audioUrl) mediaCleanups.push(mountCatalogueAudio(mediaPane, work.audioUrl, work.label));
+      }
       if (supplied.gallery) {
         var position = docsViewerMediaGalleryPosition(supplied.gallery, work.target);
         mediaPane.appendChild(navigationControls("Work", position.index + 1, position.total,
@@ -898,7 +916,7 @@ export function createDocsViewerMediaDetailAdapter() {
       root: section,
       activate: function (activationContext) {
         if (released) return;
-        pauseCatalogueEntryVideo(root);
+        pauseCatalogueEntryPlayback(root);
         controls = activationContext;
         projectControls();
       },

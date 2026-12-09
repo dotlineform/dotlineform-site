@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260903-154141-7c9e4b
 title: Catalogue Media View
 added_date: "2026-09-03 15:41:41"
-last_updated: "2026-12-08"
+last_updated: "2026-12-09"
 summary: Exact Work and Gallery links, responsive images and film playback, Gallery navigation and static-consumer boundaries.
 ui_status: done
 parent_id: d-20260519-000000-a0da45
@@ -47,6 +47,10 @@ The Content Detail host owns the outer **Back** and **Open in new tab** controls
 A film playing in a Catalogue entry pauses when you return to the Catalogue index or navigate to another document. This also applies when the reader keeps the entry available for Back.
 
 A film opens in Media View on its poster with the browser’s controls. The player preserves the poster’s aspect ratio and scales down as needed for the pane width and viewport height. One player is mounted for the selected Work. Returning to the grid, changing Works or closing Media View stops playback. If a film is playing in the underlying Catalogue document when Media View opens, it pauses. **Open in new tab** opens the film’s full-size poster. [Shared player](../../docs-viewer/runtime/js/shared/docs-viewer-catalogue-video.js) · [Media View lifecycle](../../docs-viewer/runtime/js/shared/docs-viewer-media-detail.js)
+
+## Audio Playback
+
+A prepared track shows its cover and a native audio control beneath it in the Catalogue entry and in Media View. Press Play to listen or use the control to seek. Opening Media View pauses playback in the underlying entry. Moving to another Work, returning to the grid or closing Media View releases its player. **Open in new tab** opens the cover. Authored listening and viewing links appear in the Media View caption for tracks and films, including Works offered through an external link alone. [Work media](Catalogue_Work_Editor.md#persistent-media)
 
 ## Discovery Grid
 

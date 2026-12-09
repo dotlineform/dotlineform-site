@@ -146,7 +146,7 @@ export async function openProjectMediaModal(state, options = {}) {
     title: filePickerText(pickerConfig, folderMode ? "folderModalTitle" : "modalTitle"),
     size: "wide",
     bodyHtml: renderPickerBody(),
-    statusHtml: '<p class="studioForm__status studioModal__status" data-role="modal-status" hidden></p>',
+    statusHtml: '<p class="studioForm__status studioModal__status" data-role="modal-status" role="status" hidden></p>',
     actions: [
       { role: "modal-cancel", label: filePickerText(pickerConfig, "cancelButton") },
       { role: "modal-primary", label: filePickerText(pickerConfig, "confirmButton"), primary: true, disabled: true }
@@ -156,6 +156,9 @@ export async function openProjectMediaModal(state, options = {}) {
   let modalController = null;
   const pickerRoot = host.querySelector('[data-role="catalogue-project-media-picker"]');
   const primaryNode = host.querySelector('[data-role="modal-primary"]');
+  const statusNode = host.querySelector('[data-role="modal-status"]');
+  const confirmLabel = primaryNode.textContent;
+  let changeNote = "";
   const pickerController = createFilePicker(pickerRoot, {
     id: "catalogueProjectMediaFilePicker",
     scope: mediaSourceId,
@@ -179,8 +182,15 @@ export async function openProjectMediaModal(state, options = {}) {
         files: payload.files
       };
     },
+    onSingleFileChange: options.sourceChangeNote && (selection => {
+      changeNote = selection ? options.sourceChangeNote(selection) : "";
+      statusNode.textContent = changeNote;
+      statusNode.hidden = !changeNote;
+      primaryNode.textContent = changeNote ? "Change source" : confirmLabel;
+    }),
     onSubmit: () => {
-      if (modalController) modalController.submit();
+      if (changeNote) primaryNode.focus();
+      else if (modalController) modalController.submit();
     }
   });
 
@@ -241,6 +251,15 @@ export async function chooseWorkMediaSource(state, kind, options) {
     ...options,
     mediaKind: kind,
     lockFolder: Boolean(folder),
+    sourceChangeNote(selected) {
+      const saved = state.currentRecord;
+      if (!saved?.[kind === "audio" ? "audio_copy" : "video_package"]) return "";
+      const path = [selected.subfolder, selected.filename].filter(Boolean).join("/");
+      if (selected.folder === saved.project_folder && path === saved[key]) return "";
+      return kind === "audio"
+        ? "Changing the source keeps the current listening copy. To replace it, save the new source, then prepare and publish the audio."
+        : "Changing the source keeps the current film. To clear its files before replacing it, cancel, choose Remove hosted video and publish the removal first.";
+    },
     filePickerConfig: { text: { modalTitle: "Choose " + kind } },
     initialSelection: { scope, folder, subfolder, filename }
   });

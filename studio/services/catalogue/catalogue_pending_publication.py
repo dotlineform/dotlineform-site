@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from studio.services.catalogue.catalogue_pending_state import load_pending_queue, pending_path, persist_pending_queue
+from studio.services.catalogue.catalogue_playback_selections import merge_playback_changes, prior_current_selection
 from studio.services.catalogue.catalogue_shared_changes import SHARED_FIELDS, merge_shared_changes, public_shared_outputs
 from docs_workspace_config import DocsWorkspaceConfig
 
@@ -31,9 +32,8 @@ def merge_completed_shared(
 def merge_document_selections(pending: dict[str, Any], work_ids: Iterable[str]) -> None:
     """Merge completed Catalogue documents into one carried publication queue."""
     for work_id in work_ids:
-        current = pending["current_works"].get(work_id)
-        pending["deleted_works"].pop(work_id, None)
-        pending["current_works"][work_id] = {**current, "metadata": True} if current is not None else {"metadata": True, "image": False, "file_names": []}
+        current = prior_current_selection(pending, work_id)
+        pending["current_works"][work_id] = {"image": False, "file_names": [], **current, "metadata": True}
 
 
 def merge_completed_work_selections(
@@ -41,17 +41,16 @@ def merge_completed_work_selections(
 ) -> None:
     """Merge known completed effects into carried state without rereads or audits."""
     for family, work_id, selection, download_names in completed:
-        other = "deleted_works" if family == "current_works" else "current_works"
-        previous = pending[family].get(work_id)
         record = {key: value for key, value in selection.items() if key != "refreshed"}
         if family == "current_works":
-            prior = previous or {}
+            prior = prior_current_selection(pending, work_id)
             record.update(
                 metadata=record["metadata"] or prior.get("metadata", False),
                 image=record["image"] or prior.get("image", False),
                 file_names=sorted((set(record["file_names"]) | set(prior.get("file_names", []))) & download_names),
             )
-            if "video_files" in prior and "video_files" not in record:
-                record["video_files"] = prior["video_files"]
-        pending[other].pop(work_id, None)
+            merge_playback_changes(prior, record)
+        else:
+            prior = pending["current_works"].pop(work_id, pending[family].get(work_id, {}))
+            merge_playback_changes(prior, record, deleting=True)
         pending[family][work_id] = record

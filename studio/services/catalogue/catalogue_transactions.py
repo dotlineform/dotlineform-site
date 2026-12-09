@@ -65,7 +65,10 @@ def atomic_write_many(
         data_by_path.update(media_files or {})
         for path, data in data_by_path.items():
             path.parent.mkdir(parents=True, exist_ok=True)
-            originals[path] = path.read_bytes() if path.exists() else None
+            # A single replacement is already atomic. Only a later replacement
+            # in the same transaction can require restoring an earlier file.
+            if len(data_by_path) > 1:
+                originals[path] = path.read_bytes() if path.exists() else None
 
             fd, temp_name = tempfile.mkstemp(prefix=f"{path.name}.", suffix=".tmp", dir=str(path.parent))
             temp_path = Path(temp_name)
@@ -75,7 +78,8 @@ def atomic_write_many(
 
         for path, temp_path in temp_paths.items():
             os.replace(temp_path, path)
-            replaced_paths.append(path)
+            if path in originals:
+                replaced_paths.append(path)
     except Exception:
         for path in reversed(replaced_paths):
             try:

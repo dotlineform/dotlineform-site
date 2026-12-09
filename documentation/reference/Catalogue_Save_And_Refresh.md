@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260927-223812-8042fc
 title: Catalogue Save And Refresh
 added_date: "2026-09-27 22:38:12"
-last_updated: "2026-12-08"
+last_updated: "2026-12-09"
 summary: Current Catalogue Save, local Refresh, reader freshness and recovery boundaries.
 ui_status: stable
 parent_id: d-20260519-000000-a0da45
@@ -35,6 +35,10 @@ The editor owns the draft, field completion, membership choices and selected ima
 
 **Add file** holds a native upload in the draft. Save normalizes its name under the exact Work ID and retains its label. Selecting the same derived filename replaces its bytes and keeps the edited label. Use a distinct basename for a second attachment. A label edit or removal does not recheck unchanged attachments. **Choose source folder** relinks original locations without requesting image processing. [Work Editor media](Catalogue_Work_Editor.md#persistent-media) · [Attachment owner](../../studio/services/catalogue/catalogue_work_attachments.py)
 
+### Prepare Audio
+
+**Prepare audio** reads the saved Work’s Projects master and encodes one AAC-LC listening copy in an audio-only MP4 container with a 256 kbit/s target. FFmpeg moves the MP4 index to the front for playback. Studio stages `works/audio/<work-id>.m4a` and records `audio_copy.staged` on the Work. Refresh copies the file into Working and clears the flag. Regenerate adopts only the filename into the reader document. The Working and public readers resolve it against their configured media roots. [Preparation owner](../../studio/services/catalogue/catalogue_work_playback.py)
+
 ### Prepare Video
 
 Save stores `video_source` relative to the Work’s `project_folder`. **Prepare video** opens that file under Projects, encodes it into a complete HLS package and selects its exact files for Refresh. The poster’s subfolder belongs to the image. Studio shows elapsed preparation time and reports the film duration on success or the phase that failed. The saved `video_package` records the prepared files and whether they are in staging. [Preparation owner](../../studio/services/catalogue/catalogue_work_video.py)
@@ -42,6 +46,12 @@ Save stores `video_source` relative to the Work’s `project_folder`. **Prepare 
 Prepare produces one HLS rendition at 25 fps, fitted within 1280 × 720 at the source aspect ratio. Smaller sources keep their dimensions. The video target is 2.4 Mbit/s. When present, the first audio track is encoded as stereo AAC at 128 kbit/s. Silent films produce a video-only stream. The Work’s `master.m3u8` points to `720p/index.m3u8`. [Catalogue video encoder](../../bin/prepare-catalogue-video)
 
 Refresh copies the selected files into Working and clears their staging state. Regenerate adopts the prepared playlist reference into the Work's Catalogue Entry and queues the files. Publish applies them to Preview and R2 through the normal Work transfer, with the master playlist after the rendition files. A replacement uses the same Work paths. The approved image serves as the inline player's poster and supplies the normal thumbnail. Unused files from a shorter encode can be reviewed separately. [Video package decision and cleanup](../deliveries/Catalogue_R2_Video_Delivery.md#video-segment-cleanup-follow-on)
+
+### Withdraw Or Replace Playback
+
+**Remove hosted audio** selects the Work’s single listening file. **Remove hosted video** selects the saved HLS package’s exact file list. Studio records the withdrawal before clearing the Work’s prepared field and removes any selected bytes still in staging. Refresh removes the selected Working files. Regenerate rebuilds the retained Work and supersedes earlier uploads for the withdrawn family. Publish removes those files from Preview and R2. Whole-Work Delete also carries outstanding playback removals.
+
+Saving a replacement source keeps the current playback reference. Preparing and publishing a replacement track overwrites the same listening URL. To clear a film’s old segments before a replacement, publish the withdrawal first, then prepare and publish the new film. The film has no hosted playback between those two publications. [Work editor](Catalogue_Work_Editor.md#persistent-media)
 
 ## Updates Queue
 
@@ -84,6 +94,7 @@ Use `python3 docs-viewer/build/reconcile_catalogue_design.py --write` for delibe
 | Primary images | `assets/works/primary/` | Configured R2 `works/img/` |
 | Thumbnails | `assets/works/thumbs/` | `site/assets/data/catalogue/works/thumbs/` |
 | Downloads | `assets/works/media/files/` | Configured R2 `works/files/` |
+| Listening copy | `assets/works/audio/<work-id>.m4a` | Configured R2 `works/audio/<work-id>.m4a` |
 | HLS video | `assets/works/video/<work-id>/` | Configured R2 `works/video/<work-id>/` |
 
 The Work handoff record `works/index/<id>.json` is a Working Regenerate input. The public Work document carries its adopted fields. Catalogue has no ordinary document-media namespace. [Workspace locations](../../docs-viewer/config/workspace/docs-workspace.json)

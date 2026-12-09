@@ -45,7 +45,7 @@ def catalogue_r2_media_destinations(repo_root: Path) -> dict[str, DocsPublicMedi
     """Resolve the remote Work media families without resolving local sources."""
     settings = json.loads((repo_root / "site-tools/config/site-tools.json").read_bytes())["media"]
     destinations = {}
-    for family, prefix_key in (("primary", "image_works"), ("files", "files_works"), ("video", "video_works")):
+    for family, prefix_key in (("primary", "image_works"), ("files", "files_works"), ("audio", "audio_works"), ("video", "video_works")):
         prefix = safe_relative_path(settings[prefix_key].strip("/"), field=f"media.{prefix_key}")
         if prefix.parts[0] == "archive":
             raise ValueError("Catalogue publication cannot write the archive")
@@ -65,7 +65,7 @@ def publication_media_bindings(
         for key, (collection, public) in public_media_bindings(config).items()
     }
     assets = workspace.assets.for_stage("preview")
-    catalogue_sources = {"primary": assets.work_primary, "files": assets.work_files, "video": assets.work_video}
+    catalogue_sources = {"primary": assets.work_primary, "files": assets.work_files, "video": assets.work_video, "audio": assets.work_audio}
     # Catalogue families must not collide with <collection>/<media_type> bindings.
     for family, public in catalogue_r2_media_destinations(repo_root).items():
         bindings[public.media_type] = (catalogue_sources[family], public)

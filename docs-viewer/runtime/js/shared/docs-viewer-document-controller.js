@@ -3,7 +3,7 @@ import { mountDocsContentHtml } from "./docs-viewer-asset-url.js";
 import { createCollectionNavigation, registerBookTocLinks } from "./docs-viewer-collection-navigation.js";
 import { mountDocsViewerReadingPages } from "./docs-viewer-reading-pages.js";
 import { groupWrappedImages } from "./docs-viewer-image-rows.js";
-import { pauseCatalogueEntryVideo } from "./docs-viewer-catalogue-video.js";
+import { pauseCatalogueEntryPlayback } from "./docs-viewer-catalogue-rendering.js";
 
 export function initDocsViewerDocumentController(context) {
   var routeSession = context.routeSession;
@@ -64,7 +64,8 @@ export function initDocsViewerDocumentController(context) {
 
   function hideActiveDocument() {
     if (!activeRecord?.root) return;
-    if (activeRecord.payload?.catalogue?.work?.video) pauseCatalogueEntryVideo(activeRecord.root);
+    const work = activeRecord.payload?.catalogue?.work;
+    if (work?.audio || work?.video) pauseCatalogueEntryPlayback(activeRecord.root);
     activeRecord.root.hidden = true;
   }
 

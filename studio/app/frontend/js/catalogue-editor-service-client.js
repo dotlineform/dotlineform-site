@@ -108,8 +108,9 @@ export function refreshCatalogue() {
   return postJson(CATALOGUE_WRITE_ENDPOINTS.refresh, {});
 }
 
-export function prepareWorkVideo(workId) {
-  return postJson(CATALOGUE_WRITE_ENDPOINTS.prepareWorkVideo, { work_id: workId });
+export function changeHostedPlayback(workId, kind, remove) {
+  const endpoints = remove ? CATALOGUE_WRITE_ENDPOINTS.removePlayback : CATALOGUE_WRITE_ENDPOINTS.preparePlayback;
+  return postJson(endpoints[kind], { work_id: workId });
 }
 
 export function readCatalogueRefreshStatus() {

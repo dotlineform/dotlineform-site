@@ -9,6 +9,7 @@ from studio.services.catalogue.catalogue_pending_state import (
     read_pending_state, write_pending_state,
 )
 from studio.services.catalogue.catalogue_shared_changes import merge_shared_changes, validate_shared_changes
+from studio.services.catalogue.catalogue_playback_selections import merge_playback_changes, prior_current_selection
 
 
 SCHEMA = "catalogue_updates_pending_v5"
@@ -36,9 +37,8 @@ def accumulate_work_changes(
     validate_shared_changes(repo_root, shared, publishing=False)
     pending = read_pending_updates(repo_root)
     for work_id, changes in current.items():
-        old = pending["current_works"].get(work_id, {})
+        old = prior_current_selection(pending, work_id)
         names = (set(old.get("file_names", [])) | set(changes["file_names"])) & downloads_by_work[work_id]
-        pending["deleted_works"].pop(work_id, None)
         pending["current_works"][work_id] = {
             **old,
             "metadata": old.get("metadata", False) or changes["metadata"],
@@ -46,8 +46,10 @@ def accumulate_work_changes(
             "file_names": sorted(names), "refreshed": False,
         }
     for work_id, selection in deleted.items():
-        pending["current_works"].pop(work_id, None)
-        pending["deleted_works"][work_id] = {**selection, "refreshed": False}
+        previous = pending["current_works"].pop(work_id, {})
+        record = {**selection, "refreshed": False}
+        merge_playback_changes(previous, record, deleting=True)
+        pending["deleted_works"][work_id] = record
     if current or deleted or any(shared.values()):
         merge_shared_changes(pending, shared)
         write_pending_updates(repo_root, pending)

@@ -33,6 +33,8 @@ def delete_apply_response(
     }
     for wid, selection in deleted_media.items():
         video = plan.previous.works[wid].get("video_package")
+        if "audio_copy" in plan.previous.works[wid]:
+            selection["audio_files"] = [f"{wid}.m4a"]
         if video:
             selection["video_files"] = video["files"]
     transactions.execute_source_json_write(plan.payloads, dry_run=context.dry_run, repo_root=context.repo_root)

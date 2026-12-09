@@ -44,7 +44,7 @@ import {
   readWorkMediaSources,
   openWorkProjectMedia,
   previewWorkProjectMedia,
-  prepareWorkVideo,
+  changeHostedPlayback,
   refreshCatalogue as requestCatalogueRefresh
 } from "./catalogue-editor-service-client.js";
 import { openNativeWorkAttachment, syncPendingAttachmentNames } from "./catalogue-work-attachments.js";
@@ -232,7 +232,7 @@ function renderCatalogueRefreshStatus(state) {
   let text;
   let tone = "";
   if (!state.serverAvailable) text = "Catalogue Refresh is unavailable.";
-  else if (state.isBuilding && !state.isPreparingVideo) text = "Refreshing Catalogue readers…";
+  else if (state.isBuilding && !state.isChangingPlayback) text = "Refreshing Catalogue readers…";
   else if (!state.refreshStatus) text = "Checking Catalogue reader freshness…";
   else if (state.refreshStatus.status_error) {
     text = state.refreshStatus.status_error;
@@ -285,33 +285,44 @@ async function runCatalogueRefresh(state) {
   }
 }
 
-function formatVideoTime(seconds) {
+function formatPlaybackTime(seconds) {
   const whole = Math.round(seconds);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-async function runPrepareVideo(state) {
-  if (state.prepareVideoButton.disabled) return;
+async function runPlaybackAction(state, control, remove) {
+  const { kind, field, timer } = control;
+  if ((remove ? control.remove : control.prepare).disabled) return;
   clearActionMessages(state);
   state.isBuilding = true;
-  state.isPreparingVideo = true;
+  state.isChangingPlayback = true;
   updateEditorState(state);
-  const started = performance.now();
-  const showElapsed = () => {
-    state.prepareVideoTimer.textContent = `Preparing video · ${formatVideoTime(Math.floor((performance.now() - started) / 1000))} elapsed`;
-  };
-  showElapsed();
-  const timer = setInterval(showElapsed, 1000);
+  let interval;
+  if (!remove) {
+    const started = performance.now();
+    const showElapsed = () => {
+      const seconds = Math.floor((performance.now() - started) / 1000);
+      timer.textContent = `Preparing ${kind} · ${formatPlaybackTime(seconds)} elapsed`;
+    };
+    showElapsed();
+    interval = setInterval(showElapsed, 1000);
+  }
   try {
-    const result = await prepareWorkVideo(state.currentWorkId);
+    const result = await changeHostedPlayback(state.currentWorkId, kind, remove);
+    const record = { ...state.currentRecord };
+    if (remove) delete record[field];
+    else record[field] = result.prepared;
+    state.currentRecord = record;
+    state.sourceWorkRecordsById.set(result.work_id, record);
     state.refreshStatus = { ok: true, needed: true, refreshed_at_utc: state.refreshStatus?.refreshed_at_utc };
-    state.messageController.setActionTextWithState(state.statusNode, `Video ready · ${formatVideoTime(result.duration_seconds)}. Refresh Catalogue to continue.`);
+    const message = remove ? `Hosted ${kind} selected for removal` : `${kind === "audio" ? "Audio" : "Video"} ready · ${formatPlaybackTime(result.duration_seconds)}`;
+    state.messageController.setActionTextWithState(state.statusNode, message + ". Refresh Catalogue to continue.");
   } catch (error) {
     state.messageController.setActionTextWithState(state.statusNode, error.message, "error");
   } finally {
-    clearInterval(timer);
-    state.prepareVideoTimer.textContent = "";
-    state.isPreparingVideo = false;
+    clearInterval(interval);
+    timer.textContent = "";
+    state.isChangingPlayback = false;
     state.isBuilding = false;
     updateEditorState(state);
   }
@@ -362,8 +373,13 @@ function updateEditorState(state, { recordsChanged = false } = {}) {
   updateSummary(state);
 
   const dirty = hasRecord && draftHasChanges(state);
-  state.prepareVideoControls.hidden = !state.draft.video_source || state.mode === "bulk";
-  state.prepareVideoButton.disabled = busy || dirty || state.mode !== "single" || !state.currentRecord?.video_source || !state.serverAvailable;
+  for (const [key, control] of state.sourceControls) {
+    const saved = state.mode === "single" && state.currentRecord;
+    control.actions.hidden = !saved || (!saved[key] && !saved[control.field]);
+    control.prepare.disabled = busy || dirty || !saved?.[key] || !state.serverAvailable;
+    control.remove.hidden = !saved?.[control.field];
+    control.remove.disabled = busy || dirty || !state.serverAvailable;
+  }
   state.refreshButton.disabled = busy || state.isEditingDefinition || dirty || !state.serverAvailable;
   renderCatalogueRefreshStatus(state);
   if ((state.mode === "bulk" || state.mode === "single") && hasRecord) {
@@ -651,7 +667,7 @@ async function init() {
       })),
       saveCurrentWork: () => saveCurrentWork(state, workActionOptions(state)),
       refreshCatalogue: () => runCatalogueRefresh(state),
-      prepareVideo: () => runPrepareVideo(state),
+      changePlayback: (control, remove) => runPlaybackAction(state, control, remove),
       deleteCurrentWork: () => deleteCurrentWork(state, workActionOptions(state))
     });
     await applyInitialWorkRouteSelection(state, workSelectionOptions(state));

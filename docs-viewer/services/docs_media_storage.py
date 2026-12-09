@@ -26,7 +26,7 @@ from docs_workspace_config import (
     DocsManagedMediaConfig,
     DocsStageConfig,
     DocsCollectionConfig,
-    load_docs_workspace_config,
+    DocsAssetsConfig,
     managed_media_config,
     require_document_authoring,
 )
@@ -359,9 +359,8 @@ def local_media_config(config: DocsStageConfig | DocsCollectionConfig, media_cla
     return media
 
 
-def local_asset_path_from_route(repo_root: Path, request_path: str) -> tuple[Path, str]:
+def local_asset_path_from_route(assets: DocsAssetsConfig, request_path: str) -> tuple[Path, str]:
     """Serve one confined current asset, independent of the selected JSON stage."""
-    assets = load_docs_workspace_config(repo_root).assets
     prefix = assets.served_path_prefix.rstrip("/") + "/"
     if not request_path.startswith(prefix):
         raise ValueError("Invalid shared asset route")
@@ -370,6 +369,8 @@ def local_asset_path_from_route(repo_root: Path, request_path: str) -> tuple[Pat
         raise FileNotFoundError("Required shared asset is unavailable")
     if path.is_relative_to(assets.work_files.path):
         media_type = "files"
+    elif path.is_relative_to(assets.work_audio.path):
+        media_type = "work_audio"
     elif path.is_relative_to(assets.document_media.path):
         relative = path.relative_to(assets.document_media.path)
         media_type = relative.parts[1] if relative.parts[0] == "workspace" else relative.parts[2]

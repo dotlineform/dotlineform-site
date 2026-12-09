@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-08"
+last_updated: "2026-12-09"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -76,5 +76,9 @@ Use **Choose image** for the normal Work image, a film poster or track artwork. 
 On the Work’s **Add link** or **Edit link** dialog, tick **Hosts file** for each URL where that file was uploaded. Several links can host one source, and replacing the source preserves those ticks. Externally hosted audio opens through the author’s listening link.
 
 To prepare self-hosted film playback, save the Work and select **Prepare video**. Studio shows elapsed time during the encode and reports the film duration and package readiness on completion. **Refresh Catalogue** hands the prepared package to Docs Viewer. Continue with **Regenerate** and **Publish** there. A film hosted externally can be saved with just its poster, source and viewing link. [Work media handoff](Catalogue_Save_And_Refresh.md#prepare-video)
+
+For on-site listening, save the track with its artwork and a WAV, AIFF or FLAC master, then select **Prepare audio**. Studio reports the elapsed preparation time and the finished track duration. Follow **Refresh Catalogue → Regenerate → Publish**. An authored listening link can accompany the player or serve as the only way to hear the recording. [Audio preparation](Catalogue_Save_And_Refresh.md#prepare-audio)
+
+On a prepared Work, choosing a different original shows the effect of the change in the picker. **Change source** applies the selection to the draft. **Cancel** returns to the editor. Saving the path keeps the hosted copy playing until you prepare and publish a replacement. **Remove hosted audio** or **Remove hosted video** selects the current copy for withdrawal. Follow the same Refresh, Regenerate and Publish sequence. The original, artwork, links and Gallery memberships stay with the Work. [Hosted media removal and replacement](Catalogue_Save_And_Refresh.md#withdraw-or-replace-playback)
 
 The picker resolves the configured Projects original. Save prepares renditions and native downloads under Projects `dotlineform-site/catalogue/media-staging/`. The editor follows the supplied staging flags and media version for display. Refresh completes the handoff to `working/assets/works/`. Open resource labels in a new tab. **Edit** changes a managed download's label and **Add file** with the same normalized identity replaces its bytes. [Work media authoring and queue](Catalogue_Save_And_Refresh.md#work-media-authoring)

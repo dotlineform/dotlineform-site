@@ -1630,7 +1630,8 @@ label.catalogueGalleryWorks__row:focus-within {
   align-items: center;
 }
 
-.catalogueWorkVideo__actions {
+.catalogueWorkPlayback__actions {
+  flex-wrap: wrap;
   grid-column: 2;
   display: flex;
   align-items: center;

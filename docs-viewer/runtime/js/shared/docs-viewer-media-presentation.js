@@ -97,6 +97,8 @@ function normalizeWorkPresentation(value) {
 
   var newTabTarget = docsViewerSafeMediaTarget(value.new_tab_target);
   if (!newTabTarget) throw new Error("Media View new-tab target is unsupported.");
+  var audioUrl = docsViewerSafeMediaTarget(value.audio_url);
+  if (value.audio_url !== undefined && !audioUrl) throw new Error("Media View audio target is unsupported.");
   var videoUrl = docsViewerSafeMediaTarget(value.video_url);
   if (value.video_url !== undefined && !videoUrl) throw new Error("Media View video target is unsupported.");
 
@@ -113,6 +115,8 @@ function normalizeWorkPresentation(value) {
       heightPx: imageHeight
     }),
     videoUrl: videoUrl,
+    audioUrl: audioUrl,
+    links: value.links || [],
     galleries: Object.freeze(galleries),
     newTabTarget: newTabTarget
   });

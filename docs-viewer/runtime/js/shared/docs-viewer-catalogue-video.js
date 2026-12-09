@@ -22,12 +22,6 @@ function loadHlsLibrary(document) {
   return hlsLibrary;
 }
 
-/** Pause the inline film when leaving its Catalogue entry. */
-export function pauseCatalogueEntryVideo(root) {
-  var video = root.querySelector("video[data-docs-catalogue-entry-video]");
-  if (video && !video.paused) video.pause();
-}
-
 /** Attach playback for one Catalogue player and return its release action. */
 export function mountCatalogueVideo(video, status, url) {
   var active = true;

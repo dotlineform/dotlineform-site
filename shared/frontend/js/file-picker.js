@@ -312,10 +312,6 @@ function prefixMatches(options, query) {
   return options.filter((value) => value.toLowerCase().startsWith(q)).slice(0, 12);
 }
 
-function setPrimaryDisabled(primaryNode, disabled) {
-  if (primaryNode) primaryNode.disabled = Boolean(disabled);
-}
-
 /**
  * Own bounded folder navigation and transient selection. Folder mode returns the
  * complete loaded filename list; rows are informational and never select files.
@@ -325,6 +321,7 @@ function setPrimaryDisabled(primaryNode, disabled) {
  * @param {Object} options Loader callbacks, modal controls and initial selection.
  * @param {"single" | "multiple" | "folder"} [options.selectionMode="single"] Confirmation contract.
  * @param {boolean} [options.requireSubfolder=false] Limit folder confirmation to a direct subfolder.
+ * @param {Function} [options.onSingleFileChange] Receives the confirmable folder, subfolder and filename, or null while unavailable.
  * @param {boolean} [options.lockFolder=false] Browse only inside the supplied initial folder.
  */
 export function createFilePicker(rootNode, options = {}) {
@@ -390,9 +387,18 @@ export function createFilePicker(rootNode, options = {}) {
     return multipleFiles ? selected.filenames.size : (selected.filename ? 1 : 0);
   }
 
+  function setPrimaryDisabled(disabled) {
+    if (primaryNode) primaryNode.disabled = Boolean(disabled);
+    if (options.onSingleFileChange && !multipleFiles && !folderSelection) {
+      options.onSingleFileChange(disabled ? null : {
+        folder: selected.folder, subfolder: selected.subfolder, filename: selected.filename
+      });
+    }
+  }
+
   function setPrimaryForFileSelection() {
     const invalidFolder = folderSelection && options.requireSubfolder && !selected.subfolder;
-    setPrimaryDisabled(primaryNode, state.loading || !state.filesLoaded || invalidFolder || selectedFileCount() <= 0
+    setPrimaryDisabled(state.loading || !state.filesLoaded || invalidFolder || selectedFileCount() <= 0
       || (folderInput && folderInput.value !== selected.folder));
   }
 
@@ -492,12 +498,12 @@ export function createFilePicker(rootNode, options = {}) {
       renderListboxOptions(subfolderNode, [], "");
       renderListboxOptions(fileNode, [], "");
       setListboxesDisabled(true);
-      setPrimaryDisabled(primaryNode, true);
+      setPrimaryDisabled(true);
       return;
     }
 
     state.loading = true;
-    setPrimaryDisabled(primaryNode, true);
+    setPrimaryDisabled(true);
     setListboxesDisabled(true);
     try {
       const payload = await options.loadFiles({
@@ -532,7 +538,7 @@ export function createFilePicker(rootNode, options = {}) {
       renderFileList();
       setListboxDisabled(fileNode, true);
       setListboxDisabled(subfolderNode, false);
-      setPrimaryDisabled(primaryNode, true);
+      setPrimaryDisabled(true);
       setStatus("error", normalizeText(error && error.message) || filePickerText(config, "filesFailed"));
     }
   }
@@ -566,7 +572,7 @@ export function createFilePicker(rootNode, options = {}) {
     renderError: (error) => `<p class="sharedSearchList__empty">${escapeHtml(normalizeText(error && error.message) || filePickerText(config, "foldersFailed"))}</p>`,
     onTransientInput: ({ value }) => {
       setPrimaryForFileSelection();
-      if (value !== selected.folder) setPrimaryDisabled(primaryNode, true);
+      if (value !== selected.folder) setPrimaryDisabled(true);
     },
     onCancel: () => {
       setPrimaryForFileSelection();
@@ -610,7 +616,7 @@ export function createFilePicker(rootNode, options = {}) {
   if (deselectAllNode) deselectAllNode.addEventListener("click", deselectAllFiles);
 
   async function initialize() {
-    setPrimaryDisabled(primaryNode, true);
+    setPrimaryDisabled(true);
     setListboxesDisabled(true);
     if (folderInput) folderInput.value = selected.folder;
     const folders = options.lockFolder ? null : await loadFolders();
@@ -645,7 +651,7 @@ export function createFilePicker(rootNode, options = {}) {
         selected.filename = "";
         selected.filenames.clear();
         renderListboxOptions(subfolderNode, subfolderListOptions(selected.folder, state.subfolders, config, disabledSubfolders), "");
-        setPrimaryDisabled(primaryNode, true);
+        setPrimaryDisabled(true);
         setStatus("warning", filePickerText(config, "fileNotFound"));
       }
     }

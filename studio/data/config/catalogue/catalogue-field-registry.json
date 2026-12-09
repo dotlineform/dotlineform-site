@@ -26,6 +26,7 @@
         "video_source",
         "audio_source",
         "video_package",
+        "audio_copy",
         "media_version",
         "image_staged",
         "title",

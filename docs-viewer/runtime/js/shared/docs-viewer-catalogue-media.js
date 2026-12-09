@@ -47,7 +47,7 @@ export function catalogueDocumentImage(image, base) {
   };
 }
 
-export function catalogueDocumentWorkPresentation(payload, workId, primaryBase, videoUrl) {
+export function catalogueDocumentWorkPresentation(payload, workId, primaryBase, videoUrl, audioUrl) {
   var work = payload && payload.doc_id === workId && payload.catalogue && payload.catalogue.work;
   if (!work) throw new Error("Catalogue Work " + workId + " is unavailable.");
   return {
@@ -55,6 +55,8 @@ export function catalogueDocumentWorkPresentation(payload, workId, primaryBase, 
     label: work.image.alt, image: catalogueDocumentImage(work.image, primaryBase),
     credit: work.entry.credit,
     ...(work.video ? { video_url: videoUrl(work.video) } : {}),
+    ...(work.audio ? { audio_url: audioUrl(work.audio) } : {}),
+    links: (work.entry.has_media_links || work.work_marker || work.video) ? work.entry.resources.filter(item => item.kind === "link") : [],
     new_tab_target: versionedImageUrl(primaryBase, work.full_image, work.image.version),
     galleries: work.galleries.map(function (gallery) {
       return { target: catalogueGalleryTarget(gallery.id), label: gallery.label, relation: gallery.relation };

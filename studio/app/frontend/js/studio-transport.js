@@ -4,7 +4,14 @@ const CATALOGUE_WRITE_ENDPOINTS = Object.freeze({
   createWork: "/studio/api/catalogue/work/create",
   createWorkBatch: "/studio/api/catalogue/work/create-batch",
   saveWork: "/studio/api/catalogue/work/save",
-  prepareWorkVideo: "/studio/api/catalogue/work/prepare-video",
+  preparePlayback: {
+    video: "/studio/api/catalogue/work/prepare-video",
+    audio: "/studio/api/catalogue/work/prepare-audio"
+  },
+  removePlayback: {
+    video: "/studio/api/catalogue/work/remove-hosted-video",
+    audio: "/studio/api/catalogue/work/remove-hosted-audio"
+  },
   createSeries: "/studio/api/catalogue/series/create",
   saveSeries: "/studio/api/catalogue/series/save",
   createGallery: "/studio/api/catalogue/gallery/create",

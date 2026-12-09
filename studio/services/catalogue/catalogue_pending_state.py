@@ -23,7 +23,12 @@ WORK_ID = re.compile(r"[0-9]{5}\Z")
 def pending_path(repo_root: Path, filename: str, *, workspace: DocsWorkspaceConfig | None = None) -> Path:
     """Resolve existing Working storage without creating missing queues."""
     workspace = catalogue_workspace_config(repo_root) if workspace is None else workspace
-    root = workspace.workspace_root.path / "working"
+    return working_queue_path(workspace.workspace_root.path, filename)
+
+
+def working_queue_path(workspace_root: Path, filename: str) -> Path:
+    """Resolve a queue in an already selected Docs workspace."""
+    root = workspace_root / "working"
     if root.is_symlink() or not root.is_dir():
         raise FileNotFoundError("Working Catalogue queue directory is unavailable")
     path = root / filename
@@ -56,7 +61,10 @@ def validate_pending_state(repo_root: Path, value: Any, *, schema: str, progress
         for work_id, entry in entries.items():
             if not isinstance(work_id, str) or not WORK_ID.fullmatch(work_id):
                 raise ValueError("Catalogue queue requires exact five-digit Work IDs")
-            if not isinstance(entry, dict) or set(entry) - {"video_files"} != fields:
+            playback_fields = {"audio_files", "video_files"}
+            if family == "current_works":
+                playback_fields.update(("removed_audio_files", "removed_video_files"))
+            if not isinstance(entry, dict) or set(entry) - playback_fields != fields:
                 raise ValueError(f"Work {work_id}: invalid Catalogue queue fields")
             if any(type(entry[field]) is not bool for field in fields - {"file_names"}):
                 raise ValueError(f"Work {work_id}: Catalogue queue flags must be booleans")
@@ -67,12 +75,16 @@ def validate_pending_state(repo_root: Path, value: Any, *, schema: str, progress
                 safe_download_filename(name)
             if names != sorted(set(names)):
                 raise ValueError(f"Work {work_id}: file_names must be sorted and distinct")
-            if "video_files" in entry:
-                video_files = entry["video_files"]
-                if (not isinstance(video_files, list) or "master.m3u8" not in video_files
-                        or any(not isinstance(name, str) or normalize_artifact_identity(name) != name for name in video_files)
-                        or video_files != sorted(set(video_files))):
-                    raise ValueError(f"Work {work_id}: invalid video package selection")
+            for key in playback_fields & entry.keys():
+                names = entry[key]
+                if key.endswith("audio_files"):
+                    if names != [f"{work_id}.m4a"]:
+                        raise ValueError(f"Work {work_id}: invalid audio selection")
+                elif (not isinstance(names, list)
+                      or any(not isinstance(name, str) or normalize_artifact_identity(name) != name for name in names)
+                      or names != sorted(set(names))
+                      or (family == "current_works" and key == "video_files" and "master.m3u8" not in names)):
+                    raise ValueError(f"Work {work_id}: invalid video selection")
     if value["current_works"].keys() & value["deleted_works"].keys():
         raise ValueError("A queued Work cannot be both current and deleted")
     validate_shared_changes(repo_root, shared_changes(value, publishing=publishing), publishing=publishing)

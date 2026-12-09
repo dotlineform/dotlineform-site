@@ -20,6 +20,7 @@ class CatalogueStagingAssets:
     work_primary: ArtifactLocation
     work_thumbnails: ArtifactLocation
     work_files: ArtifactLocation
+    work_audio: ArtifactLocation
     work_video: ArtifactLocation
 
     def url(self, location: ArtifactLocation) -> str:
@@ -27,17 +28,18 @@ class CatalogueStagingAssets:
 
 
 def catalogue_staging_assets(
-    repo_root: Path, *, config: Mapping[str, Any] | None = None,
+    repo_root: Path, *, config: Mapping[str, Any] | None = None, environ: Mapping[str, str] | None = None,
 ) -> CatalogueStagingAssets:
     """Resolve checked Projects staging using the operation's loaded policy."""
     config = load_pipeline_config(repo_root=repo_root) if config is None else config
-    root = ArtifactLocation(EXTERNAL_LOCAL_PROVIDER, configured_catalogue_media_root(repo_root, config=config))
+    root = ArtifactLocation(EXTERNAL_LOCAL_PROVIDER, configured_catalogue_media_root(repo_root, config=config, environ=environ))
     output = media_mode_output_subdir(config, "work")
     return CatalogueStagingAssets(
         root,
         location_child(root, output / str(config["variants"]["primary"]["output_subdir"])),
         location_child(root, output / str(config["variants"]["thumb"]["output_subdir"])),
         location_child(root, media_work_files_subdir(config)),
+        location_child(root, Path("works/audio")),
         location_child(root, Path("works/video")),
     )
 
@@ -70,7 +72,7 @@ def clear_staged_works(repo_root: Path, selections: Mapping[str, Mapping[str, An
     Empty descriptors require no staging setup. Queue persistence precedes this
     cleanup; absent bytes succeed and completed removals remain on failure.
     """
-    media_selections = {wid: entry for wid, entry in selections.items() if entry["image"] or entry["file_names"] or entry.get("video_files")}
+    media_selections = {wid: entry for wid, entry in selections.items() if entry["image"] or entry["file_names"] or entry.get("video_files") or entry.get("audio_files")}
     if not media_selections:
         return
     config = load_pipeline_config(repo_root=repo_root)
@@ -81,5 +83,7 @@ def clear_staged_works(repo_root: Path, selections: Mapping[str, Mapping[str, An
                 path.unlink(missing_ok=True)
         for name in selection["file_names"]:
             location_child(staging.work_files, Path(name)).path.unlink(missing_ok=True)
+        for name in selection.get("audio_files", []):
+            location_child(staging.work_audio, Path(name)).path.unlink(missing_ok=True)
         for name in selection.get("video_files", []):
             location_child(staging.work_video, Path(work_id) / name).path.unlink(missing_ok=True)

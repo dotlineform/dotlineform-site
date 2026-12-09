@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import json
 import mimetypes
 import os
+import re
 import shlex
 import sys
 from http import HTTPStatus
@@ -49,7 +50,7 @@ from docs_import_doc import parse_import_doc  # noqa: E402
 import docs_http_cache as http_cache  # noqa: E402
 import docs_review_routes as review_routes  # noqa: E402
 import docs_review_service as review_service  # noqa: E402
-from docs_workspace_config import load_docs_workspace_config  # noqa: E402
+from docs_workspace_config import DocsAssetsConfig, load_docs_workspace_config  # noqa: E402
 from local_env import SITE_ENV_REL_PATH  # noqa: E402
 
 
@@ -350,6 +351,7 @@ def render_route_config_registry(repo_root: Path, config: DocsViewerServiceConfi
                 "work_thumbnails_base_url": assets.url(assets.work_thumbnails) + "/",
                 "work_primary_base_url": assets.url(assets.work_primary) + "/",
                 "work_files_base_url": assets.url(assets.work_files) + "/",
+                "work_audio_base_url": assets.url(assets.work_audio) + "/",
                 "work_video_base_url": assets.url(assets.work_video) + "/",
             }
             route["sites"] = {
@@ -498,7 +500,7 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
             if not self.config.generated_reads_enabled:
                 self.send_json({"ok": False, "error": "Generated reads are disabled"}, HTTPStatus.FORBIDDEN)
                 return
-            self.send_docs_media(path, assets.work_primary.path, query)
+            self.send_docs_media(path, assets, query)
             return
         if path.startswith(generated_reads.EXTERNAL_COLLECTION_GENERATED_PREFIX):
             if not self.config.generated_reads_enabled:
@@ -691,11 +693,59 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
         except ValueError as error:
             self.send_json({"ok": False, "error": str(error)}, HTTPStatus.BAD_REQUEST)
 
-    def send_docs_media(self, request_path: str, work_primary: Path, query: dict[str, list[str]]) -> None:
+    def send_work_audio(self, path: Path) -> None:
+        """Stream the current listening copy, including bounded, open and suffix byte ranges."""
+        with path.open("rb") as stream:
+            size = os.fstat(stream.fileno()).st_size
+            start, end = 0, size - 1
+            requested = self.headers.get("Range", "") if "If-Range" not in self.headers else ""
+            match = re.fullmatch(r"bytes=([0-9]*)-([0-9]*)", requested)
+            partial = bool(match and any(match.groups()))
+            if partial:
+                first, last = match.groups()
+                if first:
+                    start = int(first)
+                    if last:
+                        end = min(end, int(last))
+                else:
+                    start = max(0, size - int(last))
+                if start > end:
+                    self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+                    self.send_cors_headers()
+                    self.send_header("Content-Range", f"bytes */{size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+            self.send_response(HTTPStatus.PARTIAL_CONTENT if partial else HTTPStatus.OK)
+            self.send_cors_headers()
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Cache-Control", http_cache.REVALIDATE)
+            self.send_header("Content-Type", content_type_for(path))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            if partial:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            remaining = end - start + 1
+            self.send_header("Content-Length", str(remaining))
+            self.end_headers()
+            stream.seek(start)
+            while remaining:
+                chunk = stream.read(min(remaining, 128 * 1024))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
+    def send_docs_media(self, request_path: str, assets: DocsAssetsConfig, query: dict[str, list[str]]) -> None:
         """Serve current shared bytes, long-caching only versioned Catalogue primary images."""
         try:
-            path, media_class = media_storage.local_asset_path_from_route(self.repo_root, request_path)
+            path, media_class = media_storage.local_asset_path_from_route(assets, request_path)
+            if media_class == "work_audio":
+                self.send_work_audio(path)
+                return
             etag, body = http_cache.read_file_response(path, self.headers.get("If-None-Match"))
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
+            return
         except FileNotFoundError as error:
             self.send_json({"ok": False, "error": str(error)}, HTTPStatus.NOT_FOUND)
             return
@@ -705,7 +755,7 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
 
         try:
             if not self.begin_cached_response(
-                etag, http_cache.media_cache_control(path, work_primary, query), cors=True,
+                etag, http_cache.media_cache_control(path, assets.work_primary.path, query), cors=True,
             ):
                 return
             self.send_header("Content-Type", content_type_for(path))

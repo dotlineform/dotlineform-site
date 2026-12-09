@@ -11,6 +11,7 @@
     "base": "https://media.dotlineform.com",
     "image_works": "/works/img",
     "files_works": "/works/files",
+    "audio_works": "/works/audio",
     "video_works": "/works/video"
   },
   "thumbs": {

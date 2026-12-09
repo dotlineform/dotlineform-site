@@ -38,7 +38,8 @@ def read_refresh_inputs(
         WORK_INDEX, WORK_SOURCES_PATH, WORK_RESOURCES_PATH,
     }))
     works = _read_map(source_dir, SOURCE_FILES["works"], "works") if works_needed else {}
-    work_series = any("series_id" in works[wid] for wid, entry in pending["current_works"].items() if not entry["refreshed"])
+    work_series = any("series_id" in works[wid] for wid, entry in pending["current_works"].items()
+                      if entry["metadata"] and not entry["refreshed"])
     series_needed = work_series or (RELATIONSHIP_REPORT in outputs and (current_series or current_galleries)) or (current_series and bool(outputs & {
         SERIES_PATH,
     }))

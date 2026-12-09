@@ -159,6 +159,9 @@ export function createDocsViewerWorkspaceProvider(options) {
   provider.catalogueDownloadUrl = function (identity) {
     return catalogueAssetUrl(routeContext().routeConfig.catalogueWorkFilesBaseUrl, identity);
   };
+  provider.catalogueAudioUrl = function (identity) {
+    return catalogueAssetUrl(routeContext().routeConfig.catalogueWorkAudioBaseUrl, identity);
+  };
   provider.catalogueVideoUrl = function (identity) {
     var match = /^(\d{5})\/master\.m3u8$/.exec(identity);
     if (!match) throw new Error("Catalogue video target is unavailable or unsafe.");
@@ -166,7 +169,8 @@ export function createDocsViewerWorkspaceProvider(options) {
   };
   provider.readCatalogueWorkPresentation = async function (workId, loadedPayload) {
     var payload = loadedPayload || await readDocument({ collection: "catalogue", doc_id: workId });
-    return catalogueDocumentWorkPresentation(payload, workId, routeContext().routeConfig.catalogueWorkPrimaryBaseUrl, provider.catalogueVideoUrl);
+    return catalogueDocumentWorkPresentation(payload, workId, routeContext().routeConfig.catalogueWorkPrimaryBaseUrl,
+      provider.catalogueVideoUrl, provider.catalogueAudioUrl);
   };
   if (source && typeof source.readCatalogueGallery === "function") {
     provider.readCatalogueGallery = function (galleryId) { return source.readCatalogueGallery(galleryId); };

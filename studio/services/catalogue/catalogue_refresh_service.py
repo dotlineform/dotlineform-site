@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from pathlib import Path
+import shutil
 from typing import Any
 
 from catalogue.catalogue_source import DEFAULT_SOURCE_DIR, SOURCE_FILES, records_from_json_source, validate_source_records
@@ -25,6 +26,7 @@ from catalogue.catalogue_staged_media import catalogue_staging_assets, work_rend
 from catalogue.catalogue_source import payload_for_map
 from catalogue.catalogue_shared_changes import REFRESH_FIELDS, WORK_INDEX, GALLERY_INDEX, GALLERY_REPORT_SEARCH, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, empty_shared_changes, shared_changes
 from catalogue.catalogue_pending_publication import merge_completed_shared
+from catalogue.catalogue_playback_selections import playback_identities
 from catalogue.catalogue_report_inputs import INPUT_SCHEMAS, SERIES_PATH, catalogue_report_input_payloads, merge_catalogue_report_input
 from docs_artifact_locations import ArtifactLocation
 from pipeline_config import load_pipeline_config
@@ -283,10 +285,11 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
         )
         output = {"status": "completed", "written": [], "deleted": []}
         phase = "Work report handoff"
+        report_ids = sorted(wid for wid, entry in selected["current_works"].items() if entry["metadata"])
         report = update_catalogue_works_metadata(
-            repo_root, records, work_ids=sorted(selected["current_works"]),
+            repo_root, records, work_ids=report_ids,
             deleted_work_ids=sorted(selected["deleted_works"]), write=True, workspace=workspace.catalogue.working,
-        ) if any(selected.values()) else None
+        ) if report_ids or selected["deleted_works"] else None
         editor_records = []
         for family in ("current_works", "deleted_works"):
             for work_id, entry in sorted(selected[family].items()):
@@ -294,15 +297,17 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                 path = output_path(workspace.catalogue.working, f"works/index/{work_id}.json")
                 if entry["image"] and media_config is None:
                     media_config = load_pipeline_config(repo_root=repo_root)
-                if family == "deleted_works":
+                deleting = family == "deleted_works"
+                for kind, identity in playback_identities(work_id, entry, removed=not deleting):
+                    owner = working.work_video if kind == "video" else working.work_audio
+                    output_path(owner, identity).unlink(missing_ok=True)
+                if deleting:
                     path.unlink(missing_ok=True)
                     if entry["image"]:
                         for image in work_rendition_paths(work_id, working, config=media_config):
                             image.unlink(missing_ok=True)
                     for name in entry["file_names"]:
                         output_path(working.work_files, name).unlink(missing_ok=True)
-                    for name in entry.get("video_files", []):
-                        output_path(working.work_video, f"{work_id}/{name}").unlink(missing_ok=True)
                     output["deleted"].append(f"works/index/{work_id}.json")
                 else:
                     record = records.works[work_id]
@@ -326,17 +331,20 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                         destination = output_path(working.work_files, name)
                         if _handoff_file(source, destination):
                             staged_sources.append(source)
-                    video_files = entry.get("video_files", [])
-                    video_staged = bool(video_files) and record["video_package"]["staged"]
-                    if video_staged:
+                    staged_playback = set()
+                    for kind, identity in playback_identities(work_id, entry):
+                        field = "video_package" if kind == "video" else "audio_copy"
+                        if not record[field]["staged"]:
+                            continue
                         if staging is None:
+                            if media_config is None:
+                                media_config = load_pipeline_config(repo_root=repo_root)
                             staging = catalogue_staging_assets(repo_root, config=media_config)
-                        for name in video_files:
-                            identity = f"{work_id}/{name}"
-                            source = output_path(staging.work_video, identity)
-                            destination = output_path(working.work_video, identity)
-                            if _handoff_file(source, destination):
-                                staged_sources.append(source)
+                        source = output_path(staging.work_video if kind == "video" else staging.work_audio, identity)
+                        destination = output_path(working.work_video if kind == "video" else working.work_audio, identity)
+                        if _handoff_file(source, destination):
+                            staged_sources.append(source)
+                        staged_playback.add(field)
                     phase = "metadata handoff"
                     work_payload = payloads[f"works/index/{work_id}.json"]
                     try:
@@ -348,8 +356,8 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                         output["written"].append(f"works/index/{work_id}.json")
                     phase = "staging flags"
                     flags_changed = entry["image"] and record["image_staged"]
-                    if video_staged:
-                        record["video_package"]["staged"] = False
+                    for field in staged_playback:
+                        record[field]["staged"] = False
                         flags_changed = True
                     if entry["image"]:
                         record["image_staged"] = False
@@ -442,5 +450,5 @@ def _handoff_file(source: Path, destination: Path) -> bool:
     if source.is_symlink() or destination.is_symlink():
         raise ValueError("Catalogue media handoff must not use a symlink")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(source.read_bytes())
+    shutil.copyfile(source, destination)
     return True

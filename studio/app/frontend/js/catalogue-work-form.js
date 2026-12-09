@@ -390,29 +390,27 @@ function renderProjectMediaDisplayField(field, fieldsNode, state, options) {
       });
     });
     control.appendChild(choose);
-    state.sourceControls.set(field.key, { wrapper, choose });
-  }
 
-  if (field.key === "video_source") {
     const prepare = document.createElement("button");
     prepare.type = "button";
-    prepare.className = "studioUi__iconButton";
-    prepare.title = "Prepare video";
-    prepare.setAttribute("aria-label", prepare.title);
-    prepare.append(createStudioIcon(document, "clapperboard"));
+    prepare.className = "studioUi__button";
+    prepare.textContent = "Prepare " + kind;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "studioUi__button";
+    remove.textContent = "Remove hosted " + kind;
 
     const timer = document.createElement("span");
     timer.className = "studioUi__status";
     timer.setAttribute("role", "timer");
 
     const actions = document.createElement("div");
-    actions.className = "catalogueWorkVideo__actions";
+    actions.className = "catalogueWorkPlayback__actions";
     actions.hidden = true;
-    actions.append(prepare, timer);
+    actions.append(prepare, remove, timer);
     wrapper.appendChild(actions);
-    state.prepareVideoButton = prepare;
-    state.prepareVideoControls = actions;
-    state.prepareVideoTimer = timer;
+    state.sourceControls.set(field.key, { kind, field: kind === "audio" ? "audio_copy" : "video_package",
+      wrapper, choose, prepare, remove, actions, timer });
   }
 
   const message = document.createElement("span");

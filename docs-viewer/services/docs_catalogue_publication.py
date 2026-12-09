@@ -14,6 +14,7 @@ from docs_publication_transfer import completed_effect, delete_path, read_bytes,
 from docs_workspace_config import location_child, preview_documents_path, public_documents_path, select_workspace_stage
 from pipeline_config import load_pipeline_config
 from studio.services.catalogue.catalogue_pending_state import persist_pending_queue
+from studio.services.catalogue.catalogue_playback_selections import playback_identities
 from studio.services.catalogue.catalogue_shared_changes import SHARED_FIELDS
 from studio.services.catalogue.catalogue_staged_media import work_rendition_paths
 from studio.services.catalogue.catalogue_work_attachments import safe_download_filename
@@ -58,7 +59,8 @@ def publish_catalogue_works(repo_root: Path, workspace: Any, pending: dict[str, 
                 write_bytes(document, document_bytes)
             completed_effect(result, "Preview files removed" if deleting else "Preview files applied", document)
             identities = [(key, target.name) for key, target in media]
-            identities.extend(("catalogue/works/video", f"{work_id}/{name}") for name in selection.get("video_files", []))
+            identities.extend((f"catalogue/works/{kind}", name) for kind, name in playback_identities(work_id, selection))
+            work_media.apply(((f"catalogue/works/{kind}", name) for kind, name in playback_identities(work_id, selection, removed=True)), deleting=True)
             work_media.apply(identities, deleting=deleting)
             if not deleting:
                 work_media.apply(rendered_catalogue_assets(payload))

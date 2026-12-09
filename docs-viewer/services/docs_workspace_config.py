@@ -159,6 +159,7 @@ class DocsAssetsConfig:
     work_primary: ArtifactLocation
     work_thumbnails: ArtifactLocation
     work_files: ArtifactLocation
+    work_audio: ArtifactLocation
     work_video: ArtifactLocation
     served_path_prefix: str
     document_media_collections: tuple[str, ...]
@@ -177,7 +178,7 @@ class DocsAssetsConfig:
         return replace(self, root=root, work_root=work_root,
                        document_media=location_child(root, self.document_media.path.relative_to(self.root.path)), **{
             name: location_child(work_root, getattr(self, name).path.relative_to(self.work_root.path))
-            for name in ("work_primary", "work_thumbnails", "work_files", "work_video")
+            for name in ("work_primary", "work_thumbnails", "work_files", "work_audio", "work_video")
         })
 
     def reference_identity(self, path: Path) -> Path:
@@ -202,7 +203,7 @@ class DocsAssetsConfig:
         relative = safe_relative_path(identity, field="asset reference")
         if relative.as_posix() != identity:
             raise ValueError("asset reference must use its exact workspace-relative identity")
-        work_families = [self.work_primary.path, self.work_thumbnails.path, self.work_files.path, self.work_video.path]
+        work_families = [self.work_primary.path, self.work_thumbnails.path, self.work_files.path, self.work_audio.path, self.work_video.path]
         is_work = any(relative.is_relative_to(family.relative_to(self.work_root.path)) for family in work_families)
         path = (self.work_root.path if is_work else self.root.path) / relative
         families = work_families.copy()
@@ -269,7 +270,7 @@ def default_repo_root() -> Path:
     raise ValueError("could not resolve repository root")
 
 
-def resolve_external_data_root(docs_base_dir: Path | None = None) -> Path:
+def resolve_external_data_root(docs_base_dir: str | Path | None = None) -> Path:
     """Require the existing explicit Docs root without creating or inferring it."""
     value = str(docs_base_dir if docs_base_dir is not None else os.environ.get(DOTLINEFORM_DOCS_BASE_DIR_ENV) or "").strip()
     if not value:
@@ -524,7 +525,7 @@ def _assets(raw: Any, *, workspace_root: ArtifactLocation,
             document_media_collections: tuple[str, ...], media_types: tuple[str, ...], assets_base_dir: Path | None,
             work_assets_base_dir: Path | None) -> DocsAssetsConfig:
     item = _object(raw, field="assets", required={
-        "roots", "document_media", "work_primary", "work_thumbnails", "work_files", "work_video", "served_path_prefix",
+        "roots", "document_media", "work_primary", "work_thumbnails", "work_files", "work_audio", "work_video", "served_path_prefix",
     })
     raw_roots = _object(item["roots"], field="assets.roots", required=set(STAGES))
     roots = {}
@@ -540,7 +541,7 @@ def _assets(raw: Any, *, workspace_root: ArtifactLocation,
         roots = {stage: ArtifactLocation(EXTERNAL_LOCAL_PROVIDER, assets_base_dir) for stage in STAGES}
     paths = {
         key: safe_relative_path(item[key], field=f"assets.{key}")
-        for key in ("document_media", "work_primary", "work_thumbnails", "work_files", "work_video")
+        for key in ("document_media", "work_primary", "work_thumbnails", "work_files", "work_audio", "work_video")
     }
     if work_assets_base_dir is not None:
         if (not work_assets_base_dir.is_absolute() or ".." in work_assets_base_dir.parts

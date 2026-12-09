@@ -1622,6 +1622,12 @@ body.docs-viewer-service{
   object-position: center top;
 }
 
+.docsViewerCatalogueAudio{
+  display: block;
+  width: 100%;
+  margin: var(--docs-viewer-space-2) auto 0;
+}
+
 .docsViewer__mediaDetailVideo{
   aspect-ratio: var(--docs-media-aspect-ratio);
   background: #000;

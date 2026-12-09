@@ -34,6 +34,7 @@ class CatalogueMediaTransfers:
                 source_owner = {"primary": self.workspace.assets.work_primary,
                                 "thumbs": self.workspace.assets.work_thumbnails,
                                 "files": self.workspace.assets.work_files,
+                                "audio": self.workspace.assets.work_audio,
                                 "video": self.workspace.assets.work_video}[key.rsplit("/", 1)[1]]
                 data = write_bytes(preview, read_bytes(confined(source_owner.path, identity)))
             completed_effect(self.result, "Preview files removed" if deleting else "Preview files applied", preview)

@@ -52,7 +52,8 @@ from catalogue.catalogue_refresh_service import catalogue_refresh_status, refres
 from local_env import runtime_env  # noqa: E402
 from catalogue.catalogue_work_attachments import MAX_WORK_ATTACHMENT_BYTES, MAX_WORK_METADATA_BYTES, WorkAttachment  # noqa: E402
 from catalogue.catalogue_work_source_actions import open_work_source_target  # noqa: E402
-from catalogue.catalogue_work_video import VIDEO_SOURCE_EXTENSIONS, prepare_work_video  # noqa: E402
+from catalogue.catalogue_work_playback import change_hosted_playback  # noqa: E402
+from catalogue.catalogue_work_video import VIDEO_SOURCE_EXTENSIONS  # noqa: E402
 
 
 CATALOGUE_READ_KEYS = {
@@ -79,6 +80,9 @@ def catalogue_get_payload(repo_root: Path, api_path: str, query: Mapping[str, li
                 "work/create-batch",
                 "work/save",
                 "work/prepare-video",
+                "work/prepare-audio",
+                "work/remove-hosted-video",
+                "work/remove-hosted-audio",
                 "series/create",
                 "series/save",
                 "gallery/create",
@@ -114,10 +118,12 @@ def catalogue_post_response(
         return HTTPStatus.OK, selected_work_records_payload(repo_root, body)
     if api_path == "/project-media/open":
         return HTTPStatus.OK, open_work_source_target(repo_root, body, dry_run=dry_run)
-    if api_path == "/work/prepare-video":
+    if api_path in {"/work/prepare-video", "/work/prepare-audio", "/work/remove-hosted-video", "/work/remove-hosted-audio"}:
         if dry_run:
-            raise ValueError("Prepare video cannot run as a dry run")
-        return HTTPStatus.OK, prepare_work_video(repo_root, body)
+            raise ValueError("Hosted playback changes cannot run as a dry run")
+        return HTTPStatus.OK, change_hosted_playback(
+            repo_root, body, kind=api_path.rsplit("-", 1)[1], remove=api_path.startswith("/work/remove-"),
+        )
     if api_path == "/refresh":
         if body:
             raise ValueError("Refresh Catalogue takes an empty request")

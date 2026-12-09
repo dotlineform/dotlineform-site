@@ -33,9 +33,10 @@ export function bindWorkEditorEvents(state, callbacks = {}) {
   state.refreshButton.addEventListener("click", () => {
     runAsync(callbacks.refreshCatalogue, "catalogue_work_editor: unexpected refresh failure");
   });
-  state.prepareVideoButton.addEventListener("click", () => {
-    runAsync(callbacks.prepareVideo, "catalogue_work_editor: unexpected video preparation failure");
-  });
+  for (const control of state.sourceControls.values()) {
+    control.prepare.addEventListener("click", () => runAsync(callbacks.changePlayback, "Playback preparation failed", control, false));
+    control.remove.addEventListener("click", () => runAsync(callbacks.changePlayback, "Playback removal failed", control, true));
+  }
   state.deleteButton.addEventListener("click", () => {
     runAsync(callbacks.deleteCurrentWork, "catalogue_work_editor: unexpected delete failure");
   });

@@ -8,7 +8,7 @@ function escape(value) {
   });
 }
 
-function resourceUrl(value) {
+export function catalogueResourceUrl(value) {
   if (typeof value !== "string" || !value || Array.from(value).some(function (character) {
     var code = character.charCodeAt(0);
     return /\s/.test(character) || character === "\\" || code <= 31 || code === 127;
@@ -25,7 +25,7 @@ export function catalogueCreditMarkup(parts) {
     var label = escape(part.text);
     if (!part.url) return label;
     try {
-      return '<a href="' + escape(resourceUrl(part.url)) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+      return '<a href="' + escape(catalogueResourceUrl(part.url)) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
     } catch {
       return label;
     }
@@ -48,9 +48,30 @@ function imageControl(presentation, entry, destinationLabel, entryHref) {
     + '<span data-docs-media-placeholder hidden>' + title + "</span></button>";
 }
 
+/** Mount one native player beneath its cover. Its view owner releases it on navigation. */
+export function mountCatalogueAudio(pane, url, label) {
+  const audio = pane.ownerDocument.createElement("audio");
+  audio.className = "docsViewerCatalogueAudio";
+  audio.controls = true;
+  audio.preload = "metadata";
+  audio.setAttribute("aria-label", label);
+  audio.src = url;
+  pane.appendChild(audio);
+  return () => {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  };
+}
+
+export function pauseCatalogueEntryPlayback(root) {
+  const player = root.querySelector(".docsViewerCatalogueEntry__image :is(audio, video)");
+  if (player && !player.paused) player.pause();
+}
+
 function videoControl(presentation) {
   var image = presentation.image;
-  return '<video class="docsViewerCatalogueEntry__frame" data-docs-catalogue-entry-video controls playsinline crossorigin="anonymous" preload="metadata"'
+  return '<video class="docsViewerCatalogueEntry__frame" controls playsinline crossorigin="anonymous" preload="metadata"'
     + ' aria-label="' + escape(presentation.label) + '" poster="' + escape(image.src) + '"'
     + ' style="aspect-ratio: ' + image.width_px + ' / ' + image.height_px + ';"'
     + ' width="' + image.width_px + '" height="' + image.height_px + '"></video>'
@@ -108,7 +129,7 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHre
   var details = entry.metadata_lines.slice(0, -2).map(escape).join("<br>");
   var catalogueNumber = escape(entry.metadata_lines.at(-1));
   var rows = entry.resources.map(function (resource) {
-    var url = resource.kind === "download" ? downloadUrl(resource.identity) : resourceUrl(resource.url);
+    var url = resource.kind === "download" ? downloadUrl(resource.identity) : catalogueResourceUrl(resource.url);
     var icon = resource.kind === "download" ? "file" : "link";
     return "<li>" + iconMarkup(icon) + ' <a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + escape(resource.label) + "</a></li>";
   }).join("");
@@ -134,6 +155,7 @@ export function mountCatalogueDocument(context) {
         var work = reference.presentation === "entry" ? catalogue.work : null;
         var image = context.image(work ? work.image : reference.render);
         presentation = { label: image.alt, image: image, entry: work && work.entry, galleries: work && work.galleries };
+        if (work?.audio) presentation.audioUrl = context.audioUrl(work.audio);
         if (work?.video) presentation.videoUrl = context.videoUrl(work.video);
         if (reference.options.left_size === "thumbnail") {
           slot.style.setProperty("--docs-viewer-thumbnail-width", image.width_px + "px");
@@ -141,6 +163,9 @@ export function mountCatalogueDocument(context) {
       }
       var entryHref = reference.options.open_entry ? context.catalogueEntryHref(reference.target.id) : "";
       slot.innerHTML = catalogueReferenceMarkup(reference, presentation, context.downloadUrl, entryHref);
+      if (presentation?.audioUrl) {
+        cleanups.push(mountCatalogueAudio(slot.querySelector(".docsViewerCatalogueEntry__image"), presentation.audioUrl, presentation.label));
+      }
       if (presentation?.videoUrl) {
         cleanups.push(mountCatalogueVideo(slot.querySelector("video"), slot.querySelector("[data-catalogue-video-status]"), presentation.videoUrl));
       }

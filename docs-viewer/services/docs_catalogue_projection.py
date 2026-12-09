@@ -92,10 +92,13 @@ def adopt_catalogue_work(
     }
     if work.get("credit"):
         entry["credit"] = credit_parts(work["credit"])
+    if work.get("has_media_links"):
+        entry["has_media_links"] = True
     return {
         **({"series_id": work["series_id"]} if "series_id" in work else {}),
         **({"work_marker": work["medium"]} if work.get("medium") in ("video", "music") else {}),
         "entry": entry,
+        **({"audio": work["audio"]} if "audio" in work else {}),
         **({"video": work["video"]} if "video" in work else {}),
         "image": image,
         "full_image": full_image,

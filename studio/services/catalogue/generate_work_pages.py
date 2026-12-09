@@ -59,10 +59,14 @@ def catalogue_payloads(
             work["series_id"] = source["series_id"]
         if "video_package" in source:
             work["video"] = f"{wid}/master.m3u8"
+        if "audio_copy" in source:
+            work["audio"] = f"{wid}.m4a"
         links = [{key: value for key, value in link.items() if key != "hosts_file"} for link in source.get("links", [])]
         downloads = list(source.get("downloads", []))
         if links:
             work["links"] = links
+            if source.get("audio_source") or source.get("video_source"):
+                work["has_media_links"] = True
         if downloads:
             if media_config is None:
                 media_config = json.loads((repo_root / "site-tools/config/site-tools.json").read_text())["media"]
