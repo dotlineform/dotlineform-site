@@ -5609,11 +5609,25 @@
       "last_updated": "2026-10-01"
     },
     {
+      "doc_id": "05329",
+      "title": "a world of linearity",
+      "added_date": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "work_marker": "music"
+    },
+    {
       "doc_id": "04968",
       "title": "a world of non-linearity",
       "added_date": "2026-10-23",
       "last_updated": "2026-10-23",
       "work_marker": "video"
+    },
+    {
+      "doc_id": "05327",
+      "title": "a world of non-linearity",
+      "added_date": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "work_marker": "music"
     },
     {
       "doc_id": "04969",
@@ -5641,6 +5655,13 @@
       "work_marker": "video"
     },
     {
+      "doc_id": "05328",
+      "title": "a world of non-linearity (nerve)",
+      "added_date": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "work_marker": "music"
+    },
+    {
       "doc_id": "04972",
       "title": "a world of non-linearity (nerve) above the wasteland (nerve theme)",
       "added_date": "2026-10-23",
@@ -5665,6 +5686,13 @@
       "last_updated": "2026-10-23"
     },
     {
+      "doc_id": "05331",
+      "title": "a world of non-linearity (nerve) long version",
+      "added_date": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "work_marker": "music"
+    },
+    {
       "doc_id": "04976",
       "title": "a world of non-linearity (nerve) there are whispers at the door",
       "added_date": "2026-10-23",
@@ -5687,6 +5715,13 @@
       "title": "a world of non-linearity (the exact location of yesterday)",
       "added_date": "2026-10-23",
       "last_updated": "2026-10-23"
+    },
+    {
+      "doc_id": "05330",
+      "title": "a world of non-linearity dub",
+      "added_date": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "work_marker": "music"
     },
     {
       "doc_id": "04697",

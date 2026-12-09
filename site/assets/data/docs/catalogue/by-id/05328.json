@@ -1,0 +1,61 @@
+{
+  "doc_id": "05328",
+  "title": "a world of non-linearity (nerve)",
+  "added_date": "2026-12-09 20:58:42",
+  "last_updated": "2026-12-09 20:58:42",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05328"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "193",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2011",
+          "music",
+          "09:50",
+          "",
+          "cat. 05328"
+        ],
+        "resources": []
+      },
+      "audio": "05328.m4a",
+      "image": {
+        "alt": "a world of non-linearity (nerve)",
+        "width_px": 1181,
+        "height_px": 1181,
+        "version": 1,
+        "default": "05328-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05328-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05328-primary-1200.webp",
+            "width_px": 1181
+          }
+        ]
+      },
+      "full_image": "05328-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "374",
+          "label": "a world of non-linearity (soundtrack)",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

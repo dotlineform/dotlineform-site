@@ -1,0 +1,61 @@
+{
+  "doc_id": "05327",
+  "title": "a world of non-linearity",
+  "added_date": "2026-12-09 20:48:56",
+  "last_updated": "2026-12-09 20:48:56",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05327"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "193",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2011",
+          "music",
+          "10:02",
+          "",
+          "cat. 05327"
+        ],
+        "resources": []
+      },
+      "audio": "05327.m4a",
+      "image": {
+        "alt": "a world of non-linearity",
+        "width_px": 1181,
+        "height_px": 1181,
+        "version": 1,
+        "default": "05327-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05327-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05327-primary-1200.webp",
+            "width_px": 1181
+          }
+        ]
+      },
+      "full_image": "05327-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "374",
+          "label": "a world of non-linearity (soundtrack)",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

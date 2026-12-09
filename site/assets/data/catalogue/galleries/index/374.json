@@ -1,0 +1,41 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-09T20:58:36Z",
+    "gallery_id": "374"
+  },
+  "gallery": {
+    "gallery_id": "374",
+    "title": "a world of non-linearity (soundtrack)",
+    "marker": "music",
+    "track_ids": {
+      "05327": 1,
+      "05328": 2,
+      "05329": 3,
+      "05330": 4,
+      "05331": 5
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "05327",
+      "title": "a world of non-linearity"
+    },
+    {
+      "work_id": "05328",
+      "title": "a world of non-linearity (nerve)"
+    },
+    {
+      "work_id": "05329",
+      "title": "a world of linearity"
+    },
+    {
+      "work_id": "05330",
+      "title": "a world of non-linearity dub"
+    },
+    {
+      "work_id": "05331",
+      "title": "a world of non-linearity (nerve) long version"
+    }
+  ]
+}

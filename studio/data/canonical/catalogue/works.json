@@ -84940,7 +84940,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "1 - the exact location of yesterday.jpg",
-      "audio_source": "music/the exact location of yesterday.wav",
+      "audio_source": "music/the exact location of yesterday.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "the exact location of yesterday",
@@ -84958,10 +84961,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05316": {
       "work_id": "05316",
@@ -84969,7 +84969,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "2 - alkine.jpg",
-      "audio_source": "music/alkine.wav",
+      "audio_source": "music/alkine.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "alkine",
@@ -84987,10 +84990,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05317": {
       "work_id": "05317",
@@ -84998,7 +84998,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "3 - dream one.jpg",
-      "audio_source": "music/dream one.wav",
+      "audio_source": "music/dream one.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "dream one",
@@ -85016,10 +85019,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05318": {
       "work_id": "05318",
@@ -85027,7 +85027,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "4 - an inexpensive way of travelling.jpg",
-      "audio_source": "music/an inexpensive way of travelling.wav",
+      "audio_source": "music/an inexpensive way of travelling.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "an inexpensive way of travelling",
@@ -85045,10 +85048,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05319": {
       "work_id": "05319",
@@ -85056,7 +85056,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "5 - future.jpg",
-      "audio_source": "music/future.wav",
+      "audio_source": "music/future.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "future",
@@ -85074,10 +85077,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05320": {
       "work_id": "05320",
@@ -85085,7 +85085,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "6 - residue.jpg",
-      "audio_source": "music/residue.wav",
+      "audio_source": "music/residue.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "residue",
@@ -85103,10 +85106,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05321": {
       "work_id": "05321",
@@ -85114,7 +85114,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "7 - irrational.jpg",
-      "audio_source": "music/irrational.wav",
+      "audio_source": "music/irrational.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "irrational",
@@ -85132,10 +85135,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05322": {
       "work_id": "05322",
@@ -85143,7 +85143,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "8 - metaphysics.jpg",
-      "audio_source": "music/metaphysics.wav",
+      "audio_source": "music/metaphysics.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "metaphysics",
@@ -85161,10 +85164,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05323": {
       "work_id": "05323",
@@ -85172,7 +85172,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "9 - simplicity.jpg",
-      "audio_source": "music/simplicity.wav",
+      "audio_source": "music/simplicity.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "simplicity",
@@ -85190,10 +85193,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05324": {
       "work_id": "05324",
@@ -85201,7 +85201,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "10 - clarity.jpg",
-      "audio_source": "music/clarity.wav",
+      "audio_source": "music/clarity.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "clarity",
@@ -85219,10 +85222,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05325": {
       "work_id": "05325",
@@ -85230,7 +85230,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "11 - close.jpg",
-      "audio_source": "music/close.wav",
+      "audio_source": "music/close.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "close",
@@ -85248,10 +85251,7 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
-      "audio_copy": {
-        "staged": false
-      }
+      ]
     },
     "05326": {
       "work_id": "05326",
@@ -85259,7 +85259,10 @@
       "project_folder": "intuition (2020)",
       "project_subfolder": "album assets",
       "project_filename": "12 - slow motion.jpg",
-      "audio_source": "music/slow motion.wav",
+      "audio_source": "music/slow motion.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "slow motion",
@@ -85277,7 +85280,104 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ],
+      ]
+    },
+    "05327": {
+      "work_id": "05327",
+      "series_id": "193",
+      "project_folder": "a world of non-linearity (soundtrack)",
+      "project_subfolder": "album assets",
+      "project_filename": "a world of non-linearity.jpg",
+      "audio_source": "music/a world of non-linearity.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "a world of non-linearity",
+      "year": 2011,
+      "year_display": "2011",
+      "medium": "music",
+      "duration": "10:02",
+      "width_px": 1181,
+      "height_px": 1181,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05328": {
+      "work_id": "05328",
+      "series_id": "193",
+      "project_folder": "a world of non-linearity (soundtrack)",
+      "project_subfolder": "album assets",
+      "project_filename": "a world of non-linearity (nerve).jpg",
+      "audio_source": "music/a world of non-linearity (nerve).flac",
+      "audio_copy": {
+        "staged": false
+      },
+      "media_version": 1,
+      "image_staged": false,
+      "title": "a world of non-linearity (nerve)",
+      "year": 2011,
+      "year_display": "2011",
+      "medium": "music",
+      "duration": "09:50",
+      "width_px": 1181,
+      "height_px": 1181
+    },
+    "05329": {
+      "work_id": "05329",
+      "series_id": "193",
+      "project_folder": "a world of non-linearity (soundtrack)",
+      "project_subfolder": "album assets",
+      "project_filename": "a world of linearity.jpg",
+      "audio_source": "music/a world of linearity.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "a world of linearity",
+      "year": 2011,
+      "year_display": "2011",
+      "medium": "music",
+      "duration": "05:16",
+      "width_px": 1181,
+      "height_px": 1181,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05330": {
+      "work_id": "05330",
+      "series_id": "193",
+      "project_folder": "a world of non-linearity (soundtrack)",
+      "project_subfolder": "album assets",
+      "project_filename": "a world of non-linearity dub.jpg",
+      "audio_source": "music/a world of non-linearity dub.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "a world of non-linearity dub",
+      "year": 2011,
+      "year_display": "2011",
+      "medium": "music",
+      "duration": "02:37",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05331": {
+      "work_id": "05331",
+      "series_id": "193",
+      "project_folder": "a world of non-linearity (soundtrack)",
+      "project_subfolder": "album assets",
+      "project_filename": "a world of non-linearity (nerve) long version.jpg",
+      "audio_source": "music/a world of non-linearity (nerve) long version.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "a world of non-linearity (nerve) long version",
+      "year": 2011,
+      "year_display": "2011",
+      "medium": "music",
+      "duration": "30:03",
+      "width_px": 1181,
+      "height_px": 1181,
       "audio_copy": {
         "staged": false
       }

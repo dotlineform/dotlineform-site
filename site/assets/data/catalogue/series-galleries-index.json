@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-07T18:22:28Z"
+    "generated_at_utc": "2026-12-09T20:54:20Z"
   },
   "series_galleries": {
     "001": [
@@ -1148,6 +1148,12 @@
       {
         "gallery_id": "372",
         "title": "signals"
+      }
+    ],
+    "193": [
+      {
+        "gallery_id": "374",
+        "title": "a world of non-linearity (soundtrack)"
       }
     ]
   }

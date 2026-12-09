@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-07T18:22:28Z"
+    "generated_at_utc": "2026-12-09T20:48:36Z"
   },
   "galleries": {
     "001": {
@@ -815,6 +815,10 @@
     "373": {
       "gallery_id": "373",
       "title": "intuition"
+    },
+    "374": {
+      "gallery_id": "374",
+      "title": "a world of non-linearity (soundtrack)"
     }
   }
 }

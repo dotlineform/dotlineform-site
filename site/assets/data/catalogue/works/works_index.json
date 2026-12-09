@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-07T22:43:15Z"
+    "generated_at_utc": "2026-12-09T20:58:36Z"
   },
   "works": {
     "00001": {
@@ -21031,6 +21031,26 @@
     "05326": {
       "work_id": "05326",
       "title": "slow motion"
+    },
+    "05327": {
+      "work_id": "05327",
+      "title": "a world of non-linearity"
+    },
+    "05328": {
+      "work_id": "05328",
+      "title": "a world of non-linearity (nerve)"
+    },
+    "05329": {
+      "work_id": "05329",
+      "title": "a world of linearity"
+    },
+    "05330": {
+      "work_id": "05330",
+      "title": "a world of non-linearity dub"
+    },
+    "05331": {
+      "work_id": "05331",
+      "title": "a world of non-linearity (nerve) long version"
     }
   }
 }
