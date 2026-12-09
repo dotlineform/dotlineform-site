@@ -84958,7 +84958,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05316": {
       "work_id": "05316",
@@ -84984,7 +84987,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05317": {
       "work_id": "05317",
@@ -85010,7 +85016,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05318": {
       "work_id": "05318",
@@ -85036,7 +85045,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05319": {
       "work_id": "05319",
@@ -85062,7 +85074,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05320": {
       "work_id": "05320",
@@ -85088,7 +85103,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05321": {
       "work_id": "05321",
@@ -85114,7 +85132,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05322": {
       "work_id": "05322",
@@ -85140,7 +85161,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05323": {
       "work_id": "05323",
@@ -85166,7 +85190,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05324": {
       "work_id": "05324",
@@ -85192,7 +85219,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05325": {
       "work_id": "05325",
@@ -85218,7 +85248,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     },
     "05326": {
       "work_id": "05326",
@@ -85244,7 +85277,10 @@
           "label": "intuition album [Bandcamp]",
           "hosts_file": true
         }
-      ]
+      ],
+      "audio_copy": {
+        "staged": false
+      }
     }
   }
 }
