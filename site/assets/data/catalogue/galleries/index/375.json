@@ -1,0 +1,19 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-09T21:39:20Z",
+    "gallery_id": "375"
+  },
+  "gallery": {
+    "gallery_id": "375",
+    "title": "balance machine (soundtrack)",
+    "marker": "music",
+    "track_ids": {}
+  },
+  "member_works": [
+    {
+      "work_id": "05332",
+      "title": "balance machine 1"
+    }
+  ]
+}

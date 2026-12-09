@@ -1,0 +1,61 @@
+{
+  "doc_id": "05332",
+  "title": "balance machine 1",
+  "added_date": "2026-12-09 21:39:24",
+  "last_updated": "2026-12-09 21:39:24",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05332"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "194",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2011",
+          "music",
+          "04.08",
+          "",
+          "cat. 05332"
+        ],
+        "resources": []
+      },
+      "audio": "05332.m4a",
+      "image": {
+        "alt": "balance machine 1",
+        "width_px": 1181,
+        "height_px": 1181,
+        "version": 1,
+        "default": "05332-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05332-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05332-primary-1200.webp",
+            "width_px": 1181
+          }
+        ]
+      },
+      "full_image": "05332-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "375",
+          "label": "balance machine (soundtrack)",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

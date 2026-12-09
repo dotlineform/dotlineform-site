@@ -85381,6 +85381,26 @@
       "audio_copy": {
         "staged": false
       }
+    },
+    "05332": {
+      "work_id": "05332",
+      "series_id": "194",
+      "project_folder": "balance machine (soundtrack)",
+      "project_subfolder": "album assets",
+      "project_filename": "balance machine 1.png",
+      "audio_source": "music/balance machine 1.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "balance machine 1",
+      "year": 2011,
+      "year_display": "2011",
+      "medium": "music",
+      "duration": "04.08",
+      "width_px": 1181,
+      "height_px": 1181,
+      "audio_copy": {
+        "staged": false
+      }
     }
   }
 }

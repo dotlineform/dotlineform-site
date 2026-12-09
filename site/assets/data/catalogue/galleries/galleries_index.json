@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-09T20:48:36Z"
+    "generated_at_utc": "2026-12-09T21:39:20Z"
   },
   "galleries": {
     "001": {
@@ -819,6 +819,10 @@
     "374": {
       "gallery_id": "374",
       "title": "a world of non-linearity (soundtrack)"
+    },
+    "375": {
+      "gallery_id": "375",
+      "title": "balance machine (soundtrack)"
     }
   }
 }

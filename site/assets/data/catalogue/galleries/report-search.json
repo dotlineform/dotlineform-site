@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_gallery_report_search_v1",
-    "generated_at_utc": "2026-12-09T20:58:36Z"
+    "generated_at_utc": "2026-12-09T21:39:20Z"
   },
   "galleries": {
     "001": "10,000",
@@ -207,7 +207,8 @@
     "371": "rain",
     "372": "signals",
     "373": "intuition",
-    "374": "a world of non-linearity (soundtrack)"
+    "374": "a world of non-linearity (soundtrack)",
+    "375": "balance machine (soundtrack)"
   },
   "gallery_ids_by_work": {
     "00001": [
@@ -16040,6 +16041,9 @@
     ],
     "05331": [
       "374"
+    ],
+    "05332": [
+      "375"
     ]
   },
   "presentation_by_gallery": {
@@ -16059,6 +16063,9 @@
       "marker": "music"
     },
     "374": {
+      "marker": "music"
+    },
+    "375": {
       "marker": "music"
     }
   },
@@ -16264,6 +16271,7 @@
     "371": "2026-12-06",
     "372": "2026-12-07",
     "373": "2026-12-07",
-    "374": "2026-12-09"
+    "374": "2026-12-09",
+    "375": "2026-12-09"
   }
 }

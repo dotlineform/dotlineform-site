@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-09T20:58:36Z"
+    "generated_at_utc": "2026-12-09T21:39:20Z"
   },
   "works": {
     "00001": {
@@ -21051,6 +21051,10 @@
     "05331": {
       "work_id": "05331",
       "title": "a world of non-linearity (nerve) long version"
+    },
+    "05332": {
+      "work_id": "05332",
+      "title": "balance machine 1"
     }
   }
 }
