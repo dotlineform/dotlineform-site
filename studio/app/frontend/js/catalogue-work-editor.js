@@ -646,6 +646,7 @@ async function init() {
     await loadInitialWorkEditorData(state);
     state.seriesBrowser = createWorkSeriesBrowser(state, elements, {
       draftHasChanges: () => draftHasChanges(state),
+      showGalleryShortcut: state.galleryPicker.showDisplayedGallery,
       onBrowseKindChange: () => updateEditorState(state),
       onTrackChange: () => updateEditorState(state),
       onEditDefinition: workFormOptions(state).onEditDefinition,

@@ -46,6 +46,7 @@ export function renderWorkGalleryPicker(state) {
     picker.chipsNode.append(chip);
   }
   if (!ids.length) picker.chipsNode.append(node("span", "studioForm__meta", "No galleries selected."));
+  picker.chipsNode.append(picker.addDisplayedButton);
   picker.searchInput.value = "";
   picker.searchController.close();
   setWorkGalleryPickerAvailability(state);
@@ -92,7 +93,23 @@ export function createWorkGalleryPicker(field, fieldsNode, state, options) {
   control.append(chipsNode, searchRow);
   wrapper.append(label, control);
   fieldsNode.append(wrapper);
-  state.galleryPicker = { wrapper, chipsNode, searchInput, popupNode, searchController: null };
+  const addDisplayedButton = node("button", "studioUi__iconButton");
+  addDisplayedButton.type = "button";
+  addDisplayedButton.title = "Add to displayed Gallery";
+  addDisplayedButton.setAttribute("aria-label", addDisplayedButton.title);
+  addDisplayedButton.append(createStudioIcon(document, "image-plus"));
+  addDisplayedButton.hidden = true;
+  addDisplayedButton.addEventListener("click", () => {
+    add(addDisplayedButton.dataset.galleryId);
+    searchInput.focus();
+  });
+  function showDisplayedGallery(gallery) {
+    const show = gallery && state.mode === "single" && state.currentRecord
+      && !state.draft.gallery_ids.includes(gallery.gallery_id);
+    addDisplayedButton.hidden = !show;
+    if (show) addDisplayedButton.dataset.galleryId = gallery.gallery_id;
+  }
+  state.galleryPicker = { wrapper, chipsNode, searchInput, popupNode, addDisplayedButton, showDisplayedGallery, searchController: null };
 
   function changeSelection(ids) {
     if (disabled(state)) return;

@@ -17,6 +17,8 @@ Startup sends separate Work and Series search requests. Work search reads canoni
 
 Member rows sort by title, with numeric title parts in natural order. A Music Gallery uses Track ID order. Click selects a Work, Shift-click selects a range, and Command-click toggles individual selections. The list uses exact Work IDs even when titles repeat.
 
+Choose **Find works…** beside **find work id** to search saved Works by title, Work ID, Medium or Series title. Each result shows a thumbnail, title, ID, Medium and Series. Choose a result to open it in the editor. The left panel keeps the Series or Gallery you were browsing. Reopening the finder restores the query and scroll position for this editor session and shows the latest saved values.
+
 ## Create And Save
 
 New Work defaults to the displayed Series, when one is open. The suggested Work ID is above the highest saved ID; a valid unused five-digit ID can be entered for an individual creation. Series, Title, Year and Year display are required, with Work ID additionally required in New mode. Confirming an image fills an empty New title from the filename stem. Source and saved data preserve authored text. Series changes in an open list do not silently overwrite the draft.
@@ -44,6 +46,8 @@ In a Gallery marked **Music**, select one member and enter its **Track ID** in t
 Gallery New/Edit accepts Title, an optional single-line Description and a Painting, Video, Book or Music marker. Music Galleries accept Works of any Medium. The same-type duplicate-title warning uses the loaded definitions and allows saving. Series and Gallery titles may coincide. The browser owns title completion and the exact loaded Series choice. In Series view **Relates to all works in this series** changes the explicit relevance pair. The Gallery's direct membership remains a separate choice. Gallery view preserves such pairs during title or presentation edits.
 
 Use Galleries for editorial groups and the Work's Medium for descriptive text. **Add works…** searches saved Work title, ID or Medium and can populate an empty Gallery. Save or discard a dirty Work draft first. Checked selections persist across searches. **Add selected** saves the chosen memberships in one batch, preserving each Work's Series and other memberships.
+
+With a Gallery displayed on the left and one saved Work open, the **Add to displayed Gallery** icon appears beside the Work's Gallery pills when the Gallery is missing from the draft. Click it to add the pill, make any Medium correction, then **Save** once for both changes. You can remove the pill before saving.
 
 ## Bulk Editing
 

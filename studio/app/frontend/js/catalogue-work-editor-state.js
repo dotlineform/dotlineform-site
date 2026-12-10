@@ -33,6 +33,7 @@ export function collectWorkEditorElements() {
     resourcesMetaNode: "catalogueWorkResourcesMeta",
     resourcesResultsNode: "catalogueWorkResourcesResults",
     searchNode: "catalogueWorkSearch",
+    findWorksButton: "catalogueWorkFindWorks",
     popupNode: "catalogueWorkPopup",
     popupListNode: "catalogueWorkPopupList",
     newButton: "catalogueWorkNew",

@@ -1,0 +1,12 @@
+# how to find works by medium
+
+I’d start in **Studio → Catalogue Work → `painting` Gallery → Add works…**. That picker already searches the saved **Medium** as well as Work title and ID. Try `acrylic`, `paint` and `watercolour` in turn. Each result shows its Medium and Series, existing Gallery members are marked, and your selections carry across searches until you click **Add selected**. [Catalogue Work Editor](/Users/dlf/Developer/dotlineform/dotlineform-site/documentation/reference/Catalogue_Work_Editor.md:46)
+
+I checked the saved Catalogue. **127 Works across 16 Series** have one of those three terms in their Medium. The `painting` Gallery already contains two of them, *mother and child* and *mother and child (detail)*, leaving **125 candidates**. That gives you a starting list, with two cases worth handling differently.
+
+- **Five complete Series are easy to review.** Every Work has a matching Medium in *dotlineform (2021)* (40), *field* (8), *entangled form* (4), *gesture in grey* (2) and *flowers for mum* (2). Together those account for 56 candidates.
+- **Some paintings need editorial judgment.** All seven Works in *forms painting* have Medium `mixed media on canvas`, so a Medium-only search for paint would miss the whole Series. Conversely, *abstract paintings (2024)* contains 69 Works recorded as `digital c-type print`, two as `mixed media on board` and one with no Medium. I’d review that Series individually. [Saved Works](/Users/dlf/Developer/dotlineform/dotlineform-site/studio/data/canonical/catalogue/works.json) · [Gallery memberships](/Users/dlf/Developer/dotlineform/dotlineform-site/studio/data/canonical/catalogue/galleries-by-work.json)
+
+For a lasting improvement, **I’d improve `Add works…` first**. Give it an **exact Medium filter** that accepts several saved values, then group the results by Series. A row such as **`dotlineform (2021) · 40 of 40 Works match`** or **`body · 18 of 45 Works match`**, with **Select matching Works** beside it, would answer both questions in the place where you can act. The picker already has the Work, Medium, Series and membership data it needs.
+
+I’d keep **Relates to all works in this series** as a separate editorial choice. That setting makes the Gallery relevant across the Series. **Add selected** is what actually places the chosen Works in the Gallery. [Catalogue source model](/Users/dlf/Developer/dotlineform/dotlineform-site/documentation/reference/Catalogue_Source_Model.md#relationships-and-identity)

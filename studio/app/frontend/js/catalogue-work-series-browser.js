@@ -2,7 +2,7 @@ import { compareGalleryMembers } from "/shared/frontend/js/catalogue-gallery-ord
 import { createRecordList } from "/shared/frontend/js/record-list.js";
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { bindSearchList } from "/shared/frontend/js/search-list.js";
-import { openAddGalleryWorksModal } from "./catalogue-add-gallery-works-modal.js";
+import { openAddGalleryWorksModal, openWorkFinder } from "./catalogue-work-picker.js";
 import { confirmCatalogueActionModal } from "./catalogue-editor-action-modals.js";
 import { buildWorkThumbPreview } from "./catalogue-media-preview.js";
 import { syncWorkSeriesUrl, workBulkEditingPaused } from "./catalogue-work-route-state.js";
@@ -36,7 +36,8 @@ function getBrowseMatches(seriesById, galleriesById, rawQuery) {
 export function createWorkSeriesBrowser(state, elements, options) {
   const { seriesBrowseSearch: search, seriesBrowsePopup: popup, seriesBrowseMembers: members,
     seriesBrowseStatus: status, seriesBrowseCount: count, seriesBrowseEdit: edit,
-    browseNew: newButton, trackField, trackInput, galleryShortcuts, galleryAddWorks: addWorksButton, editorPane, summaryPanelNode } = elements;
+    browseNew: newButton, trackField, trackInput, galleryShortcuts, galleryAddWorks: addWorksButton, findWorksButton, editorPane, summaryPanelNode } = elements;
+  const finderView = { query: "", scrollTop: 0 };
   let browseTarget = null;
   let list = null;
   let visibleIds = new Set();
@@ -118,6 +119,8 @@ export function createWorkSeriesBrowser(state, elements, options) {
     newButton.disabled = unavailable;
     addWorksButton.hidden = !browsingGallery;
     addWorksButton.disabled = unavailable || !browsingGallery;
+    findWorksButton.disabled = unavailable;
+    options.showGalleryShortcut(browsingGallery ? browsedDefinition() : null);
     galleryShortcuts.inert = unavailable;
     members.inert = unavailable;
     members.setAttribute("aria-busy", String(opening));
@@ -210,7 +213,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
       initialSelection: visibleSelection(),
       getRecordId: record => record.workId,
       onSelectionChange: ({ selections }) => {
-        void openMembers(selections.map(selection => selection.id));
+        void openSelection(selections.map(selection => selection.id), search);
       }
     });
     renderedMembersKey = membersKey;
@@ -225,19 +228,21 @@ export function createWorkSeriesBrowser(state, elements, options) {
     return workBulkEditingPaused(state) ? [] : selectedWorkIds().filter(id => visibleIds.has(id));
   }
 
-  async function openMembers(workIds) {
+  async function openSelection(workIds, opener) {
     if (busy() || (!workBulkEditingPaused(state)
       && workIds.slice().sort().join(",") === selectedWorkIds().slice().sort().join(","))) return;
     const previousSearch = state.searchNode.value;
+    const previousTarget = browseTarget;
+    const fromFinder = opener === findWorksButton;
     opening = true;
     syncAvailability();
     try {
-      if (state.mode !== "bulk" && options.draftHasChanges()) {
+      if ((fromFinder || state.mode !== "bulk") && options.draftHasChanges()) {
         const confirmed = await confirmCatalogueActionModal(state, {
           title: "Discard unsaved Work changes?",
           message: "Change the Work selection and discard the current unsaved changes?",
           primaryLabel: "Discard and open", cancelLabel: "Cancel", defaultAction: "cancel",
-          restoreFocus: search
+          restoreFocus: opener
         });
         if (!confirmed) return;
       }
@@ -251,10 +256,11 @@ export function createWorkSeriesBrowser(state, elements, options) {
       status.dataset.state = "error";
     } finally {
       opening = false;
-      list.setSelection(visibleSelection());
+      if (previousTarget !== browseTarget) renderMembers();
+      else list.setSelection(visibleSelection());
       syncAvailability();
-      const selectedRow = members.querySelector('[data-record-list-row="true"][tabindex="0"]');
-      (selectedRow || search).focus({ preventScroll: true });
+      const focusTarget = fromFinder ? opener : members.querySelector('[data-record-list-row="true"][tabindex="0"]') || search;
+      focusTarget.focus({ preventScroll: true });
     }
   }
 
@@ -359,6 +365,10 @@ export function createWorkSeriesBrowser(state, elements, options) {
   edit.addEventListener("click", () => { void changeDefinition(); });
   newButton.addEventListener("click", () => { void changeDefinition(true); });
   addWorksButton.addEventListener("click", () => { void addGalleryWorks(); });
+  findWorksButton.addEventListener("click", async () => {
+    const result = await openWorkFinder(state, finderView, findWorksButton);
+    if (result.confirmed) await openSelection([result.workId], findWorksButton);
+  });
 
   function sync({ recordsChanged = false } = {}) {
     syncAvailability();
