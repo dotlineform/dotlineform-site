@@ -1,0 +1,74 @@
+{
+  "doc_id": "05353",
+  "title": "memorize",
+  "added_date": "2026-12-10 20:01:24",
+  "last_updated": "2026-12-10 20:01:24",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05353"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "193",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "digital c-type print",
+          "32 × 32 cm",
+          "",
+          "cat. 05353"
+        ],
+        "resources": [
+          {
+            "kind": "download",
+            "label": "memorize - album booklet.pdf",
+            "identity": "05353-memorize-album-booklet.pdf"
+          },
+          {
+            "kind": "link",
+            "label": "memorize [Bandcamp]",
+            "url": "https://dotlineform.bandcamp.com/album/memorize"
+          }
+        ]
+      },
+      "image": {
+        "alt": "memorize",
+        "width_px": 3780,
+        "height_px": 3780,
+        "version": 1,
+        "default": "05353-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05353-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05353-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05353-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05353-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "379",
+          "label": "memorize",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-10T18:43:29Z"
+    "generated_at_utc": "2026-12-10T20:01:18Z"
   },
   "series_galleries": {
     "001": [
@@ -1153,6 +1153,12 @@
       {
         "gallery_id": "372",
         "title": "signals"
+      }
+    ],
+    "193": [
+      {
+        "gallery_id": "379",
+        "title": "memorize"
       }
     ]
   }

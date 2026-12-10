@@ -1,0 +1,40 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-10T20:01:18Z",
+    "gallery_id": "379"
+  },
+  "gallery": {
+    "gallery_id": "379",
+    "title": "memorize",
+    "marker": "music",
+    "track_ids": {
+      "05349": 1,
+      "05350": 2,
+      "05351": 3,
+      "05352": 4
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "05349",
+      "title": "memorize"
+    },
+    {
+      "work_id": "05350",
+      "title": "memorize dub"
+    },
+    {
+      "work_id": "05351",
+      "title": "memorize (nerve version)"
+    },
+    {
+      "work_id": "05352",
+      "title": "gravity"
+    },
+    {
+      "work_id": "05353",
+      "title": "memorize"
+    }
+  ]
+}

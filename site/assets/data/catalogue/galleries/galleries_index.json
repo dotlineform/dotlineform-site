@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-10T18:43:29Z"
+    "generated_at_utc": "2026-12-10T20:01:18Z"
   },
   "galleries": {
     "001": {
@@ -835,6 +835,10 @@
     "378": {
       "gallery_id": "378",
       "title": "genetic"
+    },
+    "379": {
+      "gallery_id": "379",
+      "title": "memorize"
     }
   }
 }

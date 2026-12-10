@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-10T19:20:57Z"
+    "generated_at_utc": "2026-12-10T20:01:18Z"
   },
   "works": {
     "00001": {
@@ -21119,6 +21119,26 @@
     "05348": {
       "work_id": "05348",
       "title": "insect thought"
+    },
+    "05349": {
+      "work_id": "05349",
+      "title": "memorize"
+    },
+    "05350": {
+      "work_id": "05350",
+      "title": "memorize dub"
+    },
+    "05351": {
+      "work_id": "05351",
+      "title": "memorize (nerve version)"
+    },
+    "05352": {
+      "work_id": "05352",
+      "title": "gravity"
+    },
+    "05353": {
+      "work_id": "05353",
+      "title": "memorize"
     }
   }
 }

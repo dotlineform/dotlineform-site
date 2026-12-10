@@ -1,0 +1,61 @@
+{
+  "doc_id": "05351",
+  "title": "memorize (nerve version)",
+  "added_date": "2026-12-10 20:01:24",
+  "last_updated": "2026-12-10 20:01:24",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05351"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "193",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "11:22",
+          "",
+          "cat. 05351"
+        ],
+        "resources": []
+      },
+      "audio": "05351.m4a",
+      "image": {
+        "alt": "memorize (nerve version)",
+        "width_px": 1182,
+        "height_px": 1182,
+        "version": 1,
+        "default": "05351-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05351-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05351-primary-1200.webp",
+            "width_px": 1182
+          }
+        ]
+      },
+      "full_image": "05351-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "379",
+          "label": "memorize",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}
