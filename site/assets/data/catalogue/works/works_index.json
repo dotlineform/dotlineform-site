@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-10T20:01:18Z"
+    "generated_at_utc": "2026-12-10T20:38:06Z"
   },
   "works": {
     "00001": {
@@ -21139,6 +21139,18 @@
     "05353": {
       "work_id": "05353",
       "title": "memorize"
+    },
+    "05354": {
+      "work_id": "05354",
+      "title": "vessels"
+    },
+    "05355": {
+      "work_id": "05355",
+      "title": "vessels (version)"
+    },
+    "05356": {
+      "work_id": "05356",
+      "title": "vessels"
     }
   }
 }

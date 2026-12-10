@@ -1,0 +1,74 @@
+{
+  "doc_id": "05354",
+  "title": "vessels",
+  "added_date": "2026-12-10 20:38:20",
+  "last_updated": "2026-12-10 20:38:20",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05354"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "194",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "digital c-type print",
+          "25.4 × 25.4 cm",
+          "",
+          "cat. 05354"
+        ],
+        "resources": [
+          {
+            "kind": "download",
+            "label": "vessels - album booklet.pdf",
+            "identity": "05354-vessels-album-booklet.pdf"
+          },
+          {
+            "kind": "link",
+            "label": "vessels [Bandcamp]",
+            "url": "https://dotlineform.bandcamp.com/album/vessels"
+          }
+        ]
+      },
+      "image": {
+        "alt": "vessels",
+        "width_px": 3000,
+        "height_px": 3000,
+        "version": 1,
+        "default": "05354-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05354-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05354-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05354-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05354-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "380",
+          "label": "vessels",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

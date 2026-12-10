@@ -1,0 +1,61 @@
+{
+  "doc_id": "05355",
+  "title": "vessels (version)",
+  "added_date": "2026-12-10 20:38:20",
+  "last_updated": "2026-12-10 20:38:20",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05355"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "194",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "02:59",
+          "",
+          "cat. 05355"
+        ],
+        "resources": []
+      },
+      "audio": "05355.m4a",
+      "image": {
+        "alt": "vessels (version)",
+        "width_px": 1182,
+        "height_px": 1182,
+        "version": 2,
+        "default": "05355-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05355-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05355-primary-1200.webp",
+            "width_px": 1182
+          }
+        ]
+      },
+      "full_image": "05355-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "380",
+          "label": "vessels",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

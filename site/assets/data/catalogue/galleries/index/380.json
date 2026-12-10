@@ -1,0 +1,30 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-10T20:38:06Z",
+    "gallery_id": "380"
+  },
+  "gallery": {
+    "gallery_id": "380",
+    "title": "vessels",
+    "marker": "music",
+    "track_ids": {
+      "05355": 1,
+      "05356": 2
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "05354",
+      "title": "vessels"
+    },
+    {
+      "work_id": "05355",
+      "title": "vessels (version)"
+    },
+    {
+      "work_id": "05356",
+      "title": "vessels"
+    }
+  ]
+}

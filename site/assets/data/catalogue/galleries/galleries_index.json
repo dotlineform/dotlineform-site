@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-10T20:01:18Z"
+    "generated_at_utc": "2026-12-10T20:36:35Z"
   },
   "galleries": {
     "001": {
@@ -839,6 +839,10 @@
     "379": {
       "gallery_id": "379",
       "title": "memorize"
+    },
+    "380": {
+      "gallery_id": "380",
+      "title": "vessels"
     }
   }
 }
