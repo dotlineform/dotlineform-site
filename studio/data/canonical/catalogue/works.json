@@ -85401,6 +85401,66 @@
       "duration": "04.08",
       "width_px": 1181,
       "height_px": 1181
+    },
+    "05333": {
+      "work_id": "05333",
+      "series_id": "156",
+      "project_folder": "by the river",
+      "project_subfolder": "album assets",
+      "project_filename": "by the river.jpg",
+      "audio_source": "music/by the river.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "by the river",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "06:42",
+      "width_px": 1181,
+      "height_px": 1181,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05334": {
+      "work_id": "05334",
+      "series_id": "156",
+      "project_folder": "by the river",
+      "project_subfolder": "album assets",
+      "project_filename": "by the river (surface forms mix).jpg",
+      "audio_source": "music/by the river (surface forms mix).flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "by the river (surface forms mix)",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "11:24",
+      "width_px": 1181,
+      "height_px": 1181,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05335": {
+      "work_id": "05335",
+      "series_id": "156",
+      "project_folder": "by the river",
+      "project_subfolder": "album assets",
+      "project_filename": "by the river (about time mix).png",
+      "audio_source": "music/by the river (about time mix).m4a",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "by the river (about time mix)",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "06:52",
+      "width_px": 1181,
+      "height_px": 1181,
+      "audio_copy": {
+        "staged": false
+      }
     }
   }
 }

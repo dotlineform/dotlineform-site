@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-09T21:39:20Z"
+    "generated_at_utc": "2026-12-10T13:51:56Z"
   },
   "galleries": {
     "001": {
@@ -823,6 +823,10 @@
     "375": {
       "gallery_id": "375",
       "title": "balance machine (soundtrack)"
+    },
+    "376": {
+      "gallery_id": "376",
+      "title": "by the river (soundtrack)"
     }
   }
 }

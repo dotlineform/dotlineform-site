@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-09T21:39:20Z"
+    "generated_at_utc": "2026-12-10T13:51:56Z"
   },
   "works": {
     "00001": {
@@ -21055,6 +21055,18 @@
     "05332": {
       "work_id": "05332",
       "title": "balance machine 1"
+    },
+    "05333": {
+      "work_id": "05333",
+      "title": "by the river"
+    },
+    "05334": {
+      "work_id": "05334",
+      "title": "by the river (surface forms mix)"
+    },
+    "05335": {
+      "work_id": "05335",
+      "title": "by the river (about time mix)"
     }
   }
 }

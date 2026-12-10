@@ -1,0 +1,29 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-10T13:51:56Z",
+    "gallery_id": "376"
+  },
+  "gallery": {
+    "gallery_id": "376",
+    "title": "by the river (soundtrack)",
+    "marker": "music",
+    "track_ids": {
+      "05333": 1
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "05333",
+      "title": "by the river"
+    },
+    {
+      "work_id": "05334",
+      "title": "by the river (surface forms mix)"
+    },
+    {
+      "work_id": "05335",
+      "title": "by the river (about time mix)"
+    }
+  ]
+}

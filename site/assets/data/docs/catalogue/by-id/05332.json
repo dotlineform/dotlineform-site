@@ -18,7 +18,7 @@
       }
     ],
     "work": {
-      "series_id": "194",
+      "series_id": "150",
       "work_marker": "music",
       "entry": {
         "metadata_lines": [
@@ -54,6 +54,16 @@
           "id": "375",
           "label": "balance machine (soundtrack)",
           "relation": "direct"
+        },
+        {
+          "id": "317",
+          "label": "balance machine",
+          "relation": "series"
+        },
+        {
+          "id": "318",
+          "label": "balance machine - video stills",
+          "relation": "series"
         }
       ]
     }

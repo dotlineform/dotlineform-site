@@ -1,0 +1,66 @@
+{
+  "doc_id": "05335",
+  "title": "by the river (about time mix)",
+  "added_date": "2026-12-10 13:54:21",
+  "last_updated": "2026-12-10 13:54:21",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05335"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "156",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "06:52",
+          "",
+          "cat. 05335"
+        ],
+        "resources": []
+      },
+      "audio": "05335.m4a",
+      "image": {
+        "alt": "by the river (about time mix)",
+        "width_px": 1181,
+        "height_px": 1181,
+        "version": 1,
+        "default": "05335-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05335-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05335-primary-1200.webp",
+            "width_px": 1181
+          }
+        ]
+      },
+      "full_image": "05335-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "376",
+          "label": "by the river (soundtrack)",
+          "relation": "direct"
+        },
+        {
+          "id": "328",
+          "label": "by the river",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}
