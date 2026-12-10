@@ -3,16 +3,37 @@ draft: false
 doc_id: d-20261207-165119-8bc5fc
 title: Projects Audio Folder Scan
 added_date: "2026-12-07 16:51:19"
-last_updated: "2026-12-07"
-summary: File locations and audio metadata for 52 standalone audio files across 9 project folders.
+last_updated: "2026-12-10"
+summary: Closed review of nine audio projects and their 42 Catalogue tracks, with the original 7 December 2026 file inventory.
 ui_status: done
 parent_id: d-20260419-000000-d2e47b
 ---
 # Projects Audio Folder Scan
 
-The **7 December 2026** scan found **52 standalone audio files in 9 project folders** under the configured `projects/` directory. They occupy **3.21 GB** and have a combined duration of **4:50:35** across all versions and mixes. The files comprise 29 WAV, 21 AIFF, one FLAC and one M4A. All are stereo.
+The project-by-project review closed on **10 December 2026**. All **42 selected tracks** across the nine original projects have a Catalogue Work whose saved audio path resolves to the file listed in the Project Note. The selected recordings comprise 41 FLACs and the AAC recovered from the *by the river (about time mix)* film.
 
-## Folder placement
+## Reviewed projects
+
+| Project Note | Selected tracks matched to Catalogue Works |
+| --- | ---: |
+| [a world of non-linearity (soundtrack)](/docs/?collection=project-notes&doc=d-20261209-192830-4b17d7) | 5 |
+| [balance machine (soundtrack)](/docs/?collection=project-notes&doc=d-20261209-212053-2ed31c) | 1 |
+| [by the river (soundtrack)](/docs/?collection=project-notes&doc=d-20261209-214428-df0a8f) | 3 |
+| [fluid forms](/docs/?collection=project-notes&doc=d-20261204-144454-b8784d) | 7 |
+| [genetic](/docs/?collection=project-notes&doc=d-20261204-144454-b1f9ff) | 5 |
+| [intuition](/docs/?collection=project-notes&doc=d-20261204-144454-fdc3f6) | 12 |
+| [memorize](/docs/?collection=project-notes&doc=d-20261204-144454-88f7a5) | 4 |
+| [vessels](/docs/?collection=project-notes&doc=d-20261204-144454-904d67) | 2 |
+| [what do we do now?](/docs/?collection=project-notes&doc=d-20261204-144454-737b16) | 3 |
+| **Total** | **42** |
+
+At closeout, the Projects directory contained **52 standalone audio files across 10 folders**. Of the 44 files directly in `music/`, 42 are the selected tracks above. The other two are the 17:04 *by the river (version)* and *Yü Gung (dotlineform vinyl mix)*, retained in its own project after its removal from *fluid forms*. Neither has a separate Catalogue Work. [by the river inventory](/docs/?collection=project-notes&doc=d-20261209-214428-df0a8f) · [Yü Gung Project Note](/docs/?collection=project-notes&doc=d-20261210-161731-6ee60e)
+
+The other eight files are floating-point originals. Seven are in `memorize/music source/` and one is in `genetic/music masters/`. For *insect thoughts dub*, the author accepted the archived 32-bit, 48 kHz master and the verified 24-bit, 48 kHz release FLAC as sufficient. The separate 24-bit, 44.1 kHz AIFF in the 7 December scan requires no further follow-up.
+
+## Folder placement on 7 December 2026
+
+The original scan found **52 standalone audio files in 9 project folders** under the configured `projects/` directory. They occupied **3.21 GB** and had a combined duration of **4:50:35** across all versions and mixes. The files comprised 29 WAV, 21 AIFF, one FLAC and one M4A. All were stereo.
 
 | Project | Project root | `soundtrack/` | `source/` | Total files |
 | --- | ---: | ---: | ---: | ---: |
@@ -27,7 +48,7 @@ The **7 December 2026** scan found **52 standalone audio files in 9 project fold
 | `what do we do now` | 3 | — | — | 3 |
 | **Total** | **34** | **11** | **7** | **52** |
 
-## File inventory
+## File inventory on 7 December 2026
 
 Each path is relative to the project folder named above its table. FFmpeg identified the streams in the audio and video containers. The inventory includes files with an audio stream and no moving-picture stream. Durations and sample rates come from the audio headers. File sizes are logical sizes in decimal MB. [Companion video scan](Projects_Video_Folder_Scan.md)
 

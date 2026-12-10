@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261207-183434-91ea6c
 title: Catalogue Hosted Media and Music Galleries
 added_date: "2026-12-07 18:34:34"
-last_updated: "2026-12-09"
+last_updated: "2026-12-10"
 summary: Delivered external hosting declarations, private Music and Videos reports, and album ordering in Studio and Media View, with Intuition as the pilot.
 ui_status: done
 parent_id: d-20260419-000000-d2e47b
@@ -39,6 +39,6 @@ The canonical source audit passed for 5,257 Works and 186 Series. Focused JavaSc
 
 ## Follow-on work
 
-The remaining audio projects and unassigned videos are editorial work. The author can use the inventories to identify each source and tick the links they can confirm, then run **Refresh Catalogue** and refresh the relevant report. [Projects audio inventory](../_working/Projects_Audio_Folder_Scan.md) · [Music](/docs/?doc=d-20261208-152827-8fb93a) · [Videos](/docs/?doc=d-20261207-140506-56108e)
+The Projects audio review closed on 10 December 2026 with 42 selected tracks matched to Catalogue Works. External hosting declarations and unassigned videos remain editorial decisions. [Projects audio inventory](Projects_Audio_Folder_Scan.md) · [Music](/docs/?doc=d-20261208-152827-8fb93a) · [Videos](/docs/?doc=d-20261207-140506-56108e)
 
 The self-hosted audio follow-on shipped on 9 December 2026. The author confirmed public playback and removal of the listening file from R2. [Catalogue Self-Hosted Audio](Catalogue_Self_Hosted_Audio.md)
