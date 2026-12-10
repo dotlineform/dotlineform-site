@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-10T21:13:36Z"
+    "generated_at_utc": "2026-12-10T21:51:00Z"
   },
   "series_galleries": {
     "001": [
@@ -118,7 +118,12 @@
         "title": "birth of healing forms"
       }
     ],
-    "018": [],
+    "018": [
+      {
+        "gallery_id": "382",
+        "title": "body form"
+      }
+    ],
     "019": [
       {
         "gallery_id": "019",

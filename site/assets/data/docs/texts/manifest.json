@@ -14,6 +14,19 @@
       }
     },
     {
+      "doc_id": "d-20261210-221032-12cefb",
+      "title": "mouse story",
+      "added_date": "2026-12-10",
+      "last_updated": "2026-12-10",
+      "has_thumbnail": true,
+      "catalogue_targets": {
+        "work_ids": [],
+        "gallery_ids": [
+          "104"
+        ]
+      }
+    },
+    {
       "doc_id": "d-20261127-100053-b77c4f",
       "title": "nerve",
       "added_date": "2026-11-27",
