@@ -56,6 +56,11 @@
           "id": "312",
           "label": "abstract paintings (2024)",
           "relation": "direct"
+        },
+        {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
         }
       ]
     }

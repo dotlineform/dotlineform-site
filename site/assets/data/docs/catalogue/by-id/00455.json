@@ -58,6 +58,11 @@
           "relation": "direct"
         },
         {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
+        },
+        {
           "id": "157",
           "label": "dotlineform (2023) [work in progress]",
           "relation": "series"

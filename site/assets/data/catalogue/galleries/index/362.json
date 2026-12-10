@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "gallery_record_v3",
-    "generated_at_utc": "2026-11-12T13:39:30Z",
+    "generated_at_utc": "2026-12-10T23:20:43Z",
     "gallery_id": "362"
   },
   "gallery": {
@@ -10,8 +10,104 @@
   },
   "member_works": [
     {
+      "work_id": "00005",
+      "title": "untitled forms"
+    },
+    {
+      "work_id": "00006",
+      "title": "gesture in grey 1"
+    },
+    {
+      "work_id": "00007",
+      "title": "skeletal"
+    },
+    {
+      "work_id": "00455",
+      "title": "dotlineform"
+    },
+    {
+      "work_id": "00529",
+      "title": "body residue"
+    },
+    {
+      "work_id": "00638",
+      "title": "3 symbols"
+    },
+    {
+      "work_id": "00949",
+      "title": "dotlineform"
+    },
+    {
+      "work_id": "01044",
+      "title": "entangled form"
+    },
+    {
+      "work_id": "01045",
+      "title": "entangled form'"
+    },
+    {
+      "work_id": "01047",
+      "title": "field I"
+    },
+    {
+      "work_id": "01048",
+      "title": "field II"
+    },
+    {
+      "work_id": "01175",
+      "title": "forest"
+    },
+    {
+      "work_id": "01200",
+      "title": "forms painting"
+    },
+    {
+      "work_id": "01400",
+      "title": "landscape for symbols"
+    },
+    {
       "work_id": "01447",
       "title": "mother and child"
+    },
+    {
+      "work_id": "02879",
+      "title": "living surface hand form"
+    },
+    {
+      "work_id": "04697",
+      "title": "abstract painting I"
+    },
+    {
+      "work_id": "04698",
+      "title": "abstract painting II"
+    },
+    {
+      "work_id": "04699",
+      "title": "abstract painting III"
+    },
+    {
+      "work_id": "04769",
+      "title": "all the colours"
+    },
+    {
+      "work_id": "04981",
+      "title": "boundary conditions (by the river) form 1"
+    },
+    {
+      "work_id": "04982",
+      "title": "boundary conditions (by the river) form 2"
+    },
+    {
+      "work_id": "05202",
+      "title": "flowers"
+    },
+    {
+      "work_id": "05203",
+      "title": "flowers"
+    },
+    {
+      "work_id": "05223",
+      "title": "gesture in grey 2"
     },
     {
       "work_id": "05247",

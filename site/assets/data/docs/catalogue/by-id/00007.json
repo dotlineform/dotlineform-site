@@ -56,6 +56,11 @@
           "id": "356",
           "label": "life and death",
           "relation": "direct"
+        },
+        {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
         }
       ]
     }

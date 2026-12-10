@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-b45b35ac15805134a5b6936cb91b6e07",
-    "generated_at_utc": "2026-12-10T22:22:51Z",
+    "version": "blake2b-22379690aad073ebe2379cf850e1494d",
+    "generated_at_utc": "2026-12-10T23:32:43Z",
     "count": 354
   },
   "fields": [
@@ -2067,8 +2067,8 @@
     {
       "id": "d-20261128-235947-981fe0",
       "title": "drunken vultures",
-      "last_updated": "2026-11-29",
-      "display_meta": "2026-11-29 • Texts",
+      "last_updated": "2026-12-10",
+      "display_meta": "2026-12-10 • Texts",
       "collection": "texts",
       "report_doc_id": "d-20261126-214901-86fa12",
       "collection_title": "Texts"

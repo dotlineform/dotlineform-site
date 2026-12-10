@@ -56,6 +56,11 @@
           "id": "042",
           "label": "dotlineform (2021)",
           "relation": "direct"
+        },
+        {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
         }
       ]
     }

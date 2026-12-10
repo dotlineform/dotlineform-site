@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-10T21:13:36Z"
+    "generated_at_utc": "2026-12-10T23:20:43Z"
   },
   "works": {
     "00001": {
@@ -11382,7 +11382,7 @@
     },
     "02879": {
       "work_id": "02879",
-      "title": "living surface hand form (original painting, 1989)"
+      "title": "living surface hand form"
     },
     "02880": {
       "work_id": "02880",

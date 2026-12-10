@@ -50,7 +50,13 @@
         ]
       },
       "full_image": "05202-primary-1600.webp",
-      "galleries": []
+      "galleries": [
+        {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
+        }
+      ]
     }
   }
 }

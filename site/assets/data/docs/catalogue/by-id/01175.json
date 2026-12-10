@@ -56,6 +56,11 @@
           "id": "060",
           "label": "forest (2024)",
           "relation": "direct"
+        },
+        {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
         }
       ]
     }

@@ -58,6 +58,11 @@
           "relation": "direct"
         },
         {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
+        },
+        {
           "id": "325",
           "label": "boundary conditions (by the river) - versions",
           "relation": "series"

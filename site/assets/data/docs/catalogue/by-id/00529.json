@@ -58,6 +58,11 @@
           "relation": "direct"
         },
         {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
+        },
+        {
           "id": "004",
           "label": "body",
           "relation": "series"

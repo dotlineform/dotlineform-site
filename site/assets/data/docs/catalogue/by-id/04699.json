@@ -22,6 +22,7 @@
       "entry": {
         "metadata_lines": [
           "2024",
+          "mixed media on board",
           "50 × 50 cm",
           "",
           "cat. 04699"
@@ -54,6 +55,11 @@
         {
           "id": "312",
           "label": "abstract paintings (2024)",
+          "relation": "direct"
+        },
+        {
+          "id": "362",
+          "label": "painting",
           "relation": "direct"
         }
       ]

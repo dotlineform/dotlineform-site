@@ -58,6 +58,11 @@
           "relation": "direct"
         },
         {
+          "id": "362",
+          "label": "painting",
+          "relation": "direct"
+        },
+        {
           "id": "319",
           "label": "3 symbols - cards",
           "relation": "series"
