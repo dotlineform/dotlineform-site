@@ -1,0 +1,70 @@
+{
+  "doc_id": "05357",
+  "title": "what do we do now",
+  "added_date": "2026-12-10 21:13:44",
+  "last_updated": "2026-12-10 21:13:44",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05357"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "195",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "digital c-type print",
+          "10.2 × 10.2 cm",
+          "",
+          "cat. 05357"
+        ],
+        "resources": [
+          {
+            "kind": "download",
+            "label": "what do we do now - album booklet.pdf",
+            "identity": "05357-what-do-we-do-now-album-booklet.pdf"
+          },
+          {
+            "kind": "link",
+            "label": "what do we do now? [Bandcamp]",
+            "url": "https://dotlineform.bandcamp.com/album/what-do-we-do-now"
+          }
+        ]
+      },
+      "image": {
+        "alt": "what do we do now",
+        "width_px": 1200,
+        "height_px": 1200,
+        "version": 1,
+        "default": "05357-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05357-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05357-primary-1200.webp",
+            "width_px": 1200
+          }
+        ]
+      },
+      "full_image": "05357-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "381",
+          "label": "what do we do now?",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

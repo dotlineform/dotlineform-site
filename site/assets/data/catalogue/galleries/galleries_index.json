@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-10T20:36:35Z"
+    "generated_at_utc": "2026-12-10T21:13:36Z"
   },
   "galleries": {
     "001": {
@@ -843,6 +843,10 @@
     "380": {
       "gallery_id": "380",
       "title": "vessels"
+    },
+    "381": {
+      "gallery_id": "381",
+      "title": "what do we do now?"
     }
   }
 }

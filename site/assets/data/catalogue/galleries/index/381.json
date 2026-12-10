@@ -1,0 +1,35 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-10T21:13:36Z",
+    "gallery_id": "381"
+  },
+  "gallery": {
+    "gallery_id": "381",
+    "title": "what do we do now?",
+    "marker": "music",
+    "track_ids": {
+      "05358": 1,
+      "05359": 2,
+      "05360": 3
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "05357",
+      "title": "what do we do now"
+    },
+    {
+      "work_id": "05358",
+      "title": "what do we do now? dub"
+    },
+    {
+      "work_id": "05359",
+      "title": "what do we do now? (version)"
+    },
+    {
+      "work_id": "05360",
+      "title": "what do we do now? (let's get in the groove mix)"
+    }
+  ]
+}

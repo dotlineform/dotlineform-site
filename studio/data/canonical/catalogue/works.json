@@ -85919,6 +85919,96 @@
       "audio_copy": {
         "staged": false
       }
+    },
+    "05357": {
+      "work_id": "05357",
+      "series_id": "195",
+      "project_folder": "what do we do now",
+      "project_subfolder": "album assets",
+      "project_filename": "what do we do now.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "what do we do now",
+      "width_cm": 10.2,
+      "height_cm": 10.2,
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "digital c-type print",
+      "downloads": [
+        {
+          "filename": "05357-what-do-we-do-now-album-booklet.pdf",
+          "label": "what do we do now - album booklet.pdf",
+          "staged": false
+        }
+      ],
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/what-do-we-do-now",
+          "label": "what do we do now? [Bandcamp]"
+        }
+      ],
+      "width_px": 1200,
+      "height_px": 1200
+    },
+    "05358": {
+      "work_id": "05358",
+      "series_id": "195",
+      "project_folder": "what do we do now",
+      "project_subfolder": "album assets",
+      "project_filename": "1. what do we do now? dub.jpg",
+      "audio_source": "music/what do we do now dub.flac",
+      "audio_copy": {
+        "staged": false
+      },
+      "media_version": 1,
+      "image_staged": false,
+      "title": "what do we do now? dub",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "01:41",
+      "width_px": 1182,
+      "height_px": 1182
+    },
+    "05359": {
+      "work_id": "05359",
+      "series_id": "195",
+      "project_folder": "what do we do now",
+      "project_subfolder": "album assets",
+      "project_filename": "2. what do we do now? (version).jpg",
+      "audio_source": "music/what do we do now (version).flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "what do we do now? (version)",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "02:49",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05360": {
+      "work_id": "05360",
+      "series_id": "195",
+      "project_folder": "what do we do now",
+      "project_subfolder": "album assets",
+      "project_filename": "3. what do we do now? (let's get in the groove mix).jpg",
+      "audio_source": "music/what do we do now.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "what do we do now? (let's get in the groove mix)",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "03:27",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
     }
   }
 }

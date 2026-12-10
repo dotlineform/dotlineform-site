@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-10T20:38:06Z"
+    "generated_at_utc": "2026-12-10T21:13:36Z"
   },
   "works": {
     "00001": {
@@ -21151,6 +21151,22 @@
     "05356": {
       "work_id": "05356",
       "title": "vessels"
+    },
+    "05357": {
+      "work_id": "05357",
+      "title": "what do we do now"
+    },
+    "05358": {
+      "work_id": "05358",
+      "title": "what do we do now? dub"
+    },
+    "05359": {
+      "work_id": "05359",
+      "title": "what do we do now? (version)"
+    },
+    "05360": {
+      "work_id": "05360",
+      "title": "what do we do now? (let's get in the groove mix)"
     }
   }
 }
