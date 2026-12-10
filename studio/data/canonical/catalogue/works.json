@@ -7616,8 +7616,8 @@
     "00457": {
       "work_id": "00457",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
-      "project_subfolder": "album images",
+      "project_folder": "intuition",
+      "project_subfolder": "album assets",
       "project_filename": "intuition - cover.jpg",
       "media_version": 2,
       "image_staged": false,
@@ -84937,7 +84937,7 @@
     "05315": {
       "work_id": "05315",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "1 - the exact location of yesterday.jpg",
       "audio_source": "music/the exact location of yesterday.flac",
@@ -84966,7 +84966,7 @@
     "05316": {
       "work_id": "05316",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "2 - alkine.jpg",
       "audio_source": "music/alkine.flac",
@@ -84995,7 +84995,7 @@
     "05317": {
       "work_id": "05317",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "3 - dream one.jpg",
       "audio_source": "music/dream one.flac",
@@ -85024,7 +85024,7 @@
     "05318": {
       "work_id": "05318",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "4 - an inexpensive way of travelling.jpg",
       "audio_source": "music/an inexpensive way of travelling.flac",
@@ -85053,7 +85053,7 @@
     "05319": {
       "work_id": "05319",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "5 - future.jpg",
       "audio_source": "music/future.flac",
@@ -85082,7 +85082,7 @@
     "05320": {
       "work_id": "05320",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "6 - residue.jpg",
       "audio_source": "music/residue.flac",
@@ -85111,7 +85111,7 @@
     "05321": {
       "work_id": "05321",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "7 - irrational.jpg",
       "audio_source": "music/irrational.flac",
@@ -85140,7 +85140,7 @@
     "05322": {
       "work_id": "05322",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "8 - metaphysics.jpg",
       "audio_source": "music/metaphysics.flac",
@@ -85169,7 +85169,7 @@
     "05323": {
       "work_id": "05323",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "9 - simplicity.jpg",
       "audio_source": "music/simplicity.flac",
@@ -85198,7 +85198,7 @@
     "05324": {
       "work_id": "05324",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "10 - clarity.jpg",
       "audio_source": "music/clarity.flac",
@@ -85227,7 +85227,7 @@
     "05325": {
       "work_id": "05325",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "11 - close.jpg",
       "audio_source": "music/close.flac",
@@ -85256,7 +85256,7 @@
     "05326": {
       "work_id": "05326",
       "series_id": "081",
-      "project_folder": "intuition (2020)",
+      "project_folder": "intuition",
       "project_subfolder": "album assets",
       "project_filename": "12 - slow motion.jpg",
       "audio_source": "music/slow motion.flac",
