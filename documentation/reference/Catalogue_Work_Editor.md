@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-09"
+last_updated: "2026-12-10"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -77,7 +77,7 @@ On the Work’s **Add link** or **Edit link** dialog, tick **Hosts file** for ea
 
 To prepare self-hosted film playback, save the Work and select **Prepare video**. Studio shows elapsed time during the encode and reports the film duration and package readiness on completion. **Refresh Catalogue** hands the prepared package to Docs Viewer. Continue with **Regenerate** and **Publish** there. A film hosted externally can be saved with just its poster, source and viewing link. [Work media handoff](Catalogue_Save_And_Refresh.md#prepare-video)
 
-For on-site listening, save the track with its artwork and a WAV, AIFF or FLAC master, then select **Prepare audio**. Studio reports the elapsed preparation time and the finished track duration. Follow **Refresh Catalogue → Regenerate → Publish**. An authored listening link can accompany the player or serve as the only way to hear the recording. [Audio preparation](Catalogue_Save_And_Refresh.md#prepare-audio)
+For on-site listening, save the track with its artwork and select **Prepare audio**. Studio copies an AAC-LC M4A byte for byte, including when the track was extracted from a film. For WAV, AIFF, FLAC or Apple Lossless M4A, it encodes an AAC listening copy. Studio reports the elapsed preparation time and the finished track duration. Follow **Refresh Catalogue → Regenerate → Publish**. An authored listening link can accompany the player or serve as the only way to hear the recording. [Audio preparation](Catalogue_Save_And_Refresh.md#prepare-audio)
 
 Under the saved source, the clapperboard prepares video and the music-file icon prepares audio. The adjacent trash icon removes the hosted copy. It stays visible and disabled until a copy has been prepared, and becomes disabled again after removal.
 

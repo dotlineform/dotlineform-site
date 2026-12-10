@@ -85284,11 +85284,14 @@
     },
     "05327": {
       "work_id": "05327",
-      "series_id": "193",
-      "project_folder": "a world of non-linearity (soundtrack)",
+      "series_id": "152",
+      "project_folder": "a world of non-linearity",
       "project_subfolder": "album assets",
       "project_filename": "a world of non-linearity.jpg",
       "audio_source": "music/a world of non-linearity.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "a world of non-linearity",
@@ -85297,15 +85300,12 @@
       "medium": "music",
       "duration": "10:02",
       "width_px": 1181,
-      "height_px": 1181,
-      "audio_copy": {
-        "staged": false
-      }
+      "height_px": 1181
     },
     "05328": {
       "work_id": "05328",
-      "series_id": "193",
-      "project_folder": "a world of non-linearity (soundtrack)",
+      "series_id": "152",
+      "project_folder": "a world of non-linearity",
       "project_subfolder": "album assets",
       "project_filename": "a world of non-linearity (nerve).jpg",
       "audio_source": "music/a world of non-linearity (nerve).flac",
@@ -85324,11 +85324,14 @@
     },
     "05329": {
       "work_id": "05329",
-      "series_id": "193",
-      "project_folder": "a world of non-linearity (soundtrack)",
+      "series_id": "152",
+      "project_folder": "a world of non-linearity",
       "project_subfolder": "album assets",
       "project_filename": "a world of linearity.jpg",
       "audio_source": "music/a world of linearity.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "a world of linearity",
@@ -85337,18 +85340,18 @@
       "medium": "music",
       "duration": "05:16",
       "width_px": 1181,
-      "height_px": 1181,
-      "audio_copy": {
-        "staged": false
-      }
+      "height_px": 1181
     },
     "05330": {
       "work_id": "05330",
-      "series_id": "193",
-      "project_folder": "a world of non-linearity (soundtrack)",
+      "series_id": "152",
+      "project_folder": "a world of non-linearity",
       "project_subfolder": "album assets",
       "project_filename": "a world of non-linearity dub.jpg",
       "audio_source": "music/a world of non-linearity dub.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "a world of non-linearity dub",
@@ -85357,18 +85360,18 @@
       "medium": "music",
       "duration": "02:37",
       "width_px": 1182,
-      "height_px": 1182,
-      "audio_copy": {
-        "staged": false
-      }
+      "height_px": 1182
     },
     "05331": {
       "work_id": "05331",
-      "series_id": "193",
-      "project_folder": "a world of non-linearity (soundtrack)",
+      "series_id": "152",
+      "project_folder": "a world of non-linearity",
       "project_subfolder": "album assets",
       "project_filename": "a world of non-linearity (nerve) long version.jpg",
       "audio_source": "music/a world of non-linearity (nerve) long version.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "a world of non-linearity (nerve) long version",
@@ -85377,18 +85380,18 @@
       "medium": "music",
       "duration": "30:03",
       "width_px": 1181,
-      "height_px": 1181,
-      "audio_copy": {
-        "staged": false
-      }
+      "height_px": 1181
     },
     "05332": {
       "work_id": "05332",
-      "series_id": "194",
-      "project_folder": "balance machine (soundtrack)",
+      "series_id": "150",
+      "project_folder": "balance machine",
       "project_subfolder": "album assets",
       "project_filename": "balance machine 1.png",
       "audio_source": "music/balance machine 1.flac",
+      "audio_copy": {
+        "staged": false
+      },
       "media_version": 1,
       "image_staged": false,
       "title": "balance machine 1",
@@ -85397,10 +85400,7 @@
       "medium": "music",
       "duration": "04.08",
       "width_px": 1181,
-      "height_px": 1181,
-      "audio_copy": {
-        "staged": false
-      }
+      "height_px": 1181
     }
   }
 }

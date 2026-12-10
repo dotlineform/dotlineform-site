@@ -1,7 +1,6 @@
 """Studio's explicit Prepare and Remove actions for a saved Work's hosted playback."""
 
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
 from typing import Any
 
@@ -13,26 +12,11 @@ from catalogue.catalogue_service_context import load_works_payload
 from catalogue.catalogue_source import DEFAULT_SOURCE_DIR, PIPELINE_CONFIG, SOURCE_FILES
 from catalogue.catalogue_staged_media import catalogue_staging_assets
 from catalogue.catalogue_transactions import execute_source_json_write
+from catalogue.catalogue_work_audio import prepare_work_audio
 from catalogue.catalogue_work_video import VIDEO_SOURCE_EXTENSIONS, encode_work_video
 from catalogue_work_media_sources import resolve_work_media_path, resolve_work_media_source_root
 from docs_workspace_config import DOTLINEFORM_DOCS_BASE_DIR_ENV, resolve_external_data_root
 from local_env import runtime_env
-
-
-def encode_work_audio(source: Path, destination: Path) -> float:
-    """Return the completed encode's duration from FFmpeg's own progress output."""
-    result = subprocess.run([
-        "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(source), "-map", "0:a:0",
-        "-map_metadata", "-1", "-map_chapters", "-1", "-c:a", "aac", "-profile:a", "aac_low",
-        "-b:a", "256k", "-movflags", "+faststart", "-progress", "pipe:1", str(destination),
-    ], capture_output=True, text=True, check=False)
-    if result.returncode:
-        detail = result.stderr.strip().splitlines()
-        raise RuntimeError(detail[-1] if detail else "Audio encoding failed")
-    for line in reversed(result.stdout.splitlines()):
-        if line.startswith("out_time_us="):
-            return int(line.split("=", 1)[1]) / 1_000_000
-    raise RuntimeError("FFmpeg did not report a track duration")
 
 
 def queue_playback_change(env: dict[str, str], work_id: str, kind: str, files: list[str], *, remove: bool) -> None:
@@ -91,8 +75,8 @@ def change_hosted_playback(repo_root: Path, body: dict[str, Any], *, kind: str, 
                 raise ValueError(f"Save a {kind} source before preparation")
             source_root = resolve_work_media_source_root(PIPELINE_CONFIG, environ=env, require_exists=True)
             source = resolve_work_media_path(source_root, record["project_folder"], source_name, require_exists=True)
-            if kind == "audio" and source.suffix.lower() not in {".wav", ".aif", ".aiff", ".aifc", ".flac"}:
-                raise ValueError("Choose a WAV, AIFF or FLAC master for a hosted listening copy")
+            if kind == "audio" and source.suffix.lower() not in {".wav", ".aif", ".aiff", ".aifc", ".flac", ".m4a"}:
+                raise ValueError("Choose WAV, AIFF, FLAC or an AAC-LC or Apple Lossless M4A for a hosted listening copy")
             if kind == "video" and source.suffix.lower() not in VIDEO_SOURCE_EXTENSIONS:
                 raise ValueError("Select a Projects M4V, MOV or MP4 file")
             phase = "staging"
@@ -100,15 +84,16 @@ def change_hosted_playback(repo_root: Path, body: dict[str, Any], *, kind: str, 
             family = staging.work_video if kind == "video" else staging.work_audio
             family.path.mkdir(parents=True, exist_ok=True)
             with TemporaryDirectory(prefix="prepare-", dir=family.path) as directory:
-                phase = "encode"
                 package = Path(directory)
                 if kind == "video":
+                    phase = "encode"
                     package = package / "hls"
                     files, duration = encode_work_video(repo_root, source, package)
                     prepared = {"staged": True, "files": files}
                 else:
+                    phase = "audio preparation"
                     files = [f"{work_id}.m4a"]
-                    duration = encode_work_audio(source, package / files[0])
+                    duration = prepare_work_audio(source, package / files[0])
                     prepared = {"staged": True}
                 phase = "staging"
                 for name in files:

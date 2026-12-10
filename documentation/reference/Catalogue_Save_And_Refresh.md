@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260927-223812-8042fc
 title: Catalogue Save And Refresh
 added_date: "2026-09-27 22:38:12"
-last_updated: "2026-12-09"
+last_updated: "2026-12-10"
 summary: Current Catalogue Save, local Refresh, reader freshness and recovery boundaries.
 ui_status: stable
 parent_id: d-20260519-000000-a0da45
@@ -37,7 +37,9 @@ The editor owns the draft, field completion, membership choices and selected ima
 
 ### Prepare Audio
 
-**Prepare audio** reads the saved Work’s Projects master and encodes one AAC-LC listening copy in an audio-only MP4 container with a 256 kbit/s target. FFmpeg moves the MP4 index to the front for playback. Studio stages `works/audio/<work-id>.m4a` and records `audio_copy.staged` on the Work. Refresh copies the file into Working and clears the flag. Regenerate adopts only the filename into the reader document. The Working and public readers resolve it against their configured media roots. [Preparation owner](../../studio/services/catalogue/catalogue_work_playback.py)
+**Prepare audio** reads the saved Work’s Projects source. For M4A, Studio checks the stream headers once. It copies an AAC-LC M4A byte for byte, preserving the original bitrate, metadata and any embedded artwork. Apple Lossless M4A, WAV, AIFF and FLAC sources go through the AAC-LC encoder with a 256 kbit/s target and the MP4 index at the front for playback. [Audio preparation](../../studio/services/catalogue/catalogue_work_audio.py)
+
+Studio stages the resulting listening file at `works/audio/<work-id>.m4a` and records `audio_copy.staged` on the Work. Refresh copies the file into Working and clears the flag. Regenerate adopts only the filename into the reader document. The Working and public readers resolve it against their configured media roots. [Staging and queue selection](../../studio/services/catalogue/catalogue_work_playback.py)
 
 ### Prepare Video
 
