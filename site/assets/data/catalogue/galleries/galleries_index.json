@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-10T18:07:57Z"
+    "generated_at_utc": "2026-12-10T18:43:29Z"
   },
   "galleries": {
     "001": {
@@ -831,6 +831,10 @@
     "377": {
       "gallery_id": "377",
       "title": "fluid forms (album)"
+    },
+    "378": {
+      "gallery_id": "378",
+      "title": "genetic"
     }
   }
 }

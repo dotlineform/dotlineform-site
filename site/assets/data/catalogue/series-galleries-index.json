@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-10T12:57:55Z"
+    "generated_at_utc": "2026-12-10T18:43:29Z"
   },
   "series_galleries": {
     "001": [
@@ -422,7 +422,12 @@
         "title": "fragments"
       }
     ],
-    "069": [],
+    "069": [
+      {
+        "gallery_id": "378",
+        "title": "genetic"
+      }
+    ],
     "070": [
       {
         "gallery_id": "070",

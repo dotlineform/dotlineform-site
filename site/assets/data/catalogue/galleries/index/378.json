@@ -1,0 +1,45 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-10T19:20:57Z",
+    "gallery_id": "378"
+  },
+  "gallery": {
+    "gallery_id": "378",
+    "title": "genetic",
+    "marker": "music",
+    "track_ids": {
+      "05344": 1,
+      "05345": 2,
+      "05346": 3,
+      "05347": 4,
+      "05348": 5
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "01250",
+      "title": "genetic"
+    },
+    {
+      "work_id": "05344",
+      "title": "genetic"
+    },
+    {
+      "work_id": "05345",
+      "title": "genetic dub"
+    },
+    {
+      "work_id": "05346",
+      "title": "insect thoughts"
+    },
+    {
+      "work_id": "05347",
+      "title": "insect thoughts dub"
+    },
+    {
+      "work_id": "05348",
+      "title": "insect thought"
+    }
+  ]
+}

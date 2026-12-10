@@ -21,16 +21,21 @@
       "series_id": "069",
       "entry": {
         "metadata_lines": [
-          "c. 2001-11",
-          "audio files (mp3/FLAC/wav)",
+          "2020",
+          "digital c-type print",
           "30 × 30 cm",
           "",
           "cat. 01250"
         ],
         "resources": [
           {
+            "kind": "download",
+            "label": "genetic - album booklet.pdf",
+            "identity": "01250-genetic-album-booklet.pdf"
+          },
+          {
             "kind": "link",
-            "label": "Bandcamp",
+            "label": "genetic [Bandcamp]",
             "url": "https://dotlineform.bandcamp.com/album/genetic"
           }
         ]
@@ -57,7 +62,13 @@
         ]
       },
       "full_image": "01250-primary-1600.webp",
-      "galleries": []
+      "galleries": [
+        {
+          "id": "378",
+          "label": "genetic",
+          "relation": "direct"
+        }
+      ]
     }
   }
 }

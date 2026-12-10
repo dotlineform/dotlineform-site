@@ -1,0 +1,61 @@
+{
+  "doc_id": "05344",
+  "title": "genetic",
+  "added_date": "2026-12-10 19:21:02",
+  "last_updated": "2026-12-10 19:21:02",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05344"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "069",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "07:44",
+          "",
+          "cat. 05344"
+        ],
+        "resources": []
+      },
+      "audio": "05344.m4a",
+      "image": {
+        "alt": "genetic",
+        "width_px": 1182,
+        "height_px": 1182,
+        "version": 1,
+        "default": "05344-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05344-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05344-primary-1200.webp",
+            "width_px": 1182
+          }
+        ]
+      },
+      "full_image": "05344-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "378",
+          "label": "genetic",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}

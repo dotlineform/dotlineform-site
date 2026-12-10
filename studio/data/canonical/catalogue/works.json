@@ -20321,7 +20321,8 @@
     "01250": {
       "work_id": "01250",
       "series_id": "069",
-      "project_folder": "genetic (2020)",
+      "project_folder": "genetic",
+      "project_subfolder": "album assets",
       "project_filename": "genetic.jpg",
       "media_version": 1,
       "image_staged": false,
@@ -20329,14 +20330,21 @@
       "width_cm": 30,
       "height_cm": 30,
       "year": 2020,
-      "year_display": "c. 2001-11",
-      "medium": "audio files (mp3/FLAC/wav)",
+      "year_display": "2020",
+      "medium": "digital c-type print",
       "width_px": 3543,
       "height_px": 3543,
+      "downloads": [
+        {
+          "filename": "01250-genetic-album-booklet.pdf",
+          "label": "genetic - album booklet.pdf",
+          "staged": false
+        }
+      ],
       "links": [
         {
           "url": "https://dotlineform.bandcamp.com/album/genetic",
-          "label": "Bandcamp"
+          "label": "genetic [Bandcamp]"
         }
       ]
     },
@@ -85631,6 +85639,106 @@
           "label": "fluid forms [Bandcamp]"
         }
       ]
+    },
+    "05344": {
+      "work_id": "05344",
+      "series_id": "069",
+      "project_folder": "genetic",
+      "project_subfolder": "album assets",
+      "project_filename": "1. genetic.jpg",
+      "audio_source": "music/genetic.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "genetic",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "07:44",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05345": {
+      "work_id": "05345",
+      "series_id": "069",
+      "project_folder": "genetic",
+      "project_subfolder": "album assets",
+      "project_filename": "2. genetic dub.jpg",
+      "audio_source": "music/genetic dub.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "genetic dub",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "03:46",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05346": {
+      "work_id": "05346",
+      "series_id": "069",
+      "project_folder": "genetic",
+      "project_subfolder": "album assets",
+      "project_filename": "3. insect thoughts.jpg",
+      "audio_source": "music/insect thoughts.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "insect thoughts",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "03:07",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05347": {
+      "work_id": "05347",
+      "series_id": "069",
+      "project_folder": "genetic",
+      "project_subfolder": "album assets",
+      "project_filename": "4. insect thoughts dub.jpg",
+      "audio_source": "music/insect thoughts dub.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "insect thoughts dub",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "01:30",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05348": {
+      "work_id": "05348",
+      "series_id": "069",
+      "project_folder": "genetic",
+      "project_subfolder": "album assets",
+      "project_filename": "5. insect thought.jpg",
+      "audio_source": "music/insect thought.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "insect thought",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "00:04",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
     }
   }
 }

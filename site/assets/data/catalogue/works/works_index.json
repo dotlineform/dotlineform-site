@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-10T18:07:57Z"
+    "generated_at_utc": "2026-12-10T19:20:57Z"
   },
   "works": {
     "00001": {
@@ -21099,6 +21099,26 @@
     "05343": {
       "work_id": "05343",
       "title": "fluid forms"
+    },
+    "05344": {
+      "work_id": "05344",
+      "title": "genetic"
+    },
+    "05345": {
+      "work_id": "05345",
+      "title": "genetic dub"
+    },
+    "05346": {
+      "work_id": "05346",
+      "title": "insect thoughts"
+    },
+    "05347": {
+      "work_id": "05347",
+      "title": "insect thoughts dub"
+    },
+    "05348": {
+      "work_id": "05348",
+      "title": "insect thought"
     }
   }
 }

@@ -1,0 +1,61 @@
+{
+  "doc_id": "05346",
+  "title": "insect thoughts",
+  "added_date": "2026-12-10 19:21:02",
+  "last_updated": "2026-12-10 19:21:02",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05346"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "069",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "03:07",
+          "",
+          "cat. 05346"
+        ],
+        "resources": []
+      },
+      "audio": "05346.m4a",
+      "image": {
+        "alt": "insect thoughts",
+        "width_px": 1182,
+        "height_px": 1182,
+        "version": 1,
+        "default": "05346-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05346-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05346-primary-1200.webp",
+            "width_px": 1182
+          }
+        ]
+      },
+      "full_image": "05346-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "378",
+          "label": "genetic",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}
