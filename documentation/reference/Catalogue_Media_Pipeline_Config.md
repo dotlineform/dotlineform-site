@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260331-154730-b019e0
 title: Catalogue Media Pipeline Config
 added_date: "2026-03-31 15:47:30"
-last_updated: "2026-12-05"
+last_updated: "2026-12-10"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -26,7 +26,7 @@ The editor reads staged bytes when `image_staged` or the download's `staged` fla
 
 ## Thumbnail Colour Conversion
 
-The shared encoder selects `yuv420p|yuva420p` between Lanczos scaling and the square crop. This avoids the BGRA intermediate involved in the recorded green tint and retains the alpha-capable path. Existing affected Work images require deliberate image confirmation, Save and Refresh before normal publication. [Shared encoder](../../studio/shared/python/webp_renditions.py) · [Diagnosis and evidence](../deliveries/Studio_And_Catalogue_Ownership_Review.md#thumbnail-colour-diagnosis)
+The thumbnail encoder uses Lanczos scaling with accurate rounding to keep grayscale artwork neutral at 96 px. It selects `yuv420p|yuva420p` before the square crop to preserve transparency and avoid the green cast previously observed on colour artwork. To regenerate an existing Work thumbnail, confirm the original with **Choose image** and **Save**. **Refresh Catalogue** hands the prepared image to Working. [Shared encoder](../../studio/shared/python/webp_renditions.py) · [Colour thumbnail diagnosis](../deliveries/Studio_And_Catalogue_Ownership_Review.md#thumbnail-colour-diagnosis)
 
 ## Derivative Builder
 

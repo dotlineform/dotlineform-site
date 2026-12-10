@@ -85849,6 +85849,76 @@
       ],
       "width_px": 3780,
       "height_px": 3780
+    },
+    "05354": {
+      "work_id": "05354",
+      "series_id": "194",
+      "project_folder": "vessels",
+      "project_subfolder": "album assets",
+      "project_filename": "vessels.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "vessels",
+      "width_cm": 25.4,
+      "height_cm": 25.4,
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "digital c-type print",
+      "downloads": [
+        {
+          "filename": "05354-vessels-album-booklet.pdf",
+          "label": "vessels - album booklet.pdf",
+          "staged": false
+        }
+      ],
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/vessels",
+          "label": "vessels [Bandcamp]"
+        }
+      ],
+      "width_px": 3000,
+      "height_px": 3000
+    },
+    "05355": {
+      "work_id": "05355",
+      "series_id": "194",
+      "project_folder": "vessels",
+      "project_subfolder": "album assets",
+      "project_filename": "1. vessels (version).jpg",
+      "audio_source": "music/vessels (version).flac",
+      "audio_copy": {
+        "staged": false
+      },
+      "media_version": 2,
+      "image_staged": false,
+      "title": "vessels (version)",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "02:59",
+      "width_px": 1182,
+      "height_px": 1182
+    },
+    "05356": {
+      "work_id": "05356",
+      "series_id": "194",
+      "project_folder": "vessels",
+      "project_subfolder": "album assets",
+      "project_filename": "2. vessels.jpg",
+      "audio_source": "music/vessels.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "vessels",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "08:51",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
     }
   }
 }

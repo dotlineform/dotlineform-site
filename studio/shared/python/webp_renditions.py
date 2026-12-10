@@ -8,7 +8,7 @@ def encode_webp(source: Path, destination: Path, variant: str, size: int, encodi
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
                "-i", str(source), "-map_metadata", "-1"]
     if variant == "thumb":
-        scale = f"scale='if(gt(iw,ih),-1,{size})':'if(gt(iw,ih),{size},-1)':flags=lanczos"
+        scale = f"scale='if(gt(iw,ih),-1,{size})':'if(gt(iw,ih),{size},-1)':flags=lanczos+accurate_rnd"
         command.extend(["-vf", f"{scale},format=yuv420p|yuva420p,crop={size}:{size}"])
     elif variant == "primary":
         command.extend(["-vf", f"scale=w='min(iw,{size})':h=-2:flags=lanczos"])
