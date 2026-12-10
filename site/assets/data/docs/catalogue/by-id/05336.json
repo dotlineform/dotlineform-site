@@ -1,0 +1,66 @@
+{
+  "doc_id": "05336",
+  "title": "fluid",
+  "added_date": "2026-12-10 18:08:02",
+  "last_updated": "2026-12-10 18:08:02",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05336"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "053",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "04:32",
+          "",
+          "cat. 05336"
+        ],
+        "resources": []
+      },
+      "audio": "05336.m4a",
+      "image": {
+        "alt": "fluid",
+        "width_px": 1182,
+        "height_px": 1182,
+        "version": 1,
+        "default": "05336-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05336-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05336-primary-1200.webp",
+            "width_px": 1182
+          }
+        ]
+      },
+      "full_image": "05336-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "377",
+          "label": "fluid forms (album)",
+          "relation": "direct"
+        },
+        {
+          "id": "053",
+          "label": "fluid forms",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}

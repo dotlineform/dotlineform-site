@@ -1,0 +1,66 @@
+{
+  "doc_id": "05340",
+  "title": "tiger extinction",
+  "added_date": "2026-12-10 18:08:02",
+  "last_updated": "2026-12-10 18:08:02",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05340"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "053",
+      "work_marker": "music",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "music",
+          "01:50",
+          "",
+          "cat. 05340"
+        ],
+        "resources": []
+      },
+      "audio": "05340.m4a",
+      "image": {
+        "alt": "tiger extinction",
+        "width_px": 1182,
+        "height_px": 1182,
+        "version": 1,
+        "default": "05340-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05340-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05340-primary-1200.webp",
+            "width_px": 1182
+          }
+        ]
+      },
+      "full_image": "05340-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "377",
+          "label": "fluid forms (album)",
+          "relation": "direct"
+        },
+        {
+          "id": "053",
+          "label": "fluid forms",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}

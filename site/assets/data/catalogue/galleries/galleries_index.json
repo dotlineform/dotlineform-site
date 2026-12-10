@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-10T13:51:56Z"
+    "generated_at_utc": "2026-12-10T18:07:57Z"
   },
   "galleries": {
     "001": {
@@ -827,6 +827,10 @@
     "376": {
       "gallery_id": "376",
       "title": "by the river (soundtrack)"
+    },
+    "377": {
+      "gallery_id": "377",
+      "title": "fluid forms (album)"
     }
   }
 }

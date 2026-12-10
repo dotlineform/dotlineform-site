@@ -1,12 +1,18 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-10T13:55:06Z",
+  "generated_at": "2026-12-10T18:11:15Z",
   "docs": [
     {
       "kind": "catalogue-gallery",
       "id": "376",
       "title": "by the river (soundtrack)",
+      "timestamp": "2026-12-10"
+    },
+    {
+      "kind": "catalogue-gallery",
+      "id": "377",
+      "title": "fluid forms (album)",
       "timestamp": "2026-12-10"
     },
     {
@@ -128,14 +134,6 @@
     {
       "doc_id": "d-20261129-111733-186e27",
       "title": "element",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-2065ec",
-      "title": "entangle",
       "timestamp": "2026-11-29",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",

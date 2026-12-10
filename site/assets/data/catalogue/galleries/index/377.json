@@ -1,0 +1,55 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-10T18:07:57Z",
+    "gallery_id": "377"
+  },
+  "gallery": {
+    "gallery_id": "377",
+    "title": "fluid forms (album)",
+    "marker": "music",
+    "track_ids": {
+      "05336": 1,
+      "05337": 2,
+      "05338": 3,
+      "05339": 4,
+      "05340": 5,
+      "05341": 6,
+      "05342": 7
+    }
+  },
+  "member_works": [
+    {
+      "work_id": "05336",
+      "title": "fluid"
+    },
+    {
+      "work_id": "05337",
+      "title": "foot steps on ice"
+    },
+    {
+      "work_id": "05338",
+      "title": "peace"
+    },
+    {
+      "work_id": "05339",
+      "title": "learning"
+    },
+    {
+      "work_id": "05340",
+      "title": "tiger extinction"
+    },
+    {
+      "work_id": "05341",
+      "title": "duck movement"
+    },
+    {
+      "work_id": "05342",
+      "title": "rational"
+    },
+    {
+      "work_id": "05343",
+      "title": "fluid forms"
+    }
+  ]
+}

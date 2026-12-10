@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-10T13:51:56Z"
+    "generated_at_utc": "2026-12-10T18:07:57Z"
   },
   "works": {
     "00001": {
@@ -21067,6 +21067,38 @@
     "05335": {
       "work_id": "05335",
       "title": "by the river (about time mix)"
+    },
+    "05336": {
+      "work_id": "05336",
+      "title": "fluid"
+    },
+    "05337": {
+      "work_id": "05337",
+      "title": "foot steps on ice"
+    },
+    "05338": {
+      "work_id": "05338",
+      "title": "peace"
+    },
+    "05339": {
+      "work_id": "05339",
+      "title": "learning"
+    },
+    "05340": {
+      "work_id": "05340",
+      "title": "tiger extinction"
+    },
+    "05341": {
+      "work_id": "05341",
+      "title": "duck movement"
+    },
+    "05342": {
+      "work_id": "05342",
+      "title": "rational"
+    },
+    "05343": {
+      "work_id": "05343",
+      "title": "fluid forms"
     }
   }
 }

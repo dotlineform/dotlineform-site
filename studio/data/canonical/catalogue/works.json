@@ -85461,6 +85461,176 @@
       "audio_copy": {
         "staged": false
       }
+    },
+    "05336": {
+      "work_id": "05336",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "1. fluid.jpg",
+      "audio_source": "music/fluid.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "fluid",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "04:32",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05337": {
+      "work_id": "05337",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "2. foot steps on ice.jpg",
+      "audio_source": "music/foot steps on ice.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "foot steps on ice",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "04:46",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05338": {
+      "work_id": "05338",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "3. peace.jpg",
+      "audio_source": "music/peace.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "peace",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "08:08",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05339": {
+      "work_id": "05339",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "4. learning.jpg",
+      "audio_source": "music/learning.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "learning",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "04:51",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05340": {
+      "work_id": "05340",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "5. tiger extinction.jpg",
+      "audio_source": "music/tiger extinction.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "tiger extinction",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "01:50",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05341": {
+      "work_id": "05341",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "6. duck movement.jpg",
+      "audio_source": "music/duck movement.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "duck movement",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "07:15",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05342": {
+      "work_id": "05342",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "7. rational.jpg",
+      "audio_source": "music/rational.flac",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "rational",
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "music",
+      "duration": "02:42",
+      "width_px": 1182,
+      "height_px": 1182,
+      "audio_copy": {
+        "staged": false
+      }
+    },
+    "05343": {
+      "work_id": "05343",
+      "series_id": "053",
+      "project_folder": "fluid forms",
+      "project_subfolder": "album assets",
+      "project_filename": "fluid forms.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "fluid forms",
+      "width_cm": 25.4,
+      "height_cm": 25.4,
+      "year": 2020,
+      "year_display": "2020",
+      "medium": "digital c-type print",
+      "width_px": 3000,
+      "height_px": 3000,
+      "downloads": [
+        {
+          "filename": "05343-fluid-forms-album-booklet.pdf",
+          "label": "fluid forms - album booklet.pdf",
+          "staged": false
+        }
+      ],
+      "links": [
+        {
+          "url": "https://dotlineform.bandcamp.com/album/fluid-forms",
+          "label": "fluid forms [Bandcamp]"
+        }
+      ]
     }
   }
 }

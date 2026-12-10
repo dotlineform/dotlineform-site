@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_gallery_report_search_v1",
-    "generated_at_utc": "2026-12-10T13:51:56Z"
+    "generated_at_utc": "2026-12-10T18:07:57Z"
   },
   "galleries": {
     "001": "10,000",
@@ -209,7 +209,8 @@
     "373": "intuition",
     "374": "a world of non-linearity (soundtrack)",
     "375": "balance machine (soundtrack)",
-    "376": "by the river (soundtrack)"
+    "376": "by the river (soundtrack)",
+    "377": "fluid forms (album)"
   },
   "gallery_ids_by_work": {
     "00001": [
@@ -16054,6 +16055,30 @@
     ],
     "05335": [
       "376"
+    ],
+    "05336": [
+      "377"
+    ],
+    "05337": [
+      "377"
+    ],
+    "05338": [
+      "377"
+    ],
+    "05339": [
+      "377"
+    ],
+    "05340": [
+      "377"
+    ],
+    "05341": [
+      "377"
+    ],
+    "05342": [
+      "377"
+    ],
+    "05343": [
+      "377"
     ]
   },
   "presentation_by_gallery": {
@@ -16079,6 +16104,9 @@
       "marker": "music"
     },
     "376": {
+      "marker": "music"
+    },
+    "377": {
       "marker": "music"
     }
   },
@@ -16286,6 +16314,7 @@
     "373": "2026-12-07",
     "374": "2026-12-09",
     "375": "2026-12-09",
-    "376": "2026-12-10"
+    "376": "2026-12-10",
+    "377": "2026-12-10"
   }
 }

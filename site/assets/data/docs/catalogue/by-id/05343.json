@@ -1,0 +1,79 @@
+{
+  "doc_id": "05343",
+  "title": "fluid forms",
+  "added_date": "2026-12-10 18:08:02",
+  "last_updated": "2026-12-10 18:08:02",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05343"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "053",
+      "entry": {
+        "metadata_lines": [
+          "2020",
+          "digital c-type print",
+          "25.4 × 25.4 cm",
+          "",
+          "cat. 05343"
+        ],
+        "resources": [
+          {
+            "kind": "download",
+            "label": "fluid forms - album booklet.pdf",
+            "identity": "05343-fluid-forms-album-booklet.pdf"
+          },
+          {
+            "kind": "link",
+            "label": "fluid forms [Bandcamp]",
+            "url": "https://dotlineform.bandcamp.com/album/fluid-forms"
+          }
+        ]
+      },
+      "image": {
+        "alt": "fluid forms",
+        "width_px": 3000,
+        "height_px": 3000,
+        "version": 1,
+        "default": "05343-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05343-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05343-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05343-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05343-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "377",
+          "label": "fluid forms (album)",
+          "relation": "direct"
+        },
+        {
+          "id": "053",
+          "label": "fluid forms",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}
