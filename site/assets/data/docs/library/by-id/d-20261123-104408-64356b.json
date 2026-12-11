@@ -6,5 +6,5 @@
   "date": "2025-10-08",
   "date_display": "2025-10-08",
   "draft": false,
-  "content_html": "<h1>Neural Oscillations</h1>\n<figure class=\"docsViewerFigure docsViewerFigure--full-column\"><img src=\"docs-media:collections/library/svg/d-20261123-104408-64356b/image-01.svg\" alt=\"Neural Oscillations and Temporal Memory Framing\" data-docs-image-detail title=\"Neural Oscillations and Temporal Memory Framing\"></figure>\n<p>Theta provides episodic “frames” within which gamma bursts encode items; alpha suppresses distractors; during sleep, slow oscillations coordinate thalamic spindles and hippocampal ripples to consolidate memories.</p>\n<p><br><small class=\"muted\">2025-10-08</small></p>\n"
+  "content_html": "<h1>Neural Oscillations</h1>\n<figure class=\"docsViewerFigure docsViewerFigure--full-column\"><img src=\"docs-media:collections/library/svg/d-20261123-104408-64356b/neural-oscillations-image-01.svg\" alt=\"Neural Oscillations and Temporal Memory Framing\" data-docs-image-detail title=\"Neural Oscillations and Temporal Memory Framing\"></figure>\n<p>Theta provides episodic “frames” within which gamma bursts encode items; alpha suppresses distractors; during sleep, slow oscillations coordinate thalamic spindles and hippocampal ripples to consolidate memories.</p>\n<p><br><small class=\"muted\">2025-10-08</small></p>\n"
 }
