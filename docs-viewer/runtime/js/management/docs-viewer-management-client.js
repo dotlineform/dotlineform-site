@@ -11,6 +11,35 @@ function collectionPayload(payload, options) {
   return Object.assign({  }, settings.collection ? { collection: settings.collection } : {}, payload || {});
 }
 
+let imageChannel;
+function catalogueChannel() {
+  return imageChannel ??= new BroadcastChannel("docs-viewer-image-catalogue");
+}
+
+export function listenForImageChanges(listener) {
+  const receive = event => listener(event.data);
+  catalogueChannel().addEventListener("message", receive);
+  return () => imageChannel.removeEventListener("message", receive);
+}
+
+function publishImageChanges(path, result) {
+  const changes = result.image_use_changes;
+  const edit = path.startsWith("/docs/image-catalogue/") && result.stem;
+  if (!changes?.length && !edit && !result.image_additions) return;
+  const records = [result.committed_document?.record, result.record, ...(result.records || [])];
+  const uses = (changes || []).map(change => {
+    const row = records.find(item => item?.doc_id === change.doc_id);
+    return { ...change, title: row?.title || row?.committed_document?.record?.title };
+  });
+  catalogueChannel().postMessage({
+    uses, additions: result.image_additions,
+    ...(edit ? {
+      stem: result.stem, previous_stem: result.previous_stem, image: result.image,
+      deleted: result.deleted, updated_documents: result.updated_documents
+    } : {})
+  });
+}
+
 export function fetchManagementJson(path, method, payload, options) {
   var settings = options || {};
   var baseUrl = String(settings.baseUrl || "").trim().replace(/\/+$/, "");
@@ -51,6 +80,7 @@ export function fetchManagementJson(path, method, payload, options) {
         error.payload = responsePayload;
         throw error;
       }
+      if (method === "POST" && responsePayload.ok) publishImageChanges(path, responsePayload);
       return responsePayload;
     });
   });
@@ -195,7 +225,7 @@ export function setManagedDocDraft(target, payload, options) {
   return fetchManagementJson("/docs/set-draft", "POST", targetPayload(target, payload), options);
 }
 
-/** Submit one bounded source/media operation; no upload occurs before this Save. */
+/** Submit the final source with any downloads still selected in the buffer. */
 export async function saveManagedDocSource(target, payload, options) {
   var selections = payload.media;
   var limits = options.mediaLimits;
@@ -207,12 +237,7 @@ export async function saveManagedDocSource(target, payload, options) {
   }
   var metadata = JSON.stringify(targetPayload(target, {
     source_text: payload.source_text,
-    media: selections.map(function (entry) {
-      return { media_kind: entry.media_kind,
-        replace: entry.replace, preserve_resolution: entry.preserve_resolution,
-        ...(entry.media_kind === "image" && /\/img\//.test(entry.mediaPath)
-          ? { image_name: entry.mediaPath.split("/").pop(), image_use: entry.imageUse } : {}) };
-    })
+    media: selections.map(entry => ({ media_kind: "file", replace: entry.replace }))
   }));
   if (new Blob([metadata]).size > limits.max_metadata_bytes) {
     throw new Error("Source Save metadata exceeds the 1 MiB limit.");
@@ -270,14 +295,29 @@ export function orderManagedDocChildren(parentDocId, childDocIds, options) {
   }, options);
 }
 
-/** Send one confirmed native document; original filenames remain UTF-8 metadata. */
-export function importNativeDoc(file, destination, includePromptMeta, options) {
+/** Preserve the native basename in UTF-8 metadata, independent of multipart header encoding. */
+function nativeFileForm(field, file, metadata) {
   var form = new FormData();
-  form.append("metadata", JSON.stringify(Object.assign({}, destination, {
-    filename: file.name, include_prompt_meta: includePromptMeta
-  })));
-  form.append("document", file.slice(0, file.size, "application/octet-stream"), "document");
+  form.append("metadata", JSON.stringify({ ...metadata, filename: file.name }));
+  form.append(field, file.slice(0, file.size, "application/octet-stream"), field);
+  return form;
+}
+
+export function importNativeDoc(file, destination, includePromptMeta, options) {
+  const form = nativeFileForm("document", file, { ...destination, include_prompt_meta: includePromptMeta });
   return fetchManagementJson("/docs/import-doc", "POST", form, options);
+}
+
+export function readImageCatalogue(options) {
+  return fetchManagementJson("/docs/image-catalogue", "GET", undefined, { ...options, cache: "no-store" });
+}
+
+export function importCatalogueImage(file, selection, options) {
+  return fetchManagementJson("/docs/image-catalogue/import", "POST", nativeFileForm("image", file, selection), options);
+}
+
+export function attachCatalogueOriginal(file, stem, options) {
+  return fetchManagementJson("/docs/image-catalogue/attach-original", "POST", nativeFileForm("image", file, { stem }), options);
 }
 
 export function openManagedDocSource(target, editor, options) {

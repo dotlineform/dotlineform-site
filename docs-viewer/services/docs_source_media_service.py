@@ -6,29 +6,19 @@ from dataclasses import dataclass
 import mimetypes
 from pathlib import Path
 import re
-import tempfile
 from typing import Any
 
 from docs_artifact_locations import ArtifactLocationAdapter, artifact_location_adapter
-from docs_import_common import FILE_MEDIA_STAGED_SUFFIXES, RASTER_IMAGE_STAGED_SUFFIXES, SVG_STAGED_SUFFIXES, slugify
+from docs_import_common import FILE_MEDIA_STAGED_SUFFIXES, slugify
 from docs_management_document_target import (
     ManagedDocumentTarget, managed_document_target_request, normalize_managed_document_target,
     resolve_managed_document_collection,
 )
-from docs_source_image_conversion import prepare_image_renditions
 from docs_source_media_upload import MAX_MEDIA_BYTES, MAX_METADATA_BYTES, SourceMediaUpload, validate_upload_filename
-from docs_svg_sanitizer import sanitize_svg_bytes
 from docs_workspace_config import DocsStageConfig, DocsCollectionConfig, managed_media_config, require_document_authoring, require_document_media
 
 
 TOKEN_SAFE_FILENAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
-
-
-@dataclass(frozen=True)
-class SourceMediaIdentity:
-    media_type: str
-    identity: str
-    logical_path: str
 
 
 @dataclass(frozen=True)
@@ -41,6 +31,13 @@ class PreparedSourceMediaWrite:
     status: str
 
 
+def selected_media_write(
+    adapter: ArtifactLocationAdapter, media_type: str, identity: str, data: bytes, status: str,
+) -> PreparedSourceMediaWrite:
+    content_type = mimetypes.guess_type(identity)[0] or "application/octet-stream"
+    return PreparedSourceMediaWrite(media_type, identity, data, content_type, adapter, status)
+
+
 def prepare_source_media_write(
     adapter: ArtifactLocationAdapter, media_type: str, identity: str, data: bytes, *, replace: bool,
 ) -> PreparedSourceMediaWrite:
@@ -50,49 +47,32 @@ def prepare_source_media_write(
     status = "new" if existing is None else "unchanged" if matches else "replace"
     if status == "replace" and not replace:
         raise FileExistsError(f"Filename conflict at {media_type}/{identity}; use Edit to replace that file or choose another filename")
-    content_type = mimetypes.guess_type(identity)[0] or "application/octet-stream"
-    return PreparedSourceMediaWrite(media_type, identity, data, content_type, adapter, status)
+    return selected_media_write(adapter, media_type, identity, data, status)
 
 
-def media_suffixes(kind: str) -> set[str]:
-    if kind == "image":
-        return RASTER_IMAGE_STAGED_SUFFIXES | SVG_STAGED_SUFFIXES
-    if kind == "file":
-        return FILE_MEDIA_STAGED_SUFFIXES
-    raise ValueError("media_kind must be image or file")
-
-
-def source_media_options() -> dict[str, dict[str, Any]]:
-    """Supply chooser suffixes and the Save file/metadata limits with Source load."""
+def source_media_options(config: DocsStageConfig | DocsCollectionConfig) -> dict[str, dict[str, Any]]:
+    """Source inserts catalogue references locally. Only downloads have pending bytes."""
     return {
-        kind: {
-            "accept": ",".join(sorted(media_suffixes(kind))),
+        "image": {"prefixes": {
+            kind: media.reference_prefix.as_posix()
+            for kind, media in config.media.types.items() if kind in {"img", "svg"}
+        } if config.media is not None else {}},
+        "file": {
+            "accept": ",".join(sorted(FILE_MEDIA_STAGED_SUFFIXES)),
             "max_file_bytes": MAX_MEDIA_BYTES,
             "max_total_file_bytes": MAX_MEDIA_BYTES,
             "max_metadata_bytes": MAX_METADATA_BYTES,
-        }
-        for kind in ("image", "file")
+        },
     }
 
 
-def source_media_identity(
-    config: DocsStageConfig | DocsCollectionConfig, doc_id: str, filename: str, kind: str,
-) -> SourceMediaIdentity:
-    """Construct destinations from an exact target and safe basename, without I/O."""
+def download_identity(doc_id: str, filename: str) -> str:
     source = Path(filename)
     suffix = source.suffix.lower()
-    if suffix not in media_suffixes(kind):
-        raise ValueError(f"Unsupported {kind} format: {filename}")
-    media_type = "files" if kind == "file" else "img" if suffix in RASTER_IMAGE_STAGED_SUFFIXES else "svg"
-    if kind == "file" and TOKEN_SAFE_FILENAME.fullmatch(filename):
-        basename = filename
-    else:
-        basename = slugify(source.stem) + (".webp" if media_type == "img" else suffix)
-    identity = f"{doc_id}/{basename}"
-    media = managed_media_config(config, media_type)
-    return SourceMediaIdentity(
-        media_type, identity, f"{media.reference_prefix.as_posix()}/{identity}",
-    )
+    if suffix not in FILE_MEDIA_STAGED_SUFFIXES:
+        raise ValueError(f"Unsupported download format: {filename}")
+    basename = filename if TOKEN_SAFE_FILENAME.fullmatch(filename) else slugify(source.stem) + suffix
+    return f"{doc_id}/{basename}"
 
 
 def prepare_source_media_identity(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
@@ -108,74 +88,34 @@ def prepare_source_media_identity(repo_root: Path, body: dict[str, Any]) -> dict
     config = resolved.document_config
     require_document_authoring(config)
     require_document_media(config)
-    identity = source_media_identity(config, target["doc_id"], filename, body["media_kind"])
-    return {"ok": True, **target, "media_identity": identity.logical_path}
+    if body["media_kind"] != "file":
+        raise ValueError("Choose images in Image Catalogue")
+    identity = download_identity(target["doc_id"], filename)
+    media = managed_media_config(config, "files")
+    return {"ok": True, **target, "media_identity": f"{media.reference_prefix.as_posix()}/{identity}"}
 
 
-def prepare_source_media(
+def prepare_source_downloads(
     repo_root: Path, resolved: ManagedDocumentTarget, selections: list[dict[str, Any]], uploads: list[SourceMediaUpload],
-) -> tuple[list[PreparedSourceMediaWrite], list[dict[str, Any]], dict]:
-    """Process supplied files once and compare only their selected exact destinations.
-
-    The upload boundary owns envelopes, sizes and matched file fields; the browser owns final-buffer
-    membership and replacement intent. All preparation precedes permanent writes.
-    """
+) -> list[PreparedSourceMediaWrite]:
+    """The multipart reader matched uploads to selections. Compare only those download destinations."""
     if not selections:
-        return [], [], {}
+        return []
     config = resolved.document_config
     require_document_media(config)
-    adapters = {}
+    adapter = artifact_location_adapter(repo_root, managed_media_config(config, "files").asset_location)
     writes = []
-    notes = []
     targets = set()
-    image_updates = {}
-
-    def output(media_type: str, identity: str, data: bytes, replace: bool) -> None:
-        key = media_type, identity
-        if key in targets:
-            raise FileExistsError(f"Competing pending media target {media_type}/{identity}; resolve the filename conflict")
-        targets.add(key)
-        if media_type not in adapters:
-            location = managed_media_config(config, media_type).asset_location
-            adapters[media_type] = artifact_location_adapter(repo_root, location)
-        writes.append(prepare_source_media_write(adapters[media_type], media_type, identity, data, replace=replace))
-
-    with tempfile.TemporaryDirectory(prefix="docs-source-save-media-") as temporary:
-        root = Path(temporary)
-        for index, (selection, upload) in enumerate(zip(selections, uploads)):
-            try:
-                if (not isinstance(selection, dict)
-                        or set(selection) - {"media_kind", "replace", "preserve_resolution", "image_name", "image_use"}
-                        or "media_kind" not in selection
-                        or any(type(selection.get(key)) is not bool for key in ("replace", "preserve_resolution"))):
-                    raise ValueError("Invalid selected media outputs or replacement intent")
-                identity = source_media_identity(config, resolved.doc_id, upload.filename, selection["media_kind"])
-                if identity.media_type == "img":
-                    name = validate_upload_filename(selection.get("image_name"))
-                    if Path(name).stem != Path(identity.identity).stem or Path(name).suffix.lower() not in RASTER_IMAGE_STAGED_SUFFIXES:
-                        raise ValueError("Replacement must address the selected image basename")
-                    source = root / str(index) / upload.filename
-                    source.parent.mkdir()
-                    source.write_bytes(upload.data)
-                    facts, prepared = prepare_image_renditions(
-                        source, f"{resolved.doc_id}/{name}", source.parent / "outputs",
-                        preserve_resolution=selection["preserve_resolution"], image_use=selection.get("image_use"),
-                    )
-                    if facts is not None:
-                        image_updates[name] = facts
-                    encoded = {path: path.read_bytes() for path in set(prepared.values())}
-                    for name, path in prepared.items():
-                        output("img", name, encoded[path], selection["replace"])
-                elif identity.media_type == "svg" and selection["media_kind"] == "image":
-                    sanitized = sanitize_svg_bytes(upload.data)
-                    output("svg", identity.identity, sanitized.bytes, selection["replace"])
-                    if sanitized.warnings:
-                        notes.append({"filename": upload.filename, **sanitized.diagnostics()})
-                else:
-                    output(identity.media_type, identity.identity, upload.data, selection["replace"])
-            except (ValueError, OSError, RuntimeError) as error:
-                raise ValueError(f"Media preparation for {upload.filename} failed: {error}") from error
-    return writes, notes, image_updates
+    for selection, upload in zip(selections, uploads):
+        if (not isinstance(selection, dict) or set(selection) != {"media_kind", "replace"}
+                or selection["media_kind"] != "file" or type(selection["replace"]) is not bool):
+            raise ValueError("Source Save accepts only selected downloads with explicit replacement intent")
+        identity = download_identity(resolved.doc_id, upload.filename)
+        if identity in targets:
+            raise FileExistsError(f"Competing pending downloads at {identity}")
+        targets.add(identity)
+        writes.append(prepare_source_media_write(adapter, "files", identity, upload.data, replace=selection["replace"]))
+    return writes
 
 
 def write_prepared_source_media(writes: list[PreparedSourceMediaWrite], effects: list[dict[str, Any]]) -> None:

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260512-142027-54b354
 title: Configuration And Extension Points
 added_date: "2026-05-12 14:20:27"
-last_updated: "2026-11-18"
+last_updated: "2026-12-11"
 summary: Map of the configuration, registries, generated projections, code definitions, and capability checks that drive Docs Viewer workflows.
 parent_id: d-20260424-000000-50b63f
 
@@ -27,7 +27,7 @@ Use the owner below for the setting being changed. The browser receives URLs and
 
 ## Workspace And Target Contracts
 
-`docs_workspace_v10` describes storage beneath the existing `DOTLINEFORM_DOCS_BASE_DIR`. Working owns source, generation and ready media. Preview stores selected finished publication artifacts. `DOTLINEFORM_PROJECTS_BASE_DIR` independently supplies project originals, staging and exchange folders. Loading configuration creates no workspace. An unavailable root fails visibly. [Storage layout](Source_Organisation.md#storage-and-roles) · [Startup recovery](Local_Setup.md#recover-the-failed-owner)
+`docs_workspace_v11` describes storage beneath the existing `DOTLINEFORM_DOCS_BASE_DIR`. Working owns source, generation and ready media. The top-level `image_catalogue_directory` names a private folder under Working document media, alongside `workspace` and `collections`. Preview stores selected finished publication artifacts. `DOTLINEFORM_PROJECTS_BASE_DIR` independently supplies project originals, staging and exchange folders. Loading configuration creates no workspace. An unavailable root fails visibly. [Storage layout](Source_Organisation.md#storage-and-roles) · [Startup recovery](Local_Setup.md#recover-the-failed-owner)
 
 The top-level `default_doc_id` supplies the same default to Manage and Public. Choose an ordinary document available to both readers. A blank setting uses the first Index root. The loader checks ID syntax. The public validator checks the projected default's by-ID file. Deletion leaves the setting intact, so a maintainer must change it if the default is retired. [Default-document walkthrough](../guide/Change_The_System_Safely.md)
 

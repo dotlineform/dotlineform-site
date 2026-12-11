@@ -109,7 +109,6 @@ def extract_title(markdown: str) -> str:
 class SourceLoadingMixin:
     def load_docs(
         self, doc_ids: list[str] | None = None, *, parent_ids: dict[str, str] | None = None,
-        capture_source_text: bool = False,
     ) -> list[DocRecord]:
         """Read all sources or only exact canonical filenames selected by ID."""
         if not self.source_dir.is_dir():
@@ -185,7 +184,6 @@ class SourceLoadingMixin:
             docs.append(self.document_record(
                 path=path, front_matter=front_matter, body_markdown=body_markdown,
                 doc_id=doc_id, title=title, parent_id=parent_id, report=report,
-                source_text=source_text if capture_source_text else None,
             ))
         return docs
 

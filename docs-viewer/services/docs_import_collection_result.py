@@ -76,6 +76,7 @@ def shape_collection_result(
         else "completed"
     )
     safe_generation = safe_generation_result(generation)
+    generation_effects = generation.get("rebuild") or {}
     generation_status = safe_generation["status"]
     outcome = (
         "generation-failed" if generation_status == "failed"
@@ -100,6 +101,7 @@ def shape_collection_result(
             "not_attempted": counts["not_attempted"],
         },
         "generation": safe_generation,
+        **({"image_use_changes": generation_effects["image_use_changes"]} if "image_use_changes" in generation_effects else {}),
         "records": records,
         "groups": groups,
         "counts": counts,

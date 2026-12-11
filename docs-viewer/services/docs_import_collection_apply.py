@@ -255,6 +255,7 @@ def apply_import_content_collection(
     write_order = sorted(enumerate(plan.document_plans), key=parent_depth)
     docs_doc_ids: list[str] = []
     media_changes = []
+    image_additions = {}
     prepared_documents = []
     source_failed = False
     def write_collection_documents() -> None:
@@ -282,6 +283,8 @@ def apply_import_content_collection(
                 result["error"] = _safe_error_message(exc, repo_root, workspace_root)
                 continue
             result["inline_media_written"] = list(apply_result.inline_media_written)
+            if document_plan.media_preparation:
+                image_additions.update(document_plan.media_preparation.image_additions)
             try:
                 apply_import_document_source(document_plan)
                 persist_import_image_records(document_plan, apply_result.media_change)
@@ -356,6 +359,8 @@ def apply_import_content_collection(
         timestamp=timestamp,
     )
     result_payload["target"] = {}
+    if image_additions:
+        result_payload["image_additions"] = image_additions
     log_event(
         repo_root,
         "docs-import-collection-apply",

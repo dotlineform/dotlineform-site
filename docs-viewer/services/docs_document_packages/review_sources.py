@@ -24,7 +24,7 @@ from docs_management_document_target import (
     resolve_managed_document_collection,
     source_doc_from_path,
 )
-from docs_review_materialization import match_existing_review_package, publish_review_package
+from docs_review_materialization import match_existing_review_package, publish_review_package, review_image_files
 from docs_document_packages.returned_common import (
     DOCS_REVIEW_CAPABILITY,
     SUPPORTED_EXTENSIONS,
@@ -722,7 +722,7 @@ def create_review_source_folder(
     if existing_review:
         generated = {
             "document_count": int(existing_generated.get("document_count") or 0),
-            "asset_count": 0,
+            "asset_count": existing_generated["asset_count"],
             "warnings": [],
         }
     elif ok and folder_path is not None and not dry_run:
@@ -733,6 +733,7 @@ def create_review_source_folder(
                 package_id=folder_id,
                 default_doc_id=default_doc_id,
                 source_records=materialized_sources,
+                image_files=review_image_files(review_collection, materialized_sources),
                 manifest=manifest,
             )
             generated = {

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-000000-c9f3ea
 title: Builder
 added_date: "2026-04-23 00:00:00"
-last_updated: "2026-12-01"
+last_updated: "2026-12-11"
 parent_id: d-20260424-000000-50b63f
 ---
 # Working generation and publication
@@ -47,6 +47,10 @@ Concept endpoints also carry the authored `concept_symbol`. A change to the symb
 Related Links renders the already refreshed records into by-ID output. Build can render exact direct neighbours, including a Catalogue document whose incoming links changed. Dependency-only Catalogue documents use the Docs queue. Work media and Work-queue selection stay with Catalogue Regenerate. Public eligibility decides which bodies go out, while authored relation destinations can still be listed. [Related Links](Related_Links.md#generated-data-and-freshness) · [Links builder](../../docs-viewer/build/docs_builder/links_builder.py)
 
 ## Publish Preparation
+
+Working resolves [managed document images](Media_And_Asset_Handling.md#using-a-catalogue-image) before rendering and checking ready media. Save supplies its completed selections. Explicit Build can supply new document files and raster facts from prepared catalogue bytes. Full Working Build carries the same references through the ready-file check and generation. Each selected document contributes its matching catalogue stems even when every file is already present. This lets a full build populate the derived usage index from saved documents. Completed documents update the private usage index independently of public eligibility. Publish receives only the selected document media.
+
+[Image Catalogue changes](Media_And_Asset_Handling.md#changing-a-shared-image) follow saved usage entries. Changes to paths or raster dimensions and detail settings rebuild the affected documents together by owner. A change to the prepared bytes alone uses saved public membership and queues changed media without rendering. Rename and format changes select the new paths and leave superseded public keys for post-deployment review. Working removes obsolete local copies after the handoff.
 
 Generation uses authored readiness, the configured tree and collection hosts, and one read of `working/source/unpublishable.json`. Ordinary `draft: true` and ignored ordinary IDs prune their branches without promoting descendants. A collection whose ordinary host is excluded has an empty eligible manifest. Authored collection drafts are withheld and Book projects its web edition from saved placement and readiness. Catalogue has intrinsic Work-document eligibility, subject to its host, with Catalogue media and canonical Work data owned separately. Management output retains authored membership. [Eligibility owner](../../docs-viewer/services/docs_publication_metadata.py) · [Book source and provenance](Source_Organisation.md#book-source-and-provenance)
 

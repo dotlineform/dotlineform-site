@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260711-214307-b4c800
 title: Docs Review
 added_date: 2026-07-11 21:43:07
-last_updated: "2026-11-20"
+last_updated: "2026-12-11"
 summary: Durable product, workflow, persistent package, explicit Build, source-open, and authority contract for the local returned-package review route.
 parent_id: d-20260424-000000-50b63f
 
@@ -47,7 +47,7 @@ Initial materialization builds in a temporary sibling directory and exposes the 
 
 When package Markdown contains a Catalogue token, an inline link contributes its literal label and a Work image contributes its authored summary. A hidden token, a Catalogue Entry or a Work image with only an automatic title caption contributes no text. Review needs no Catalogue lookup, Work image files or Media View controls. These display choices preserve the package Markdown for editing. Source-open launches VS Code for the selected package document.
 
-A Docs-owned image token displays its image if the package inventory supplies the file. Otherwise Review shows any authored caption and summary. Package asset reads stay confined to the declared inventory. The interactive HTML renderer uses a sandboxed iframe with scripts allowed. [Review builder](../../docs-viewer/services/docs_review_build.py) · [Source-token rendering](../../docs-viewer/build/docs_builder/source_tokens.py)
+When the selected source retains a managed Docs image reference, initial materialization checks the document's saved uses and bundles one readable copy per logical image URL in `assets/`. A figure uses its detail rendition or sanitized SVG. An inline-only embed uses its literal file. The reader resolves these paths through `inventories/assets.json`. The original and catalogue stay in Working. Reopening the package uses that snapshot. A figure without a bundled image still shows its authored caption and summary. The interactive HTML renderer uses a sandboxed iframe with scripts allowed. [Review builder](../../docs-viewer/services/docs_review_build.py) · [Source-token rendering](../../docs-viewer/build/docs_builder/source_tokens.py)
 
 A Build error can leave incomplete generated files because explicit rebuilding writes in place. Correct the package source or output problem and retry Build on the same package. Canonical comparison and Import retain their independent owners.
 

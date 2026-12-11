@@ -1,4 +1,6 @@
 import { createDocsViewerImportDocWorkflow } from "./docs-viewer-import-doc-workflow.js";
+import { listenForImageChanges } from "./docs-viewer-management-client.js";
+import { openImageCatalogue } from "./docs-viewer-image-catalogue.js";
 import { createDocsViewerEditMenuController } from "./docs-viewer-management-edit-menu.js";
 import { createDocsViewerManagementContextActions } from "./docs-viewer-management-context-actions.js";
 import { projectDocsViewerManagementActionMenuItem } from "./docs-viewer-management-actions-renderer.js";
@@ -123,6 +125,7 @@ export function initDocsViewerManagement(context) {
   var manageActions = manageRow ? manageRow.querySelector(".docsViewer__manageActions") : null;
   var manageActionsButton = document.getElementById("docsViewerManageActionsButton");
   var manageActionsMenu = document.getElementById("docsViewerManageActionsMenu");
+  var manageImageCatalogueButton = document.getElementById("docsViewerManageImageCatalogueButton");
   var manageRefreshDiscoveryButton = document.getElementById("docsViewerManageRefreshDiscoveryButton");
   var managePublishButton = document.getElementById("docsViewerManagePublishButton");
   var manageNewButton = document.getElementById("docsViewerManageNewButton");
@@ -209,6 +212,30 @@ export function initDocsViewerManagement(context) {
       bookHeadingId: options.bookHeadingId,
       refreshAndSelect: options.refreshDocument,
       restoreFocus: options.restoreFocus
+    });
+  }
+
+  async function refreshChangedImageDocument(updates) {
+    const target = selectedDocument.documentTarget;
+    if (!target || !updates?.some(use => use.doc_id === target.doc_id && use.collection === (target.collection || "workspace"))) return;
+    if (selectedDocument.displayMode === "markdown-source") {
+      setManagementMessage("The saved document’s images changed. Review the open Source references before saving.", true);
+      return;
+    }
+    try {
+      await context.routeCommands.refreshDocument(target);
+    } catch (error) {
+      setManagementMessage("Image updated. Document display failed: " + error.message, true);
+    }
+  }
+  listenForImageChanges(change => refreshChangedImageDocument(change.updated_documents));
+
+  function showImageCatalogue(stem) {
+    return openImageCatalogue({
+      root, stem, client: managementClientOptions(), restoreFocus: manageActionsButton,
+      documentIndex, collections: domains.workspaceConfig.activeConfig.collectionsById,
+      refreshUpdated: refreshChangedImageDocument,
+      setMessage: setManagementMessage
     });
   }
 
@@ -477,6 +504,12 @@ export function initDocsViewerManagement(context) {
       disabled: management.managementBusy || !management.managementAvailable
     });
 
+    manageImageCatalogueButton.disabled = management.managementBusy || !management.managementAvailable;
+    if (root.hasAttribute("data-open-image-catalogue") && !manageImageCatalogueButton.disabled) {
+      const stem = root.dataset.openImageCatalogue;
+      delete root.dataset.openImageCatalogue;
+      showImageCatalogue(stem);
+    }
     manageRefreshDiscoveryButton.disabled = management.managementBusy || !management.managementAvailable;
     if (manageActionsButton) {
       manageActionsButton.disabled = management.managementBusy || !management.managementAvailable;
@@ -709,6 +742,7 @@ export function initDocsViewerManagement(context) {
       manageActionsMenu: manageActionsMenu
     },
     commands: {
+      imageCatalogue: function () { showImageCatalogue(); },
       publish: function () { actionController.handlePublish(); },
       refreshDiscovery: function () { actionController.handleRefreshDiscovery(); }
     },

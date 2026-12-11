@@ -89,7 +89,10 @@ export function createDocsViewerManagementSourceAdapter(options) {
     },
     readMetadata: function (target) { return readManagedDocMetadata(target, clientOptions()); },
     readSource: function (target, optionsForRead) {
-      return readManagedDocSource(target, clientOptions(optionsForRead));
+      return readManagedDocSource(target, clientOptions(optionsForRead)).then(payload => {
+        payload.media_options.image.catalogueBaseUrl = baseUrl;
+        return payload;
+      });
     },
     writeSource: function (target, payload, optionsForWrite) {
       return saveManagedDocSource(target, payload, clientOptions(optionsForWrite)).then(projectSavedSource).catch(function (error) {

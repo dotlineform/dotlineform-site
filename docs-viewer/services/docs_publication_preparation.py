@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from docs_document_media_ownership import DocumentMediaChange, document_media_references, owned_document_files
+from docs_document_media_ownership import DocumentMediaChange, owned_document_files
 from docs_document_images import document_thumbnail_filename
 from docs_publication_ignore import working_ignored_doc_ids
 from docs_publication_metadata import PublicMetadata
@@ -69,14 +69,19 @@ class PublicationPreparation:
         self.working_removals: dict[tuple[str, str, str], Path] = {}
         self.removal_effects: list[dict[str, str]] = []
 
+    def record_working_removals(self, owner: Any, removed: dict[str, list[str]]) -> None:
+        """Retire document copies locally, independently of any public removal selection."""
+        collection = getattr(owner, "collection", "")
+        for kind, names in removed.items():
+            root = owner.media.types[kind].asset_location.path
+            for name in names:
+                self.working_removals[(collection, kind, name)] = confined(root, name)
+
     def prepare(self, builder: Any, docs: list[Any], navigation: dict[str, Any], *, manifest: dict[str, Any] | None, media_changes: dict[str, DocumentMediaChange] | None, media_writes: dict[str, dict[str, list[str]]] | None) -> None:
         """Record selected references and their exact owned-file removals."""
         collection = getattr(builder, "collection_id", "")
         for change in (media_changes or {}).values():
-            for kind, names in change.removed.items():
-                root = builder.media_owner.media.types[kind].asset_location.path
-                for name in names:
-                    self.working_removals[(collection, kind, name)] = confined(root, name)
+            self.record_working_removals(builder.media_owner, change.removed)
         if is_manage_only(builder.media_owner):
             return
         if collection:
@@ -89,9 +94,7 @@ class PublicationPreparation:
         self.restored_documents.update({doc.doc_id for doc in docs} & self.metadata.restored.keys())
         for doc in docs:
             change = (media_changes or {}).get(doc.doc_id)
-            media = dict(change.current) if change is not None else document_media_references(
-                builder.media_owner, doc_id=doc.doc_id, body=doc.body_markdown, image_cache=builder.image_record_cache,
-            )
+            media = dict(change.current) if change is not None else {}
             if doc.has_thumbnail:
                 media["thumbs"] = [document_thumbnail_filename(doc.doc_id)]
             self.media[doc.doc_id] = media

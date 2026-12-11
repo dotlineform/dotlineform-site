@@ -8,6 +8,7 @@ import sys
 from typing import Any
 
 from docs_book_toc import BookContents, Chapter, book_contents, changed_book_contents, render_book_contents
+from docs_document_image_uses import prepare_build_media, save_image_uses
 from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_publication_preparation import PublicationHandoffError, load_preparation, remove_working_media
 from docs_selected_documents import read_selected, refresh_selected_documents
@@ -25,6 +26,8 @@ def generate_documents(
     catalogue_pending: dict[str, Any] | None = None,
     adopted_works: dict[str, dict[str, Any]] | None = None,
     media_changes: dict[str, Any] | None = None,
+    copied_images: dict[str, dict] | None = None,
+    image_uses: dict | None = None,
     media_writes: dict[str, dict[str, list[str]]] | None = None,
     book_order: dict[str, Any] | None = None,
     book_manifests: dict[str, dict[str, Any]] | None = None,
@@ -59,7 +62,7 @@ def generate_documents(
         if not collection and source_ids is not None:
             source_ids = list(set(source_ids) | set(builder.links_doc_ids or []))
         docs = builder.load_docs(
-            source_ids, capture_source_text=not builder.skip_media_builds,
+            source_ids,
             **({"parent_ids": parent_ids} if not collection else {}),
         )
         if not collection or not builder.targeted_build:
@@ -134,17 +137,21 @@ def generate_documents(
         navigation = builder.index_tree_payload(identities, previous_payload=previous_tree)
     if update_selected and selected_payload is None:
         selected_payload = builder.selected_documents() if collection else read_selected(builder.config)
-    media_snapshot = None
-    if not builder.skip_media_builds and (not collection or not builder.targeted_build) and builder.media_owner.media is not None:
-        media_snapshot = build_collection_media_snapshot(
-            builder.repo_root, builder.media_owner, write=write,
-            markdown_sources=[doc.source_text for doc in docs if doc.source_text is not None],
-        )
     target_ids = [doc.doc_id for doc in selected_docs]
     if stale_item_ids is None:
         stale_item_ids = builder.stale_doc_payload_ids(
             target_ids, target_doc_ids=builder.only_doc_ids if builder.targeted_build else None,
         )
+    media_snapshot = None
+    if publication is not None:
+        prepared_media, image_uses = prepare_build_media(
+            builder, selected_docs, media_changes or {}, write=write,
+            supplied=copied_images or {}, dependencies=set(media_writes or {}), uses=image_uses,
+        )
+        if not builder.skip_media_builds and (not collection or not builder.targeted_build) and builder.media_owner.media is not None:
+            media_snapshot = build_collection_media_snapshot(
+                builder.repo_root, builder.media_owner, write=write, documents=prepared_media,
+            )
     links_build = None
     if related_records is None:
         links_plan = prepare_document_links(builder, docs, builder.only_doc_ids if not collection and builder.targeted_build else target_ids,
@@ -184,7 +191,7 @@ def generate_documents(
 
     if publication is not None:
         publication.prepare(builder, selected_docs, navigation,
-                            manifest=manifest, media_changes=media_changes, media_writes=media_writes)
+                            manifest=manifest, media_changes=prepared_media, media_writes=media_writes)
     recent = None
     if not collection and builder.config.stage == "working" and not builder.targeted_build and not builder.skip_recent:
         recent = builder.recent_payload(navigation["docs"], ignored_ids=publication.ignored, output_path=builder.output_dir / "recent.json")
@@ -232,6 +239,10 @@ def generate_documents(
         if write and collection:
             builder.selected_payload = selected
     if write and publication is not None:
+        if builder.media_owner.media is not None:
+            updates = save_image_uses(builder.workspace, collection, prepared_media, stale_item_ids, image_uses)
+            if updates:
+                result["image_use_changes"] = updates
         complete_generation(
             builder, result, stale_item_ids, publication, selected_changed=selected_changed,
             related_records=related_records, expand_dependencies=expand_dependencies,

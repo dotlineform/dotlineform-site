@@ -11,6 +11,9 @@ from docs_build_manifest import remove_build_manifest, write_working_build_compl
 from docs_book_tree import book_order_path, read_book_order
 from docs_discovery_selection import read_discovery_galleries, select_built_discovery_documents
 from docs_discovery_refresh import write_recent
+from docs_document_image_uses import prepare_build_media
+from docs_image_catalogue import image_uses_path, read_image_index
+from docs_publication_paths import confined
 from docs_index_order import index_order_path, read_index_order, tree_parent_ids
 from docs_selected_documents import read_selected, refresh_workspace_selected
 from docs_publication_preparation import load_preparation
@@ -73,7 +76,7 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
         stale_ids = {}
         for name, builder in builders.items():
             def load_sources() -> Any:
-                docs = builder.load_docs(parent_ids=parents if not name else {}, capture_source_text=True)
+                docs = builder.load_docs(parent_ids=parents if not name else {})
                 builder.validate_canonical_doc_ids(docs)
                 builder.validate_docs(docs, known_doc_ids=parents if not name else None)
                 return docs
@@ -90,13 +93,20 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
         }
 
         media = {}
+        prepared_media = {}
+        images = read_image_index(confined(workspace.image_catalogue.path, "images.json"))
+        image_uses = read_image_index(image_uses_path(workspace))
         for name, builder in builders.items():
             if builder.media_owner.media is None:
                 continue
-            media[name or "documents"] = perform(f"media/{name or 'documents'}", lambda: build_collection_media_snapshot(
-                repo_root, builder.media_owner, write=True,
-                markdown_sources=[doc.source_text for doc in documents[name]],
-            ))
+
+            def prepare_media() -> dict:
+                prepared_media[name], _ = prepare_build_media(
+                    builder, documents[name], {}, write=True, supplied={}, dependencies=set(), images=images, uses=image_uses,
+                )
+                return build_collection_media_snapshot(repo_root, builder.media_owner, write=True, documents=prepared_media[name])
+
+            media[name or "documents"] = perform(f"media/{name or 'documents'}", prepare_media)
 
         all_documents = {DocumentTarget(name, doc.doc_id): doc for name, docs in documents.items() for doc in docs}
         deleted = [DocumentTarget(name, doc_id) for name, ids in stale_ids.items() for doc_id in ids]
@@ -108,9 +118,11 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
             results[name] = perform(f"documents/{name or 'ordinary'}", lambda: generate_documents(builder,
                 write=True, documents=documents[name], related_records=related_records,
                 stale_item_ids=stale_ids[name], update_selected=False, publication=publication, expand_dependencies=False,
-                book_manifests=book_manifests,
+                book_manifests=book_manifests, media_changes=prepared_media.get(name), image_uses=image_uses,
                 **({"parent_ids": parents} if not name else {}),
             ))
+            if "image_use_changes" in results[name]:
+                payload.setdefault("image_use_changes", []).extend(results[name]["image_use_changes"])
             diagnostics = results[name]["diagnostics"]
             diagnostics["source_files_scanned"] = len(documents[name])
             payload["diagnostics"]["collections"][name or "documents"] = diagnostics

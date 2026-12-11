@@ -75,6 +75,7 @@ export function createDocsViewerManagementEventRouter(options = {}) {
       return true;
     }
     var commandsByAction = new Map([
+      ["image-catalogue", ["imageCatalogue", { hideContextMenu: true, hideManageActionsMenu: true }]],
       ["refresh-discovery", ["refreshDiscovery", { hideContextMenu: true, hideManageActionsMenu: true }]],
       ["publish", ["publish", { hideContextMenu: true, hideManageActionsMenu: true }]]
     ]);

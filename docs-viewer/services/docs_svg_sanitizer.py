@@ -10,6 +10,13 @@ from typing import Any
 from lxml import etree
 
 
+INLINE_SVG_XML_ESCAPE_PATTERN = re.compile(
+    r"<!\[CDATA\[.*?\]\]>|<!--.*?-->|<\?.*?\?>|&(?!(?:#\w+|[\w:][\w.:-]*);)",
+    re.DOTALL,
+)
+INLINE_SVG_XLINK_DECLARATION_PATTERN = re.compile(
+    r"""<(?i:svg)\b(?:[^>"']|"[^"]*"|'[^']*')*?\sxmlns:xlink\s*=""",
+)
 DANGEROUS_SVG_ELEMENTS = {
     "embed",
     "foreignobject",
@@ -189,4 +196,25 @@ def sanitize_svg_bytes(source: bytes | str) -> SanitizedSvg:
     )
 
 
-__all__ = ["SanitizedSvg", "sanitize_svg_bytes"]
+def sanitize_inline_svg_markup(markup: str) -> SanitizedSvg:
+    """Make HTML's ampersands and implicit XLink binding explicit for SVG XML."""
+    # Preserve literal XML sections and entity-shaped references. The sanitizer
+    # still owns XML validity, including unsupported or malformed references.
+    escaped = INLINE_SVG_XML_ESCAPE_PATTERN.sub(
+        lambda match: "&amp;" if match.group(0) == "&" else match.group(0),
+        markup,
+    )
+    # HTML supplies the XLink namespace implicitly; an extracted XML root must
+    # declare it. Skip quoted attribute values when looking for an existing binding.
+    if "xlink:" in escaped and not INLINE_SVG_XLINK_DECLARATION_PATTERN.match(escaped):
+        escaped = re.sub(
+            r"^<svg\b",
+            r'\g<0> xmlns:xlink="http://www.w3.org/1999/xlink"',
+            escaped,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    return sanitize_svg_bytes(escaped)
+
+
+__all__ = ["SanitizedSvg", "sanitize_inline_svg_markup", "sanitize_svg_bytes"]

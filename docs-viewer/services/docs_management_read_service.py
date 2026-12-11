@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import docs_generated_reads
+from docs_image_catalogue import catalogue_payload
 from docs_book_copy import read_copied_flags
 import docs_catalogue_media
 from docs_catalogue_works_report import read_catalogue_works_report
@@ -21,7 +22,7 @@ import docs_uncataloged_files
 from docs_management_broken_links_service import read_broken_links
 import docs_unpublishable_report
 from docs_selected_documents import read_selected
-from docs_workspace_config import load_docs_working_config
+from docs_workspace_config import load_docs_working_config, load_docs_workspace_config
 from docs_management_capabilities_service import capabilities_payload
 from docs_management_document_target import managed_document_metadata
 from docs_management_source_service import read_source_document
@@ -75,6 +76,10 @@ def docs_management_get_payload(repo_root: Path, path: str, params: dict[str, li
         return {"ok": True, "service": "docs_management", "dry_run": dry_run}
     if path == routes.CAPABILITIES_PATH:
         return capabilities_payload(repo_root)
+    if path == routes.IMAGE_CATALOGUE_PATH:
+        if params:
+            raise ValueError("Image Catalogue does not accept parameters")
+        return catalogue_payload(load_docs_workspace_config(repo_root))
     if path == routes.SAVED_SEARCHES_PATH:
         if params.keys() - {"name"}:
             raise ValueError("Saved results accept only an optional name.")

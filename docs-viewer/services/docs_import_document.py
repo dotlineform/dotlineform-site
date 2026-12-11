@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import copy
 import sys
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -47,7 +47,7 @@ from docs_index_order import index_order_path, index_order_text, insert_node, re
 from markdown_renderer import normalize_markdown_blank_lines  # noqa: E402
 from docs_report_source import RETIRED_REPORT_KEYS, parse_report_source  # noqa: E402
 from docs_image_renditions import write_records  # noqa: E402
-from docs_document_media_ownership import DocumentMediaChange, compare_document_media  # noqa: E402
+from docs_document_media_ownership import DocumentMediaChange, compare_document_media, parse_body_media  # noqa: E402
 from docs_book_tree import book_order_path, book_order_text, read_book_order  # noqa: E402
 
 
@@ -86,7 +86,7 @@ class ImportDocumentPlan:
     collection: str = ""
     target: SourceDoc | None = None
     media_change: DocumentMediaChange | None = None
-    inline_media_bytes: dict[tuple[str, str], bytes] = field(default_factory=dict)
+    media_preparation: ImportMediaPreparation | None = None
 
     @property
     def media_changes(self) -> list[tuple[str, Any, DocumentMediaChange]]:
@@ -360,7 +360,7 @@ def plan_import_document(
         title=title,
         parent_id=parent_id,
         import_preview=preview,
-        inline_media_bytes=media_preparation.inline_bytes if media_preparation is not None else {},
+        media_preparation=media_preparation,
         committed_record=committed,
         index_order_path=index_order_path(parent_config) if operation == IMPORT_DOCUMENT_CREATE and not collection_id else None,
         document_config=document_config,
@@ -377,7 +377,8 @@ def plan_import_document(
         collection=collection_id,
         target=target,
         media_change=compare_document_media(
-            document_config, record.doc_id, previous_body=target.body, body=candidate_body,
+            document_config, record.doc_id, previous=parse_body_media(document_config, record.doc_id, target.body),
+            selected_body=parse_body_media(document_config, record.doc_id, candidate_body),
         ) if target is not None and not preview.get("media_plans") else None,
     )
 
@@ -422,11 +423,9 @@ def materialize_import_document_media(
     if media_context is not None:
         inline_media_written, image_updates = materialize_import_media(
             repo_root,
-            staging_root=media_context.staging_root,
             source_path=media_context.source_path,
             import_preview=plan.import_preview,
-            inline_bytes=plan.inline_media_bytes,
-            config=plan.document_config,
+            preparation=plan.media_preparation,
         )
         interactive_html_written = materialize_interactive_html_assets(
             repo_root,
@@ -436,11 +435,16 @@ def materialize_import_document_media(
             allow_overwrite=media_context.allow_interactive_html_overwrite,
         )
     change = plan.media_change
-    if image_updates or (plan.target is not None and change is None):
+    stems = {item["catalogue_stem"] for item in plan.import_preview.get("media_plans", []) if "catalogue_stem" in item}
+    if plan.media_preparation is not None:
+        stems.update(image.stem for image in plan.media_preparation.reused)
+    if stems or (plan.target is not None and change is None):
         change = compare_document_media(
-            plan.document_config, plan.doc_id, previous_body=plan.target.body if plan.target else "",
-            body=plan.prepared_document.body, image_updates=image_updates, previous_records=None if plan.target else {},
+            plan.document_config, plan.doc_id, previous=parse_body_media(plan.document_config, plan.doc_id, plan.target.body if plan.target else ""),
+            selected_body=parse_body_media(plan.document_config, plan.doc_id, plan.prepared_document.body),
+            image_updates=image_updates, previous_records=None if plan.target else {},
         )
+        change = replace(change, catalogue_stems=stems)
     return ImportDocumentApplyResult(
         media_change=change,
         inline_media_written=tuple(inline_media_written),

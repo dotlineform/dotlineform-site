@@ -21,6 +21,14 @@ def tree_ids(rows: list[dict[str, Any]]) -> set[str]:
     return result
 
 
+def saved_public_membership(workspace: Any, collection: str) -> tuple[dict[str, Any], set[str]]:
+    """Read the existing Working public selection without reprojecting eligibility."""
+    path = shared_path(workspace, collection or "workspace", "collection_manifest" if collection else "ordinary_index")
+    payload = json.loads(path.read_bytes())
+    rows = payload["docs"]
+    return payload, {row["doc_id"] for row in rows} if collection else tree_ids(rows)
+
+
 class PublicMetadata:
     """Reuse loaded metadata and public membership for one generation operation.
 
@@ -42,10 +50,7 @@ class PublicMetadata:
 
     def read_public(self, collection: str) -> dict[str, Any]:
         if collection not in self.public:
-            path = shared_path(self.workspace, collection or "workspace", "collection_manifest" if collection else "ordinary_index")
-            self.public[collection] = json.loads(path.read_bytes())
-            rows = self.public[collection]["docs"]
-            self.public_members[collection] = {row["doc_id"] for row in rows} if collection else tree_ids(rows)
+            self.public[collection], self.public_members[collection] = saved_public_membership(self.workspace, collection)
         return self.public[collection]
 
     def read_management(self, collection: str) -> dict[str, Any]:

@@ -1,5 +1,6 @@
 {
-  "schema_version": "docs_workspace_v10",
+  "schema_version": "docs_workspace_v11",
+  "image_catalogue_directory": "image-catalogue",
   "media_report_metadata": "working/generated/reports/docs-media/metadata.json",
   "r2_media_report": "working/generated/reports/r2-media/report.json",
   "projects_report_metadata": "working/generated/reports/projects/metadata.json",

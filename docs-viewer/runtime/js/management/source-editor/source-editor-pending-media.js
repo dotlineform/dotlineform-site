@@ -1,15 +1,11 @@
-import { parseImageToken } from "./image-token-parser.js";
 import { parseRelatedDocumentToken, parseSourceTokens, sourceTokenTextRanges } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
 function sourceMediaPaths(source) {
   const body = source.slice(sourceBodyStart(source));
-  const images = new Set();
   const direct = new Set();
   const related = parseSourceTokens(body, (raw, location) => {
     if (raw.startsWith("[[doc:related:")) return parseRelatedDocumentToken(raw, location);
-    const image = parseImageToken(raw, location);
-    if (image) images.add(image.mediaPath);
     const match = /^\[\[(?:media|html-media):([^\]\s]+)\]\]$/.exec(raw);
     if (match) direct.add(match[1]);
     return null;
@@ -23,7 +19,7 @@ function sourceMediaPaths(source) {
       try { direct.add(decodeURIComponent(match[1])); } catch (_error) { /* Save owns invalid source. */ }
     }
   });
-  return { images, direct };
+  return direct;
 }
 
 /** Mounted Files survive text edits/Undo; only final references select Save inputs. */
@@ -32,7 +28,6 @@ export function createPendingSourceMedia() {
   let cachedSource = null;
   let cachedSelection = null;
   return {
-    get(mediaPath) { return files.get(mediaPath); },
     check(entry, editedPath) {
       const existing = files.get(entry.mediaPath);
       if (existing && existing.file !== entry.file && editedPath !== entry.mediaPath) {
@@ -46,16 +41,8 @@ export function createPendingSourceMedia() {
     selected(source) {
       if (cachedSelection && cachedSource === source) return cachedSelection;
       if (!files.size) return [];
-      const { images, direct } = sourceMediaPaths(source);
-      const candidates = new Set(files.values());
-      cachedSelection = Array.from(candidates, (entry) => ({
-        file: entry.file,
-        media_kind: entry.mediaKind,
-        preserve_resolution: entry.preserveResolution,
-        replace: entry.replace,
-        mediaPath: entry.mediaPath,
-        imageUse: images.has(entry.mediaPath) ? (direct.has(entry.mediaPath) ? "both" : "token") : "direct"
-      })).filter((entry) => images.has(entry.mediaPath) || direct.has(entry.mediaPath));
+      const direct = sourceMediaPaths(source);
+      cachedSelection = Array.from(files.values()).filter(entry => direct.has(entry.mediaPath));
       cachedSource = source;
       return cachedSelection;
     },

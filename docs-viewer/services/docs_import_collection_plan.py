@@ -16,7 +16,7 @@ from docs_import_document import (
     plan_import_document,
 )
 from docs_import_preview import generate_normalized_import_content_preview
-from docs_import_media import ImportMediaPreparation
+from docs_import_media import ImportMediaPreparation, plan_catalogue_images
 from docs_import_source_helpers import relative_path
 from docs_management_document_target import ManagedDocumentCollection
 from docs_source_model import (
@@ -240,19 +240,13 @@ def _collision_payload(repo_root: Path, target: SourceDoc | None) -> dict[str, A
 
 
 def _safe_media_plans(preview: dict[str, Any]) -> list[dict[str, Any]]:
-    raw_plans: list[Any] = []
-    if isinstance(preview.get("media_plans"), list):
-        raw_plans.extend(preview["media_plans"])
-    if isinstance(preview.get("media_plan"), dict):
-        raw_plans.append(preview["media_plan"])
     return [
         {
             key: copy.deepcopy(plan[key])
             for key in MEDIA_PLAN_FIELDS
             if key in plan
         }
-        for plan in raw_plans
-        if isinstance(plan, dict)
+        for plan in preview.get("media_plans", [])
     ]
 
 
@@ -293,6 +287,7 @@ def _plan_document_candidates(
     preserve_collection_metadata: bool = False,
     allow_media_plans: bool = True,
 ) -> list[dict[str, Any]]:
+    catalogue = None
     blockers: list[dict[str, Any]] = []
     for state in states:
         record = state.normalized
@@ -345,10 +340,7 @@ def _plan_document_candidates(
                         doc_id=record.doc_id,
                     )
                 )
-            if not allow_media_plans and (
-                preview.get("media_plans")
-                or preview.get("media_plan")
-            ):
+            if not allow_media_plans and preview.get("media_plans"):
                 state.errors.append(
                     collection_issue(
                         "error",
@@ -359,6 +351,7 @@ def _plan_document_candidates(
                     )
                 )
                 continue
+        catalogue = plan_catalogue_images(media_preparation, preview, record.title, collection.workspace, catalogue)
         state.import_preview = preview
         operation = IMPORT_DOCUMENT_OVERWRITE if collision is not None else IMPORT_DOCUMENT_CREATE
         try:

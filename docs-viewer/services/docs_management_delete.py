@@ -164,6 +164,8 @@ def delete_documents(repo_root: Path, body: dict[str, Any], *, dry_run: bool = F
             repo_root, owner, delete_ids, updated_selected, parent_ids=parents,
             publication=publication, book_order=book_order,
         )
+        if "image_use_changes" in payload["rebuild"]:
+            payload["image_use_changes"] = payload["rebuild"].pop("image_use_changes")
         payload.update(generation_complete=True, publication_handoff_complete=True, phase="Working media folder removal")
         if owner.document_config.media is not None:
             for doc_id in delete_ids:

@@ -43,14 +43,14 @@ def active_reference_ranges(body: str) -> Iterator[tuple[int, int]]:
 def prepare_source_media_adoption(
     repo_root: Path, owner: ManagedDocumentCollection | ManagedDocumentTarget, body: str,
     pending_writes: list[PreparedSourceMediaWrite], *, doc_id: str,
-) -> tuple[str, list[PreparedSourceMediaWrite], dict]:
+) -> tuple[str, list[PreparedSourceMediaWrite], dict, dict[str, tuple[str, str]]]:
     """Read only distinct selected foreign files; preserve completed managed bytes.
 
     Source documents and directories are not discovered. A deleted source document
     is immaterial while its exact configured media file still exists.
     """
     if owner.document_config.media is None:
-        return body, [], {}
+        return body, [], {}, {}
     owners = (owner.parent_config, *owner.parent_config.media_collections)
     prefixes = [
         (prefix + "/", source_owner, media_type, representation)
@@ -65,6 +65,7 @@ def prepare_source_media_adoption(
     adopted = {}
     record_caches = {}
     image_updates = {}
+    image_sources = {}
     writes = []
     edits = []
 
@@ -102,6 +103,8 @@ def prepare_source_media_adoption(
                 destination_media = managed_media_config(owner.document_config, media_type)
                 if source_key not in adopted:
                     destination = f"{doc_id}/{relative_path}"
+                    if media_type in {"img", "svg"}:
+                        image_sources[relative_path] = (collection or "workspace", source_doc_id)
                     try:
                         facts = None
                         if kind == "image" and media_type == "img":
@@ -141,4 +144,4 @@ def prepare_source_media_adoption(
     for start, end, replacement in edits:
         parts.extend((body[offset:start], replacement))
         offset = end
-    return "".join(parts) + body[offset:], writes, image_updates
+    return "".join(parts) + body[offset:], writes, image_updates, image_sources

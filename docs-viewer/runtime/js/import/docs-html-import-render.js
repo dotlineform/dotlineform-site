@@ -74,9 +74,7 @@ function resultRowsForPayload(payload, includeFilename) {
   const scriptRows = Array.isArray(payload && payload.interactive_html_written)
     ? payload.interactive_html_written
     : [];
-  const mediaPlans = []
-    .concat(Array.isArray(preview.media_plans) ? preview.media_plans : [])
-    .concat(preview.media_plan && typeof preview.media_plan === "object" ? [preview.media_plan] : []);
+  const mediaPlans = preview.media_plans || [];
   const sourceLabel = resultDocLinksHtml(payload);
   const sourceName = normalizeText(payload && payload.staged_filename);
   const rows = [

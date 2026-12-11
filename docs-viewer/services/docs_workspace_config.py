@@ -26,7 +26,7 @@ from docs_icon_assets import icon_asset_path
 
 
 CONFIG_REL_PATH = Path("docs-viewer/config/workspace/docs-workspace.json")
-SCHEMA_VERSION = "docs_workspace_v10"
+SCHEMA_VERSION = "docs_workspace_v11"
 DOTLINEFORM_DOCS_BASE_DIR_ENV = "DOTLINEFORM_DOCS_BASE_DIR"
 EXTERNAL_DATA_ROOT_MARKER = f"${DOTLINEFORM_DOCS_BASE_DIR_ENV}"
 STAGES = ("working", "preview")
@@ -250,6 +250,7 @@ class DocsWorkspaceConfig:
     recent_limit: int
     stages: tuple[DocsStageConfig, ...]
     assets: DocsAssetsConfig
+    image_catalogue_directory: Path
     catalogue: DocsCatalogueConfig
     media_report_metadata: ArtifactLocation
     r2_media_report: ArtifactLocation
@@ -257,6 +258,11 @@ class DocsWorkspaceConfig:
     broken_links_report: ArtifactLocation
     links_report: ArtifactLocation
     uncataloged_files_report: ArtifactLocation
+
+    @property
+    def image_catalogue(self) -> ArtifactLocation:
+        """Only catalogue operations resolve this private Working folder."""
+        return location_child(self.assets.document_media, self.image_catalogue_directory)
 
     @property
     def r2_storage_report(self) -> ArtifactLocation:
@@ -597,7 +603,7 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
     payload = _object(raw, field="Docs workspace", required={
         "schema_version", "public_viewer_base_url", "default_doc_id", "public_projection", "search_fields", "recent_limit", "stages",
         "assets", "catalogue", "media_report_metadata", "r2_media_report", "projects_report_metadata", "broken_links_report", "links_report",
-        "uncataloged_files_report",
+        "uncataloged_files_report", "image_catalogue_directory",
     })
     if payload["schema_version"] != SCHEMA_VERSION:
         raise ValueError(f"Docs workspace schema_version must be {SCHEMA_VERSION}")
@@ -664,6 +670,9 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
     assets = _assets(payload["assets"], workspace_root=workspace_root,
                      document_media_collections=tuple(document_media_collections), media_types=tuple(projection.media),
                      assets_base_dir=assets_base_dir, work_assets_base_dir=work_assets_base_dir)
+    catalogue_dir = safe_relative_path(payload["image_catalogue_directory"], field="image_catalogue_directory")
+    if len(catalogue_dir.parts) != 1 or catalogue_dir.name.casefold() in {"workspace", "collections"}:
+        raise ValueError("image_catalogue_directory must name a separate folder under Working document media")
     stages = []
     for stage in STAGES:
         field = f"stages.{stage}"
@@ -688,6 +697,7 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
     return DocsWorkspaceConfig(
         workspace_root, public_url, projection, preview, fields, recent_limit, tuple(stages),
         assets,
+        catalogue_dir,
         _catalogue(payload["catalogue"], workspace_root=workspace_root),
         media_report_metadata,
         r2_media_report,

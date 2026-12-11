@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 import sys
-from typing import Iterable
+from typing import Iterable, NamedTuple
 
 from docs_artifact_locations import list_filesystem_artifact_identities
 from docs_workspace_config import DocsStageConfig, DocsCollectionConfig
@@ -18,10 +18,69 @@ BUILD_DIR = Path(__file__).resolve().parents[1] / "build"
 if str(BUILD_DIR) not in sys.path:
     sys.path.insert(0, str(BUILD_DIR))
 
-from docs_builder.source_tokens import SourceTokenOccurrence, parse_source_tokens  # noqa: E402
+from docs_builder.source_tokens import SourceTokenOccurrence, parse_source_tokens, source_token_text_ranges  # noqa: E402
 
 
 MEDIA_REFERENCE_PATTERN = re.compile(r"\[\[(?:media|html-media):(?P<path>[^\]\s]+)(?:[^\]]*)\]\]")
+
+
+# The renderer also resolves media URLs in ordinary Markdown images with an explicit title.
+INLINE_IMAGE = re.compile(r'!\[(?:\\.|[^\]\\])*\]\(\s*\[\[media:(?P<path>[^\]\s]+)[^\]]*\]\](?:\s+"[^"]*")?\s*\)')
+
+
+class BodyImage(NamedTuple):
+    kind: str
+    filename: str
+    inline: bool
+
+    @property
+    def stem(self) -> str:
+        return Path(self.filename).stem
+
+
+def active_image_source(body: str) -> str:
+    """Mask literal inline embeds before both use discovery and loose media path expansion.
+
+    Preserve offsets for the already parsed figure tokens and any subsequent path edits.
+    """
+    if "[[media:" not in body or "![" not in body:
+        return body
+    parts = []
+    offset = 0
+    for start, end in source_token_text_ranges(body):
+        if start > offset:
+            parts.append(INLINE_IMAGE.sub(lambda match: " " * len(match[0]), body[offset:start]))
+        parts.append(body[start:end])
+        offset = end
+    if offset < len(body):
+        parts.append(INLINE_IMAGE.sub(lambda match: " " * len(match[0]), body[offset:]))
+    return "".join(parts)
+
+
+def active_image_paths(body: str, tokens: Iterable[SourceTokenOccurrence]) -> Iterable[tuple[int, int, str, bool]]:
+    """Yield the path spans of image figures and inline embeds in active source."""
+    for token in tokens:
+        if token.family == "image":
+            start = token.start + len("[[image:")
+            yield start, body.index("|", start, token.end), token.media_path, False
+    if "[[media:" in body and "![" in body:
+        for match in INLINE_IMAGE.finditer(body):
+            yield match.start("path"), match.end("path"), match["path"].lstrip("/"), True
+
+
+def body_images(owner, doc_id: str, body: str, tokens: Iterable[SourceTokenOccurrence]) -> set[BodyImage]:
+    """Keep active document-local embeds distinct from links, examples and physical renditions."""
+    if owner.media is None:
+        return set()
+    paths = [(path, inline) for _, _, path, inline in active_image_paths(body, tokens)]
+    found = set()
+    if paths:
+        for kind in ("img", "svg"):
+            prefix = f"{owner.media.types[kind].reference_prefix.as_posix()}/{doc_id}/"
+            for path, inline in paths:
+                if path.startswith(prefix) and "/" not in (filename := path[len(prefix):]):
+                    found.add(BodyImage(kind, filename, inline))
+    return found
 
 
 @dataclass(frozen=True)
@@ -51,8 +110,9 @@ def source_media_references(
     if config.media is None:
         return ()
     _metadata, body = parse_source_text(source)
+    body_start = len(source) - len(body)
     return parsed_source_media_references(
-        config, source, body_start=len(source) - len(body),
+        config, source[:body_start] + active_image_source(body), body_start=body_start,
         source_tokens=parse_source_tokens(body),
         doc_id=doc_id,
     )

@@ -9,6 +9,10 @@ import shutil
 import tempfile
 from typing import Any, Iterable
 
+from docs_document_media_ownership import parse_body_media
+from docs_image_catalogue import image_uses_path, read_image_index
+from docs_image_renditions import read_records, rendition_names
+from docs_publication_paths import confined
 from docs_source_model import split_source_text
 from docs_review_build import build_review_package
 
@@ -107,7 +111,39 @@ def match_existing_review_package(
             raise ValueError(f"existing review package source is unreadable: {filename}") from exc
         if _source_identity(existing_source) != _source_identity(expected_source):
             raise ValueError(f"existing review package source differs: {filename}")
-    return {"document_count": len(expected_sources)}
+    inventory = package_path / "inventories/assets.json"
+    count = len(_read_manifest(inventory)["assets"]) if inventory.exists() else 0
+    return {"document_count": len(expected_sources), "asset_count": count}
+
+
+def review_image_files(collection: Any, sources: list[dict]) -> dict[str, Path]:
+    """Bundle one readable document copy per logical URL from the saved member's own uses."""
+    owner = collection.document_config
+    if owner.media is None or not any("[[image:" in item["source_body"] or "[[media:" in item["source_body"] for item in sources):
+        return {}
+    uses = read_image_index(image_uses_path(collection.workspace)).get(collection.collection or "workspace", {})
+    files = {}
+    for source in sources:
+        doc_id = source["doc_id"]
+        if doc_id not in uses:
+            continue
+        images = parse_body_media(owner, doc_id, source["source_body"]).images
+        facts = None
+        for image in sorted(images):
+            if image.stem not in uses[doc_id]:
+                continue
+            media = owner.media.types[image.kind]
+            logical = f"{media.reference_prefix.as_posix()}/{doc_id}/{image.filename}"
+            if logical in files:
+                continue
+            name = image.filename
+            if image.kind == "img" and not image.inline:
+                if facts is None:
+                    facts = read_records(owner, doc_id)
+                if name in facts:
+                    _, _, name = rendition_names(name, facts[name])
+            files[logical] = confined(media.asset_location.path, Path(doc_id) / name)
+    return files
 
 
 def publish_review_package(
@@ -118,7 +154,7 @@ def publish_review_package(
     default_doc_id: str,
     source_records: Iterable[dict[str, Any]],
     manifest: dict[str, Any],
-    asset_records: Iterable[dict[str, Any]] = (),
+    image_files: dict[str, Path],
 ) -> dict[str, Any]:
     """Build a complete package beside its final path, then publish it once."""
 
@@ -143,7 +179,17 @@ def publish_review_package(
             (source_dir / filename).write_text(source_text, encoding="utf-8")
             sources[record["doc_id"]] = record
 
-        assets = [dict(record) for record in asset_records]
+        assets = []
+        for logical, source in image_files.items():
+            relative = f"assets/{logical}"
+            target = confined(temporary_path, relative)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            assets.append({"kind": "media", "token_path": logical, "package_path": relative})
+        if assets:
+            inventory = temporary_path / "inventories/assets.json"
+            inventory.parent.mkdir()
+            inventory.write_text(json.dumps({"assets": assets}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         build = build_review_package(
             repo_root,
             package_id=package_id,
@@ -166,4 +212,4 @@ def publish_review_package(
             shutil.rmtree(temporary_path)
 
 
-__all__ = ["match_existing_review_package", "publish_review_package"]
+__all__ = ["match_existing_review_package", "publish_review_package", "review_image_files"]

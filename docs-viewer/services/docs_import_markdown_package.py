@@ -19,6 +19,7 @@ from docs_import_common import (
     MARKDOWN_LINK_REWRITE_PATTERN,
     MARKDOWN_STAGED_SUFFIXES,
     RASTER_IMAGE_STAGED_SUFFIXES,
+    SVG_STAGED_SUFFIXES,
     humanize,
     normalize_space,
     slugify,
@@ -140,7 +141,7 @@ def build_package_media_plan(
     kind: str,
     provenance_label: str = "",
 ) -> dict[str, Any]:
-    media_class = "img" if kind == "image" else "files"
+    media_class = ("svg" if filename.endswith(".svg") else "img") if kind == "image" else "files"
     plan = build_media_plan(
         media_class, Path(filename), title,
         media_config=managed_media_config(preparation.config, media_class),
@@ -161,11 +162,7 @@ def build_package_media_plan(
         }
     )
     if kind == "image":
-        plan["conversion"] = {
-            "format": "webp",
-            "max_width": 800,
-            "resize_only_if_wider": True,
-        }
+        plan["conversion"] = {"format": "svg" if media_class == "svg" else "webp"}
     return plan
 
 
@@ -226,12 +223,13 @@ def rewrite_markdown_package_media_links(
             warnings.append(f"Package image target was not found: {target}")
             return None
         suffix = source.suffix.lower()
-        if suffix not in RASTER_IMAGE_STAGED_SUFFIXES:
+        if suffix not in RASTER_IMAGE_STAGED_SUFFIXES | SVG_STAGED_SUFFIXES:
             unsupported_count += 1
             warnings.append(f"Unsupported package image type {suffix or '(none)'} for {target}; left the link unchanged.")
             return None
         image_index = len([plan for plan in plans if plan.get("kind") == "image"]) + 1
-        filename = next_package_media_filename(repo_root, preparation, staging_root, "img", "image", "webp", used_filenames)
+        kind, extension = ("svg", "svg") if suffix in SVG_STAGED_SUFFIXES else ("img", "webp")
+        filename = next_package_media_filename(repo_root, preparation, staging_root, kind, "image", extension, used_filenames)
         title = readable_package_image_title(summary["source_doc_id"], image_index)
         plan = build_package_media_plan(
             preparation,

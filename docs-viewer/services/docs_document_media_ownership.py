@@ -6,21 +6,33 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from docs_document_images import document_thumbnail_filename, supports_document_thumbnail
-from docs_media_inventory import parsed_source_media_references
+from docs_media_inventory import BodyImage, active_image_source, body_images, parsed_source_media_references
 from docs_image_renditions import read_records
+from docs_builder.source_tokens import SourceTokenOccurrence, parse_source_tokens
 
 
-def document_media_references(owner: Any, *, doc_id: str, body: str, image_cache: dict | None = None,
+@dataclass(frozen=True)
+class BodyMedia:
+    body: str
+    tokens: list[SourceTokenOccurrence]
+    images: set[BodyImage]
+
+
+def parse_body_media(owner: Any, doc_id: str, body: str) -> BodyMedia:
+    tokens = parse_source_tokens(body) if owner.media is not None else []
+    active = active_image_source(body) if owner.media is not None else body
+    return BodyMedia(active, tokens, body_images(owner, doc_id, active, tokens))
+
+
+def document_media_references(owner: Any, *, doc_id: str, parsed: BodyMedia, image_cache: dict | None = None,
                               selected_images: set | None = None) -> dict[str, list[str]]:
     """Extract body media; independent artwork belongs to publication metadata."""
     if owner.media is None:
         return {}
-    from docs_builder.source_tokens import parse_source_tokens
-
     references: dict[str, set[str]] = {}
     for reference in parsed_source_media_references(
-        owner, body, body_start=0,
-        source_tokens=parse_source_tokens(body), doc_id=doc_id, image_cache=image_cache, selected_images=selected_images,
+        owner, parsed.body, body_start=0,
+        source_tokens=parsed.tokens, doc_id=doc_id, image_cache=image_cache, selected_images=selected_images,
     ):
         references.setdefault(reference.media_type, set()).add(reference.identity)
     return {kind: sorted(names) for kind, names in references.items()}
@@ -55,22 +67,27 @@ class DocumentMediaChange:
     ready: dict[str, list[str]] = field(default_factory=dict)
     image_records: dict | None = None
     records_changed: bool = False
+    images: set[BodyImage] = field(default_factory=set)
+    previous_images: set[BodyImage] | None = None
+    catalogue_stems: set[str] = field(default_factory=set)
+    image_sources: dict[str, tuple[str, str]] = field(default_factory=dict)
 
 
-def compare_document_media(owner: Any, doc_id: str, *, previous_body: str, body: str,
+def compare_document_media(owner: Any, doc_id: str, *, previous: BodyMedia, selected_body: BodyMedia,
                            image_updates: dict | None = None, previous_records: dict | None = None) -> DocumentMediaChange:
     """Compare body-file ownership; Thumb owns independent artwork differences."""
     original = {} if previous_records is None else {doc_id: previous_records}
-    before = document_media_references(owner, doc_id=doc_id, body=previous_body, image_cache=original)
-    if previous_body == body and not image_updates:
-        return DocumentMediaChange(before, {}, {}, image_records=original.get(doc_id))
+    before = document_media_references(owner, doc_id=doc_id, parsed=previous, image_cache=original)
+    if previous.body == selected_body.body and not image_updates:
+        return DocumentMediaChange(before, {}, {}, image_records=original.get(doc_id),
+                                   images=previous.images, previous_images=previous.images)
     cache = original
     if image_updates:
         if doc_id not in original:
             original[doc_id] = read_records(owner, doc_id)
         cache = {**original, doc_id: {**original[doc_id], **image_updates}}
     selected = set()
-    current = document_media_references(owner, doc_id=doc_id, body=body, image_cache=cache, selected_images=selected)
+    current = document_media_references(owner, doc_id=doc_id, parsed=selected_body, image_cache=cache, selected_images=selected)
     records = None
     if doc_id in cache:
         records = {key: cache[doc_id][key] for key in sorted(selected)}
@@ -82,4 +99,5 @@ def compare_document_media(owner: Any, doc_id: str, *, previous_body: str, body:
         added={kind: sorted(added) for kind, names in current.items() if (added := set(names) - set(before.get(kind, [])))},
         image_records=records,
         records_changed=records is not None and records != original[doc_id],
+        images=selected_body.images, previous_images=previous.images,
     )

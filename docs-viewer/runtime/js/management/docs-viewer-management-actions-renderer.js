@@ -13,6 +13,12 @@ var MANAGEMENT_ACTION_MENU_ITEMS = [
     label: "New"
   },
   {
+    id: "docsViewerManageImageCatalogueButton",
+    actionId: ACTION_IDS.IMAGE_CATALOGUE,
+    artwork: "docsViewer__icon--images",
+    label: "Image Catalogue"
+  },
+  {
     id: "docsViewerManageRefreshDiscoveryButton",
     actionId: ACTION_IDS.REFRESH_DISCOVERY,
     artwork: "docsViewer__icon--refresh-cw",

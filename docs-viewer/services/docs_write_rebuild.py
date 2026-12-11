@@ -144,7 +144,7 @@ def _rebuild_outputs(
                  "doc_ids": targets or [], "reason": "explicit document generation",
                  **({"collection": collection} if collection else {})},
         "diagnostics": {"docs": result["diagnostics"]},
-        **({"book_toc": result["book_toc"]} if "book_toc" in result else {}),
+        **{key: result[key] for key in ("book_toc", "image_use_changes") if key in result},
     }
 
 
@@ -253,6 +253,7 @@ def rebuild_prepared_document_outputs(
     repo_root: Path, owner: ManagedDocumentCollection | ManagedDocumentTarget, document: SourceDoc,
     *, parent_ids: dict[str, str] | None = None,
     media_change: DocumentMediaChange | None = None,
+    image_uses: dict | None = None,
     media_writes: dict[str, list[str]] | None = None,
     book_order: dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
@@ -277,13 +278,13 @@ def rebuild_prepared_document_outputs(
     started_at = time.perf_counter()
     result = generate_documents(builder, write=True, documents=[record], media_changes={document.doc_id: media_change} if media_change is not None else None,
                          media_writes={document.doc_id: media_writes} if media_writes is not None else None,
-                         book_order=book_order,
+                         book_order=book_order, image_uses=image_uses,
                          **({"parent_ids": parent_ids} if not owner.collection else {}))
     return {
         "ok": True, "steps": [], "search": {"mode": "none", "doc_ids": []},
         "docs": {"mode": "targeted", "doc_ids": [document.doc_id], "reason": "prepared source supplied"},
         "diagnostics": {"docs": result["diagnostics"]},
-        **({"book_toc": result["book_toc"]} if "book_toc" in result else {}),
+        **{key: result[key] for key in ("book_toc", "image_use_changes") if key in result},
         "elapsed_seconds": round(time.perf_counter() - started_at, 3),
     }
 
@@ -398,7 +399,7 @@ def complete_document_deletion(
         selected_payload=selected_payload, update_selected=False, publication=publication, book_order=book_order,
     )
     return {"ok": True, "diagnostics": result["diagnostics"],
-            **({"book_toc": result["book_toc"]} if "book_toc" in result else {})}
+            **{key: result[key] for key in ("book_toc", "image_use_changes") if key in result}}
 
 
 def perform_collection_source_write_and_rebuild(

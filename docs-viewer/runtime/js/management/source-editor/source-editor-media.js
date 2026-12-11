@@ -1,3 +1,4 @@
+import { pickCatalogueImage } from "../docs-viewer-image-picker.js";
 import {
   escapeHtml,
   openDocsViewerManagementModal
@@ -11,140 +12,152 @@ import { serializeImageToken } from "./image-token-parser.js";
 import { parseSourceTokens, sourceTokenAtSelection } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
-function cleanString(value) {
-  return String(value == null ? "" : value).trim();
-}
-
-function actionCopy(kind) {
-  return kind === "file"
-    ? { title: "Add file", fieldLabel: "Link label", fileLabel: "File name", primary: "Add file" }
-    : { title: "Add image", fieldLabel: "Alt text", fileLabel: "Image file name", primary: "Add image" };
-}
-
-function chooseSourceMedia(root, kind, mediaOptions, draft) {
-  var copy = actionCopy(kind);
-  var editing = Boolean(draft && draft.mediaPath);
-  if (editing) copy = Object.assign({}, copy, { title: "Edit " + kind, primary: "Apply" });
-  var selectedFile = null;
+function chooseSourceFile(root, mediaOptions, token) {
+  let file;
   return openDocsViewerManagementModal({
-    root: root, title: copy.title, size: kind === "image" ? "standard" : "compact",
-    focusSelector: editing ? '[data-role="media-label"]' : '[data-role="choose-media-file"]',
-    bodyHtml:
-      '<div class="docsViewer__field">' +
-        '<label class="docsViewer__fieldLabel" for="docsViewerMediaFilename">' + escapeHtml(copy.fileLabel) + '</label>' +
-        '<div class="docsViewerSourceEditorMedia__file">' +
-          '<input class="docsViewer__fieldInput" id="docsViewerMediaFilename" data-role="media-filename" type="text" readonly>' +
-          '<button class="docsViewer__toolbarIconButton" data-role="choose-media-file" type="button" aria-label="Choose file" title="Choose file">' +
-            '<span class="docsViewer__toolbarIcon docsViewer__icon--folder-open" aria-hidden="true"></span>' +
-          '</button>' +
-        '</div>' +
-        '<input data-role="media-file" type="file" accept="' + escapeHtml(mediaOptions.accept) + '" hidden>' +
-      '</div>' +
-      '<div class="docsViewer__field">' +
-        '<label class="docsViewer__fieldLabel" for="docsViewerMediaLabel">' + escapeHtml(copy.fieldLabel) + '</label>' +
-        '<input class="docsViewer__fieldInput" id="docsViewerMediaLabel" data-role="media-label" type="text" required>' +
-      '</div>' +
-      (kind === "image" ? imagePresentationHtml() : "") +
-      (kind === "image"
-        ? '<label class="docsViewer__field docsViewer__field--checkbox">' +
-            '<input class="docsViewer__checkboxInput" data-role="image-detail" type="checkbox"' +
-              (draft?.detail ? ' checked' : '') + '>' +
-            '<span class="docsViewer__fieldLabel">Image detail</span>' +
-          '</label>'
-        : "") +
-      (kind === "image"
-        ? '<label class="docsViewer__field docsViewer__field--checkbox">' +
-            '<input class="docsViewer__checkboxInput" data-role="preserve-resolution" type="checkbox" disabled>' +
-            '<span class="docsViewer__fieldLabel">Preserve original resolution</span>' +
-          '</label>'
-        : ""),
-    actions: [{ role: "modal-primary", label: copy.primary }, { role: "modal-cancel", label: "Cancel" }],
-    onOpen: function (api) {
-      var input = api.host.querySelector('[data-role="media-file"]');
-      var filename = api.host.querySelector('[data-role="media-filename"]');
-      var label = api.host.querySelector('[data-role="media-label"]');
-      var captionInput = api.host.querySelector('[data-role="media-caption-text"]');
-      var preserveToggle = api.host.querySelector('[data-role="preserve-resolution"]');
-      function setRasterControls(file) {
-        var raster = Boolean(file && /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name));
-        [preserveToggle].forEach(function (toggle) {
-          if (!toggle) return;
-          toggle.disabled = !raster;
-          if (!raster) toggle.checked = false;
-        });
-      }
-      if (preserveToggle && draft) preserveToggle.checked = draft.preserveResolution;
-      setRasterControls(draft && draft.pendingFile);
-      var labelEdited = editing;
-      var captionEdited = editing;
-      filename.value = editing ? draft.mediaPath.split("/").pop() : "";
-      label.value = cleanString(draft && draft.label);
-      if (kind === "image") mountImagePresentation(api.host, draft || {});
-      api.host.querySelector('[data-role="choose-media-file"]').addEventListener("click", function () {
+    root, title: token ? "Edit file" : "Add file", size: "compact",
+    focusSelector: token ? '[data-role="media-label"]' : '[data-role="choose-media-file"]',
+    bodyHtml: `
+      <div class="docsViewer__field">
+        <label class="docsViewer__fieldLabel" for="docsViewerMediaFilename">File name</label>
+        <div class="docsViewerSourceEditorMedia__file">
+          <input class="docsViewer__fieldInput" id="docsViewerMediaFilename" data-role="media-filename" type="text" readonly>
+          <button class="docsViewer__toolbarIconButton" data-role="choose-media-file" type="button" aria-label="Choose file" title="Choose file">
+            <span class="docsViewer__toolbarIcon docsViewer__icon--folder-open" aria-hidden="true"></span>
+          </button>
+        </div>
+        <input data-role="media-file" type="file" accept="${escapeHtml(mediaOptions.accept)}" hidden>
+      </div>
+      <label class="docsViewer__field">
+        <span class="docsViewer__fieldLabel">Link label</span>
+        <input class="docsViewer__fieldInput" data-role="media-label" type="text" required>
+      </label>`,
+    actions: [{ role: "modal-primary", label: token ? "Apply" : "Add file" }, { role: "modal-cancel", label: "Cancel" }],
+    onOpen(api) {
+      const input = api.host.querySelector('[data-role="media-file"]');
+      const filename = api.host.querySelector('[data-role="media-filename"]');
+      const label = api.host.querySelector('[data-role="media-label"]');
+      let labelEdited = Boolean(token);
+      filename.value = token ? token.mediaPath.split("/").pop() : "";
+      label.value = token?.label || "";
+      label.addEventListener("input", () => { labelEdited = true; });
+      api.host.querySelector('[data-role="choose-media-file"]').addEventListener("click", () => {
         input.value = "";
         input.click();
       });
-      input.addEventListener("change", function () {
-        var file = input.files && input.files[0];
-        if (!file) return;
-        var suffix = "." + file.name.split(".").pop().toLowerCase();
-        if (!mediaOptions.accept.split(",").includes(suffix)) {
-          api.setStatus("Select a supported " + kind + " file.");
+      input.addEventListener("change", () => {
+        const chosen = input.files[0];
+        if (!chosen) return;
+        if (!mediaOptions.accept.split(",").includes("." + chosen.name.split(".").pop().toLowerCase())) {
+          api.setStatus("Select a supported file.");
           return;
         }
-        if (!file.size || file.size > mediaOptions.max_file_bytes) {
-          api.setStatus(file.size ? "Selected media exceeds the 64 MiB file limit." : "Selected media file is empty.");
+        if (!chosen.size || chosen.size > mediaOptions.max_file_bytes) {
+          api.setStatus(chosen.size ? "Selected media exceeds the 64 MiB file limit." : "Selected media file is empty.");
           return;
         }
-        selectedFile = file;
+        file = chosen;
         filename.value = file.name;
-        if (!labelEdited) label.value = file.name.replace(/\.[^.]+$/, "").trim().split(/[_\-\s]+/).map(function (part) {
-          return kind === "image" ? part.toLowerCase() : part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
-        }).join(" ");
-        if (captionInput && !captionEdited) captionInput.value = label.value;
-        setRasterControls(file);
+        if (!labelEdited) label.value = file.name.replace(/\.[^.]+$/, "").trim().split(/[_\-\s]+/).map(part =>
+          part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()).join(" ");
         api.setStatus("");
       });
-      label.addEventListener("input", function () {
-        labelEdited = true;
-        if (captionInput && !captionEdited) captionInput.value = label.value;
-      });
-      if (captionInput) {
-        captionInput.addEventListener("input", function () { captionEdited = true; });
-        var captionToggle = api.host.querySelector('[data-role="media-caption"]');
-        captionToggle.addEventListener("change", function () {
-          if (captionToggle.checked && !captionInput.value.trim()) captionInput.value = label.value;
-        });
-      }
     },
-    onSubmit: function (api) {
-      var label = cleanString(api.host.querySelector('[data-role="media-label"]').value);
-      var presentation = kind === "image" ? readImagePresentation(api.host) : {};
-      var preserveToggle = api.host.querySelector('[data-role="preserve-resolution"]');
-      var imageDetailToggle = api.host.querySelector('[data-role="image-detail"]');
-      var preserveResolution = Boolean(preserveToggle && !preserveToggle.disabled && preserveToggle.checked);
-      var pendingFile = draft && draft.pendingFile
-        && (preserveResolution !== draft.preserveResolution) ? draft.pendingFile : null;
-      if ((!editing && !selectedFile) || !label) {
-        api.setStatus("Choose a file and enter " + copy.fieldLabel.toLowerCase() + ".");
+    onSubmit(api) {
+      const label = api.host.querySelector('[data-role="media-label"]').value.trim();
+      if ((!token && !file) || !label) {
+        api.setStatus("Choose a file and enter a link label.");
         return false;
       }
-      if (kind === "image" && presentation.addCaption && !presentation.caption) {
-        api.setStatus("Enter caption text or turn off Add caption.");
-        return false;
-      }
-      if (kind === "image" && !presentation.placement) {
-        api.setStatus("Choose an image placement.");
-        return false;
-      }
-      return Object.assign({}, presentation, {
-        confirmed: true, file: selectedFile || pendingFile, label: label,
-        mediaPath: editing ? draft.mediaPath : "",
-        preserveResolution: preserveResolution,
-        detail: Boolean(imageDetailToggle && imageDetailToggle.checked)
-      });
+      return { confirmed: true, file, label };
     }
-  }).then(function (result) { return result && result.confirmed ? result : null; });
+  });
+}
+
+function occurrenceFields(host) {
+  return {
+    ...readImagePresentation(host),
+    alt: host.querySelector('[data-role="media-label"]').value.trim(),
+    detail: host.querySelector('[data-role="image-detail"]').checked
+  };
+}
+
+function editImageOccurrence(root, draft, editing) {
+  return openDocsViewerManagementModal({
+    root, title: editing ? "Edit image" : "Add image", size: "standard",
+    focusSelector: '[data-role="media-label"]',
+    bodyHtml: `
+      ${draft.warnings?.length ? `<p class="docsViewer__modalNote" data-state="warn">${escapeHtml(draft.warnings.join(" "))}</p>` : ""}
+      <div class="docsViewer__field">
+        <span class="docsViewer__fieldLabel">Image file name</span>
+        <div class="docsViewerSourceEditorMedia__file">
+          <input class="docsViewer__fieldInput" aria-label="Image file name" type="text" readonly
+            value="${escapeHtml(draft.mediaPath.split("/").pop())}">
+          <button class="docsViewer__actionButton docsViewer__actionButton--defaultWidth" type="button" data-role="change-image">Choose image</button>
+        </div>
+      </div>
+      <label class="docsViewer__field">
+        <span class="docsViewer__fieldLabel">Alt text</span>
+        <input class="docsViewer__fieldInput" data-role="media-label" type="text" required value="${escapeHtml(draft.alt)}">
+      </label>
+      ${imagePresentationHtml()}
+      <label class="docsViewer__field docsViewer__field--checkbox">
+        <input class="docsViewer__checkboxInput" data-role="image-detail" type="checkbox"${draft.detail ? " checked" : ""}>
+        <span class="docsViewer__fieldLabel">Image detail</span>
+      </label>`,
+    actions: [{ role: "modal-primary", label: editing ? "Apply" : "Add image" }, { role: "modal-cancel", label: "Cancel" }],
+    onOpen(api) {
+      mountImagePresentation(api.host, draft);
+      const alt = api.host.querySelector('[data-role="media-label"]');
+      const caption = api.host.querySelector('[data-role="media-caption-text"]');
+      let linked = !editing && caption.value === alt.value;
+      caption.addEventListener("input", () => { linked = false; });
+      alt.addEventListener("input", () => { if (linked) caption.value = alt.value; });
+      api.host.querySelector('[data-role="media-caption"]').addEventListener("change", () => {
+        if (!caption.disabled && !caption.value.trim()) caption.value = alt.value;
+      });
+      api.host.querySelector('[data-role="change-image"]').addEventListener("click", () => {
+        api.close({ change: true, ...occurrenceFields(api.host) });
+      });
+    },
+    onSubmit(api) {
+      const fields = occurrenceFields(api.host);
+      if (!fields.alt || (fields.addCaption && !fields.caption)) {
+        api.setStatus(!fields.alt ? "Enter alt text." : "Enter caption text or turn off Add caption.");
+        return false;
+      }
+      return { confirmed: true, ...fields };
+    }
+  });
+}
+
+async function chooseSourceImage({ root, mediaOptions, target, action }) {
+  let draft = action.token && { ...action.token, addCaption: Boolean(action.token.caption) };
+  async function choose() {
+    const image = await pickCatalogueImage({ root, client: { baseUrl: mediaOptions.catalogueBaseUrl } });
+    if (!image) return;
+    const prefix = mediaOptions.prefixes[image.filename.endsWith(".svg") ? "svg" : "img"];
+    if (!prefix) throw new Error("This image format is unavailable for this document.");
+    draft ??= { alt: image.display_name, caption: image.display_name };
+    draft.warnings = image.warnings;
+    draft.mediaPath = [prefix, target.doc_id, image.filename].join("/");
+  }
+  if (!draft) await choose();
+  if (!draft) return null;
+  while (true) {
+    const choice = await editImageOccurrence(root, draft, Boolean(action.token));
+    if (choice.change) {
+      Object.assign(draft, choice);
+      await choose();
+      continue;
+    }
+    if (!choice.confirmed) return null;
+    const markdown = serializeImageToken({
+      ...choice, mediaPath: draft.mediaPath, caption: choice.addCaption ? choice.caption : ""
+    });
+    if (!markdown) throw new Error("Image fields are invalid.");
+    return { markdown, summary_text: action.token ? "Image updated." : "Image inserted. Save to record its use." };
+  }
 }
 
 function sourceFileTokens(body) {
@@ -188,59 +201,34 @@ function captureSourceFileEdit(source, selection) {
   };
 }
 
-/** Retain a native File for Save, or apply presentation to the captured token locally. */
-export async function prepareAndInsertSourceMedia(options = {}) {
-  var provider = options.provider || {};
-  var adapter = options.adapter || null;
-  var kind = cleanString(options.mediaKind) === "file" ? "file" : "image";
-  var mediaOptions = options.mediaOptions;
-  if (!mediaOptions || typeof provider.prepareSourceMedia !== "function"
-      || !adapter || typeof adapter.insertSourceMedia !== "function" || !options.action?.capture) {
-    throw new Error("Native media intake is unavailable on this route.");
+/** Images already exist in Working. Only a download needs pending bytes at Save. */
+export async function prepareAndInsertSourceMedia(options) {
+  const { provider, adapter, mediaOptions, root } = options;
+  if (!mediaOptions || !adapter?.insertSourceMedia || !options.action?.capture) {
+    throw new Error("Media intake is unavailable on this route.");
   }
-  var root = options.root || document.body;
-  var action = kind === "file" ? captureSourceFileEdit(options.source, options.action.capture) || options.action : options.action;
-  var capture = action.capture;
-  var initialToken = action.token;
-  var draft = initialToken ? Object.assign({}, initialToken, {
-    label: kind === "image" ? initialToken.alt : initialToken.label, addCaption: Boolean(initialToken.caption)
-  }) : null;
-  var existing = initialToken && adapter.pendingSourceMedia(initialToken.mediaPath);
-  if (draft && existing) {
-    draft.pendingFile = existing.file;
-    draft.preserveResolution = existing.preserveResolution;
+  if (options.mediaKind === "image") {
+    const payload = await chooseSourceImage(options);
+    if (payload && !adapter.insertSourceMedia(options.action.capture, payload)) throw new Error("The Source occurrence changed.");
+    return payload;
   }
-  var choice = await chooseSourceMedia(root, kind, mediaOptions, draft);
-  if (!choice) return null;
-  var reuse = choice.file && existing && existing.file === choice.file;
-  var mediaPath = choice.mediaPath;
+  const { capture, token } = captureSourceFileEdit(options.source, options.action.capture) || options.action;
+  const choice = await chooseSourceFile(root, mediaOptions, token);
+  if (!choice.confirmed) return null;
+  let mediaPath = token?.mediaPath;
+  let pending;
   if (choice.file) {
-    mediaPath = reuse ? existing.mediaPath : (await provider.prepareSourceMedia(Object.assign({}, options.target, {
-      media_kind: kind, filename: choice.file.name
-    }))).media_identity;
-    if (kind === "image" && initialToken && mediaPath.endsWith(".webp")
-        && initialToken.mediaPath.replace(/\.[^/.]+$/, ".webp") === mediaPath) {
-      mediaPath = initialToken.mediaPath;
-    }
+    const prepared = await provider.prepareSourceMedia({ ...options.target, media_kind: "file", filename: choice.file.name });
+    mediaPath = prepared.media_identity;
+    pending = {
+      file: choice.file, mediaPath, replace: Boolean(token), editedPath: token?.mediaPath
+    };
   }
-  var markdown = kind === "image" ? serializeImageToken({
-    mediaPath: mediaPath, alt: choice.label, caption: choice.addCaption ? choice.caption : "",
-    summary: choice.summary, placement: choice.placement, fillWidth: choice.fillWidth, leftSize: choice.leftSize,
-    detail: choice.detail
-  }) : fileLink(choice.label, mediaPath);
-  if (!markdown) throw new Error("Image fields are invalid.");
-  if (!choice.file) {
-    var updated = { markdown: markdown, summary_text: "Media reference updated." };
-    if (!adapter.insertSourceMedia(capture, updated)) throw new Error("The Source occurrence changed.");
-    return updated;
-  }
-  var payload = { markdown: markdown, summary_text: "Media reference inserted. Save to store the selected file." };
-  if (!adapter.insertSourceMedia(capture, payload, {
-    file: choice.file, mediaKind: kind, mediaPath: mediaPath,
-    replace: kind === "image" || (reuse ? existing.replace : Boolean(initialToken)),
-    preserveResolution: choice.preserveResolution,
-    editedPath: initialToken && initialToken.mediaPath
-  })) throw new Error("The Source occurrence changed; no media was stored.");
+  const payload = {
+    markdown: fileLink(choice.label, mediaPath),
+    summary_text: pending ? "Media reference inserted. Save to store the selected file." : "Media reference updated."
+  };
+  if (!adapter.insertSourceMedia(capture, payload, pending)) throw new Error("The Source occurrence changed.");
   return payload;
 }
 

@@ -46,6 +46,14 @@ WORK_LINKS_PATH = "/docs/work-links"
 OPEN_WORK_DOWNLOAD_PATH = "/docs/open-work-download"
 IMPORT_SOURCE_PATH = "/docs/import-source"
 IMPORT_DOC_PATH = "/docs/import-doc"
+IMAGE_CATALOGUE_PATH = "/docs/image-catalogue"
+IMAGE_IMPORT_PATH = "/docs/image-catalogue/import"
+IMAGE_PREVIEW_PATH = "/docs/image-catalogue/preview"
+IMAGE_NAME_PATH = "/docs/image-catalogue/display-name"
+IMAGE_DELETE_PATH = "/docs/image-catalogue/delete"
+IMAGE_RENAME_PATH = "/docs/image-catalogue/rename"
+IMAGE_ATTACH_PATH = "/docs/image-catalogue/attach-original"
+IMAGE_REIMPORT_PATH = "/docs/image-catalogue/reimport"
 SOURCE_MEDIA_PREPARE_PATH = "/docs/source/media"
 SET_DRAFT_PATH = "/docs/set-draft"
 SET_SELECTED_PATH = "/docs/set-selected"
@@ -82,6 +90,8 @@ GET_PATHS = (
     CATALOGUE_GALLERY_REPORT_SEARCH_PATH,
     CATALOGUE_WORKS_REPORT_PATH,
     SERIES_GALLERIES_REPORT_PATH,
+    IMAGE_CATALOGUE_PATH,
+    IMAGE_PREVIEW_PATH,
     SOURCE_PATH,
     DOCUMENT_LINK_TARGETS_PATH,
     METADATA_PATH,
@@ -121,6 +131,12 @@ POST_PATHS = (
     OPEN_WORK_DOWNLOAD_PATH,
     IMPORT_SOURCE_PATH,
     IMPORT_DOC_PATH,
+    IMAGE_IMPORT_PATH,
+    IMAGE_NAME_PATH,
+    IMAGE_DELETE_PATH,
+    IMAGE_RENAME_PATH,
+    IMAGE_ATTACH_PATH,
+    IMAGE_REIMPORT_PATH,
     SOURCE_MEDIA_PREPARE_PATH,
     SET_DRAFT_PATH,
     SET_SELECTED_PATH,

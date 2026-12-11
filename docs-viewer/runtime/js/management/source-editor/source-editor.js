@@ -207,7 +207,6 @@ function createSourceEditorContextAdapter(context, state) {
     documentHref: function (target) {
       return state.collectionProvider.documentHref(target);
     },
-    pendingSourceMedia: function (mediaPath) { return state.pendingMedia.get(mediaPath); },
     readCatalogueMediaTargets: function () {
       return state.collectionProvider.readCatalogueMediaTargets();
     },
@@ -328,7 +327,7 @@ function saveSource(context, state) {
   var source = normalizeSource(state.textarea.value);
   return provider.writeSource(state.target, {
     source_text: source, media: state.pendingMedia.selected(source)
-  }, { mediaLimits: state.mediaOptions.image })
+  }, { mediaLimits: state.mediaOptions.file })
     .then(async function (payload) {
       if (state.sourceEditorAdapter !== adapter) return true;
       if (payload.source_saved !== true) throw new Error("Source service did not confirm persistence.");
@@ -339,11 +338,8 @@ function saveSource(context, state) {
       await services.refreshDocument(state.target);
       if (services.setStatus) {
         var projectionErrors = payload.projection_errors || [];
-        var notes = (payload.media_notes || []).flatMap(function (note) {
-          return note.warnings.map(function (warning) { return note.filename + ": " + warning; });
-        });
-        if (projectionErrors.length) notes.push("Source saved. A retained list could not be updated: " + projectionErrors.join("; "));
-        services.setStatus(notes.join("\n"), projectionErrors.length > 0);
+        services.setStatus(projectionErrors.length
+          ? "Source saved. A retained list could not be updated: " + projectionErrors.join("; ") : "", projectionErrors.length > 0);
       }
       return true;
     })

@@ -40,6 +40,8 @@ def rebuild_document(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
     prepared.has_thumbnail = record.get("has_thumbnail", False)
     book_order = read_book_order(book_order_path(resolved.document_config)) if is_curated_book(resolved.document_config) else None
     payload = rebuild_prepared_document(repo_root, resolved, prepared, book_order=book_order)
+    if "image_use_changes" in payload["rebuild"]:
+        payload["image_use_changes"] = payload["rebuild"].pop("image_use_changes")
     payload["record"] = record
     return payload
 
@@ -48,6 +50,7 @@ def rebuild_prepared_document(
     repo_root: Path, owner: ManagedDocumentCollection | ManagedDocumentTarget, document: SourceDoc,
     *, parent_ids: dict[str, str] | None = None,
     media_change: DocumentMediaChange | None = None,
+    image_uses: dict | None = None,
     media_writes: dict[str, list[str]] | None = None,
     book_order: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -55,6 +58,7 @@ def rebuild_prepared_document(
     if parent_ids is None and isinstance(owner, ManagedDocumentTarget):
         parent_ids = owner.parent_ids
     rebuild = rebuild_prepared_document_outputs(repo_root, owner, document, parent_ids=parent_ids,
-                                               media_change=media_change, media_writes=media_writes, book_order=book_order)
+                                               media_change=media_change, media_writes=media_writes,
+                                               image_uses=image_uses, book_order=book_order)
     target = {**owner.request_target(), "doc_id": document.doc_id}
     return {"ok": True, "target": target, "rebuild": rebuild, "summary_text": "Document rebuilt."}

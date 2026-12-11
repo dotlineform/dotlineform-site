@@ -27,6 +27,8 @@ import docs_saved_searches  # noqa: E402
 import docs_document_thumbnails  # noqa: E402
 import docs_import_source_service as import_source_service  # noqa: E402
 import docs_import_doc  # noqa: E402
+import docs_image_catalogue  # noqa: E402
+import docs_image_changes  # noqa: E402
 import docs_local_links  # noqa: E402
 import docs_media_actions  # noqa: E402
 import docs_media_metadata  # noqa: E402
@@ -100,7 +102,7 @@ def docs_management_post_response(
     *,
     dry_run: bool = False,
     media_uploads: list[SourceMediaUpload] | None = None,
-    document_upload: docs_import_doc.ImportDocUpload | None = None,
+    native_upload: SourceMediaUpload | None = None,
 ) -> tuple[HTTPStatus, dict[str, object]]:
     if path == routes.PUBLISH_PATH:
         if dry_run:
@@ -217,10 +219,27 @@ def docs_management_post_response(
     if path == routes.IMPORT_SOURCE_PATH:
         payload = handle_import_source(repo_root, body, dry_run)
         return HTTPStatus.OK, payload
+    if path in {routes.IMAGE_NAME_PATH, routes.IMAGE_DELETE_PATH}:
+        if dry_run:
+            raise ValueError("Image Catalogue edits do not support dry_run")
+        workspace = load_docs_workspace_config(repo_root)
+        return HTTPStatus.OK, docs_image_catalogue.edit_image(workspace, body, delete=path == routes.IMAGE_DELETE_PATH)
+    if path in {routes.IMAGE_RENAME_PATH, routes.IMAGE_REIMPORT_PATH}:
+        if dry_run:
+            raise ValueError("Image Catalogue edits do not support dry_run")
+        operation = docs_image_changes.rename_image if path == routes.IMAGE_RENAME_PATH else docs_image_changes.reimport_original
+        return HTTPStatus.OK, operation(repo_root, load_docs_workspace_config(repo_root), body)
+    if path in {routes.IMAGE_IMPORT_PATH, routes.IMAGE_ATTACH_PATH}:
+        if dry_run or native_upload is None:
+            raise ValueError("Image import requires one native upload and does not support dry_run")
+        workspace = load_docs_workspace_config(repo_root)
+        if path == routes.IMAGE_ATTACH_PATH:
+            return HTTPStatus.OK, docs_image_catalogue.attach_original(workspace, body, native_upload)
+        return HTTPStatus.OK, docs_image_changes.import_image(repo_root, workspace, body, native_upload)
     if path == routes.IMPORT_DOC_PATH:
-        if dry_run or document_upload is None:
+        if dry_run or native_upload is None:
             raise ValueError("Import doc requires its native upload envelope and does not support dry_run")
-        payload = docs_import_doc.import_doc(repo_root, body, document_upload)
+        payload = docs_import_doc.import_doc(repo_root, body, native_upload)
         return (HTTPStatus.OK if payload["ok"] else HTTPStatus.INTERNAL_SERVER_ERROR), payload
     if path == routes.SOURCE_MEDIA_PREPARE_PATH:
         return HTTPStatus.OK, docs_source_media_service.prepare_source_media_identity(repo_root, body)

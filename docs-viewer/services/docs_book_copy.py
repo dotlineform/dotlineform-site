@@ -157,19 +157,21 @@ def copy_to_book(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
     new_documents = []
     writes = []
     image_records = {}
+    copied_images = {}
     origins = []
     for source_id in doc_ids:
         source_path = confined_document_path(library.source_root, source_id)
         source = source_doc_from_path(path=source_path, requested_doc_id=source_id)
         origin = {"doc_id": source_id, "title": source.front_matter["title"]}
         new = new_book_document(origin["title"], source.body)
-        adopted, media, records = prepare_source_media_adoption(repo_root, book, new.body, [], doc_id=new.doc_id)
+        adopted, media, records, sources = prepare_source_media_adoption(repo_root, book, new.body, [], doc_id=new.doc_id)
         metadata = {**new.front_matter, "copied_from_library": origin}
         for field in ("summary", "date", "date_display", "subtitle"):
             if field in source.front_matter:
                 metadata[field] = source.front_matter[field]
         new_documents.append(replace(new, body=adopted, front_matter=metadata, source_text=format_source(metadata, adopted)))
         writes.extend(media)
+        copied_images[new.doc_id] = sources
         if records:
             image_records[new.doc_id] = records
         origins.append(origin)
@@ -216,7 +218,8 @@ def copy_to_book(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
             (updated_chapter.doc_id, updated_chapter.front_matter["library_sources"])
             if updated_chapter is not None else None
         )
-        result = generate_documents(builder, write=True, documents=records, book_order=order, book_chapter_sources=chapter_sources)
+        result = generate_documents(builder, write=True, documents=records, book_order=order, book_chapter_sources=chapter_sources,
+                                    copied_images=copied_images)
         if updated_chapter is not None:
             row = next(row for row in result["manifest_payload"]["docs"] if row["doc_id"] == updated_chapter.doc_id)
             updated_chapter.has_thumbnail = row.get("has_thumbnail", False)
@@ -232,6 +235,7 @@ def copy_to_book(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
         "ok": True,
         "section_id": section_id,
         "placed_doc_ids": placed_doc_ids,
+        **({"image_use_changes": result["image_use_changes"]} if "image_use_changes" in result else {}),
         "copied_doc_ids": doc_ids,
         "records": [
             committed_document_record(

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260722-151224-7b61c4
 title: Package Prepare
 added_date: "2026-07-22 15:12:24"
-last_updated: "2026-11-18"
+last_updated: "2026-12-11"
 parent_id: d-20260424-000000-50b63f
 ---
 
@@ -48,7 +48,7 @@ Each prepared ID must appear exactly once and still resolve to an existing membe
 | `summary` | Omit to preserve it. Supply a string to replace it. A blank string clears it. |
 | `content` | Omit to preserve the body. Supply a string to replace the whole body. An empty replacement gets a title heading. A rendered or truncated export returned here can replace richer source. |
 
-Destination-owned Draft, group, status and other local metadata stay with the canonical source. Local `last_updated` follows applied Title, Summary or body edits. A return cannot install or replace media bytes. A replacement body can change media references and thus the normal exact removal effects during generation. [Overwrite planner](../../docs-viewer/services/docs_import_document.py) · [Owned media removals](Media_And_Asset_Handling.md#saved-ownership-and-exact-removals)
+Destination-owned Draft, group, status and other local metadata stay with the canonical source. Local `last_updated` follows applied Title, Summary or body edits. A return cannot install or replace media bytes. Removing a managed image from a replacement body updates the saved uses and selects the document's own obsolete files for removal. Other documents and the Working catalogue keep their copies. [Docs Review](Docs_Review.md#build-and-asset-rendering) can bundle a display copy for a retained reference. [Overwrite planner](../../docs-viewer/services/docs_import_document.py) · [Owned media removals](Media_And_Asset_Handling.md#saved-ownership-and-exact-removals)
 
 Apply revalidates the confirmed package and exact canonical targets. A changed plan needs review again. A write or rebuild failure triggers restoration of the selected source snapshot and regeneration of its prior projection, with the result recording restoration status. If generation completed but the publication handoff failed, check the saved result and address the queue or media error at its owner. The previous media comparison may be needed to recover a removal. [Package apply](../../docs-viewer/services/docs_import_collection_apply.py) · [Write and rebuild](../../docs-viewer/services/docs_write_rebuild.py) · [Media failure and queue ordering](Media_And_Asset_Handling.md#saved-ownership-and-exact-removals)
 

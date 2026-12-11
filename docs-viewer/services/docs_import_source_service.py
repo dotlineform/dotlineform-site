@@ -34,7 +34,7 @@ from docs_import_document_package import (
     EXPORT_ONLY_COLLECTION_SOURCE_FORMAT,
     document_package_source_format,
 )
-from docs_import_media import ImportMediaPreparation
+from docs_import_media import ImportMediaPreparation, plan_catalogue_images, reuse_imported_images
 from docs_import_preview import (
     generate_import_preview,
     resolve_staged_import_source,
@@ -337,6 +337,9 @@ def import_ordinary_source(
         include_prompt_meta=include_prompt_meta,
         preparation=media_preparation,
     )
+    title = str(preview.get("title") or "Imported Doc").strip()
+    plan_catalogue_images(media_preparation, preview, title, destination.workspace)
+    reuse_imported_images(media_preparation, preview, destination)
     preview["target"] = destination.request_target()
     source_doc_id = preview["source_doc_id"]
     preview["proposed_doc_id_source"] = "allocated-local-identity"
@@ -409,7 +412,6 @@ def import_ordinary_source(
         repo_root,
         collection,
     )
-    title = str(preview.get("title") or "Imported Doc").strip()
     record = ImportContent(
         source_kind="staged-source" if source_directory else "native-file",
         source_identity=staged_filename,
@@ -442,7 +444,7 @@ def import_ordinary_source(
     try:
         rebuild = dependencies.rebuild_prepared_document(
             repo_root, destination, plan.prepared_document,
-            parent_ids=apply_result.parent_ids, media_change=apply_result.media_change,
+            parent_ids=apply_result.parent_ids, media_change=apply_result.media_change, image_uses=media_preparation.image_uses,
             **({"book_order": apply_result.book_order} if apply_result.book_order is not None else {}),
         )
     except Exception as error:
@@ -488,6 +490,8 @@ def import_ordinary_source(
         "preview_only": False,
         "requires_interactive_html_confirmation": False,
         "import_preview": plan.import_preview,
+        **({"image_use_changes": rebuild["image_use_changes"]} if "image_use_changes" in rebuild else {}),
+        **({"image_additions": media_preparation.image_additions} if media_preparation.image_additions else {}),
         **result,
     }
     response["collection"] = collection

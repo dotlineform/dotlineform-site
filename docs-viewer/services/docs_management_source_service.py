@@ -32,10 +32,11 @@ from markdown_renderer import normalize_markdown_blank_lines  # noqa: E402
 from docs_publication_ignore import publication_ignore_path  # noqa: E402
 from docs_recent_exclusions import recent_exclusions_path  # noqa: E402
 from docs_document_rebuild import rebuild_prepared_document  # noqa: E402
-from docs_source_media_service import source_media_options, prepare_source_media, write_prepared_source_media  # noqa: E402
+from docs_source_media_service import source_media_options, prepare_source_downloads, write_prepared_source_media  # noqa: E402
 from docs_source_media_upload import SourceMediaUpload  # noqa: E402
 from docs_image_renditions import write_records  # noqa: E402
-from docs_document_media_ownership import compare_document_media  # noqa: E402
+from docs_document_image_uses import prepare_saved_images  # noqa: E402
+from docs_document_media_ownership import compare_document_media, parse_body_media  # noqa: E402
 from docs_source_media_adoption import prepare_source_media_adoption  # noqa: E402
 from docs_report_source import ReportDescriptor  # noqa: E402
 from docs_builder.page_break_directive import PAGE_BREAK_COLLECTIONS  # noqa: E402
@@ -70,7 +71,7 @@ def read_source_document(repo_root: Path, params: Dict[str, list[str]]) -> Dict[
         "ok": True,
         **resolved.request_target(),
         "source_text": source_text,
-        "media_options": source_media_options(),
+        "media_options": source_media_options(resolved.document_config),
         "supports_page_breaks": resolved.collection in PAGE_BREAK_COLLECTIONS,
         "supports_title_directive": resolved.collection in TITLE_DIRECTIVE_COLLECTIONS,
         "path": path_label(repo_root, target.path),
@@ -218,16 +219,22 @@ def save_source_document(
         candidate = prepare_source_candidate(repo_root, request_target, body["source_text"], resolved)
     except (ValueError, OSError, RuntimeError) as error:
         raise ValueError(f"Source {resolved.doc_id} candidate preparation failed: {error}") from error
-    writes, notes, image_updates = prepare_source_media(repo_root, resolved, body["media"], media_uploads)
-    adopted_body, adopted_writes, adopted_images = prepare_source_media_adoption(repo_root, resolved, candidate.body, writes, doc_id=resolved.doc_id)
+    target = resolved.document
+    previous = parse_body_media(resolved.document_config, target.doc_id, target.body)
+    writes = prepare_source_downloads(repo_root, resolved, body["media"], media_uploads)
+    adopted_body, adopted_writes, adopted_images, image_sources = prepare_source_media_adoption(repo_root, resolved, candidate.body, writes, doc_id=resolved.doc_id)
     writes.extend(adopted_writes)
     prepared, source_changed = finish_source_candidate(resolved, candidate, adopted_body, dry_run=dry_run)
-    target = resolved.document
     next_source_text = prepared.source_text
+    selected = previous if target.body == prepared.body else parse_body_media(resolved.document_config, target.doc_id, prepared.body)
+    copies, facts, stems = prepare_saved_images(
+        repo_root, resolved.workspace, resolved.document_config, target.doc_id,
+        selected.images - previous.images, set(image_sources),
+    )
+    writes.extend(copies)
     media_change = compare_document_media(
-        resolved.document_config, target.doc_id,
-        previous_body=target.body,
-        body=prepared.body, image_updates={**adopted_images, **image_updates},
+        resolved.document_config, target.doc_id, previous=previous, selected_body=selected,
+        image_updates={**adopted_images, **facts},
     )
 
     payload = {
@@ -241,7 +248,6 @@ def save_source_document(
         ),
         "source_changed": source_changed,
         "dry_run": dry_run,
-        "media_notes": notes,
         "media_effects": [],
         "media_complete": False,
         "source_saved": False,
@@ -270,11 +276,13 @@ def save_source_document(
                     ready_media.setdefault(effect["media_type"], []).append(effect["identity"])
                 if effect["status"] == "verified" and effect["identity"] in media_change.current.get(effect["media_type"], []):
                     media_writes.setdefault(effect["media_type"], set()).add(effect["identity"])
-            media_change = replace(media_change, ready=ready_media)
+            media_change = replace(media_change, ready=ready_media, catalogue_stems=stems, image_sources=image_sources)
             payload["rebuild"] = rebuild_prepared_document(
                 repo_root, resolved, prepared, media_change=media_change,
                 media_writes={kind: sorted(names) for kind, names in media_writes.items()},
             )["rebuild"]
+            if "image_use_changes" in payload["rebuild"]:
+                payload["image_use_changes"] = payload["rebuild"].pop("image_use_changes")
         except Exception as error:
             from docs_publication_preparation import PublicationHandoffError
 

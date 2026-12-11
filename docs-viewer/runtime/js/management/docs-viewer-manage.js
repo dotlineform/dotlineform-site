@@ -91,6 +91,14 @@ const reportPresentationAdapter = createDocsViewerReportPresentationAdapter({
   presentationExtension: managedTableTools.reportPresentationExtension
 });
 
+// Capture the requested overlay before the document router normalizes its own URL.
+const launch = new URL(window.location.href);
+if (launch.searchParams.has("image-catalogue")) {
+  document.getElementById("docsViewerRoot").dataset.openImageCatalogue = launch.searchParams.get("image-catalogue");
+  launch.searchParams.delete("image-catalogue");
+  history.replaceState(history.state, "", launch);
+}
+
 startDocsViewerManageApp({
   contentDetailBackControlId: CONTENT_DETAIL_BACK_CONTROL_ID,
   controlRendererContributions: Object.assign(

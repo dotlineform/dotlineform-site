@@ -47,10 +47,11 @@ import docs_generated_reads as generated_reads  # noqa: E402
 import docs_media_storage as media_storage  # noqa: E402
 from docs_source_media_upload import MAX_REQUEST_BYTES, parse_source_save  # noqa: E402
 from docs_import_doc import parse_import_doc  # noqa: E402
+from docs_image_catalogue import parse_image_import, preview_file  # noqa: E402
 import docs_http_cache as http_cache  # noqa: E402
 import docs_review_routes as review_routes  # noqa: E402
 import docs_review_service as review_service  # noqa: E402
-from docs_workspace_config import DocsAssetsConfig, load_docs_workspace_config  # noqa: E402
+from docs_workspace_config import DocsAssetsConfig, DocsWorkspaceConfig, load_docs_workspace_config  # noqa: E402
 from local_env import SITE_ENV_REL_PATH  # noqa: E402
 
 
@@ -462,7 +463,7 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
             routes.SOURCE_PATH, routes.METADATA_PATH, routes.DOCUMENT_LINK_TARGETS_PATH,
             routes.SELECTED_PATH, routes.CATALOGUE_WORKS_REPORT_PATH,
             *routes.PROJECT_MEDIA_REPORTS,
-            routes.SAVED_SEARCHES_PATH,
+            routes.SAVED_SEARCHES_PATH, routes.IMAGE_CATALOGUE_PATH, routes.IMAGE_PREVIEW_PATH,
         }:
             if not self.config.management_enabled:
                 self.send_json({"ok": False, "error": "Docs Viewer management is disabled"}, HTTPStatus.FORBIDDEN)
@@ -470,6 +471,9 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
             if not self.origin_allowed_for_local_api():
                 self.send_json({"ok": False, "error": "Origin not allowed"}, HTTPStatus.FORBIDDEN)
                 return
+        if path == routes.IMAGE_PREVIEW_PATH:
+            self.send_image_preview(query)
+            return
         if path in review_routes.GET_PATHS:
             if not self.config.review_enabled:
                 self.send_json({"ok": False, "error": "Docs Review is disabled"}, HTTPStatus.FORBIDDEN)
@@ -613,15 +617,17 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
     def send_docs_api_post_json(self, api_path: str) -> None:
         try:
             uploads = None
-            document_upload = None
+            native_upload = None
             if api_path == routes.SOURCE_SAVE_PATH:
                 body, uploads = self.read_native_upload(parse_source_save, "Source Save")
             elif api_path == routes.IMPORT_DOC_PATH:
-                body, document_upload = self.read_native_upload(parse_import_doc, "Import doc")
+                body, native_upload = self.read_native_upload(parse_import_doc, "Import doc")
+            elif api_path in {routes.IMAGE_IMPORT_PATH, routes.IMAGE_ATTACH_PATH}:
+                body, native_upload = self.read_native_upload(parse_image_import, "Image import")
             else:
                 body = self.read_json_body()
             status, payload = docs_service.docs_management_post_response(
-                self.repo_root, api_path, body, media_uploads=uploads, document_upload=document_upload,
+                self.repo_root, api_path, body, media_uploads=uploads, native_upload=native_upload,
             )
             self.send_json(payload, status)
         except FileNotFoundError as error:
@@ -670,6 +676,23 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
             self.send_json({"ok": False, "error": str(error)}, HTTPStatus.BAD_REQUEST)
         except RuntimeError as error:
             self.send_json({"ok": False, "error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def send_image_preview(self, query: dict[str, list[str]]) -> None:
+        try:
+            name = docs_service.docs_api_query_value(query, "file")
+            path = preview_file(self.server.workspace, name or "")
+            etag, body = http_cache.read_file_response(path, self.headers.get("If-None-Match"))
+            if not self.begin_cached_response(etag, http_cache.REVALIDATE, cors=True):
+                return
+            self.send_header("Content-Type", content_type_for(path))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except FileNotFoundError:
+            self.send_json({"ok": False, "error": "Prepared image unavailable"}, HTTPStatus.NOT_FOUND)
+        except ValueError as error:
+            self.send_json({"ok": False, "error": str(error)}, HTTPStatus.BAD_REQUEST)
 
     def send_review_asset(self, request_path: str) -> None:
         try:
@@ -915,11 +938,13 @@ class DocsViewerServer(ThreadingHTTPServer):
         server_address: tuple[str, int],
         repo_root: Path,
         config: DocsViewerServiceConfig,
+        workspace: DocsWorkspaceConfig,
         access_log_enabled: bool = False,
     ):
         super().__init__(server_address, DocsViewerRequestHandler)
         self.repo_root = repo_root.resolve()
         self.docs_viewer_config = config
+        self.workspace = workspace
         self.asset_version = asset_version(self.repo_root)
         self.access_log_enabled = access_log_enabled
 
@@ -949,13 +974,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     try:
-        load_docs_workspace_config(REPO_ROOT)
+        workspace = load_docs_workspace_config(REPO_ROOT)
     except (OSError, ValueError) as error:
         print(f"ERROR: Docs workspace is unavailable: {error}", file=sys.stderr)
         return 1
 
     try:
-        server = DocsViewerServer((config.host, config.port), REPO_ROOT, config, access_log_enabled=args.access_log)
+        server = DocsViewerServer((config.host, config.port), REPO_ROOT, config, workspace, access_log_enabled=args.access_log)
     except OSError as error:
         print(
             f"ERROR: Docs Viewer service cannot start on {config.host}:{config.port} because the port is unavailable.",
