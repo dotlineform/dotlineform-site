@@ -61,11 +61,10 @@ const REPORT_LOADERS = {
     load: () => import("./project-media-files-report.js").then(module => module.mountProjectMediaFilesReport)
   },
   docs_media: {
-    load: function () {
-      return import("./docs-media-report.js").then(function (module) {
-        return module.mountDocsMediaReports;
-      });
-    }
+    load: () => import("./docs-media-report.js").then(module => module.mountDocsMediaReport)
+  },
+  docs_r2_media: {
+    load: () => import("./docs-r2-media-report.js").then(module => module.mountDocsR2MediaReport)
   },
   r2_storage_usage: {
     load: function () {

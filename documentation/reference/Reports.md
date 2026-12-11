@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-12-08"
+last_updated: "2026-12-11"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -55,7 +55,8 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | `workspace_links` | Saved private Links aggregate. Its explicit Refresh aggregates the current per-document Links records. [Links service](../../docs-viewer/runtime/js/reports/workspace-links-report.js) · [Relationship maintenance](Builder.md#document-relationship-maintenance) |
 | `concept_context_links` | Concept and Context Links pairs the same saved Links aggregate with the complete Working management manifest for Concepts or Context. Refresh updates the shared aggregate and rereads the selected manifest. [Report](../../docs-viewer/runtime/js/reports/concept-context-links-report.js) |
 | `unpublishable` | Configured Working exclusion list, read on opening or Refresh. Generation applies the policy when computing eligibility. [Policy owner](../../docs-viewer/services/docs_publication_ignore.py) |
-| `docs_broken_links`, `docs_media` | Saved audits and inventory. Their explicit refresh actions do inspection work. The Docs Media R2 tab uses its own saved orphan findings. [Broken Links](Broken_Links.md#saved-local-report) · [Working and R2 media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
+| `docs_broken_links`, `docs_media` | Broken Links opens the saved audit and Docs Media opens the saved Working inventory. Each report's Refresh updates its own results. [Broken Links](Broken_Links.md#saved-local-report) · [Docs Media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
+| `docs_r2_media` | R2 Orphans opens the saved findings for document-owned media. Refresh checks R2 against Working, prepared and deployed Docs data, and queued removals. [R2 Orphans](Media_And_Asset_Handling.md#r2-orphan-report) |
 | `r2_storage_usage` | Saved private storage snapshot. Explicit Refresh lists the configured bucket and saves the completed aggregate. [Storage usage service](../../docs-viewer/services/docs_r2_storage_report.py) |
 | `project_state` | Projects joins live project folders with refreshed private Catalogue inputs and saved Docs Catalogue references under its own scan/refresh. [Projects report](../../docs-viewer/runtime/js/reports/project-state-report.js) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `music`, `videos` | Refresh lists files in the selected project subfolders. It reads Projects-relative source paths from the Working Catalogue’s private `work-sources.json` and checked hosting links from `work-resources.json`. Each report saves its own `working/generated/reports/<report-id>/manifest.json`. Opening a report reads its saved manifest. [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) · [Refresh operation](../../docs-viewer/services/docs_project_media_report.py) |

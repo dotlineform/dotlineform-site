@@ -60,7 +60,7 @@ A read-only search can find likely variants across hundreds of documents. Review
 
 ## Image Review and Triage
 
-The one-off Library contact sheet showed the value of a visual pass without opening each document. Use **Docs Media → Working → Thumbs** with the Library filter to browse the saved results and open larger previews. **Referenced by** links to the documents that use each image. [Docs Media](/docs/?doc=d-20260812-212735-6d9cf3) · [Docs Media inventory](../../reference/Media_And_Asset_Handling.md#docs-media-inventory-report)
+The one-off Library contact sheet showed the value of a visual pass without opening each document. Use **Docs Media → Thumbs** with the Library filter to browse the saved results and open larger previews. **Referenced by** links to the documents that use each image. [Docs Media](/docs/?doc=d-20260812-212735-6d9cf3) · [Docs Media inventory](../../reference/Media_And_Asset_Handling.md#docs-media-inventory-report)
 
 For the first pass, use a temporary list of images marked **Keep**, **Repair**, **Redraw** or **Remove**. Record a short decision against the owning document and filename as needed. Start with a small batch from chapters likely to be edited. Consider saved review status only if a second pass needs to pick up outstanding decisions across sessions.
 

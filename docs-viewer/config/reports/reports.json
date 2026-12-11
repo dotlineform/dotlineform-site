@@ -64,8 +64,14 @@
     {
       "report_id": "docs_media",
       "title": "Docs Media",
-      "description": "Working shows saved media files and their document references. R2 shows saved orphan findings. Refresh updates the active view.",
+      "description": "Lists saved Working media files and the documents that reference them.",
       "loader_id": "docs_media"
+    },
+    {
+      "report_id": "docs_r2_media",
+      "title": "R2 Orphans",
+      "description": "Shows saved findings for potentially unreferenced document media on R2. Refresh runs a new scan.",
+      "loader_id": "docs_r2_media"
     },
     {
       "report_id": "r2_storage_usage",

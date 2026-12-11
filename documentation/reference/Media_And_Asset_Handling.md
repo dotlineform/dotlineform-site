@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-05"
+last_updated: "2026-12-11"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -69,13 +69,13 @@ Build preserves portable `docs-media:` identities in generated payloads. Manage 
 
 ## Docs Media Inventory Report
 
-**Docs Media → Working** opens the saved local inventory. Run/Refresh scans configured Working owners and joins saved references with existing files. A blank **Referenced by** cell marks a file with no reference in that snapshot. An absent referenced file has no inventory row. Use **Broken Links** for missing references and thumbnails. Opening the report does not rescan it, and Save, Delete and Publish do not refresh it. [Working report](../../docs-viewer/services/docs_media_metadata.py) · [Broken Links](Broken_Links.md#saved-local-report)
+**Reports → Docs Media** opens the saved local inventory. **Refresh** scans configured Working owners and joins saved references with existing files. A blank **Referenced by** cell marks a file with no reference in that snapshot. An absent referenced file has no inventory row. Use **Broken Links** for missing references and thumbnails. Opening the report does not rescan it, and Save, Delete and Publish do not refresh it. [Working report](../../docs-viewer/services/docs_media_metadata.py) · [Broken Links](Broken_Links.md#saved-local-report)
 
 In Manage, select **Thumbs** to see a scrollable list of raster and SVG files from that inventory. It keeps the report's collection filter, search and sort. The **File name** column includes a preview and the Finder link. **Referenced by** links to the documents that use the image, with **Unreferenced** shown when the saved inventory has none. Select a preview to open the stored image in Content Detail. **Back** returns to the same scroll position and focuses the thumbnail. **Open in new tab** opens the same Working asset. [Working report view](../../docs-viewer/runtime/js/reports/docs-media-report.js) · [Manage image preview](../../docs-viewer/runtime/js/management/docs-viewer-managed-image-detail.js)
 
 ### R2 Orphan Report
 
-**Docs Media → R2 → Refresh** checks document-owned R2 objects, including fixed thumbnails, against Working references (including drafts), prepared site data, the currently deployed Pages commit and selected removals already queued. It saves the findings and deployed commit for inspection. Old flat objects and Catalogue Work media are outside the report's inventory. Review findings manually, including independent sites that may link to a file. The report makes no deletions. [R2 report owner](../../docs-viewer/services/docs_r2_media_report.py)
+**Reports → R2 Orphans** opens the last saved findings. **Refresh** checks document-owned R2 objects, including fixed thumbnails, against Working references (including drafts), prepared site data, the currently deployed Pages commit and selected removals already queued. It saves the findings and deployed commit for inspection. Old flat objects and Catalogue Work media are outside the report's inventory. Review findings manually, including independent sites that may link to a file. The report makes no deletions. [R2 report owner](../../docs-viewer/services/docs_r2_media_report.py)
 
 ## Import Materialization
 

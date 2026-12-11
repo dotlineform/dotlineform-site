@@ -22,7 +22,6 @@ export function mountDocsR2MediaReport(context) {
   const status = root.querySelector(".docsViewerReport__status");
   const table = root.querySelector(".docsViewerReport__table");
   const rows = root.querySelector(".docsViewerReport__rows");
-  if (context.reportViewSwitch) refresh.before(context.reportViewSwitch);
   refresh.append(createDocsViewerToolbarIcon(document, "docsViewer__icon--refresh-cw"));
   let report = null;
   let filter = "*";

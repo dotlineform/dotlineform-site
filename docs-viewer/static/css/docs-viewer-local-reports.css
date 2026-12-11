@@ -17,10 +17,6 @@
   justify-self: center;
 }
 
-.docsViewerReport__refreshGroup > .docsViewerReport__collectionFilters{
-  flex: none;
-}
-
 .docsViewerReport[data-report-id="workspace_links"] .docsViewerReport__filter,
 .docsViewerReport[data-report-id="docs_media"] .docsViewerReport__filter{
   border: 0;
@@ -129,15 +125,15 @@
   outline-offset: 2px;
 }
 
-.docsViewerReport[data-report-id="docs_media"] .docsViewerReport__table{
+.docsViewerReport:is([data-report-id="docs_media"], [data-report-id="docs_r2_media"]) .docsViewerReport__table{
   overflow-x: auto;
 }
 
-.docsViewerReport[data-report-id="docs_media"] .docsViewerReport__status{
+.docsViewerReport:is([data-report-id="docs_media"], [data-report-id="docs_r2_media"]) .docsViewerReport__status{
   white-space: pre-line;
 }
 
-.docsViewerReport[data-report-id="docs_media"] .docsViewerReport[data-report-id="docs_r2_media"] :is(.docsViewerReport__head, .docsViewerReport__row){
+.docsViewerReport[data-report-id="docs_r2_media"] :is(.docsViewerReport__head, .docsViewerReport__row){
   grid-template-columns: minmax(6rem, 10rem) minmax(12rem, 2fr) minmax(8rem, 1fr) minmax(8rem, 12rem);
 }
 
