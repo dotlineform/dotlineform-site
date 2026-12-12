@@ -62,6 +62,10 @@ function publishImageChanges(path, result) {
 }
 
 export function fetchManagementJson(path, method, payload, options) {
+  return requestManagementJson(path, method, payload, options, publishImageChanges);
+}
+
+function requestManagementJson(path, method, payload, options, onCommit) {
   var settings = options || {};
   var baseUrl = String(settings.baseUrl || "").trim().replace(/\/+$/, "");
   if (!baseUrl) {
@@ -101,7 +105,7 @@ export function fetchManagementJson(path, method, payload, options) {
         error.payload = responsePayload;
         throw error;
       }
-      if (method === "POST" && responsePayload.ok) publishImageChanges(path, responsePayload);
+      if (method === "POST" && responsePayload.ok) onCommit(path, responsePayload);
       return responsePayload;
     });
   });
@@ -333,8 +337,18 @@ export function readImageCatalogue(options) {
   return fetchManagementJson("/docs/image-catalogue", "GET", undefined, { ...options, cache: "no-store" });
 }
 
-export function importCatalogueImage(file, selection, options) {
-  return fetchManagementJson("/docs/image-catalogue/import", "POST", nativeFileForm("image", file, selection), options);
+/** A folder collects new records for one notification. Individual edits notify immediately. */
+export function importCatalogueImage(file, selection, options, batch) {
+  const onCommit = batch ? (_, result) => {
+    batch.additions[result.stem] = result.image;
+    if (result.changed_previews) batch.changed_previews.push(...result.changed_previews);
+  } : publishImageChanges;
+  return requestManagementJson("/docs/image-catalogue/import", "POST", nativeFileForm("image", file, selection), options, onCommit);
+}
+
+export function announceCatalogueAdditions(batch) {
+  refreshPreviewUrls(batch);
+  catalogueChannel().postMessage({ uses: [], ...batch });
 }
 
 export function attachCatalogueOriginal(file, stem, options) {

@@ -1,8 +1,12 @@
 import { attachCatalogueOriginal, fetchManagementJson, importCatalogueImage } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
 
-function proposedStem(filename) {
-  return filename.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function imageSource(file, suffixes, maxBytes) {
+  const suffix = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+  if (!suffixes.includes(suffix)) return null;
+  const stem = file.name.slice(0, -suffix.length).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const problem = !file.size ? "Empty file" : file.size > maxBytes ? "Over " + maxBytes / 1048576 + " MiB" : "";
+  return { file, stem, vector: suffix === ".svg", problem };
 }
 
 const resolutionOption = `
@@ -16,6 +20,98 @@ function savedUses(catalogue, stem) {
   if (!documents?.size) return "This image is unused.";
   const uses = Array.from(documents.values(), use => use.collection + "/" + (use.title || use.doc_id));
   return "This updates every saved use in " + uses.join(", ") + ".";
+}
+
+function folderImages(files, catalogue) {
+  const suffixes = catalogue.accept.split(",");
+  const rows = [];
+  const counts = new Map();
+  for (const file of files) {
+    if (file.name.startsWith(".") || file.webkitRelativePath.split("/").length !== 2) continue;
+    const row = imageSource(file, suffixes, catalogue.max_file_bytes);
+    if (!row) continue;
+    counts.set(row.stem, (counts.get(row.stem) || 0) + 1);
+    rows.push(row);
+  }
+  const order = new Intl.Collator(undefined, { numeric: true });
+  rows.sort((a, b) => order.compare(a.file.name, b.file.name));
+  for (const row of rows) {
+    if (!row.stem) row.problem = "No usable filename";
+    else if (Object.hasOwn(catalogue.images, row.stem)) row.problem = "Already in catalogue";
+    else if (counts.get(row.stem) > 1) row.problem = "Name conflict in folder";
+  }
+  return rows;
+}
+
+function imageCount(count) {
+  return count + (count === 1 ? " image" : " images");
+}
+
+/** Review direct children locally. Only confirmed, new images go to the service, one at a time. */
+export function chooseCatalogueFolderImport(catalogue, files, { root, restoreFocus, client, collection }) {
+  const folder = files[0]?.webkitRelativePath.split("/")[0];
+  const owner = catalogue.collections.find(item => item.collection === collection);
+  const rows = folderImages(files, catalogue);
+  const ready = rows.filter(row => !row.problem);
+  const skipped = rows.length - ready.length;
+  const bytes = ready.reduce((total, row) => total + row.file.size, 0);
+  const size = bytes < 1e6 ? Math.ceil(bytes / 1000) + " kB" : (bytes / 1e6).toFixed(2) + " MB";
+  const summary = [
+    imageCount(ready.length) + " ready to import", ready.length && size, skipped && skipped + " skipped"
+  ].filter(Boolean).join(" · ");
+  const table = rows.length ? `
+    <div class="imageCatalogue__folderReview" tabindex="0">
+      <table>
+        <thead><tr><th>Original filename</th><th>Catalogue filename</th><th>Status</th></tr></thead>
+        <tbody>${rows.map(({ file, stem, vector, problem }) => `
+          <tr><td>${escapeHtml(file.name)}</td><td>${stem ? stem + (vector ? ".svg" : ".webp") : "—"}</td>
+          ${problem ? `<td>Skipped · ${escapeHtml(problem)}</td>` : "<td data-ready>Ready</td>"}</tr>`).join("")}
+        </tbody>
+      </table>
+    </div>` : '<p class="docsViewer__modalNote">No supported images directly in this folder.</p>';
+  return openDocsViewerManagementModal({
+    root, restoreFocus, title: "Import folder", size: "import",
+    focusSelector: ready.length ? '[data-role="modal-primary"]' : 'button[data-role="modal-cancel"]',
+    bodyHtml: `
+      <p class="docsViewer__modalNote imageCatalogue__folderName"><strong>Folder</strong> ${escapeHtml(folder)} · <strong>Collection</strong> ${escapeHtml(owner?.title || "None")}</p>
+      ${table}
+      ${ready.some(row => !row.vector) ? resolutionOption : ""}
+      ${rows.length ? `<p class="docsViewer__modalNote" role="status">${summary}</p>` : ""}`,
+    actions: ready.length ? [
+      { role: "modal-cancel", label: "Cancel" },
+      { role: "modal-primary", label: "Import " + imageCount(ready.length) }
+    ] : [{ role: "modal-cancel", label: "Close" }],
+    async onSubmit({ host }) {
+      const preserve = host.querySelector('[name="preserve"]')?.checked;
+      const status = host.querySelector('[role="status"]');
+      const cells = host.querySelectorAll("[data-ready]");
+      const batch = { additions: {}, changed_previews: [] };
+      const details = [];
+      let first;
+      let failed = 0;
+      for (const [index, { file, stem, vector }] of ready.entries()) {
+        status.textContent = `Importing ${index + 1} of ${ready.length} · ${file.name}`;
+        const cell = cells[index];
+        cell.textContent = "Importing…";
+        cell.scrollIntoView({ block: "nearest" });
+        const selection = { stem, collection, replace: false, preserve_resolution: !vector && preserve };
+        try {
+          const result = await importCatalogueImage(file, selection, client, batch);
+          first ??= result.stem;
+          cell.textContent = "Imported";
+          for (const warning of result.warnings) details.push(file.name + " · " + warning);
+        } catch (error) {
+          failed++;
+          cell.textContent = "Failed";
+          details.push(file.name + " · " + error.message);
+        }
+      }
+      const message = [
+        "Imported " + imageCount(ready.length - failed), skipped && skipped + " skipped", failed && failed + " failed"
+      ].filter(Boolean).join(" · ");
+      return { confirmed: true, batch, first, message, details };
+    }
+  });
 }
 
 /** Prepare from the file in Working. A newly attached source can differ from the prepared format. */
@@ -109,17 +205,14 @@ export function chooseCatalogueImageImport(catalogue, options) {
       }
       function selectSource() {
         file = input.files[0];
-        const name = file?.name;
-        const suffix = name && name.slice(name.lastIndexOf(".")).toLowerCase();
+        const source = file && imageSource(file, suffixes, catalogue.max_file_bytes);
         let error = "";
-        if (file && !suffixes.includes(suffix)) error = "Choose a JPEG, PNG, WebP, single-frame GIF, single-image TIFF or SVG.";
-        if (file && (!file.size || file.size > catalogue.max_file_bytes)) {
-          error = "Choose a nonempty image of at most " + (catalogue.max_file_bytes / 1048576) + " MiB.";
-        }
+        if (file && !source) error = "Choose a JPEG, PNG, WebP, single-frame GIF, single-image TIFF or SVG.";
+        if (source?.problem) error = "Choose a nonempty image of at most " + (catalogue.max_file_bytes / 1048576) + " MiB.";
         if (error) file = null;
-        vector = suffix === ".svg";
+        vector = source?.vector;
         stem.disabled = !file && !fixed;
-        if (!fixed) stem.value = file ? proposedStem(file.name) : "";
+        if (!fixed) stem.value = file ? source.stem : "";
         if (preserve) preserve.checked = false;
         match = null;
         updateSelection();

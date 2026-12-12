@@ -24,9 +24,9 @@ Open **Actions → Image Catalogue** in Manage. Choose an image to see its previ
 
 The catalogue and **Add image** picker share the same filters. Select a collection icon to see images assigned to it. **All images** includes every image, even those without a collection. **Unused** shows every image with no saved document uses anywhere in Working. Search narrows the active list by display name, catalogue stem or original filename.
 
-**Import image** and **Import and insert** assign a new image to the selected collection. Imports under **All images** or **Unused** and images brought in with a document start unassigned. **Replace**, **Re-import…**, renaming and preparing the image again retain its assignment. The catalogue checks duplicate filenames across all collections.
+**Import image**, **Import folder** and **Import and insert** assign new images to the selected collection. Imports under **All images** or **Unused** and images brought in with a document start unassigned. **Replace**, **Re-import…**, renaming and preparing the image again retain its assignment. The catalogue checks duplicate filenames across all collections.
 
-**Image Catalogue** and **Add image** accept JPEG, PNG, static WebP, single-frame GIF, single-image TIFF (`.tif` or `.tiff`) and SVG. The limit is 64 MiB per import. Working keeps the original bytes, including the full bit depth of a TIFF. Documents use the prepared WebP or sanitized SVG.
+**Image Catalogue** and **Add image** accept JPEG, PNG, static WebP, single-frame GIF, single-image TIFF (`.tif` or `.tiff`) and SVG. The limit is 64 MiB per image. Working keeps the original bytes, including the full bit depth of a TIFF. Documents use the prepared WebP or sanitized SVG.
 
 For a TIFF from Affinity or Photoshop, export one 8-bit or 16-bit RGB or greyscale image. Uncompressed, LZW and ZIP files work. LZW and ZIP reduce file size without losing detail. For colour work, convert to sRGB on export because the WebP encoder does no colour profile conversion. For transparency, RGB with an alpha channel works at both bit depths. Use RGB for a 16-bit greyscale image with transparency. Export a single page from a multi-page file and convert CMYK artwork to RGB before import. [Studio TIFF settings](Catalogue_Media_Pipeline_Config.md#work-media-sources)
 
@@ -37,6 +37,14 @@ Under **Collection** in the same menu, the check mark shows the current assignme
 Choose **Import image** and select a file. Review the proposed lowercase filename without its extension. For a raster, **Preserve original resolution** adds a full-size WebP when the source exceeds 1600 pixels in width. Import always keeps the original file. If the stem already exists, the dialog shows both filenames and the saved uses. Choose **Replace** to update every saved use, enter a different stem to keep both images or choose **Cancel** to leave the catalogue unchanged.
 
 The [local service](../../docs-viewer/services/docs_image_catalogue.py) saves the selected bytes under `working/assets/media/image-catalogue/originals/`, the responsive WebP set or sanitized SVG under `prepared/`, and the record in `images.json`. The private Docs backup includes this folder. Importing a new image changes only the Working catalogue.
+
+### Import a folder
+
+In **Image Catalogue**, select a collection and choose **Import folder**. Choose the folder containing the finished images. The review lists supported images directly inside it in natural filename order. Hidden files, other formats and subfolders are ignored. Check the proposed filenames and the total size of the ready images. **Preserve original resolution** applies to all eligible raster images in this import.
+
+Folder import never replaces an existing image. The review marks existing catalogue stems as skipped. If two files in the folder would produce the same stem, both are skipped. For example, `Study 1.jpg` and `study-1.tif` both become `study-1`. Rename one file or use **Import image** to choose a different stem. To update an existing image, use **Re-import…**.
+
+Confirm the count to import the ready images one at a time. The catalogue reports any failures and warnings by filename and continues with the next image. Successful imports stay in Working. You can correct a failed file and choose the same folder again. The original folder stays untouched. Use **Add image** in Source when you want to insert an imported image into a document.
 
 ### Images brought into the catalogue
 

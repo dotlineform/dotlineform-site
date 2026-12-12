@@ -1,8 +1,8 @@
 import { buildViewerUrl } from "../shared/docs-viewer-router.js";
 import { fetchDocsCollectionManifest } from "../shared/docs-viewer-data.js";
-import { fetchManagementJson, imagePreviewUrl, listenForImageChanges } from "./docs-viewer-management-client.js";
+import { announceCatalogueAdditions, fetchManagementJson, imagePreviewUrl, listenForImageChanges } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerConfirmModal } from "./docs-viewer-management-modal-shell.js";
-import { chooseCatalogueImageImport, prepareCatalogueImage, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
+import { chooseCatalogueFolderImport, chooseCatalogueImageImport, prepareCatalogueImage, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
 import { applyImageUses, imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
 
 const button = "docsViewer__actionButton docsViewer__actionButton--defaultWidth";
@@ -112,7 +112,11 @@ export async function openImageCatalogue(options) {
     <div class="imageCatalogue__rail">
       <div class="imageCatalogue__heading">
         <h2>Images</h2>
-        <button class="${button}" type="button">${icon("image-plus")} Import image</button>
+        <div class="imageCatalogue__imports">
+          <button class="${button}" type="button" data-role="import-image">${icon("image-plus")} Import image</button>
+          <button class="${button}" type="button" data-role="import-folder">${icon("folder-open")} Import folder</button>
+          <input type="file" webkitdirectory hidden>
+        </div>
       </div>
       ${imageListHtml}
     </div>
@@ -127,7 +131,9 @@ export async function openImageCatalogue(options) {
   const separate = header.querySelector("a");
   const selection = editor.querySelector("[data-selection]");
   const status = editor.querySelector('[role="status"]');
-  const importButton = editor.querySelector(".imageCatalogue__heading button");
+  const importButton = editor.querySelector('[data-role="import-image"]');
+  const folderButton = editor.querySelector('[data-role="import-folder"]');
+  const folderInput = editor.querySelector('[type="file"]');
   const link = usageLinks(options);
   let selected, shown;
 
@@ -239,6 +245,26 @@ export async function openImageCatalogue(options) {
     await finish(choice.result, attach ? "Original attached." : choice.replaced ? "Image replaced." : "Image imported.");
   }
   importButton.addEventListener("click", () => importFile(importButton));
+  folderButton.addEventListener("click", () => folderInput.click());
+  folderInput.addEventListener("change", async () => {
+    const review = chooseCatalogueFolderImport(catalogue, folderInput.files, {
+      root, client, restoreFocus: folderButton, collection: list.collection
+    });
+    folderInput.value = "";
+    const choice = await review;
+    if (!choice.confirmed) return;
+    if (choice.first) {
+      Object.assign(catalogue.images, choice.batch.additions);
+      announceCatalogueAdditions(choice.batch);
+      list.reveal(choice.first);
+    }
+    status.textContent = choice.message;
+    for (const message of choice.details) {
+      const line = document.createElement("div");
+      line.textContent = message;
+      status.append(line);
+    }
+  });
 
   const unsubscribe = listenForImageChanges(change => {
     const affected = change.uses.flatMap(use => applyImageUses(catalogue, use));
