@@ -969,6 +969,7 @@ body.docs-viewer-service{
 .docsViewer__collectionNavigation{
   --docs-viewer-content-link: var(--docs-viewer-muted);
   --docs-viewer-content-link-visited: var(--docs-viewer-muted);
+  clear: both;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--docs-viewer-space-2);
@@ -2069,7 +2070,7 @@ body.docs-viewer-service{
   max-width: min(100%, var(--docs-viewer-thumbnail-width));
 }
 
-.docsViewer__content .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail > figcaption{
+.docsViewer__content :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right) > figcaption{
   overflow-wrap: anywhere;
 }
 
@@ -2111,7 +2112,7 @@ body.docs-viewer-service{
   }
 }
 
-/* Float a standalone image figure or its Catalogue slot in the Markdown text flow. */
+/* Keep each passage's floats inside its own reading column. */
 :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage):has(
   > .docsViewerImageRow,
   > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
@@ -2120,95 +2121,89 @@ body.docs-viewer-service{
   display: flow-root;
   container: docs-image-layout / inline-size;
   --docs-viewer-wrapped-image-width: calc((100% - var(--docs-viewer-space-5)) / 2);
+
+  & > :is(h1, h2, h3, h4, h5, h6){ clear: both; }
+
+  /* A grouped row still floats as a unit. Finish the preceding wrap before the row. */
+  & > p:has(+ .docsViewerImageRow)::after{
+    content: "";
+    display: block;
+    clear: both;
+  }
 }
 
-:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
-  .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
-  [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third)
-){
+.docsViewerFigure--wrap-left.docsViewerFigure--left-third{
   --docs-viewer-wrapped-image-width: calc((100% - var(--docs-viewer-space-5)) / 3);
 }
 
-/* Keep a third-width image proportional to its Concept passage when the columns narrow. */
-@container docs-image-layout (width < 36rem){
-  .docsViewer__conceptPassage > :is(
-    .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
-    [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third)
-  ){
+.docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail{
+  --docs-viewer-wrapped-image-width: var(--docs-viewer-thumbnail-width);
+}
+
+/* Keep a stacked third-width image proportional to its Concept passage. */
+@container docs-image-layout (width < 18rem){
+  .docsViewer__conceptPassage > .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
+  .docsViewer__conceptPassage > [data-docs-catalogue-ref] > .docsViewerFigure--wrap-left.docsViewerFigure--left-third{
     width: var(--docs-viewer-wrapped-image-width);
 
-    &.docsViewerFigure--natural-width, &:has(> .docsViewerFigure--natural-width){
+    &.docsViewerFigure--natural-width{
       width: fit-content;
       max-width: var(--docs-viewer-wrapped-image-width);
     }
   }
 }
 
+/* Float only the image or its opener. The figure starts a fresh wrap, and the
+   caption and summary stay in normal flow immediately before the body text. */
+@container docs-image-layout (min-width: 36rem){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage){
+    & > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
+    & > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right){
+      display: block;
+      clear: both;
+      margin: 0;
+
+      & > :is(img, .docsViewerFigure__imageLink){
+        float: left;
+        max-width: var(--docs-viewer-wrapped-image-width);
+        margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
+      }
+
+      &.docsViewerFigure--wrap-right > :is(img, .docsViewerFigure__imageLink){
+        float: right;
+        margin-inline: var(--docs-viewer-space-5) 0;
+      }
+
+      & > figcaption{
+        padding-top: 0.45rem;
+        margin-bottom: 0.4rem;
+      }
+
+      &.docsViewerFigure--wrap-right > figcaption{ text-align: right; }
+    }
+  }
+}
+
 /* A single thumbnail or a third-width Concept image leaves room for text at 18rem. */
 @container docs-image-layout (18rem <= width < 36rem){
-  .docsViewer__conceptPassage > :is(
-    .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
-    [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-third)
-  ),
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
-    .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail,
-    [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail)
-  ){
-    float: left;
+  .docsViewer__conceptPassage > .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
+  .docsViewer__conceptPassage > [data-docs-catalogue-ref] > .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail,
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref] > .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail{
+    display: block;
     clear: both;
-    margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
-
-    & > figure{ margin: 0; }
-    & ~ :is(h1, h2, h3, h4, h5, h6){ clear: both; }
-  }
-}
-
-@container docs-image-layout (min-width: 36rem){
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
-    .docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right,
-    [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right))
-  ){
-    width: var(--docs-viewer-wrapped-image-width);
-    max-width: var(--docs-viewer-wrapped-image-width);
-    margin: 0.45em 0 var(--docs-viewer-space-3);
-    clear: both;
-  }
-
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
-    :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--natural-width,
-    [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--natural-width)
-  ){
-    width: fit-content;
-  }
-
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(.docsViewerFigure--wrap-left, [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left)){
-    float: left;
-    margin-right: var(--docs-viewer-space-5);
-  }
-
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(.docsViewerFigure--wrap-right, [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-right)){
-    float: right;
-    margin-left: var(--docs-viewer-space-5);
-  }
-
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right){
     margin: 0;
-  }
 
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
-    .docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right,
-    [data-docs-catalogue-ref]:has(> :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right))
-  ) ~ :is(h1, h2, h3, h4, h5, h6){
-    clear: both;
-  }
-}
+    & > :is(img, .docsViewerFigure__imageLink){
+      float: left;
+      max-width: var(--docs-viewer-wrapped-image-width);
+      margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
+    }
 
-@container docs-image-layout (min-width: 18rem){
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(
-    .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail,
-    [data-docs-catalogue-ref]:has(> .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail)
-  ){
-    width: var(--docs-viewer-thumbnail-width);
+    & > figcaption{
+      padding-top: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
   }
 }
 
@@ -2252,10 +2247,6 @@ body.docs-viewer-service{
 
 .docsViewerImageRow[data-placement="wrap-right"]{
   justify-content: flex-end;
-}
-
-.docsViewerImageRow ~ :is(h1, h2, h3, h4, h5, h6){
-  clear: both;
 }
 
 @container docs-image-layout (min-width: 36rem){

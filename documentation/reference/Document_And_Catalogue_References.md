@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-05"
+last_updated: "2026-12-12"
 summary: Explain current Catalogue media and image tokens, authoring, document relationships, and the public boundary.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -46,6 +46,10 @@ Work image fields use canonical percent encoding and field order. The required f
 With **Thumbnail** and **Wrap body text** selected, prose flows beside a single 96px thumbnail in reading columns at least 18rem wide. In a paired Concept, each passage supplies its own reading width. A single image set to **Wrap left, 33%** in a Concept passage also wraps at 18rem and takes one third of the passage width after the gutter. Below 18rem the prose starts underneath. The other wrapped layouts use a 36rem threshold. [Concept paired readings](Source_Editing.md#concept-paired-readings)
 
 Choose a left or right placement and **Wrap body text** to serialize `wrap-left` or `wrap-right`. Put the token on its own line with a blank line before prose. A new heading starts at full width, and narrow reading columns stack the image and text. The other placements are `full`, `left` and `right`. Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
+
+For a single left or right image, the caption and optional summary sit beside the image, on the opposite side. With **Wrap body text** on, the first paragraph begins just below the caption and summary. With wrapping off, the body starts below the entire figure. Full-width images and images stacked in narrow columns keep the caption and summary underneath.
+
+To give each image its own description, put one or more paragraphs after each wrapped image. Long descriptions continue below the image. The next wrapped image and its text start together below the preceding image, caption and prose. No manual break is needed. **Previous** and **Next** span the full reading width below the final image and text.
 
 Consecutive images with **Wrap body text** on the same side share a row in source order. You can mix document images and Catalogue images. Each caption sits under its image, followed by its optional summary in the same column. The row uses the chosen widths where space allows and shrinks the columns to fit, with an 8px gap between them. Thumbnails keep their size. A narrow reading column lets items continue on the next line. Following prose can wrap beside a partial row. A paragraph, heading, unwrapped image or change of side ends the group.
 
