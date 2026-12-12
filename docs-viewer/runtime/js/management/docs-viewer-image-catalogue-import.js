@@ -49,6 +49,7 @@ export function chooseCatalogueImageImport(catalogue, options) {
   const fixed = options.stem;
   const attach = options.attach === true;
   const action = attach ? "Attach original" : fixed ? "Re-import" : "Import";
+  const collection = catalogue.collections.find(item => item.collection === options.collection);
   const suffixes = catalogue.accept.split(",");
   let file, stem, preserve, match, vector;
   return openDocsViewerManagementModal({
@@ -102,7 +103,8 @@ export function chooseCatalogueImageImport(catalogue, options) {
           note.textContent = "Replace “" + match.filename + "” with “" + file.name + "”? " +
             savedUses(catalogue, stem.value) + (fixed ? "" : " Choose a different filename to keep both images.");
         } else {
-          note.textContent = "Import “" + file.name + "” as “" + stem.value + (vector ? ".svg" : ".webp") + "”.";
+          note.textContent = "Import “" + file.name + "” as “" + stem.value + (vector ? ".svg" : ".webp") +
+            (collection ? "” in " + collection.title + "." : "” without a collection.");
         }
       }
       function selectSource() {
@@ -133,6 +135,7 @@ export function chooseCatalogueImageImport(catalogue, options) {
         return { confirmed: true, result, attached: true };
       }
       const selection = { stem: stem.value, replace: Boolean(match), preserve_resolution: preserve.checked };
+      if (!match) selection.collection = options.collection;
       const result = await importCatalogueImage(file, selection, options.client);
       return { confirmed: true, result, replaced: selection.replace };
     }

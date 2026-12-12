@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260523-000000-bf7161
 title: Development Workflow
 added_date: "2026-05-23 00:00:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-12"
 parent_id: d-20260419-000000-d2e47b
 
 ---
@@ -34,7 +34,7 @@ Implement one complete result. If another useful outcome appears, record it sepa
 
 Use [Verification](Verification.md): focused static diagnostics, the required runtime projection/validation for affected public files, bounded code review and relevant manual acceptance. Explain what the selected evidence proves, its effects and important omissions. Ordinary check reporting belongs in the session or a compact delivery record.
 
-Propose focused tests as separate work when the affected behaviour and cost justify automation. Keep the specification and coverage with the owning domain and link to selected results from the delivery. [Test Contract Discipline](Test_Contract_Discipline.md)
+Run quick one-off checks as part of implementation. Ask whether to continue if the effort starts to outweigh the benefit. Agree [persistent test work](Test_Contract_Discipline.md) separately and keep its specification and coverage with the owning domain.
 
 For each material code/config delivery, retain a distinct review step after implementation and selected checks, including the [Redundancy And Defensive Behavior Review](Development_Checklist.md#redundancy-and-defensive-behavior-review). Record findings/resolutions and rerun only evidence affected by changes or unresolved risks. A documentation-only delivery uses bounded source/link review.
 

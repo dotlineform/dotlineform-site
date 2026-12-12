@@ -132,12 +132,16 @@ function appendTextCell(rowNode, value) {
 
 function appendThumbnail(state, cell, row, mediaKey) {
   const owner = row.collection ? ["collections", row.collection] : ["workspace"];
-  const path = [...owner, row.mediaType, ...row.identity.split("/")].map(encodeURIComponent).join("/");
+  function mediaUrl(identity) {
+    const path = [...owner, row.mediaType, ...identity.split("/")].map(encodeURIComponent).join("/");
+    return state.mediaRoot + "/" + path;
+  }
   const image = document.createElement("img");
   image.alt = row.filename;
   image.loading = "lazy";
   image.decoding = "async";
-  image.src = state.mediaRoot + "/" + path;
+  image.src = mediaUrl(row.identity);
+  if (row.detailIdentity !== row.identity) image.dataset.detailSrc = mediaUrl(row.detailIdentity);
 
   const button = document.createElement("button");
   button.type = "button";
@@ -162,7 +166,7 @@ function appendFileCell(state, rowNode, row) {
   link.className = "docsViewerReport__cellLink docsViewerReport__title";
   link.href = "#";
   link.textContent = row.filename;
-  link.title = row.identity;
+  link.title = row.identities.join("\n");
   link.dataset.docsMediaTarget = mediaKey;
   cell.appendChild(link);
   rowNode.appendChild(cell);

@@ -1,6 +1,6 @@
 import { buildViewerUrl } from "../shared/docs-viewer-router.js";
 import { fetchDocsCollectionManifest } from "../shared/docs-viewer-data.js";
-import { encodeDecodedLocalTarget, fetchManagementJson, imagePreviewUrl, listenForImageChanges, openLocalTarget } from "./docs-viewer-management-client.js";
+import { fetchManagementJson, imagePreviewUrl, listenForImageChanges } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerConfirmModal } from "./docs-viewer-management-modal-shell.js";
 import { chooseCatalogueImageImport, prepareCatalogueImage, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
 import { applyImageUses, imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
@@ -42,8 +42,6 @@ function imageDetails(stem, image, client) {
           <div><dt>Prepared file</dt><dd>${prepared}</dd></div>
         </dl>
         <div class="imageCatalogue__actions">
-          ${image.original ? `<button type="button" class="${button}" data-role="show-original">${icon("folder-open")} Show in Finder</button>` : ""}
-          <button type="button" class="${button}" data-role="copy-path" title="Copy the full path to the ${image.original ? "original" : "prepared image"}">${icon("copy")} Copy path</button>
           ${image.original ? `<button type="button" class="${button}" data-role="prepare-image">${icon("refresh-cw")} Prepare image…</button>` : ""}
           <button type="button" class="${button}" data-role="reimport-image">${icon("import")} Re-import…</button>
           ${image.original ? "" : `<button type="button" class="${button}" data-role="attach-original">${icon("paperclip")} Attach original…</button>`}
@@ -187,30 +185,12 @@ export async function openImageCatalogue(options) {
     });
     form.addEventListener("submit", event => {
       event.preventDefault();
-      if (!save.disabled) edit("display-name", { stem, display_name: name.value.trim() });
+      if (!save.disabled) edit("metadata", { stem, display_name: name.value.trim() });
     });
     const rename = selection.querySelector('[data-role="rename-image"]');
     rename.addEventListener("click", async () => {
       const choice = await renameCatalogueImage(catalogue, { root, stem, client, restoreFocus: rename });
       if (choice.confirmed) await finish(choice.result, "File renamed.");
-    });
-    const relativePath = catalogue.relative_root + "/" + (image.original || "prepared/" + image.preview);
-    const reveal = selection.querySelector('[data-role="show-original"]');
-    reveal?.addEventListener("click", async () => {
-      status.textContent = "";
-      try {
-        await openLocalTarget("docs:" + encodeDecodedLocalTarget(relativePath), client);
-      } catch (error) {
-        status.textContent = error.message;
-      }
-    });
-    selection.querySelector('[data-role="copy-path"]').addEventListener("click", async () => {
-      status.textContent = "";
-      try {
-        await navigator.clipboard.writeText(options.docsBasePath + "/" + relativePath);
-      } catch {
-        status.textContent = "Could not copy the path. Check clipboard access for this site.";
-      }
     });
     const prepare = selection.querySelector('[data-role="prepare-image"]');
     prepare?.addEventListener("click", async () => {
@@ -233,7 +213,7 @@ export async function openImageCatalogue(options) {
     showUses();
   }
 
-  const list = mountImageList(editor, catalogue, client, show);
+  const list = mountImageList(editor, catalogue, options, show, message => { status.textContent = message; });
   list.render(options.stem);
   function updateRecord(result, reveal = false) {
     const { previous_stem: previous, stem } = result;
@@ -254,7 +234,7 @@ export async function openImageCatalogue(options) {
   }
 
   async function importFile(restoreFocus, stem, attach = false) {
-    const choice = await chooseCatalogueImageImport(catalogue, { root, client, restoreFocus, stem, attach });
+    const choice = await chooseCatalogueImageImport(catalogue, { root, client, restoreFocus, stem, attach, collection: list.collection });
     if (!choice.confirmed) return;
     await finish(choice.result, attach ? "Original attached." : choice.replaced ? "Image replaced." : "Image imported.");
   }

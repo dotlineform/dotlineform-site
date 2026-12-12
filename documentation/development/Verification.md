@@ -3,13 +3,15 @@ draft: false
 doc_id: d-20261118-235000-c02e17
 title: Verification
 added_date: "2026-11-18 23:50:00"
-last_updated: "2026-11-18"
-summary: Current static checks, required public validation, bounded code review and manual acceptance.
+last_updated: "2026-12-12"
+summary: Focused checks, required public validation, bounded code review and manual acceptance.
 parent_id: d-20260419-000000-d2e47b
 ---
 # Verification
 
-Current site development uses focused static diagnostics, implementation review and relevant manual checks. Recorded normal-use acceptance establishes the workflow and outcomes observed. Agree focused test work separately when a specific failure warrants automation. [Test Contract Discipline](Test_Contract_Discipline.md)
+Quick, focused checks are part of implementation and need no separate approval. Use the owning app or service and check the browser when it can answer a question directly, such as whether a preview updates after an edit. Disposable scripts and temporary fixtures are fine. [Isolate test writes](Test_Contract_Discipline.md#run-the-selected-test), clean up afterwards and briefly report the result and its limits in the session.
+
+If setup, retries or diagnosing the check become disproportionate, ask whether to spend more time. Say what remains uncertain and how the user could check it during normal browser use. Agree separately before adding or changing [persistent tests or supporting tools](Test_Contract_Discipline.md).
 
 ## Choose The Evidence
 

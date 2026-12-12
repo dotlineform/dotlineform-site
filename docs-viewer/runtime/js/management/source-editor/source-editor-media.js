@@ -131,10 +131,10 @@ function editImageOccurrence(root, draft, editing) {
   });
 }
 
-async function chooseSourceImage({ root, mediaOptions, target, action }) {
+async function chooseSourceImage({ root, mediaOptions, docsBasePath, target, action }) {
   let draft = action.token && { ...action.token, addCaption: Boolean(action.token.caption) };
   async function choose() {
-    const image = await pickCatalogueImage({ root, client: { baseUrl: mediaOptions.catalogueBaseUrl } });
+    const image = await pickCatalogueImage({ root, docsBasePath, client: { baseUrl: mediaOptions.catalogueBaseUrl } });
     if (!image) return;
     const prefix = mediaOptions.prefixes[image.filename.endsWith(".svg") ? "svg" : "img"];
     if (!prefix) throw new Error("This image format is unavailable for this document.");

@@ -397,6 +397,7 @@ function addSourceMedia(context, state, mediaKind, action, source) {
         action: action,
         source: source,
         mediaKind: mediaKind,
+        docsBasePath: mediaKind === "image" ? context.sourceEditorServices.localFolderLinksCapability().docs_base_path : undefined,
         mediaOptions: state.mediaOptions && state.mediaOptions[mediaKind],
         provider: provider,
         target: Object.assign({}, state.target),

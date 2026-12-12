@@ -12,7 +12,7 @@ from docs_document_image_uses import prepare_image_copies
 from docs_document_media_ownership import BodyMedia, DocumentMediaChange, compare_document_media, parse_body_media
 from docs_generation import generate_documents, saved_navigation_parents
 from docs_image_catalogue import (
-    browser_image_record, image_uses_path, managed_paths, prepare_catalogue_image, prepared_names,
+    browser_image_record, image_collection, image_uses_path, managed_paths, prepare_catalogue_image, prepared_names,
     read_image_index, store_catalogue_images, write_master,
 )
 from docs_image_renditions import write_records
@@ -313,7 +313,10 @@ def rename_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) ->
 
 def import_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict, upload: SourceMediaUpload) -> dict:
     """Import, duplicate Replace and explicit Re-import share one preparation and write."""
-    if (set(body) != {"stem", "replace", "preserve_resolution"}
+    fields = {"stem", "replace", "preserve_resolution"}
+    if body.get("replace") is False:
+        fields.add("collection")
+    if (set(body) != fields
             or type(body["replace"]) is not bool or type(body["preserve_resolution"]) is not bool):
         raise ValueError("Image import requires a stem, replacement choice and resolution choice")
     stem = _stem(body["stem"])
@@ -323,7 +326,8 @@ def import_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict, up
         raise ValueError(f"{stem} already exists. Choose Replace or a different filename stem.")
     if not previous and body["replace"]:
         raise ValueError(f"There is no catalogue image named {stem} to replace.")
-    return _prepare_import(repo_root, workspace, images, stem, body["preserve_resolution"], upload)
+    collection = previous["collection"] if previous else image_collection(workspace, body["collection"])
+    return _prepare_import(repo_root, workspace, images, stem, collection, body["preserve_resolution"], upload)
 
 
 def prepare_original(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
@@ -334,11 +338,11 @@ def prepare_original(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict
     images = read_image_index(confined(workspace.image_catalogue.path, "images.json"))
     if not images.get(stem, {}).get("original"):
         raise ValueError("Attach an original before preparing from Working")
-    return _prepare_import(repo_root, workspace, images, stem, body["preserve_resolution"], None)
+    return _prepare_import(repo_root, workspace, images, stem, images[stem]["collection"], body["preserve_resolution"], None)
 
 
 def _prepare_import(
-    repo_root: Path, workspace: DocsWorkspaceConfig, images: dict, stem: str, preserve: bool,
+    repo_root: Path, workspace: DocsWorkspaceConfig, images: dict, stem: str, collection: str, preserve: bool,
     upload: SourceMediaUpload | None,
 ) -> dict:
     previous = images.get(stem)
@@ -357,5 +361,6 @@ def _prepare_import(
         # A .png figure and a .webp figure with this stem address the same WebP renditions.
         record["filename"] = previous["filename"]
     record["display_name"] = previous["display_name"] if previous else Path(upload.filename).stem
+    record["collection"] = collection
     result = _change(repo_root, workspace, images, stem, stem, record, prepared=prepared, upload=upload)
     return {**result, "warnings": warnings}

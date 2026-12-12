@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-204839-111501
 title: Runtime Dependencies
 added_date: "2026-04-23 20:48:39"
-last_updated: "2026-11-18"
+last_updated: "2026-12-12"
 parent_id: d-20260419-000000-d2e47b
 ---
 # Runtime Dependencies
@@ -23,7 +23,7 @@ Read those files for current versions and exhaustive package lists. A package's 
 | Mammoth | Word-to-semantic-HTML conversion through the repository's fixed style/image adapter |
 | Pillow | Required image decoding/validation, import WebP work and document thumbnail encoding |
 | markdown-it-py | Shared CommonMark rendering |
-| pytest | Pinned by the App-service development requirements and available for agreed focused Python test work |
+| pytest | Pinned by the App-service development requirements and available for focused Python checks |
 
 [Import](../reference/Docs_Import.md) and [format mappings](../reference/HTML_Import_Mapping.md) own conversion. [Document grammar](../reference/Document_Identity.md#parsing-and-rendering) owns renderer rules and their sanitization boundary. Do not introduce a generic third-party converter as the product-rule owner.
 
@@ -47,7 +47,7 @@ Local work follows the project Miniconda convention. Earlier cloud/Codespaces bo
 
 Establish the concrete consumer before adding a package/tool. Prefer existing dependencies or the standard library when sufficient. Pin Python packages in the shared requirements; pin direct Node packages exactly with their adjacent lockfile. Add system/bootstrap support only for environments that must execute that workflow.
 
-Use focused installation, import or `pip check` diagnostics and the relevant static or manual consumer evidence. Agree any focused test work separately. [Verification](Verification.md) · [Test Contract Discipline](Test_Contract_Discipline.md)
+Use focused installation, import or `pip check` diagnostics and the relevant consumer checks. Follow [Verification](Verification.md) for one-off checks and [Test Contract Discipline](Test_Contract_Discipline.md) for persistent tests.
 
 Confirm the parsing stack in a new environment with the configured interpreter when that capability is needed:
 

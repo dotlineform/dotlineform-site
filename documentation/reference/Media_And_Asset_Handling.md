@@ -20,7 +20,15 @@ Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collecti
 
 ## Image Catalogue Import
 
-Open **Actions → Image Catalogue** in Manage. Search the thumbnails by display name, catalogue stem or original filename. Choose an image to see its preview, display name, catalogue stem, prepared format and saved uses. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
+Open **Actions → Image Catalogue** in Manage. Choose an image to see its preview, display name, catalogue stem, prepared format and saved uses. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
+
+The catalogue and **Add image** picker share the same filters. Select a collection icon to see images assigned to it. **All images** includes every image, even those without a collection. **Unused** shows every image with no saved document uses anywhere in Working. Search narrows the active list by display name, catalogue stem or original filename.
+
+**Import image** and **Import and insert** assign a new image to the selected collection. Imports under **All images** or **Unused** and images brought in with a document start unassigned. **Replace**, **Re-import…**, renaming and preparing the image again retain its assignment. The catalogue checks duplicate filenames across all collections.
+
+Right-click an image row in either list or focus it and press **Shift+F10**. The menu acts on that row even when a different image is selected. **Copy path** copies the full local path of the managed original or, if there is none, the prepared preview. **Show in Finder** appears just below it when a managed original is available.
+
+Under **Collection** in the same menu, the check mark shows the current assignment. Choose another collection or **None** to clear it. The change saves immediately. Collection is a way to organise the list. For example, an illustration assigned to Library can appear in both Context and Concepts. **Used in** shows the actual saved references, and removing them all leaves the Library assignment intact.
 
 Choose **Import image** and select a file. Review the proposed lowercase filename without its extension. For a raster, **Preserve original resolution** adds a full-size WebP when the source exceeds 1600 pixels in width. Import always keeps the original file. If the stem already exists, the dialog shows both filenames and the saved uses. Choose **Replace** to update every saved use, enter a different stem to keep both images or choose **Cancel** to leave the catalogue unchanged.
 
@@ -37,8 +45,7 @@ Some existing figure paths end in `.png` and use responsive WebP files. They kee
 Check **Used in** before changing an image. The [image service](../../docs-viewer/services/docs_image_changes.py) updates saved references, including drafts and private notes. Finish editing any affected Source buffer before renaming or switching formats. Open Source buffers retain their unsaved text.
 
 - **Rename file** changes the catalogue stem. Enter an unused name with lowercase letters, digits and single hyphens. Keep the `-themed` ending on a theme-aware SVG. Working renames managed files, reuses the prepared bytes and updates active image paths in saved Markdown. The source filename, display name, document dates, alt text, captions and layout stay intact.
-- **Show in Finder** selects the current original on your Mac, including after a catalogue rename. Edit it in place and save with the same name and format. The prepared copies stay unchanged until you choose **Prepare image…**.
-- **Copy path** copies the full local path of the original as plain text, ready to paste into a chat. If the catalogue holds only a prepared copy, it copies the path of the image shown in the preview.
+- Right-click the image row and choose **Show in Finder** to select the current original on your Mac, including after a catalogue rename. Edit it in place and save with the same name and format. The prepared copies stay unchanged until you choose **Prepare image…**.
 - **Prepare image…** shows the stored filename and affected documents. For a raster, review **Preserve original resolution**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
 - **Re-import…** lets you choose a replacement file with any name under the existing catalogue stem. Import’s **Replace** action uses the same preparation and delivery process. A raster/SVG switch changes the saved media family and extension for every use.
 - **Attach original…** appears when Working has no separate original. It stores the chosen source privately and leaves prepared files and documents unchanged. **Show in Finder** and **Prepare image…** then become available.
@@ -111,7 +118,11 @@ Build preserves portable `docs-media:` identities in generated payloads. Manage 
 
 **Reports → Docs Media** opens the saved local inventory. **Refresh** scans configured Working owners and joins saved references with existing files. A blank **Referenced by** cell marks a file with no reference in that snapshot. An absent referenced file has no inventory row. Use **Broken Links** for missing references and thumbnails. Opening the report does not rescan it, and Save, Delete and Publish do not refresh it. [Working report](../../docs-viewer/services/docs_media_metadata.py) · [Broken Links](Broken_Links.md#saved-local-report)
 
-In Manage, select **Thumbs** to see a scrollable list of raster and SVG files from that inventory. It keeps the report's collection filter, search and sort. The **File name** column includes a preview and the Finder link. **Referenced by** links to the documents that use the image, with **Unreferenced** shown when the saved inventory has none. Select a preview to open the stored image in Content Detail. **Back** returns to the same scroll position and focuses the thumbnail. **Open in new tab** opens the same Working asset. [Working report view](../../docs-viewer/runtime/js/reports/docs-media-report.js) · [Manage image preview](../../docs-viewer/runtime/js/management/docs-viewer-managed-image-detail.js)
+Both views show one row per responsive image in each document folder. Select the stem in **File name** to open that folder in Finder with the smallest primary WebP selected. For example, `10000-1-particle-2` selects `10000-1-particle-2-primary-800.webp`. Hover over the stem to see the grouped paths or search for any filename in the set. **Referenced by** lists each referring document once.
+
+Standalone images, downloads, HTML files and unreferenced files keep individual rows and exact Finder targets. An unreferenced rendition is visible even when the rest of its set is in use. The orphan count and total count refer to physical files.
+
+In Manage, select **Thumbs** to see raster and SVG previews. It keeps the collection filter, search and sort. **Unreferenced** marks a file with no saved references. For a responsive image, the preview uses the smallest primary WebP. Select the preview to open the full-resolution WebP in Content Detail when available, or the largest primary otherwise. **Open in new tab** opens the same detail image. **Back** returns to the same scroll position and focuses the thumbnail. [Working report view](../../docs-viewer/runtime/js/reports/docs-media-report.js) · [Manage image preview](../../docs-viewer/runtime/js/management/docs-viewer-managed-image-detail.js)
 
 ### R2 Orphan Report
 

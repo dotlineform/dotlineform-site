@@ -7,9 +7,16 @@ export function createDocsViewerManagedImageDetailAdapter(documentImageDetail) {
 
       // Resolve the saved identity against the live report after entering Content Detail.
       const thumbnail = context.content.querySelector(`[data-docs-media-image="${CSS.escape(reportImageKey)}"]`);
-      const image = thumbnail?.firstElementChild;
-      if (!image) throw new Error("The selected report image is unavailable.");
-      const label = image.alt;
+      const preview = thumbnail?.firstElementChild;
+      if (!preview) throw new Error("The selected report image is unavailable.");
+      const label = preview.alt;
+      // Keep the smaller preview in its row while the larger rendition is open.
+      let image = preview;
+      if (preview.dataset.detailSrc) {
+        image = context.document.createElement("img");
+        image.alt = label;
+        image.src = preview.dataset.detailSrc;
+      }
       const root = context.document.createElement("section");
       root.className = "docsViewer__contentDetail docsViewer__contentDetail--image";
       root.dataset.docsContentDetailView = "image";
@@ -29,7 +36,7 @@ export function createDocsViewerManagedImageDetailAdapter(documentImageDetail) {
         newTabTarget: image.src,
         root,
         release() {
-          thumbnail.appendChild(image);
+          if (image === preview) thumbnail.appendChild(image);
           root.remove();
         }
       };

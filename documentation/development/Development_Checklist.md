@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260523-190651-7157ec
 title: Development Checklist
 added_date: "2026-05-23 19:06:51"
-last_updated: "2026-11-18"
+last_updated: "2026-12-12"
 parent_id: d-20260419-000000-d2e47b
 
 ---
@@ -43,7 +43,7 @@ Apply the relevant gates to the actual change and credible failure modes. This i
 
 - [ ] Keep shells/controllers to boot, state handoff, event wiring, readiness and calls to focused owners. Keep transport and domain decisions explicit.
 - [ ] Reuse real shared component/style contracts. `shared/frontend/` requires reviewed app-independent behaviour; a one-consumer exception needs an explicit shared responsibility. Keep app APIs, transport, mutation and workflow policy injected.
-- [ ] Do not manufacture reuse by migrating unrelated UI. Remove obsolete callbacks/fields within the agreed scope; affected test work remains separate.
+- [ ] Do not manufacture reuse by migrating unrelated UI. Remove obsolete callbacks and fields within the agreed scope.
 - [ ] Keep exact-target action visibility/enablement with the frontend action resolver. Public providers are read-only; Manage supplies authoring contributions and confirmed committed changes.
 - [ ] Preserve retained-view/disposal boundaries and ignore late completion after disposal. Busy/readiness state is independent of transient status copy.
 - [ ] Document materially changed public/exported APIs when names/types do not convey ownership, lifetime, ordering, effects, failure or privacy. Use JavaScript typedefs for stable shared shapes and Python annotations/docstrings for their respective meaning.
@@ -96,6 +96,6 @@ When normal-use acceptance is agreed, retain concrete observations and investiga
 ## Documentation And Closeout
 
 - [ ] Update the relevant current owner; preserve useful rationale and unique evidence in Design/Deliveries. Links to those records are allowed when useful.
-- [ ] Agree test work separately for a named failure that warrants automation. Use [Test Contract Discipline](Test_Contract_Discipline.md) for scope, isolation, coverage and run selection.
+- [ ] Run [quick, focused checks](Verification.md) without separate approval. Ask whether to continue if the effort outweighs the benefit. Agree changes to [persistent test automation](Test_Contract_Discipline.md) separately.
 - [ ] Report the exact evidence, results, generated follow-through, omissions and manual gates. Keep a scoped result at its actual scope.
 - [ ] Close only the complete outcome and separate follow-ons explicitly. Do not repeat implementation checks merely for a status edit.

@@ -219,7 +219,7 @@ def docs_management_post_response(
     if path == routes.IMPORT_SOURCE_PATH:
         payload = handle_import_source(repo_root, body, dry_run)
         return HTTPStatus.OK, payload
-    if path in {routes.IMAGE_NAME_PATH, routes.IMAGE_DELETE_PATH}:
+    if path in {routes.IMAGE_METADATA_PATH, routes.IMAGE_DELETE_PATH}:
         if dry_run:
             raise ValueError("Image Catalogue edits do not support dry_run")
         workspace = load_docs_workspace_config(repo_root)

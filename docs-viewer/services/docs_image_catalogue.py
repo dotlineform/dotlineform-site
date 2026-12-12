@@ -11,7 +11,7 @@ from typing import Any
 from docs_image_renditions import rendition_files, rendition_names
 from docs_import_common import RASTER_IMAGE_STAGED_SUFFIXES, SVG_STAGED_SUFFIXES
 from docs_publication_paths import confined
-from docs_workspace_config import DocsWorkspaceConfig
+from docs_workspace_config import DocsWorkspaceConfig, select_workspace_stage
 from docs_source_image_conversion import prepare_image_renditions
 from docs_source_media_upload import MAX_MEDIA_BYTES, SourceMediaUpload, parse_native_file
 from docs_source_model import write_bytes_atomic, write_text_atomic
@@ -40,7 +40,7 @@ def image_uses_path(workspace: DocsWorkspaceConfig) -> Path:
 
 
 def browser_image_record(record: dict) -> dict:
-    image = {key: record[key] for key in ("display_name", "original_filename", "filename", "preserve_resolution")}
+    image = {key: record[key] for key in ("display_name", "collection", "original_filename", "filename", "preserve_resolution")}
     image["original"] = record.get("original")
     if "raster" in record:
         primaries, thumbnail, _ = rendition_names(record["filename"], record["raster"])
@@ -67,10 +67,17 @@ def write_master(path: Path, images: dict) -> None:
     write_text_atomic(path, json.dumps(images, ensure_ascii=False, indent=2) + "\n")
 
 
+def image_collection(workspace: DocsWorkspaceConfig, value: str) -> str:
+    """An author can assign one named media collection or leave the image unassigned."""
+    if value != "" and value not in workspace.assets.document_media_collections:
+        raise ValueError("Choose a collection or None")
+    return value
+
+
 def edit_image(workspace: DocsWorkspaceConfig, body: dict, *, delete: bool) -> dict:
     """Update metadata alone, or remove exactly the confirmed unused image."""
-    fields = {"stem", "confirm"} if delete else {"stem", "display_name"}
-    if set(body) != fields or not isinstance(body["stem"], str):
+    field = "confirm" if delete else "collection" if "collection" in body else "display_name"
+    if set(body) != {"stem", field} or not isinstance(body["stem"], str):
         raise ValueError("Expected an Image Catalogue selection")
     stem = body["stem"]
     root = workspace.image_catalogue.path
@@ -89,11 +96,15 @@ def edit_image(workspace: DocsWorkspaceConfig, body: dict, *, delete: bool) -> d
             del images[stem]
             write_master(path, images)
             return {"ok": True, "stem": stem, "deleted": True}
-        name = body["display_name"]
-        if not isinstance(name, str) or not name.strip():
-            raise ValueError("Enter a display name")
-        if name.strip() != record["display_name"]:
-            record["display_name"] = name.strip()
+        value = body[field]
+        if field == "collection":
+            value = image_collection(workspace, value)
+        else:
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError("Enter a display name")
+            value = value.strip()
+        if value != record[field]:
+            record[field] = value
             write_master(path, images)
         return {"ok": True, "stem": stem, "image": browser_image_record(record)}
     except OSError as error:
@@ -107,6 +118,10 @@ def catalogue_payload(workspace: DocsWorkspaceConfig) -> dict:
     return {
         "ok": True,
         "relative_root": root.relative_to(workspace.workspace_root.path).as_posix(),
+        "collections": [
+            {"collection": child.collection, "title": child.title, "icon": child.icon}
+            for child in select_workspace_stage(workspace, "working").media_collections
+        ],
         "images": {stem: browser_image_record(record) for stem, record in images.items()},
         "document_uses": read_image_index(image_uses_path(workspace)) if images else {},
         "accept": ",".join(sorted(IMAGE_SUFFIXES)),

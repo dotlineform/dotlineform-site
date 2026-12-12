@@ -66,9 +66,10 @@
 
 ## Checks And Test Policy
 
-- Use [Verification](documentation/development/Verification.md) for focused static diagnostics, required public projection/validation, bounded code review and manual acceptance. Leave visual and tactile UI review to the user unless specifically requested.
-- Agree each test delivery separately before editing tests, fixtures or harnesses, including temporary regression scripts. Use [Test Contract Discipline](documentation/development/Test_Contract_Discipline.md) for the specification, coverage record, run selection and workspace isolation. An approved specification authorizes implementation within its scope.
-- Run the smallest selection that answers the named risk. Use the app or tool that owns the behavior and reserve browser automation for failures that depend on a durable browser integration boundary. Report the evidence and its limits.
+- Run quick, focused checks without asking for separate approval. This includes browser and service checks using disposable scripts and temporary data. Use the smallest check that answers the question, isolate test writes and leave no harness behind. Briefly report the result and any limits.
+- If setup, retries or debugging the check start costing more time than the answer is worth, pause and ask whether to continue. Explain what remains uncertain and what the user could check during normal browser use. Leave visual and tactile acceptance to the user unless requested.
+- Agree separately before adding or changing persistent tests, fixtures, harnesses or test automation. Use [Test Contract Discipline](documentation/development/Test_Contract_Discipline.md) for that work.
+- Follow [Verification](documentation/development/Verification.md) for static diagnostics, required public projection and validation, code review and manual acceptance.
 
 ## Public Static Site Toolchain
 

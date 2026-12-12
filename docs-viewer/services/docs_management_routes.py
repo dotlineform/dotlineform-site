@@ -49,7 +49,7 @@ IMPORT_DOC_PATH = "/docs/import-doc"
 IMAGE_CATALOGUE_PATH = "/docs/image-catalogue"
 IMAGE_IMPORT_PATH = "/docs/image-catalogue/import"
 IMAGE_PREVIEW_PATH = "/docs/image-catalogue/preview"
-IMAGE_NAME_PATH = "/docs/image-catalogue/display-name"
+IMAGE_METADATA_PATH = "/docs/image-catalogue/metadata"
 IMAGE_DELETE_PATH = "/docs/image-catalogue/delete"
 IMAGE_RENAME_PATH = "/docs/image-catalogue/rename"
 IMAGE_ATTACH_PATH = "/docs/image-catalogue/attach-original"
@@ -132,7 +132,7 @@ POST_PATHS = (
     IMPORT_SOURCE_PATH,
     IMPORT_DOC_PATH,
     IMAGE_IMPORT_PATH,
-    IMAGE_NAME_PATH,
+    IMAGE_METADATA_PATH,
     IMAGE_DELETE_PATH,
     IMAGE_RENAME_PATH,
     IMAGE_ATTACH_PATH,

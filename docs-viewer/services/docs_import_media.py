@@ -362,6 +362,7 @@ def prepare_import_image(plan: dict, preparation: ImportMediaPreparation, source
     record, outputs, warnings = prepare_catalogue_image(plan["catalogue_stem"], upload, preserve_resolution=False,
                                                        sanitized_svg=sanitized)
     record["display_name"] = plan["title"]
+    record["collection"] = ""
     files = {record["original"]: upload.data, **{"prepared/" + name: data for name, data in outputs.items()}}
     direct = not plan.get("image_token") or plan.get("direct_image")
     names = {}

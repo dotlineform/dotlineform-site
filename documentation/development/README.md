@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260419-000000-d2e47b
 title: Dev Home
 added_date: "2026-04-19 00:00:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-12"
 summary: Repo-wide development workflow, testing, environment, and deployment references.
 parent_id: ""
 
@@ -16,7 +16,7 @@ Use the [workflow guide](../guide/README.md) to understand the site, [Reference]
 
 1. Review [Working](../_working/README.md) for active proposals or deliveries relevant to the request.
 2. Follow [Development Workflow](Development_Workflow.md) for a bounded outcome and [Development Checklist](Development_Checklist.md) for implementation and review.
-3. Use [Verification](Verification.md) for focused static checks, code review and manual acceptance. Use [Test Contract Discipline](Test_Contract_Discipline.md) when a specific failure warrants a separate test proposal.
+3. Use [Verification](Verification.md) for focused checks, code review and manual acceptance. Use [Test Contract Discipline](Test_Contract_Discipline.md) for persistent tests and their supporting tools.
 
 ## Find An Operation
 

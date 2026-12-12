@@ -466,7 +466,8 @@
   display: none;
 }
 
-.docsViewer__navRow.is-context-target{
+.docsViewer__navRow.is-context-target,
+.imageCatalogue__list button[aria-expanded="true"]{
   border-radius: 0.6rem;
   outline: 2px solid var(--docs-viewer-focus-ring);
   outline-offset: -2px;
@@ -1494,6 +1495,41 @@ html:has(.docsViewer[data-image-catalogue]){
 .imageCatalogue__filters button{
   border-radius: 2rem;
   padding: 0.2rem 0.75rem;
+}
+
+.imageCatalogue__collections{
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.imageCatalogue__collections .docsViewerReport__filter{
+  justify-content: center;
+  width: 1.8rem;
+  padding: 0;
+  border: 0;
+}
+
+.imageCatalogue__collectionMenu{
+  inset: auto;
+  margin: 0;
+  color: var(--docs-viewer-text);
+}
+
+.imageCatalogue__collectionMenu strong{
+  display: block;
+  padding: 0.45rem 0.65rem;
+  color: var(--docs-viewer-muted);
+  font-size: var(--docs-viewer-font-caption);
+}
+
+.imageCatalogue__collectionMenu [role="menuitemradio"]::before{
+  content: "";
+  display: inline-block;
+  width: 1.35rem;
+}
+
+.imageCatalogue__collectionMenu [aria-checked="true"]::before{
+  content: "✓";
 }
 
 .imageCatalogue__list,
