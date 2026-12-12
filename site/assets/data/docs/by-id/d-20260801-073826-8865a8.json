@@ -6,7 +6,7 @@
   "draft": false,
   "report": {
     "id": "docs_collection",
-    "collection": "works"
+    "collection": "context"
   },
   "content_html": "<section class=\"docsViewerReport\" data-docs-viewer-report-host aria-label=\"Document report\"></section>\n"
 }
