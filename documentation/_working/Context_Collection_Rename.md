@@ -5,12 +5,12 @@ title: Context Collection Rename
 added_date: "2026-12-12 21:10:18"
 last_updated: "2026-12-12"
 summary: Align the Context collection ID, folders and links with its title in a single cutover, keeping Catalogue Works separate.
-ui_status: proposed
+ui_status: active
 parent_id: d-20261118-235100-64ad2e
 ---
 # Context Collection Rename
 
-**Proposed.** Keep the title **Context** and change the Docs collection ID from `works` to `context` so the collection is easy to recognise in Finder, Source and the reader. Keep the [Context collection page](/docs/?doc=d-20260801-073826-8865a8), its position in the Index and every document ID. The next step is implementation approval once the publish queues are empty.
+**Local migration complete.** [Context](/docs/?doc=d-20260801-073826-8865a8) now uses `context` throughout Working. The host, document IDs, dates, prose and image files are preserved. The author will restart `bin/local-all`, reload Manage and run **Publish**. Site code and documentation need their own Git actions before **Deploy Public**.
 
 ## Cutover decisions
 
@@ -31,19 +31,19 @@ On 12 December 2026, Working held 11 Context documents including four drafts. Se
 | R2 document media | `docs/media/collections/context/` |
 | Document links | `?collection=context&doc=…` |
 
-## Implementation order
+## Implementation
 
 The browser owns collection labels, selection and navigation. A one-off migration updates the saved files. The existing Python builders produce documents, discovery data and publication selections. Publish transfers the selected files.
 
-- [ ] **Check the starting state.** Once implementation is authorised, confirm the publish queues are empty and the destination folders are free. Identify the exact old Docs paths and list the keys under `docs/media/collections/works/` before retiring that owner. Stop for unexpected pending work or conflicting destinations. The [R2 Orphans report](../reference/Media_And_Asset_Handling.md#r2-orphan-report) only recognises configured media owners.
-- [ ] **Change the collection registration and behaviour.** Update the [workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json) and collection-specific rules for browsing, pagination, starring, titles, page breaks, thumbnails, Search, Recent, Media View backlinks, Projects and Concept and Context Links. In **Insert doc link**, show configured titles in the filter and result rows for every collection. The browser keeps the ID for filtering and link destinations.
-- [ ] **Move the saved data once.** Move the Context source and document media folders, including thumbnails and image records. Update the host report, front matter, document links, logical media paths, Selected, Image Catalogue assignments and the usage index. Preserve prose, dates, draft flags, document IDs, image stems and image bytes. Keep shared originals and prepared catalogue images in place.
-- [ ] **Prepare the new destinations.** Carry the existing Working public manifest to the new collection path before [Full Working Build](../reference/Builder.md#working-rebuild) reads prior membership. Rebuild documents, relationships, affected Catalogue dependencies, Search and Recent. Refresh affected reports. Use the existing publication queue owner to select any required outputs the change comparison skipped, including unchanged documents, the manifest, Selected, thumbnails and referenced media. Every eligible Context document needs a first publication under its new path.
-- [ ] **Retire the old outputs.** Remove the superseded Docs collection and Search artifacts from Working, Preview and the tracked site. Retire only the identified old Context R2 keys as part of the authorised migration. Publish cannot infer removals for a collection that has left the configuration. Keep drafts out of public output.
-- [ ] **Prepare the reader.** Regenerate both browser configurations with [build_browser_config.py](../../docs-viewer/build/build_browser_config.py). Update current guidance and working links. Run `bin/site-code-update`, inspect the tracked site changes, then run `bin/site-code-update --check` and `bin/site-validate`. Complete focused lint and the [code and redundancy review](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review).
+- [x] **Starting state.** Both repositories were clean, the publish queues were empty and the new destinations were free. The old Docs R2 prefix held 82 keys. The [R2 Orphans report](../reference/Media_And_Asset_Handling.md#r2-orphan-report) only recognises configured owners, so the migration used this exact list.
+- [x] **Collection behaviour.** Changed [workspace registration](../../docs-viewer/config/workspace/docs-workspace.json), browsing, Search, Recent, image and directive controls, backlinks and reports. **Insert doc link** reads titles from the loaded browser configuration. The filter and destination keep the collection ID.
+- [x] **Saved data.** Moved the source and document media folders, changed the host report, front matter, embedded paths, links and Selected, and updated Image Catalogue assignments and usage. All 165 document media files and image records matched the committed bytes. Shared originals and prepared catalogue images stayed in place.
+- [x] **Generation.** Carried forward the Working manifests for the [full rebuild](../reference/Builder.md#working-rebuild). It prepared the host, seven public Context documents and 56 media files, three Concepts, 15 Catalogue backlinks and two Search scopes. Recent was unchanged. Added the unchanged collection manifest and directly edited Selected list through the existing queue writer. Four drafts remain private.
+- [x] **Retired outputs.** Removed the old Docs collection and Search outputs from Working, Preview and the tracked site. Deleted the 82 inventoried R2 objects under `docs/media/collections/works/` and confirmed the prefix was empty. The new media paths will be populated by Publish.
+- [x] **Reader and review.** Regenerated both browser configurations and projected seven public files. Targeted JavaScript and Python lint, `bin/site-code-update --check` and `bin/site-validate` passed. The [redundancy review](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review) confirmed that the picker needs no extra lookup and the one-off migration needs no runtime alias, second validation pass or publication changes. The queue check covers a real gap where unchanged bytes need new destinations.
 
 ## Acceptance and release
 
-- [ ] **Manage.** Check Context browsing, **Insert doc link**, the *doll components* draft and its Image Catalogue **Used in** links. Check Selected, Recent, collection and Portfolio Search, a Concept link and a Catalogue backlink. Confirm the queue covers the new public destinations and contains no retired owner.
-- [ ] **Author handoff.** Report the prepared changes and any outstanding site code Git actions. The author runs **Publish** immediately. Its backups cover Docs data and site content. Review, commit and push approved runtime and configuration changes separately so both code and content are on `main` before deployment.
+- [x] **Manage.** In a fresh local service, Chromium showed 11 Context rows, seven thumbnails, both Selected links and 11 Context Links rows. The *doll components* draft rendered 25 images. Checked its source, Image Catalogue **Used in** link, an unsaved document link insertion, Concept and Catalogue backlinks and both searches. Refreshed Links, Projects, Docs Media, R2 Orphans and Broken Links. Broken Links returned zero issues.
+- [ ] **Author handoff.** Publish the 26 documents and four shared outputs. Check both backups. Publish covers site content, saved source, document media and queues. Separately commit and push the site code, its public projection and documentation in the site repository. The private Docs repository also has a separate `AUTHORING_CONTEXT.md` edit. Confirm the intended site code and content are both on `main` before deployment.
 - [ ] **Public.** Check the published snapshot with `bin/site-preview` and `bin/site-validate`. The author runs **Deploy Public** immediately and checks the live collection, a document link, images, thumbnails, Search and a Catalogue backlink. Confirm successful publication and backups, empty publish queues and retirement of the old Docs locations. [Publish and deploy](../guide/Publish_And_Deploy.md)

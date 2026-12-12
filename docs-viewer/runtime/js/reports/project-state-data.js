@@ -122,7 +122,7 @@ export function buildProjectStateSnapshot(inputs, documentHref) {
     });
     if (!placements.size) return;
     const document = {
-      target: { collection: "works", doc_id: record.doc_id },
+      target: { collection: "context", doc_id: record.doc_id },
       title: record.title,
       sortTitle: record.title.toLowerCase(),
       href: documentHref(record.doc_id)

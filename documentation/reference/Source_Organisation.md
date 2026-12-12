@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-000000-8fd731
 title: Source Organisation
 added_date: "2026-04-23 00:00:00"
-last_updated: "2026-12-11"
+last_updated: "2026-12-12"
 summary: Working source and generated storage, one read-only Preview snapshot, and exact collection and media ownership.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -70,7 +70,7 @@ $DOTLINEFORM_DOCS_BASE_DIR/
 
 Working registers document, collection and media owners once. Generation maintains one common by-ID document plus complete management and eligible public metadata under each existing generated owner, and records exact publication effects in `working/docs-publish-pending.json`. Ordinary `public-index-tree.json` sits beside `index-tree.json`; collection `manifest.json` sits beside `manage-manifest.json`. Index generation reads the single `working/source/unpublishable.json` policy once per operation, without storing a policy copy in generated indexes. Media references and authoring comparisons stay in memory; `publication-media.json` and the separate Working publication tree are retired. Preview receives selected finished bytes without a source/generated tree or browser route. Catalogue queues remain alongside the Docs queue under `working/`; [Builder](Builder.md#publish-preparation) and [Catalogue publication](Catalogue_Save_And_Refresh.md#per-work-publish) own handoffs.
 
-Collection document-media paths in the tree above apply only to collections declaring `document_media: true`: Library, Context (`works`), Concepts and Moments. Catalogue declares false, so it has documents and separate Work media but no `assets/media/collections/catalogue/` owner, source-media producer or document-media publication binding. Existing empty remnants of that former namespace are not read, maintained or recreated by these owners.
+Library, Book, Context, Concepts, Moments, Texts and Project Notes declare `document_media: true` and use the collection document-media paths above. Catalogue declares false, so it has documents and separate Work media but no `assets/media/collections/catalogue/` owner, source-media producer or document-media publication binding. Existing empty remnants of that former namespace are not read, maintained or recreated by these owners.
 
 Both private Catalogue queue schemas are version 5 and place their header first. Updates retain the last successful Refresh time, shared pending state and per-Work readiness. Publication retains the last completed nonempty Catalogue Work queue time and exact pending selections, without Preview progress flags. The Docs queue uses `docs_publish_pending_v1`. These files are private workflow state, independent of generated-output replacement and public projection; missing or malformed queues stop their owning operation. Catalogue media staging lives under `$DOTLINEFORM_PROJECTS_BASE_DIR/dotlineform-site/catalogue/media-staging/`. [Catalogue media configuration](Catalogue_Media_Pipeline_Config.md)
 
@@ -119,7 +119,7 @@ Each registered collection requires an extensionless `icon` filename stem in `do
 
 | Collection | Display title | `icon` |
 | --- | --- | --- |
-| `works` | Context | `dlf-context` |
+| `context` | Context | `dlf-context` |
 | `concepts` | Concepts | `dlf-concept` |
 | `moments` | Moments | `dlf-moment` |
 | `catalogue` | Catalogue | `dlf-catalogue` |
@@ -154,7 +154,7 @@ Source Save processes selected pending media. Exact document Rebuild uses ready 
 
 ### Recent Exclusions
 
-`working/source/recent-exclusions.json` controls every Recent-specific exclusion. It is an editable JSON array of exact targets: ordinary pages use `{ "doc_id": "d-20260426-164043-e14f49" }`; collection documents also name their owner, for example `{ "collection": "works", "doc_id": "d-20260801-212422-df11f3" }`. Use exact configured collection IDs, omit `collection` for ordinary pages, and use `[]` for no exclusions. Duplicate targets collapse into one exact exclusion. Extra fields, invalid identities, missing files and invalid JSON fail visibly. The list may retain valid targets for documents that no longer exist.
+`working/source/recent-exclusions.json` controls every Recent-specific exclusion. It is an editable JSON array of exact targets: ordinary pages use `{ "doc_id": "d-20260426-164043-e14f49" }`; collection documents also name their owner, for example `{ "collection": "context", "doc_id": "d-20260801-212422-df11f3" }`. Use exact configured collection IDs, omit `collection` for ordinary pages, and use `[]` for no exclusions. Duplicate targets collapse into one exact exclusion. Extra fields, invalid identities, missing files and invalid JSON fail visibly. The list may retain valid targets for documents that no longer exist.
 
 Exclusions apply to named document targets in Recent. The current feed takes its document entries from Context, Concepts and Moments. Manage Recent exposes **Open Recent exclusions in VS Code** through `/docs/open-recent-exclusions` and opens the configured file, including malformed JSON for repair.
 

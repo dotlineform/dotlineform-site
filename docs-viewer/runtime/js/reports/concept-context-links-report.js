@@ -9,10 +9,10 @@ function byTitle(left, right) {
 
 /** Keep only the two row collections. Each saved record already contains both directions. */
 function indexHubRecords(payload) {
-  const records = { concepts: new Map(), works: new Map() };
+  const records = { concepts: new Map(), context: new Map() };
   for (const record of payload.documents) {
     const collection = record.self.collection;
-    if (collection === "concepts" || collection === "works") records[collection].set(record.self.doc_id, record);
+    if (collection === "concepts" || collection === "context") records[collection].set(record.self.doc_id, record);
   }
   return records;
 }
@@ -70,7 +70,7 @@ export function mountConceptContextLinksReport(context) {
     <div class="docsViewerReport__toolbar">
       <div class="docsViewerReport__collectionFilters" role="group" aria-label="Report collection">
         <button type="button" class="docsViewerReport__filter" data-collection="concepts">Concepts</button>
-        <button type="button" class="docsViewerReport__filter" data-collection="works">Context</button>
+        <button type="button" class="docsViewerReport__filter" data-collection="context">Context</button>
       </div>
       <button type="button" class="docsViewer__toolbarIconButton" title="Refresh links" aria-label="Refresh links"></button>
       <span class="docsViewerReport__status" role="status"></span>

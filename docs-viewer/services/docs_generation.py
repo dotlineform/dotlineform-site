@@ -173,7 +173,7 @@ def generate_documents(
     if collection:
         started_at = monotonic_time()
         builder.related_documents = related_documents
-        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"works", "texts"} else None
+        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"context", "texts"} else None
         concept_hexagrams = manifest["hexagrams"] if collection == "concepts" else None
         item_payloads = {}
         for doc in selected_docs:

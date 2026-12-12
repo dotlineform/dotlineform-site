@@ -46,9 +46,9 @@ def refresh_project_state_metadata(repo_root: Path) -> dict[str, Any]:
     """
     workspace = load_docs_workspace_config(repo_root)
     working = select_workspace_stage(workspace, "working")
-    collection = next((item for item in working.collections if item.collection == "works"), None)
+    collection = next((item for item in working.collections if item.collection == "context"), None)
     if collection is None:
-        raise ValueError("Docs Viewer collection is not configured: works")
+        raise ValueError("Docs Viewer collection is not configured: context")
     manifest_path = location_child(
         collection.generated.documents.location, Path("manage-manifest.json")
     ).path

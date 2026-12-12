@@ -30,13 +30,13 @@ An empty place can still organise the things around it. The titles *nothing is m
 
 ## Ambiguity
 
-A *trace* might be what remains, a faint amount, or a route we try to follow. A word or image can sustain several readings even when it is perfectly legible. In *3 symbols*, the photographic and symbolic layers offer different ways to read the same image. Some ambiguities resolve with more context. Others are the reason we keep looking. Where does openness to several meanings meet uncertainty about evidence or a measured quantity? [3 symbols](/docs/?collection=works&doc=d-20260801-212422-df11f3)
+A *trace* might be what remains, a faint amount, or a route we try to follow. A word or image can sustain several readings even when it is perfectly legible. In *3 symbols*, the photographic and symbolic layers offer different ways to read the same image. Some ambiguities resolve with more context. Others are the reason we keep looking. Where does openness to several meanings meet uncertainty about evidence or a measured quantity? [3 symbols](/docs/?collection=context&doc=d-20260801-212422-df11f3)
 
 **Reading note.** *Existentialism.* Simone de Beauvoir gives ambiguity a wider sense than a word with several meanings. We can act within circumstances we did not choose, and other people can experience our actions in ways we cannot control. A work takes on a similar openness when someone else takes it up and finds a meaning its maker could not foresee. [The Ethics of Ambiguity, part I](https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch01.htm)
 
 ## Attention
 
-What does the eye return to after its first pass over an image? A marginal detail might take over, or looking for one thing might make something else disappear. In *10,000*, a single dot of colour, the space around it and the arrangement as a whole draw the eye in different ways. The same image may already look different a day later. Does knowing what to look for change what else becomes visible? [10,000](/docs/?collection=works&doc=d-20260801-212422-43b47c)
+What does the eye return to after its first pass over an image? A marginal detail might take over, or looking for one thing might make something else disappear. In *10,000*, a single dot of colour, the space around it and the arrangement as a whole draw the eye in different ways. The same image may already look different a day later. Does knowing what to look for change what else becomes visible? [10,000](/docs/?collection=context&doc=d-20260801-212422-43b47c)
 
 **Reading note.** *Buddhism.* The *Satipaṭṭhāna Sutta* directs attention to the arising and passing of what we observe. Looking at an image has its own shifts of attention. A detail comes forward, holds the eye for a time and then gives way to something else. What changes when those shifts become noticeable? [Satipaṭṭhāna Sutta, MN 10](https://www.dhammatalks.org/suttas/MN/MN10.html)
 
@@ -48,7 +48,7 @@ The print of *balance machine 1* gives us one arrangement to hold in view. The f
 
 ## Chance
 
-The dice in Catalogue change the order in which works are encountered. In *3 symbols*, intuitive selections, incidental limits and a predetermined procedure helped make an image. Chance can enter at different points in making or looking. Which decisions are handed over to it, and which begin when the result appears? The *I Ching* and the Library’s writing on random numbers offer further ways to ask how an encounter comes to mean something. [Catalogue randomness](/docs/?collection=works&doc=d-20261113-101744-c4dd8f) · [3 symbols](/docs/?collection=works&doc=d-20260801-212422-df11f3)
+The dice in Catalogue change the order in which works are encountered. In *3 symbols*, intuitive selections, incidental limits and a predetermined procedure helped make an image. Chance can enter at different points in making or looking. Which decisions are handed over to it, and which begin when the result appears? The *I Ching* and the Library’s writing on random numbers offer further ways to ask how an encounter comes to mean something. [Catalogue randomness](/docs/?collection=context&doc=d-20261113-101744-c4dd8f) · [3 symbols](/docs/?collection=context&doc=d-20260801-212422-df11f3)
 
 **Reading note.** *Jung.* In his foreword to the Wilhelm–Baynes *I Ching*, Jung describes how a cast of coins enters into the interpretation of the moment. The cast and the Catalogue shuffle both produce an encounter. How much of its significance comes from what happens to turn up, and how much from the situation of the person reading it? [Jung’s foreword to the I Ching, collected works vol. 11](https://jungiancenter.org/wp-content/uploads/2023/09/vol-11-psychology-and-religion-west-and-east.pdf) · [Jung × I Ching in the Library](/docs/?collection=library&doc=d-20261121-190054-070cca)
 
@@ -60,19 +60,19 @@ The dice in Catalogue change the order in which works are encountered. In *3 sym
 
 ## Constraint
 
-In *3 symbols*, working in threes and compositing images by a fixed procedure shaped the result alongside practical limits, including the number of folders that fitted on a screen. A choice can begin as an accommodation to a tool and become part of a work’s structure. What would changing one of those constraints have made possible? What distinctive quality might have disappeared with it? [3 symbols](/docs/?collection=works&doc=d-20260801-212422-df11f3)
+In *3 symbols*, working in threes and compositing images by a fixed procedure shaped the result alongside practical limits, including the number of folders that fitted on a screen. A choice can begin as an accommodation to a tool and become part of a work’s structure. What would changing one of those constraints have made possible? What distinctive quality might have disappeared with it? [3 symbols](/docs/?collection=context&doc=d-20260801-212422-df11f3)
 
 **Reading note.** *Existentialism.* In “Freedom and Liberation,” Beauvoir examines what it takes for someone to have actual possibilities for action. Art-making raises a smaller version of that question. Some rules can be changed by the maker. Others come from conditions that determine what choices are available in the first place. [The Ethics of Ambiguity, part III, §2](https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch03.htm)
 
 ## Doll
 
-In *Nerve*, Doll is given a body that can hold fears and desires it cannot experience for itself. In *a doll story*, a physical doll is photographed and shattered, and the images remain. The imagined vessel, the breakable object and the surviving photograph each offer a different way of encountering Doll. What kind of intimacy is possible with a figure that can be entrusted with things we find difficult to say and can never answer? [Nerve](/docs/?collection=texts&doc=d-20261127-100053-b77c4f) · [a doll story](/docs/?collection=works&doc=d-20260801-212422-3a2da4)
+In *Nerve*, Doll is given a body that can hold fears and desires it cannot experience for itself. In *a doll story*, a physical doll is photographed and shattered, and the images remain. The imagined vessel, the breakable object and the surviving photograph each offer a different way of encountering Doll. What kind of intimacy is possible with a figure that can be entrusted with things we find difficult to say and can never answer? [Nerve](/docs/?collection=texts&doc=d-20261127-100053-b77c4f) · [a doll story](/docs/?collection=context&doc=d-20260801-212422-3a2da4)
 
 **Reading note.** *Alchemy and Jung.* In *Psychology and Alchemy*, Jung proposes that an alchemist might unwittingly experience something from their own inner life as a quality of the material they are working with. Doll seems to hold feelings the speaker of *Nerve* finds hard to voice. Where do those feelings come from, and what happens to them when they are given a body? [Psychology and Alchemy, §§345–347](https://www.jungiananalysts.org.uk/wp-content/uploads/2018/07/C.-G.-Jung-Collected-Works-Volume-12_-Psychology-and-Alchemy.pdf)
 
 ## Dream
 
-Near the end of *Nerve*, a place feels familiar even though the author describes never having visited it. In *dream sleep*, the word *dream* also means an aspiration, and a lost ball bearing is vividly remembered. An invented place, a recollection and a wish can inhabit the same scene. What gives such a scene the feeling of somewhere we have been, and why can that feeling outlast the details? [Nerve Context note](/docs/?collection=works&doc=d-20260801-073846-e0a9ec) · [dream sleep](/docs/?collection=moments&doc=d-20260215-000000-1de7e9)
+Near the end of *Nerve*, a place feels familiar even though the author describes never having visited it. In *dream sleep*, the word *dream* also means an aspiration, and a lost ball bearing is vividly remembered. An invented place, a recollection and a wish can inhabit the same scene. What gives such a scene the feeling of somewhere we have been, and why can that feeling outlast the details? [Nerve Context note](/docs/?collection=context&doc=d-20260801-073846-e0a9ec) · [dream sleep](/docs/?collection=moments&doc=d-20260215-000000-1de7e9)
 
 **Reading note.** *Jung and Daoism.* Jung follows images across a series of dreams in *Psychology and Alchemy*. The butterfly story in the *Zhuangzi* turns on a different question about who is dreaming whom. Both offer ways into the recurring place in *Nerve*. What becomes familiar across its appearances, and whose experience do we take that familiarity to be? [Psychology and Alchemy, part II, §§44–50](https://www.jungiananalysts.org.uk/wp-content/uploads/2018/07/C.-G.-Jung-Collected-Works-Volume-12_-Psychology-and-Alchemy.pdf) · [Zhuangzi, 2](https://metis.ethz.ch/wp-content/uploads/2023/03/Zhuangzi_EnglishLegge.pdf)
 
@@ -132,7 +132,7 @@ In *we make ghosts*, ghosts pass through us and a wall of memories is continuall
 
 ## Grid
 
-In *10,000*, dots of colour inhabit a grid and the text insists on the space between them. In *grid dissection*, the grid itself becomes the subject of an operation. A grid gives each element an address, including an empty cell. That makes counting and comparison possible, and it gives the social analogy in *10,000* its force. The spacing that makes a group legible also keeps its members apart. [10,000](/docs/?collection=works&doc=d-20260801-212422-43b47c) · [Grid dissection](/docs/?collection=catalogue&doc=00158)
+In *10,000*, dots of colour inhabit a grid and the text insists on the space between them. In *grid dissection*, the grid itself becomes the subject of an operation. A grid gives each element an address, including an empty cell. That makes counting and comparison possible, and it gives the social analogy in *10,000* its force. The spacing that makes a group legible also keeps its members apart. [10,000](/docs/?collection=context&doc=d-20260801-212422-43b47c) · [Grid dissection](/docs/?collection=catalogue&doc=00158)
 
 **Reading note.** *Historical alchemy.* Michael Maier’s twenty-first emblem in *Atalanta fugiens* places a pair of figures inside a construction of circles, a square and a triangle. In both the emblem and *10,000*, a geometric arrangement gives things a place in relation to one another. What does each arrangement invite us to count, compare or imagine happening inside it? [Atalanta fugiens, emblem 21](https://commons.wikimedia.org/wiki/File:Michael_Maier_Atalanta_Fugiens_Emblem_21.jpeg)
 
@@ -168,7 +168,7 @@ In *forest memories 1-48*, many images are gathered under one title. In the Mome
 
 ## Model
 
-The *kylie wax model* series and the imperfect lens imagined in *10,000* offer different ways to approach a model. It can be an object made to study another thing, a possible world built to see what happens inside it or a simplification that lets a relation come into view. Handling wax, looking at a picture and changing an assumption in a mathematical model each make different discoveries possible. When do the conveniences of a model start to look like properties of the thing it was made to explain? [Kylie wax model 1.0](/docs/?collection=catalogue&doc=01394) · [10,000](/docs/?collection=works&doc=d-20260801-212422-43b47c)
+The *kylie wax model* series and the imperfect lens imagined in *10,000* offer different ways to approach a model. It can be an object made to study another thing, a possible world built to see what happens inside it or a simplification that lets a relation come into view. Handling wax, looking at a picture and changing an assumption in a mathematical model each make different discoveries possible. When do the conveniences of a model start to look like properties of the thing it was made to explain? [Kylie wax model 1.0](/docs/?collection=catalogue&doc=01394) · [10,000](/docs/?collection=context&doc=d-20260801-212422-43b47c)
 
 **Reading note.** *Buddhism.* In the *Alagaddūpama Sutta*, a raft is useful because it gets someone across and can be left after the crossing. The lens in *10,000* raises a similar question about the life of a tool. What has a model made possible, and at what point might carrying it into the next enquiry get in the way? [Alagaddūpama Sutta, MN 22](https://www.dhammatalks.org/suttas/MN/MN22.html)
 
@@ -198,7 +198,7 @@ In a sequence from *certainty* or *reduce and return*, some variations become vi
 
 ## Scale
 
-In *10,000*, the imagined act of magnifying a particle produces still more particles and eventually a mist. A work and a detail from it pose a related question about which relations survive a change of view. A detail may need a vocabulary quite different from the one that described the whole. Does something similar happen when an instant in a film is stretched out in time? [10,000](/docs/?collection=works&doc=d-20260801-212422-43b47c) · [Perception’s Sweet Spot of Scale](/docs/?collection=library&doc=d-20261123-133628-b6e4a8)
+In *10,000*, the imagined act of magnifying a particle produces still more particles and eventually a mist. A work and a detail from it pose a related question about which relations survive a change of view. A detail may need a vocabulary quite different from the one that described the whole. Does something similar happen when an instant in a film is stretched out in time? [10,000](/docs/?collection=context&doc=d-20260801-212422-43b47c) · [Perception’s Sweet Spot of Scale](/docs/?collection=library&doc=d-20261123-133628-b6e4a8)
 
 **Reading note.** *Daoism.* In “Autumn Floods,” the *Zhuangzi* moves from a river to the sea and to a frog whose world is a well. Each change of scale alters what can be taken in. What seems complete from one position, and what requires us to move or learn another way of describing it? [Zhuangzi, 17](https://metis.ethz.ch/wp-content/uploads/2023/03/Zhuangzi_EnglishLegge.pdf)
 
@@ -216,7 +216,7 @@ In *10,000*, the imagined act of magnifying a particle produces still more parti
 
 ## Symbol
 
-In *3 symbols*, forms associated with birth, death and healing can be combined until their components are hard to pick out. A mark that was legible in its first drawing can take on a different force in a composite. How much of its meaning depends on being able to identify what went into it? An inherited sign, whose maker is beyond reach, can raise the same question. [3 symbols](/docs/?collection=works&doc=d-20260801-212422-df11f3)
+In *3 symbols*, forms associated with birth, death and healing can be combined until their components are hard to pick out. A mark that was legible in its first drawing can take on a different force in a composite. How much of its meaning depends on being able to identify what went into it? An inherited sign, whose maker is beyond reach, can raise the same question. [3 symbols](/docs/?collection=context&doc=d-20260801-212422-df11f3)
 
 **Reading note.** *Alchemy and Jung.* In *Psychology and Alchemy*, Jung follows mandala imagery across a dream series. The symbols in *3 symbols* also change across versions and composites. Where does a symbol’s earlier meaning still help us read it, and what does its combination with other forms allow it to do? [Psychology and Alchemy, part II](https://www.jungiananalysts.org.uk/wp-content/uploads/2018/07/C.-G.-Jung-Collected-Works-Volume-12_-Psychology-and-Alchemy.pdf)
 
@@ -234,7 +234,7 @@ Trace of what? In *will we leave residues*, the question is whether what remains
 
 ## Transformation
 
-In *3 symbols*, adding a new concept can remake a whole symbol. In *Nerve*, Doll is imagined as a means of giving suffering another form. A formal operation and a personal transformation both raise questions about what carries across and what would be impossible to undo. How much can something change and still be recognised as having been the same thing? [3 symbols](/docs/?collection=works&doc=d-20260801-212422-df11f3) · [Nerve](/docs/?collection=texts&doc=d-20261127-100053-b77c4f)
+In *3 symbols*, adding a new concept can remake a whole symbol. In *Nerve*, Doll is imagined as a means of giving suffering another form. A formal operation and a personal transformation both raise questions about what carries across and what would be impossible to undo. How much can something change and still be recognised as having been the same thing? [3 symbols](/docs/?collection=context&doc=d-20260801-212422-df11f3) · [Nerve](/docs/?collection=texts&doc=d-20261127-100053-b77c4f)
 
 **Reading note.** *Alchemy and Jung.* In *Mysterium Coniunctionis*, Jung reads alchemical images of separation and conjunction in terms of psychic opposites. That gives one way into the experiment imagined in *Nerve*. What has to come apart before something can be joined differently, and what kind of joining could Doll make possible? [Mysterium Coniunctionis, chapters I and VI](https://www.jstor.org/stable/j.ctt5hhr0d)
 
@@ -246,7 +246,7 @@ The Moment *without words* is about trying to put feelings into language and rec
 
 ## Uncertainty
 
-In *10,000*, an imperfect lens raises the question of how we could measure the limitations of the instrument we are looking through. Some uncertainty can be expressed as a range or probability. We can also be uncertain about which description, model or recollection to trust. The series *certainty* gives that question another setting. What would give us more confidence in a reading, and what can a work gain by leaving the question open? [10,000](/docs/?collection=works&doc=d-20260801-212422-43b47c) · [Memory, Verification, and the Limits of Knowing](/docs/?collection=library&doc=d-20261122-212126-c21802)
+In *10,000*, an imperfect lens raises the question of how we could measure the limitations of the instrument we are looking through. Some uncertainty can be expressed as a range or probability. We can also be uncertain about which description, model or recollection to trust. The series *certainty* gives that question another setting. What would give us more confidence in a reading, and what can a work gain by leaving the question open? [10,000](/docs/?collection=context&doc=d-20260801-212422-43b47c) · [Memory, Verification, and the Limits of Knowing](/docs/?collection=library&doc=d-20261122-212126-c21802)
 
 **Reading note.** *Existentialism.* In Sartre’s lecture, a student must decide between two obligations with no rule that settles the choice for him. The imperfect lens in *10,000* raises uncertainty about what can be known. Sartre’s example raises uncertainty about how to act with what is known. What would count as enough to go on in each case? [Existentialism Is a Humanism](https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm)
 

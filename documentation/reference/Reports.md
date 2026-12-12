@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-12-11"
+last_updated: "2026-12-12"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -17,7 +17,7 @@ Use one isolated block at column one with blank lines around it. `id` is a regis
 ```md
 :::report
 id: docs_collection
-collection: works
+collection: context
 :::
 ```
 

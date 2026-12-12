@@ -120,8 +120,9 @@ export function createDocsViewerWorkspaceProvider(options) {
     };
   }
   if (source && typeof source.readDocumentLinkTargets === "function") {
-    provider.readDocumentLinkTargets = function () {
-      return source.readDocumentLinkTargets();
+    provider.readDocumentLinkTargets = async function () {
+      const targets = await source.readDocumentLinkTargets();
+      return { ...targets, collectionsById: collectionConfig().collectionsById };
     };
   }
   if (source && typeof source.readCatalogueMediaTargets === "function") {

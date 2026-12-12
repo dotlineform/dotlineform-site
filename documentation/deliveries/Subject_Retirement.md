@@ -70,7 +70,7 @@ The corresponding Links record has this outgoing entry, with no Gallery entry:
 
 These are excerpts, omitting unrelated fields. The `[[links|]]` directive only displays the computed relationships; its presence does not determine whether references are recorded. A Gallery-only document can therefore have `catalogue.references` without any Links record of its own.
 
-For a **real saved Work example**, [10,000](/docs/?collection=works&doc=d-20260801-212422-43b47c) uses Work image tokens for `00635` and `03181`. Both IDs occur in its `catalogue.references` and outgoing Links. Inspect these files relative to `$DOTLINEFORM_DOCS_BASE_DIR`; the Gallery token above is illustrative, not an addition to this document:
+For a **real saved Work example**, [10,000](/docs/?collection=context&doc=d-20260801-212422-43b47c) uses Work image tokens for `00635` and `03181`. Both IDs occur in its `catalogue.references` and outgoing Links. Inspect these files relative to `$DOTLINEFORM_DOCS_BASE_DIR`; the Gallery token above is illustrative, not an addition to this document:
 
 - Source: `working/source/collections/works/documents/d-20260801-212422-43b47c.md`.
 - Payload: `working/generated/collections/works/documents/by-id/d-20260801-212422-43b47c.json`.

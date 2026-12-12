@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-08"
+last_updated: "2026-12-12"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -39,7 +39,7 @@ The field names the active scope, and the adjacent icon names the destination of
 | Scope | File | Fields and coverage |
 | --- | --- | --- |
 | Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, and Catalogue Galleries, and titles and subtitles of documents in Context, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
-| Context, Concepts, Moments | `works.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
+| Context, Concepts, Moments | `context.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
 | Library, Living Memory | `library.json`, `book.json` | Titles, subtitles and summaries. Living Memory uses its web edition. |
 | Project Notes (Manage) | `working/generated/collections/project-notes/search/index.json` | Title, heading, summary, body and code for every note, including drafts. |
 
@@ -93,7 +93,7 @@ Public Library, Moments and Context start with 20 documents per page. When there
 
 ### Concepts Collection Browsing
 
-In Manage and Public, the info icon beside the Palace sort button is labelled **About concept hexagrams**. It opens the Context essay on the hexagram draw, tile colours and Palace order. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+In Manage and Public, the info icon beside the Palace sort button is labelled **About concept hexagrams**. It opens the Context essay on the hexagram draw, tile colours and Palace order. [concept hexagrams](/docs/?collection=context&doc=d-20261130-215408-c3ede8)
 
 Opening a Concept shows two short passages within the normal document width. The Concept opening and its hexagram reading use small type. Their H1s use the reader’s H2 size, with the symbol tile and hexagram glyph each centred on the first line of its title. The opening comes first when the pane is too narrow for two columns. A longer essay can continue below both passages at normal body size and full width, followed by Related Links. The grid’s symbol toggle applies only to the tiles. [Paired readings in Source](Source_Editing.md#concept-paired-readings)
 

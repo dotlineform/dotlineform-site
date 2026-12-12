@@ -1,5 +1,5 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
-import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
+import { openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
 import { createCatalogueTargetPickerList } from "./catalogue-target-picker.js";
 import { filterDocumentLinkTargets, insertDocumentLink } from "./document-link.js";
 
@@ -41,6 +41,9 @@ export function openDocumentLinkModal(options) {
       const display = api.host.querySelector('[name="documentLinkDisplay"]');
       const hint = api.host.querySelector("[data-related-hint]");
       display.addEventListener("change", () => { hint.hidden = display.value !== "related"; });
+      function collectionTitle(id) {
+        return state.support.collectionsById.get(id).title;
+      }
       function refresh() {
         if (!state.support) return;
         state.selected = null;
@@ -54,7 +57,7 @@ export function openDocumentLinkModal(options) {
       }
       state.list = createCatalogueTargetPickerList(results, {
         id: function (record) { return record.target.doc_id; },
-        kind: function (record) { return record.target.collection || "Scope-level"; },
+        kind: function (record) { return record.target.collection ? collectionTitle(record.target.collection) : "Scope-level"; },
         title: function (record) { return record.title; },
         onSelect: function (record) {
           state.selected = record;
@@ -76,8 +79,8 @@ export function openDocumentLinkModal(options) {
         if (state.disposed) return;
         if (!options.isCurrent()) throw new Error("The source document is no longer active. Cancel and try again.");
         state.support = payload;
-        state.support.collections.forEach(function (name) {
-          collection.insertAdjacentHTML("beforeend", '<option value="sub:' + escapeHtml(name) + '">' + escapeHtml(name) + "</option>");
+        state.support.collections.forEach(function (id) {
+          collection.add(new Option(collectionTitle(id), "sub:" + id));
         });
         search.disabled = false;
         collection.disabled = false;

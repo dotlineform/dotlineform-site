@@ -121,7 +121,7 @@
           "report_host_doc_id": "d-20261111-120000-5af14d"
         },
         {
-          "collection": "works",
+          "collection": "context",
           "document_media": true,
           "icon": "dlf-context",
           "pin_starred_documents": true,

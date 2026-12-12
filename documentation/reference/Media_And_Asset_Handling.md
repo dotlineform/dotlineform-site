@@ -16,7 +16,7 @@ For example, save a photo on a draft, then paste its reference into a publishabl
 
 ## Workspace Configuration And Storage
 
-Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collections use `docs/collections/<collection>/<type>/<doc_id>/<file>`. The configured Working location is `working/assets/media/workspace/<type>/` or `working/assets/media/collections/<collection>/<type>/`. Body types are `img`, `svg`, `files` and `html`. The fixed thumbnail sits directly under the owner's `thumbs/` family as `<doc_id>-thumb.webp`. The owner and document ID distinguish same-named files. Current named document-media owners are Library, Book, Context (`works`), Concepts, Moments, Texts and Project Notes. [Workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json)
+Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collections use `docs/collections/<collection>/<type>/<doc_id>/<file>`. The configured Working location is `working/assets/media/workspace/<type>/` or `working/assets/media/collections/<collection>/<type>/`. Body types are `img`, `svg`, `files` and `html`. The fixed thumbnail sits directly under the owner's `thumbs/` family as `<doc_id>-thumb.webp`. The owner and document ID distinguish same-named files. Current named document-media owners are Library, Book, Context (`context`), Concepts, Moments, Texts and Project Notes. [Workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json)
 
 ## Image Catalogue Import
 
@@ -127,7 +127,7 @@ Build preserves portable `docs-media:` identities in generated payloads. Manage 
 
 ```md
 [Download data]([[media:docs/files/d-20261118-090000-abcdef/example.json]])
-[[image:docs/collections/works/img/d-20261118-090000-abcdef/example.webp|alt=Evening%20light&placement=full&fill_width=true]]
+[[image:docs/collections/context/img/d-20261118-090000-abcdef/example.webp|alt=Evening%20light&placement=full&fill_width=true]]
 ```
 
 **Publish** applies the selected body, media writes and removals to Preview and configured public destinations. A removal can complete without the Working file still present. The unit clears only after its selected effects complete. Missing selected inputs and transfer failures report the phase and target. Fix the cause and rerun Publish for the remaining selections. Exact R2 uploads can reuse matching objects. R2 deletions take effect during Publish, so an older deployed Pages snapshot can temporarily request media that has already been removed. Commit and push the updated `site/` snapshot before Deploy Public. [Selected publication](../../docs-viewer/services/docs_selected_publication.py) · [Publish and deploy](../guide/Publish_And_Deploy.md)

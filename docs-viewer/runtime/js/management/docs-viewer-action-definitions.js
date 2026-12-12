@@ -68,7 +68,7 @@ function documentActionRestriction(actionId, target, context) {
   }
   if (actionId === IDS.NEW && target.collection) return "Use Collection Actions to create a collection document.";
   if (actionId === IDS.THUMB && context.collectionType !== "curated-book"
-    && !["library", "works", "concepts", "moments", "texts"].includes(target.collection)) {
+    && !["library", "context", "concepts", "moments", "texts"].includes(target.collection)) {
     return "Thumb is available for authored collection documents.";
   }
   if (target.collection === "catalogue" && !CATALOGUE_ACTION_IDS.has(actionId)) {

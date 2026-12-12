@@ -95,15 +95,15 @@ function collectionTitle(record) {
 
 /** Select shared capabilities independently of the current page-display choice. */
 function collectionBrowsingFeatures(collection, managementContext, publicReader) {
-  var publicPaginationToggle = publicReader && ["library", "moments", "works"].includes(collection.collection);
-  var boundedBrowsing = publicPaginationToggle || ["catalogue", "works"].includes(collection.collection)
+  var publicPaginationToggle = publicReader && ["library", "moments", "context"].includes(collection.collection);
+  var boundedBrowsing = publicPaginationToggle || ["catalogue", "context"].includes(collection.collection)
     || collection.collectionType === "book-collection";
   var sortControl = managementContext || collection.collection !== "texts";
   return { pagination: boundedBrowsing, publicPaginationToggle, sortControl };
 }
 
 function collectionItemsLabel(collection) {
-  return collectionId(collection) === "works" ? "documents" : collectionTitle(collection);
+  return collectionId(collection) === "context" ? "documents" : collectionTitle(collection);
 }
 
 function collectionTarget(collection) {
@@ -498,7 +498,7 @@ function renderShell(context, collection) {
     tintToggle = appendConceptToggle(filters.toolbarNode, "docsViewer__icon--swatch-book");
     var infoLink = document.createElement("a");
     infoLink.className = "docsViewer__toolbarIconButton";
-    infoLink.href = context.collectionProvider.documentHref({ collection: "works", doc_id: "d-20261130-215408-c3ede8" });
+    infoLink.href = context.collectionProvider.documentHref({ collection: "context", doc_id: "d-20261130-215408-c3ede8" });
     infoLink.title = "About concept hexagrams";
     infoLink.setAttribute("aria-label", infoLink.title);
     infoLink.appendChild(createDocsViewerToolbarIcon(document, "docsViewer__icon--info"));
@@ -1028,7 +1028,7 @@ function renderRows(state, matches, pinnedMatches, retainedPinnedRows, thumbnail
       empty.className = "docsViewerReport__empty";
       empty.textContent = state.browsingData.rows.length
         ? "No " + collectionItemsLabel(state.collection).toLowerCase() + " match the current filters."
-        : state.collectionId === "works" ? "No documents are available."
+        : state.collectionId === "context" ? "No documents are available."
           : "No documents are available in " + collectionItemsLabel(state.collection) + ".";
       state.rowsNode.appendChild(empty);
       return;
@@ -1415,7 +1415,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
   if (features.pagination) {
     if (state.filterInputNode) state.filterInputNode.disabled = true;
     state.pager = createCollectionPager(root.ownerDocument,
-      state.collectionId === "works" ? "document" : collectionItemsLabel(state.collection), function (pageIndex) {
+      state.collectionId === "context" ? "document" : collectionItemsLabel(state.collection), function (pageIndex) {
       if (!state.mounted || state.selectionActive || state.searchTimer !== null || gallerySearchPending(state) || pageIndex < 0
         || pageIndex * COLLECTION_PAGE_SIZE >= state.matches.length) return;
       state.pageIndex = pageIndex;

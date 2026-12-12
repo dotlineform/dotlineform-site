@@ -102,7 +102,7 @@ The browser looks up each Concept’s `hexagram_number` when it prepares the loa
 
 ## The labelled palace key
 
-In Manage and Public, the **About concept hexagrams** info icon sits immediately after the **A–Z / Palace** sort button. It opens the Context essay in the same tab. The essay explains the draw and the Five Phases colours and includes an expandable grid with the eight palace names and trigrams beside their rows. The browser builds the link from the essay’s document ID and the current viewer route. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+In Manage and Public, the **About concept hexagrams** info icon sits immediately after the **A–Z / Palace** sort button. It opens the Context essay in the same tab. The essay explains the draw and the Five Phases colours and includes an expandable grid with the eight palace names and trigrams beside their rows. The browser builds the link from the essay’s document ID and the current viewer route. [concept hexagrams](/docs/?collection=context&doc=d-20261130-215408-c3ede8)
 
 The Working essay uses one transparent SVG. Its 64 titles and tile fills match the assignment table and grid. The page shows through the gaps. Switching the viewer theme changes the heading, palace names, trigrams and divider. On 2 December 2026 the diagram followed the light and dark settings in Safari on Mac, both in the essay and in Image Detail. [Document image themes](../reference/Document_Image_Detail.md#theme-aware-svg-images)
 
@@ -120,6 +120,6 @@ On 1 December 2026, the Working and Public browsing code each returned all 64 he
 
 ## Acceptance
 
-At closeout the tracked public manifest listed 64 Concepts and named hexagram 29 *conditions*. The tracked essay retained the quantum draw and assignment table, followed by the Five Phases explanation, the labelled SVG and the footnote on crispening. Readers can use the theme switch to compare Heaven and Water against the two page colours. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+At closeout the tracked public manifest listed 64 Concepts and named hexagram 29 *conditions*. The tracked essay retained the quantum draw and assignment table, followed by the Five Phases explanation, the labelled SVG and the footnote on crispening. Readers can use the theme switch to compare Heaven and Water against the two page colours. [concept hexagrams](/docs/?collection=context&doc=d-20261130-215408-c3ede8)
 
 The checks above cover the full sort sequence and filtered order, keyboard access to the essay, toolbar layout at three viewport sizes and the diagram in both themes. The full set of desktop, phone and iPad combinations for grid focus, selection, tint toggling and return navigation was not individually verified. Live deployment is a separate release step.

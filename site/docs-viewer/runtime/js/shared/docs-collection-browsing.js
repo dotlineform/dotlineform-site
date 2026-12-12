@@ -161,8 +161,8 @@ function shuffleCollectionRows(rows, seed) {
  */
 export function createCollectionPresentation(options) {
   const catalogue = options.collectionId === "catalogue";
-  const works = options.collectionId === "works";
-  const titleCollator = works ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
+  const isContext = options.collectionId === "context";
+  const titleCollator = isContext ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
   const mediaRoot = options.mediaRoot?.replace(/\/+$/, "");
   const orders = new Map();
   let projection = null;

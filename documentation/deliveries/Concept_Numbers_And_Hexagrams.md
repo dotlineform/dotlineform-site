@@ -16,7 +16,7 @@ parent_id: d-20260602-160839-6d3cbb
 
 Each of the 64 selected Concepts has a persistent `hexagram_number` in the traditional King Wen sequence as numbered in the Wilhelm–Baynes translation. Manage and Public readers can switch between the short symbols and the assigned figures while keeping the tile titles in place. [Wilhelm–Baynes contents and first hexagram](https://pup-assets.imgix.net/onix/images/9780691097503/9780691284576.pdf?fm=pdf) · [Concept symbols](Concepts_Short_Labels_And_Landscape_Grid.md#concept-symbol-assignment)
 
-The Context essay lists the assignments in book-number order, with each Concept's short symbol, title, hexagram figure and English name. Its introduction records the draw time and explains how the Catalogue's quantum-random stock supplied the shuffle. All 64 rows were verified in the rendered document. [concept hexagrams](/docs/?collection=works&doc=d-20261130-215408-c3ede8)
+The Context essay lists the assignments in book-number order, with each Concept's short symbol, title, hexagram figure and English name. Its introduction records the draw time and explains how the Catalogue's quantum-random stock supplied the shuffle. All 64 rows were verified in the rendered document. [concept hexagrams](/docs/?collection=context&doc=d-20261130-215408-c3ede8)
 
 ## One-Time Assignment
 

@@ -389,7 +389,7 @@ export function mountProjectStateReport(context) {
   const state = Object.assign({
     busy: false,
     context,
-    documentHref: (docId) => context.viewerUrlForDocument(docId, { collection: "works" }),
+    documentHref: (docId) => context.viewerUrlForDocument(docId, { collection: "context" }),
     studioLinks: createStudioWorkEditorLinks(context.studioBaseUrl),
     collator: new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }),
     groupBy: "folder",

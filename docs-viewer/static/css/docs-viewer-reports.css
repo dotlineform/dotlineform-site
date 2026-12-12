@@ -154,7 +154,7 @@
 .docsViewerReport[data-report-collection="catalogue"] .docsViewerReport__row,
 .docsViewerReport[data-report-collection="concepts"] .docsViewerReport__row,
 .docsViewerReport[data-report-collection="library"] .docsViewerReport__row,
-.docsViewerReport[data-report-collection="works"] .docsViewerReport__row,
+.docsViewerReport[data-report-collection="context"] .docsViewerReport__row,
 .docsViewerReport[data-report-collection="moments"] .docsViewerReport__row,
 .docsViewerReport[data-report-collection="texts"] .docsViewerReport__row,
 .docsViewerReport[data-report-id="selected_documents"] .docsViewerReport__row{

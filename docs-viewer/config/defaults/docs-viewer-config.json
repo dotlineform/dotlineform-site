@@ -30,12 +30,12 @@
         "collection_type": "curated-book"
       },
       {
-        "collection": "works",
+        "collection": "context",
         "title": "Context",
         "icon": "dlf-context",
         "report_host_doc_id": "d-20260801-073826-8865a8",
-        "manifest_url": "/docs/generated/external/works/manage-manifest.json",
-        "by_id_url_base": "/docs/generated/external/works/by-id",
+        "manifest_url": "/docs/generated/external/context/manage-manifest.json",
+        "by_id_url_base": "/docs/generated/external/context/by-id",
         "pin_starred_documents": true
       },
       {
