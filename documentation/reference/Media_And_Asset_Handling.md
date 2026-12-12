@@ -26,6 +26,10 @@ The catalogue and **Add image** picker share the same filters. Select a collecti
 
 **Import image** and **Import and insert** assign a new image to the selected collection. Imports under **All images** or **Unused** and images brought in with a document start unassigned. **Replace**, **Re-import…**, renaming and preparing the image again retain its assignment. The catalogue checks duplicate filenames across all collections.
 
+**Image Catalogue** and **Add image** accept JPEG, PNG, static WebP, single-frame GIF, single-image TIFF (`.tif` or `.tiff`) and SVG. The limit is 64 MiB per import. Working keeps the original bytes, including the full bit depth of a TIFF. Documents use the prepared WebP or sanitized SVG.
+
+For a TIFF from Affinity or Photoshop, export one 8-bit or 16-bit RGB or greyscale image. Uncompressed, LZW and ZIP files work. LZW and ZIP reduce file size without losing detail. For colour work, convert to sRGB on export because the WebP encoder does no colour profile conversion. For transparency, RGB with an alpha channel works at both bit depths. Use RGB for a 16-bit greyscale image with transparency. Export a single page from a multi-page file and convert CMYK artwork to RGB before import. [Studio TIFF settings](Catalogue_Media_Pipeline_Config.md#work-media-sources)
+
 Right-click an image row in either list or focus it and press **Shift+F10**. The menu acts on that row even when a different image is selected. **Copy path** copies the full local path of the managed original or, if there is none, the prepared preview. **Show in Finder** appears just below it when a managed original is available.
 
 Under **Collection** in the same menu, the check mark shows the current assignment. Choose another collection or **None** to clear it. The change saves immediately. Collection is a way to organise the list. For example, an illustration assigned to Library can appear in both Context and Concepts. **Used in** shows the actual saved references, and removing them all leaves the Library assignment intact.

@@ -112,7 +112,7 @@ export function chooseCatalogueImageImport(catalogue, options) {
         const name = file?.name;
         const suffix = name && name.slice(name.lastIndexOf(".")).toLowerCase();
         let error = "";
-        if (file && !suffixes.includes(suffix)) error = "Choose a JPEG, PNG, WebP, single-frame GIF or SVG image.";
+        if (file && !suffixes.includes(suffix)) error = "Choose a JPEG, PNG, WebP, single-frame GIF, single-image TIFF or SVG.";
         if (file && (!file.size || file.size > catalogue.max_file_bytes)) {
           error = "Choose a nonempty image of at most " + (catalogue.max_file_bytes / 1048576) + " MiB.";
         }

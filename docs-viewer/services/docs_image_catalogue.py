@@ -12,13 +12,13 @@ from docs_image_renditions import rendition_files, rendition_names
 from docs_import_common import RASTER_IMAGE_STAGED_SUFFIXES, SVG_STAGED_SUFFIXES
 from docs_publication_paths import confined
 from docs_workspace_config import DocsWorkspaceConfig, select_workspace_stage
-from docs_source_image_conversion import prepare_image_renditions
+from docs_source_image_conversion import TIFF_SUFFIXES, prepare_image_renditions
 from docs_source_media_upload import MAX_MEDIA_BYTES, SourceMediaUpload, parse_native_file
 from docs_source_model import write_bytes_atomic, write_text_atomic
 from docs_svg_sanitizer import sanitize_inline_svg_markup, sanitize_svg_bytes
 
 
-IMAGE_SUFFIXES = RASTER_IMAGE_STAGED_SUFFIXES | SVG_STAGED_SUFFIXES
+IMAGE_SUFFIXES = RASTER_IMAGE_STAGED_SUFFIXES | SVG_STAGED_SUFFIXES | TIFF_SUFFIXES
 
 
 def parse_image_import(content_type: str, raw: bytes) -> tuple[dict[str, Any], SourceMediaUpload]:
@@ -135,7 +135,7 @@ def prepare_catalogue_image(stem: str, source: SourceMediaUpload | Path, *, pres
     source_name = source.name if isinstance(source, Path) else source.filename
     suffix = Path(source_name).suffix.lower()
     if suffix not in IMAGE_SUFFIXES:
-        raise ValueError("Select a JPEG, PNG, WebP, single-frame GIF or SVG image")
+        raise ValueError("Select a JPEG, PNG, WebP, single-frame GIF, single-image TIFF or SVG")
     vector = suffix in SVG_STAGED_SUFFIXES
     filename = stem + (".svg" if vector else ".webp")
     record = {
