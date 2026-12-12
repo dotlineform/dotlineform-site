@@ -87320,6 +87320,38 @@
       "medium": "pencil on print",
       "width_px": 800,
       "height_px": 739
+    },
+    "05448": {
+      "work_id": "05448",
+      "series_id": "091",
+      "project_folder": "lipseyes",
+      "project_filename": "lips.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "lips",
+      "width_cm": 10.2,
+      "height_cm": 10.2,
+      "year": 2003,
+      "year_display": "2003",
+      "medium": "digital c-type print",
+      "width_px": 1200,
+      "height_px": 1200
+    },
+    "05449": {
+      "work_id": "05449",
+      "series_id": "091",
+      "project_folder": "lipseyes",
+      "project_filename": "eyes.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "eyes",
+      "width_cm": 10.2,
+      "height_cm": 10.2,
+      "year": 2003,
+      "year_display": "2003",
+      "medium": "digital c-type print",
+      "width_px": 1200,
+      "height_px": 1200
     }
   }
 }

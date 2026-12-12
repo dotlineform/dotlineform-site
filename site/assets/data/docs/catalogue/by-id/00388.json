@@ -51,7 +51,13 @@
         ]
       },
       "full_image": "00388-primary-1600.webp",
-      "galleries": []
+      "galleries": [
+        {
+          "id": "385",
+          "label": "lipseyes",
+          "relation": "direct"
+        }
+      ]
     }
   }
 }

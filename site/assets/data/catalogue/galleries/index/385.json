@@ -1,0 +1,25 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-12T19:57:50Z",
+    "gallery_id": "385"
+  },
+  "gallery": {
+    "gallery_id": "385",
+    "title": "lipseyes"
+  },
+  "member_works": [
+    {
+      "work_id": "00388",
+      "title": "lipseyes"
+    },
+    {
+      "work_id": "05448",
+      "title": "lips"
+    },
+    {
+      "work_id": "05449",
+      "title": "eyes"
+    }
+  ]
+}
