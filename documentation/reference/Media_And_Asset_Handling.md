@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-11"
+last_updated: "2026-12-12"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -20,7 +20,7 @@ Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collecti
 
 ## Image Catalogue Import
 
-Open **Actions → Image Catalogue** in Manage. Search the thumbnails by display name, catalogue stem or original filename. Choose an image to see its preview, source and prepared format. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
+Open **Actions → Image Catalogue** in Manage. Search the thumbnails by display name, catalogue stem or original filename. Choose an image to see its preview, display name, catalogue stem, prepared format and saved uses. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
 
 Choose **Import image** and select a file. Review the proposed lowercase filename without its extension. For a raster, **Preserve original resolution** adds a full-size WebP when the source exceeds 1600 pixels in width. Import always keeps the original file. If the stem already exists, the dialog shows both filenames and the saved uses. Choose **Replace** to update every saved use, enter a different stem to keep both images or choose **Cancel** to leave the catalogue unchanged.
 
@@ -28,22 +28,27 @@ The [local service](../../docs-viewer/services/docs_image_catalogue.py) saves th
 
 ### Images brought into the catalogue
 
-Existing images keep their prepared bytes and presentation. A repeated stem such as `image-01` has the owning document title as a prefix, so different illustrations remain separate. Search by that title or stem. For an image marked **Original needed**, the document filename identifies the surviving copy. It remains available for use, renaming, export and publication. Only **Use managed original** requires a stored source.
+Existing images keep their prepared bytes and presentation. A repeated stem such as `image-01` has the owning document title as a prefix, so different illustrations remain separate. Search by that title or stem. Images with only a prepared copy remain available for use, renaming, export and publication. Attaching an original is optional.
 
-Some existing figure paths end in `.png` and use responsive WebP files. They keep that logical path on raster replacement. The two inline JPEGs in *Brain Diagrams* have exact, directly readable files. A deliberate re-import of a JPEG as a new prepared raster changes the inline path to WebP. Themed SVG filenames keep their `-themed.svg` ending.
+Some existing figure paths end in `.png` and use responsive WebP files. They keep that logical path on raster replacement. The two inline JPEGs in *Brain Diagrams* have exact, directly readable files. Preparing one of these JPEGs again or replacing it with a new raster changes the inline path to WebP. Themed SVG filenames keep their `-themed.svg` ending.
 
 ### Changing a shared image
 
 Check **Used in** before changing an image. The [image service](../../docs-viewer/services/docs_image_changes.py) updates saved references, including drafts and private notes. Finish editing any affected Source buffer before renaming or switching formats. Open Source buffers retain their unsaved text.
 
 - **Rename file** changes the catalogue stem. Enter an unused name with lowercase letters, digits and single hyphens. Keep the `-themed` ending on a theme-aware SVG. Working renames managed files, reuses the prepared bytes and updates active image paths in saved Markdown. The source filename, display name, document dates, alt text, captions and layout stay intact.
-- **Re-import** accepts a differently named source under the same stem. Choose **Use managed original** to prepare from Working, for example to change the full-size detail choice. Import’s **Replace** action uses the same preparation and delivery process. A raster/SVG switch changes the saved media family and extension for every use.
-- **Attach original** appears for **Original needed**. It stores the chosen source and its filename privately. Existing prepared files and documents stay unchanged. Choose **Re-import → Use managed original** separately when you want to update the copies.
+- **Show in Finder** selects the current original on your Mac, including after a catalogue rename. Edit it in place and save with the same name and format. The prepared copies stay unchanged until you choose **Prepare image…**.
+- **Copy path** copies the full local path of the original as plain text, ready to paste into a chat. If the catalogue holds only a prepared copy, it copies the path of the image shown in the preview.
+- **Prepare image…** shows the stored filename and affected documents. For a raster, review **Preserve original resolution**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
+- **Re-import…** lets you choose a replacement file with any name under the existing catalogue stem. Import’s **Replace** action uses the same preparation and delivery process. A raster/SVG switch changes the saved media family and extension for every use.
+- **Attach original…** appears when Working has no separate original. It stores the chosen source privately and leaves prepared files and documents unchanged. **Show in Finder** and **Prepare image…** then become available.
 - **Delete image** remains available only for an unused image. To change a single occurrence, import a distinct image and choose it through **Edit image**.
 
-For a colour correction at the same dimensions, choose **Re-import**, select the corrected file and keep the detail setting. Working prepares the new images once and compares each rendition with its previous bytes. Every saved use receives its changed files. When the URLs, dimensions and detail target stay the same, the existing HTML and `srcset` still apply. Use **Publish** to transfer the queued media for eligible documents. No document Save or Rebuild is needed.
+After **Prepare image…**, **Re-import…** or **Replace**, open Image Catalogue tabs refresh the preview and thumbnail wherever the picture changed. Trimming an edge can change the preview while leaving the square thumbnail identical.
 
-Changes to URLs, dimensions or the detail target regenerate affected figures. Re-importing a stored original can change dimensions if an earlier workflow resized it. When a raster loses a full-size rendition under the same filename, Working queues the obsolete file for removal. Renames and format switches retire old Working copies while retaining the old public keys through deployment. After Deploy Public, refresh [R2 Orphans](#r2-orphan-report) for manual review. [Publication handoff](Builder.md#publish-preparation)
+For a colour correction at the same dimensions, keep the current resolution setting whether you edit in place or choose a replacement. Working prepares the new images once and compares each rendition with its previous bytes. Every saved use receives its changed files. When the URLs, dimensions and detail target stay the same, the existing HTML and `srcset` still apply. Use **Publish** to transfer the queued media for eligible documents. No document Save or Rebuild is needed.
+
+Changes to URLs, dimensions or the detail target regenerate affected figures. Preparing a stored original can change dimensions if an earlier workflow resized it. When a raster loses a full-size rendition under the same filename, Working queues the obsolete file for removal. Renames and format switches retire old Working copies while retaining the old public keys through deployment. After Deploy Public, refresh [R2 Orphans](#r2-orphan-report) for manual review. [Publication handoff](Builder.md#publish-preparation)
 
 ### Using a catalogue image
 

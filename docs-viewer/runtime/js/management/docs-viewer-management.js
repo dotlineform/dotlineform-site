@@ -233,6 +233,7 @@ export function initDocsViewerManagement(context) {
   function showImageCatalogue(stem) {
     return openImageCatalogue({
       root, stem, client: managementClientOptions(), restoreFocus: manageActionsButton,
+      docsBasePath: management.managementCapabilities.local_folder_links.docs_base_path,
       documentIndex, collections: domains.workspaceConfig.activeConfig.collectionsById,
       refreshUpdated: refreshChangedImageDocument,
       setMessage: setManagementMessage

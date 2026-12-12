@@ -1,9 +1,9 @@
 import { buildViewerUrl } from "../shared/docs-viewer-router.js";
 import { fetchDocsCollectionManifest } from "../shared/docs-viewer-data.js";
-import { fetchManagementJson, listenForImageChanges } from "./docs-viewer-management-client.js";
+import { encodeDecodedLocalTarget, fetchManagementJson, imagePreviewUrl, listenForImageChanges, openLocalTarget } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerConfirmModal } from "./docs-viewer-management-modal-shell.js";
-import { chooseCatalogueImageImport, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
-import { applyImageUses, imageListHtml, imageUrl, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
+import { chooseCatalogueImageImport, prepareCatalogueImage, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
+import { applyImageUses, imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
 
 const button = "docsViewer__actionButton docsViewer__actionButton--defaultWidth";
 const icon = name => `<span class="docsViewer__toolbarIcon docsViewer__icon--${name}" aria-hidden="true"></span>`;
@@ -18,7 +18,7 @@ function imageDetails(stem, image, client) {
     <div class="imageCatalogue__content">
       <figure>
         <div class="imageCatalogue__preview">
-          <img src="${escapeHtml(imageUrl(client, image.preview))}" alt="${escapeHtml(image.display_name)}">
+          <img src="${escapeHtml(imagePreviewUrl(client, image.preview))}" alt="${escapeHtml(image.display_name)}">
         </div>
         <figcaption><span>Image preview</span><span>${escapeHtml(format)} <span data-dimensions></span></span></figcaption>
       </figure>
@@ -39,13 +39,14 @@ function imageDetails(stem, image, client) {
           </div>
         </div>
         <dl>
-          <div><dt>${image.has_original ? "Original file" : "Document file"}</dt><dd><code>${escapeHtml(image.original_filename || image.filename)}</code></dd></div>
-          <div><dt>Source</dt><dd>${image.has_original ? "Managed original" : "Original needed"}</dd></div>
           <div><dt>Prepared file</dt><dd>${prepared}</dd></div>
         </dl>
         <div class="imageCatalogue__actions">
-          <button type="button" class="${button}" data-role="reimport-image">${icon("refresh-cw")} Re-import…</button>
-          ${image.has_original ? "" : `<button type="button" class="${button}" data-role="attach-original">${icon("paperclip")} Attach original…</button>`}
+          ${image.original ? `<button type="button" class="${button}" data-role="show-original">${icon("folder-open")} Show in Finder</button>` : ""}
+          <button type="button" class="${button}" data-role="copy-path" title="Copy the full path to the ${image.original ? "original" : "prepared image"}">${icon("copy")} Copy path</button>
+          ${image.original ? `<button type="button" class="${button}" data-role="prepare-image">${icon("refresh-cw")} Prepare image…</button>` : ""}
+          <button type="button" class="${button}" data-role="reimport-image">${icon("import")} Re-import…</button>
+          ${image.original ? "" : `<button type="button" class="${button}" data-role="attach-original">${icon("paperclip")} Attach original…</button>`}
         </div>
         <div class="imageCatalogue__uses" aria-live="polite"></div>
         <button type="button" class="${button}" data-tone="danger" disabled>${icon("trash")} Delete image…</button>
@@ -193,6 +194,29 @@ export async function openImageCatalogue(options) {
       const choice = await renameCatalogueImage(catalogue, { root, stem, client, restoreFocus: rename });
       if (choice.confirmed) await finish(choice.result, "File renamed.");
     });
+    const relativePath = catalogue.relative_root + "/" + (image.original || "prepared/" + image.preview);
+    const reveal = selection.querySelector('[data-role="show-original"]');
+    reveal?.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await openLocalTarget("docs:" + encodeDecodedLocalTarget(relativePath), client);
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+    selection.querySelector('[data-role="copy-path"]').addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(options.docsBasePath + "/" + relativePath);
+      } catch {
+        status.textContent = "Could not copy the path. Check clipboard access for this site.";
+      }
+    });
+    const prepare = selection.querySelector('[data-role="prepare-image"]');
+    prepare?.addEventListener("click", async () => {
+      const choice = await prepareCatalogueImage(catalogue, { root, stem, client, restoreFocus: prepare });
+      if (choice.confirmed) await finish(choice.result, "Image prepared.", false);
+    });
     const reimport = selection.querySelector('[data-role="reimport-image"]');
     reimport.addEventListener("click", () => importFile(reimport, stem));
     const attach = selection.querySelector('[data-role="attach-original"]');
@@ -220,9 +244,9 @@ export async function openImageCatalogue(options) {
     else list.render();
   }
 
-  async function finish(result, message) {
+  async function finish(result, message, reveal = true) {
     for (const use of result.image_use_changes || []) applyImageUses(catalogue, use);
-    updateRecord(result, true);
+    updateRecord(result, reveal);
     const count = result.updated_documents?.length;
     const effect = count ? count + (count === 1 ? " document updated." : " documents updated.") : "";
     status.textContent = [message, effect, ...(result.warnings || [])].filter(Boolean).join(" ");

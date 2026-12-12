@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-11"
+last_updated: "2026-12-12"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -101,7 +101,9 @@ Opening **Insert doc link** makes one Working lookup. The service reads exact or
 
 [The picker](../../docs-viewer/runtime/js/management/docs-viewer-image-picker.js) loads `GET /docs/image-catalogue` on open. The browser builds the reference from the document’s configured `img` or `svg` prefix supplied by `GET /docs/source`, its mounted document ID and the selected logical filename. `POST /docs/image-catalogue/import` commits a new original and prepared files independently of Source Save. Cancelling insertion or discarding the draft leaves the imported image available. Save records each document’s distinct uses. [Catalogue controls and storage](Media_And_Asset_Handling.md#image-catalogue-import)
 
-The [local routes](../../docs-viewer/services/docs_management_routes.py) share the `/docs/image-catalogue` prefix. `GET /preview` serves only a named prepared file. For a replacement upload, `POST /import` requires the stem and explicit replacement choice. `POST /reimport` uses the retained source. `POST /attach-original` stores a source for an image missing its original. `POST /display-name`, `POST /rename` and `POST /delete` change the label, change the shared filename or remove a confirmed unused entry. [Image change handling](../../docs-viewer/services/docs_image_changes.py)
+The [local routes](../../docs-viewer/services/docs_management_routes.py) share the `/docs/image-catalogue` prefix. `GET /preview` serves only a named prepared file. For a replacement upload, `POST /import` requires the stem and explicit replacement choice. `POST /prepare` reads the current managed original by stem and applies the confirmed resolution choice. `POST /attach-original` stores a source for an image missing its original. `POST /display-name`, `POST /rename` and `POST /delete` change the label, change the shared filename or remove a confirmed unused entry.
+
+**Show in Finder** uses the existing `POST /docs/open-local-target` route. Manage combines the catalogue’s Docs-relative root and the selected record’s original path into a `docs:` target. The local service resolves the target inside the configured Docs root and asks Finder to select the file. [Image change handling](../../docs-viewer/services/docs_image_changes.py)
 
 Choose a distinct stem when importing a different image for just one occurrence. Confirming **Replace** changes all saved uses immediately, independently of the current draft. An open Source buffer keeps its text. Complete edits in affected documents before a filename or format change to avoid saving an old path. [Changing a shared image](Media_And_Asset_Handling.md#changing-a-shared-image)
 

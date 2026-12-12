@@ -1,4 +1,4 @@
-import { readImageCatalogue } from "./docs-viewer-management-client.js";
+import { imagePreviewUrl, readImageCatalogue } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
 import { chooseCatalogueImageImport } from "./docs-viewer-image-catalogue-import.js";
 
@@ -30,10 +30,6 @@ export async function loadImageCatalogue(client) {
     }
   }
   return catalogue;
-}
-
-export function imageUrl(client, filename) {
-  return client.baseUrl + "/docs/image-catalogue/preview?file=" + encodeURIComponent(filename);
 }
 
 export const imageListHtml = `
@@ -88,7 +84,7 @@ export function mountImageList(host, catalogue, client, onSelect) {
         button.type = "button";
         button.dataset.stem = stem;
         button.setAttribute("aria-pressed", "false");
-        button.innerHTML = `<img loading="lazy" alt="" src="${escapeHtml(imageUrl(client, image.thumbnail))}">
+        button.innerHTML = `<img loading="lazy" alt="" src="${escapeHtml(imagePreviewUrl(client, image.thumbnail))}">
           <span><strong>${escapeHtml(image.display_name)}</strong><small>${escapeHtml(image.filename)}</small></span>`;
         row = { button, image, search: [image.display_name, stem, image.original_filename].join(" ").toLowerCase() };
       }
@@ -154,7 +150,7 @@ export async function pickCatalogueImage(options) {
           primary.disabled = !stem;
           const image = catalogue.images[stem];
           preview.innerHTML = image
-            ? `<img src="${escapeHtml(imageUrl(options.client, image.preview))}" alt="${escapeHtml(image.display_name)}">`
+            ? `<img src="${escapeHtml(imagePreviewUrl(options.client, image.preview))}" alt="${escapeHtml(image.display_name)}">`
             : "Choose or import an image.";
         }).render(selected);
       }

@@ -53,7 +53,7 @@ IMAGE_NAME_PATH = "/docs/image-catalogue/display-name"
 IMAGE_DELETE_PATH = "/docs/image-catalogue/delete"
 IMAGE_RENAME_PATH = "/docs/image-catalogue/rename"
 IMAGE_ATTACH_PATH = "/docs/image-catalogue/attach-original"
-IMAGE_REIMPORT_PATH = "/docs/image-catalogue/reimport"
+IMAGE_PREPARE_PATH = "/docs/image-catalogue/prepare"
 SOURCE_MEDIA_PREPARE_PATH = "/docs/source/media"
 SET_DRAFT_PATH = "/docs/set-draft"
 SET_SELECTED_PATH = "/docs/set-selected"
@@ -136,7 +136,7 @@ POST_PATHS = (
     IMAGE_DELETE_PATH,
     IMAGE_RENAME_PATH,
     IMAGE_ATTACH_PATH,
-    IMAGE_REIMPORT_PATH,
+    IMAGE_PREPARE_PATH,
     SOURCE_MEDIA_PREPARE_PATH,
     SET_DRAFT_PATH,
     SET_SELECTED_PATH,

@@ -41,7 +41,7 @@ def image_uses_path(workspace: DocsWorkspaceConfig) -> Path:
 
 def browser_image_record(record: dict) -> dict:
     image = {key: record[key] for key in ("display_name", "original_filename", "filename", "preserve_resolution")}
-    image["has_original"] = bool(record.get("original"))
+    image["original"] = record.get("original")
     if "raster" in record:
         primaries, thumbnail, _ = rendition_names(record["filename"], record["raster"])
         image.update(thumbnail=thumbnail, preview=primaries[max(primaries)], raster=record["raster"])
@@ -102,9 +102,11 @@ def edit_image(workspace: DocsWorkspaceConfig, body: dict, *, delete: bool) -> d
 
 def catalogue_payload(workspace: DocsWorkspaceConfig) -> dict:
     """Return metadata for selection without opening any image or document."""
-    images = read_image_index(confined(workspace.image_catalogue.path, "images.json"))
+    root = workspace.image_catalogue.path
+    images = read_image_index(confined(root, "images.json"))
     return {
         "ok": True,
+        "relative_root": root.relative_to(workspace.workspace_root.path).as_posix(),
         "images": {stem: browser_image_record(record) for stem, record in images.items()},
         "document_uses": read_image_index(image_uses_path(workspace)) if images else {},
         "accept": ",".join(sorted(IMAGE_SUFFIXES)),
@@ -173,7 +175,7 @@ def managed_paths(record: dict) -> set[str]:
 
 
 def attach_original(workspace: DocsWorkspaceConfig, body: dict, upload: SourceMediaUpload) -> dict:
-    """Keep the chosen source private. Only Re-import changes prepared output."""
+    """Store the chosen source privately without preparing it or updating saved uses."""
     if set(body) != {"stem"} or not isinstance(body["stem"], str):
         raise ValueError("Select an image that needs an original")
     stem = body["stem"]

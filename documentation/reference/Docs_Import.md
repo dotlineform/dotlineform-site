@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260424-000000-fc8b5d
 title: Docs Import
 added_date: "2026-04-24 00:00:00"
-last_updated: "2026-12-11"
+last_updated: "2026-12-12"
 summary: Import one native document or select Data Sharing sources and packages for a configured Docs Viewer collection.
 parent_id: d-20260424-000000-50b63f
 
@@ -35,7 +35,7 @@ Choose the trusted candidate from its owning collection. Inspect the complete ov
 
 ## Import Media Preparation
 
-Native intake sees only the selected file. Converters can extract embedded Word images, inline raster data URLs and supported inline SVG. Markdown folders can include raster and SVG files. For SVG embedded in HTML, it keeps the original fragment and records its HTML origin. Re-importing that source applies the same XML escaping, namespace handling and SVG sanitizer. Import registers each new static image in the [Working Image Catalogue](Media_And_Asset_Handling.md#image-catalogue-import), keeps its original and prepares the display files once. It prefixes the generated image name with the document title and adds a number for collisions, including across formats. Importing another package with the same title preserves earlier images. Preview reserves names in memory and writes no files.
+Native intake sees only the selected file. Converters can extract embedded Word images, inline raster data URLs and supported inline SVG. Markdown folders can include raster and SVG files. For SVG embedded in HTML, it keeps the original fragment and records its HTML origin. Choosing **Prepare image…** for that source applies the same XML escaping, namespace handling and SVG sanitizer. Import registers each new static image in the [Working Image Catalogue](Media_And_Asset_Handling.md#image-catalogue-import), keeps its original and prepares the display files once. It prefixes the generated image name with the document title and adds a number for collisions, including across formats. Importing another package with the same title preserves earlier images. Preview reserves names in memory and writes no files.
 
 A figure uses responsive WebPs and a square thumbnail or the sanitized SVG. A Markdown folder can use one file both as a figure and inline. The inline path then has its own directly readable file. A new document imported from Markdown with existing managed Docs embeds gets its own paths when the original document has a recorded use of that image. Embedded animations retain their single document file. Downloads remain document-owned. Unreadable or unsupported media may be omitted with warnings. [Import materialization](Media_And_Asset_Handling.md#import-materialization)
 

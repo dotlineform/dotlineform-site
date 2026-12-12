@@ -282,8 +282,13 @@ def _change(
             raise ValueError(message) from error
         raise RuntimeError(message) from error
 
+    image = browser_image_record(record)
+    changed_previews = []
+    if not rename:
+        changed_previews = [name for name in prepared if name in (image["preview"], image["thumbnail"])]
     return {
-        "ok": True, "stem": stem, "image": browser_image_record(record),
+        "ok": True, "stem": stem, "image": image,
+        **({"changed_previews": changed_previews} if changed_previews else {}),
         **({"previous_stem": old_stem} if rename else {}),
         **({"image_use_changes": changes} if changes else {}),
         "updated_documents": affected,
@@ -321,8 +326,8 @@ def import_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict, up
     return _prepare_import(repo_root, workspace, images, stem, body["preserve_resolution"], upload)
 
 
-def reimport_original(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
-    """Prepare directly from the retained source after the external inbox is cleared."""
+def prepare_original(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
+    """Read the current managed file, including any edits saved in place."""
     if set(body) != {"stem", "preserve_resolution"} or type(body["preserve_resolution"]) is not bool:
         raise ValueError("Select a managed original and resolution choice")
     stem = _stem(body["stem"])

@@ -5,6 +5,44 @@ function proposedStem(filename) {
   return filename.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+const resolutionOption = `
+  <label class="docsViewer__field docsViewer__field--checkbox">
+    <input class="docsViewer__checkboxInput" name="preserve" type="checkbox">
+    <span class="docsViewer__fieldLabel">Preserve original resolution</span>
+  </label>`;
+
+function savedUses(catalogue, stem) {
+  const documents = catalogue.uses.get(stem);
+  if (!documents?.size) return "This image is unused.";
+  const uses = Array.from(documents.values(), use => use.collection + "/" + (use.title || use.doc_id));
+  return "This updates every saved use in " + uses.join(", ") + ".";
+}
+
+/** Prepare from the file in Working. A newly attached source can differ from the prepared format. */
+export function prepareCatalogueImage(catalogue, { root, stem, client, restoreFocus }) {
+  const image = catalogue.images[stem];
+  const filename = image.original.split("/").pop();
+  const vector = filename.endsWith(".svg");
+  return openDocsViewerManagementModal({
+    root, restoreFocus, title: "Prepare image", size: "compact",
+    bodyHtml: `
+      <p class="docsViewer__modalNote">Prepare from the latest saved version of “${escapeHtml(filename)}”?</p>
+      ${vector ? "" : resolutionOption}
+      <p class="docsViewer__modalNote small">${escapeHtml(savedUses(catalogue, stem))}</p>`,
+    actions: [{ role: "modal-cancel", label: "Cancel" }, { role: "modal-primary", label: "Prepare image" }],
+    onOpen(api) {
+      if (!vector) api.host.querySelector('[name="preserve"]').checked = image.preserve_resolution;
+    },
+    async onSubmit(api) {
+      const preserve = !vector && api.host.querySelector('[name="preserve"]').checked;
+      const result = await fetchManagementJson("/docs/image-catalogue/prepare", "POST", {
+        stem, preserve_resolution: preserve
+      }, client);
+      return { confirmed: true, result };
+    }
+  });
+}
+
 /** Choose an identity against the loaded master. No bytes leave the browser before confirmation. */
 export function chooseCatalogueImageImport(catalogue, options) {
   const images = catalogue.images;
@@ -12,8 +50,7 @@ export function chooseCatalogueImageImport(catalogue, options) {
   const attach = options.attach === true;
   const action = attach ? "Attach original" : fixed ? "Re-import" : "Import";
   const suffixes = catalogue.accept.split(",");
-  const canReuse = fixed && !attach && images[fixed].has_original;
-  let file, stem, preserve, match, vector, managed;
+  let file, stem, preserve, match, vector;
   return openDocsViewerManagementModal({
     root: options.root,
     restoreFocus: options.restoreFocus,
@@ -25,18 +62,11 @@ export function chooseCatalogueImageImport(catalogue, options) {
         '<span class="docsViewer__fieldLabel">' + (fixed ? "Source file" : "Import image") + '</span>' +
         '<input class="docsViewer__fieldInput" name="image" type="file" accept="' + escapeHtml(catalogue.accept) + '">' +
       '</label>' +
-      (canReuse ? '<label class="docsViewer__field docsViewer__field--checkbox">' +
-        '<input class="docsViewer__checkboxInput" name="managed" type="checkbox">' +
-        '<span class="docsViewer__fieldLabel">Use managed original</span>' +
-      '</label>' : "") +
       '<label class="docsViewer__field">' +
         '<span class="docsViewer__fieldLabel">Filename without extension</span>' +
         '<input class="docsViewer__fieldInput" name="stem" type="text" spellcheck="false" autocomplete="off" disabled>' +
       '</label>' +
-      (attach ? "" : '<label class="docsViewer__field docsViewer__field--checkbox">' +
-        '<input class="docsViewer__checkboxInput" name="preserve" type="checkbox" disabled>' +
-        '<span class="docsViewer__fieldLabel">Preserve original resolution</span>' +
-      '</label>') +
+      (attach ? "" : resolutionOption) +
       '<p class="docsViewer__modalNote small" data-role="selection" aria-live="polite"></p>',
     actions: [{ role: "modal-cancel", label: "Cancel" }, { role: "modal-primary", label: action, disabled: true }],
     onOpen(api) {
@@ -46,43 +76,38 @@ export function chooseCatalogueImageImport(catalogue, options) {
         stem.value = fixed;
         stem.readOnly = true;
       }
-      managed = api.host.querySelector('[name="managed"]');
       preserve = api.host.querySelector('[name="preserve"]');
       const note = api.host.querySelector('[data-role="selection"]');
       const primary = api.host.querySelector('[data-role="modal-primary"]');
       function updateSelection() {
         const previous = match;
         match = Object.hasOwn(images, stem.value) ? images[stem.value] : null;
-        if (preserve && match !== previous) preserve.checked = !vector && Boolean(match?.preserve_resolution);
+        if (preserve) {
+          preserve.disabled = !file || vector;
+          if (match !== previous) preserve.checked = !vector && Boolean(match?.preserve_resolution);
+        }
         const valid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(stem.value);
-        const documents = catalogue.uses.get(stem.value);
-        primary.disabled = (!file && !managed?.checked) || !valid;
+        primary.disabled = !file || !valid;
         primary.textContent = match && !fixed ? "Replace" : action;
         note.dataset.state = match && !attach ? "warn" : "";
         if (attach) {
           note.textContent = "Save this original in Working. Prepared images and saved documents will stay unchanged.";
-        } else if (fixed && !file && !managed?.checked) {
-          note.textContent = "Choose the replacement for “" + (match.original_filename || match.filename) + "”. The catalogue stem stays the same.";
-        } else if (!file && !managed?.checked) {
+        } else if (fixed && !file) {
+          note.textContent = "Choose a replacement for “" + match.filename + "”. The catalogue stem stays the same.";
+        } else if (!file) {
           note.textContent = "Import saves a copy of the original and prepares the image in Working.";
         } else if (!valid) {
           note.textContent = "Use lowercase letters, digits and single hyphens.";
         } else if (match) {
-          const uses = documents ? Array.from(documents.values(), use => use.collection + "/" + (use.title || use.doc_id)) : [];
-          const question = managed?.checked
-            ? "Prepare again from “" + match.original_filename + "”? "
-            : "Replace “" + (match.original_filename || match.filename) + "” with “" + file.name + "”? ";
-          note.textContent = question +
-            (uses.length ? "This updates every saved use in " + uses.join(", ") + ". " : "This image is unused. ") +
-            (fixed ? "" : "Choose a different filename to keep both images.");
+          note.textContent = "Replace “" + match.filename + "” with “" + file.name + "”? " +
+            savedUses(catalogue, stem.value) + (fixed ? "" : " Choose a different filename to keep both images.");
         } else {
           note.textContent = "Import “" + file.name + "” as “" + stem.value + (vector ? ".svg" : ".webp") + "”.";
         }
       }
       function selectSource() {
-        input.disabled = Boolean(managed?.checked);
-        file = input.disabled ? null : input.files[0];
-        const name = input.disabled ? images[fixed].original_filename : file?.name;
+        file = input.files[0];
+        const name = file?.name;
         const suffix = name && name.slice(name.lastIndexOf(".")).toLowerCase();
         let error = "";
         if (file && !suffixes.includes(suffix)) error = "Choose a JPEG, PNG, WebP, single-frame GIF or SVG image.";
@@ -93,16 +118,12 @@ export function chooseCatalogueImageImport(catalogue, options) {
         vector = suffix === ".svg";
         stem.disabled = !file && !fixed;
         if (!fixed) stem.value = file ? proposedStem(file.name) : "";
-        if (preserve) {
-          preserve.disabled = (!file && !managed?.checked) || vector;
-          preserve.checked = false;
-        }
+        if (preserve) preserve.checked = false;
         match = null;
         updateSelection();
         if (error) note.textContent = error;
       }
       input.addEventListener("change", selectSource);
-      managed?.addEventListener("change", selectSource);
       stem.addEventListener("input", updateSelection);
       updateSelection();
     },
@@ -110,12 +131,6 @@ export function chooseCatalogueImageImport(catalogue, options) {
       if (attach) {
         const result = await attachCatalogueOriginal(file, fixed, options.client);
         return { confirmed: true, result, attached: true };
-      }
-      if (managed?.checked) {
-        const result = await fetchManagementJson("/docs/image-catalogue/reimport", "POST", {
-          stem: fixed, preserve_resolution: preserve.checked
-        }, options.client);
-        return { confirmed: true, result, replaced: true };
       }
       const selection = { stem: stem.value, replace: Boolean(match), preserve_resolution: preserve.checked };
       const result = await importCatalogueImage(file, selection, options.client);

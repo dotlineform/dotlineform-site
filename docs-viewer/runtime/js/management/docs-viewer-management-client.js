@@ -11,9 +11,29 @@ function collectionPayload(payload, options) {
   return Object.assign({  }, settings.collection ? { collection: settings.collection } : {}, payload || {});
 }
 
+// A mounted image can keep its decoded pixels without revalidating a reused URL.
+// Keep each changed URL stable across selection, filtering and reopening the picker.
+const previewVersions = new Map();
+
+function refreshPreviewUrls(change) {
+  for (const file of change.changed_previews || []) {
+    previewVersions.set(file, (previewVersions.get(file) || 0) + 1);
+  }
+}
+
+export function imagePreviewUrl(client, filename) {
+  const version = previewVersions.get(filename);
+  return client.baseUrl + "/docs/image-catalogue/preview?file=" + encodeURIComponent(filename) +
+    (version ? "&v=" + version : "");
+}
+
 let imageChannel;
 function catalogueChannel() {
-  return imageChannel ??= new BroadcastChannel("docs-viewer-image-catalogue");
+  if (!imageChannel) {
+    imageChannel = new BroadcastChannel("docs-viewer-image-catalogue");
+    imageChannel.addEventListener("message", event => refreshPreviewUrls(event.data));
+  }
+  return imageChannel;
 }
 
 export function listenForImageChanges(listener) {
@@ -26,6 +46,7 @@ function publishImageChanges(path, result) {
   const changes = result.image_use_changes;
   const edit = path.startsWith("/docs/image-catalogue/") && result.stem;
   if (!changes?.length && !edit && !result.image_additions) return;
+  refreshPreviewUrls(result);
   const records = [result.committed_document?.record, result.record, ...(result.records || [])];
   const uses = (changes || []).map(change => {
     const row = records.find(item => item?.doc_id === change.doc_id);
@@ -35,7 +56,7 @@ function publishImageChanges(path, result) {
     uses, additions: result.image_additions,
     ...(edit ? {
       stem: result.stem, previous_stem: result.previous_stem, image: result.image,
-      deleted: result.deleted, updated_documents: result.updated_documents
+      deleted: result.deleted, updated_documents: result.updated_documents, changed_previews: result.changed_previews
     } : {})
   });
 }
