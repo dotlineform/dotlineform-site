@@ -137,6 +137,7 @@ function normalizeControl(record) {
   }
   return Object.assign(normalizeCommon(source, "control"), {
     actionId: cleanString(source.actionId),
+    groupLabel: cleanString(source.groupLabel),
     ownerType: ownerType,
     ownerViewId: ownerViewId,
     modeIds: modeIds,

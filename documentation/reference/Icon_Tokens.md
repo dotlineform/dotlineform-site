@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260930-202255-229278
 title: Icon Tokens
 added_date: "2026-09-30 20:22:55"
-last_updated: "2026-11-18"
+last_updated: "2026-12-12"
 summary: Manual extensionless SVG icon tokens, inline Source insertion, portable rendering and export behaviour.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -19,7 +19,7 @@ The name is the exact filename stem from [the canonical icon folder](../../docs-
 
 ## Source Editor
 
-Place the cursor and choose **Directives → Insert icon**. The action inserts `[[icon:refresh-cw]]` inline and selects `refresh-cw`, ready for replacement with another filename stem. It adds no line breaks or spaces. If source text is selected, the directive is inserted before that text and preserves it.
+Place the cursor and choose **Insert icon** on the Source toolbar. Look for the triangle, square and circle beside the paperclip. The action inserts `[[icon:refresh-cw]]` inline and selects `refresh-cw`, ready for replacement with another filename stem. It adds no line breaks or spaces. If source text is selected, the directive is inserted before that text and preserves it.
 
 The action changes only the editor buffer through its existing captured-range and revision guard. Save persists the source, awaits exact document/Links generation and displays the fresh result. There is no picker, modal or icon-specific Info editor.
 
@@ -43,6 +43,6 @@ The tradeoff is a small artwork payload for each rendered occurrence. A builder 
 
 ## Ownership And Extension
 
-[InlineIconRenderer](../../docs-viewer/build/docs_builder/inline_icons.py) owns Markdown integration. [InlineIconArtwork](../../docs-viewer/services/docs_inline_icon_artwork.py) owns operation-scoped SVG caching, sanitization and portable markup; [icon_asset_path](../../docs-viewer/services/docs_icon_assets.py) owns exact confined lookup. Ordinary and collection builders use it through [payload generation](../../docs-viewer/build/docs_builder/payloads.py). [Directive actions](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js) owns the menu entry and selected filename placeholder.
+[InlineIconRenderer](../../docs-viewer/build/docs_builder/inline_icons.py) owns Markdown integration. [InlineIconArtwork](../../docs-viewer/services/docs_inline_icon_artwork.py) owns operation-scoped SVG caching, sanitization and portable markup; [icon_asset_path](../../docs-viewer/services/docs_icon_assets.py) owns exact confined lookup. Ordinary and collection builders use it through [payload generation](../../docs-viewer/build/docs_builder/payloads.py). The [Source toolbar](../../docs-viewer/runtime/js/management/source-editor/source-toolbar.js) supplies the button. [Directive actions](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js) inserts the token and selects the filename placeholder.
 
 Generated content can use the renderer directly and receive the same result as a manual token. [Collection configuration](Source_Organisation.md#collection-icons) owns collection-to-icon selection; [Related Links](Related_Links.md) owns generated destination-icon presentation. [Toolbar Icons](Toolbar_Icons.md) owns interface icon styling and its explicit public asset projection.

@@ -346,14 +346,14 @@ export function startDocsViewerRuntime(options) {
     panelView: appSession.domains.panelView,
     projectMainView: panelLayout.projectMainView,
     projectMainViewControlState: function (controlId, controlState) {
-      projectMainViewControlState("content-detail", controlId, controlState);
+      projectMainViewControlStates("content-detail", { [controlId]: controlState });
     },
     projectControlStates: function () {
       renderManagementUi();
       renderMainViewControls();
     },
     projectControlState: function (controlId, controlState) {
-      projectMainViewControlState("info-panel", controlId, controlState);
+      projectMainViewControlStates("info-panel", { [controlId]: controlState });
     },
     root: root,
     workspaceConfig: appSession.domains.workspaceConfig,
@@ -646,8 +646,8 @@ export function startDocsViewerRuntime(options) {
       activeViewState: documentViewCoordinator.activeViewState,
       projectAppManagementControlState: projectAppManagementControlState,
       projectIndexViewControlState: projectIndexViewControlState,
-      projectMainViewControlState: function (controlId, controlState) {
-        projectMainViewControlState("management", controlId, controlState);
+      projectMainViewControlStates: function (states) {
+        projectMainViewControlStates("management", states);
       },
       nav: nav,
       renderRecentMode: renderRecentMode,
@@ -791,13 +791,13 @@ export function startDocsViewerRuntime(options) {
     });
   }
 
-  function projectMainViewControlState(ownerId, controlId, controlState) {
-    var owner = String(ownerId || "").trim();
-    var id = String(controlId || "").trim();
-    if (!owner || !id) return;
-    var statesByOwner = mainViewControlStates.get(id) || new Map();
-    statesByOwner.set(owner, controlState || {});
-    mainViewControlStates.set(id, statesByOwner);
+  // Apply one owner's complete set of changes before rendering the toolbar once.
+  function projectMainViewControlStates(ownerId, states) {
+    for (const [id, state] of Object.entries(states)) {
+      const statesByOwner = mainViewControlStates.get(id) || new Map();
+      statesByOwner.set(ownerId, state);
+      mainViewControlStates.set(id, statesByOwner);
+    }
     renderMainViewControls();
   }
 
@@ -891,14 +891,11 @@ export function startDocsViewerRuntime(options) {
       getActiveSourceEditorContextAdapter: function () {
         return activeSourceEditorContextAdapter;
       },
-      projectMainViewControlState: function (controlId, controlState) {
-        projectMainViewControlState("source-editor", controlId, controlState);
+      projectMainViewControlStates: function (states) {
+        projectMainViewControlStates("source-editor", states);
       },
       publicPreviewBase: routeContext.publicPreviewBase || "",
       studioBaseUrl: routeContext.studioBaseUrl || "",
-      sourceEditorActionControlIds: Array.isArray(settings.sourceEditorActionControlIds)
-        ? settings.sourceEditorActionControlIds.slice()
-        : [],
       setActiveSourceEditorContextAdapter: function (adapter) {
         activeSourceEditorContextAdapter = adapter || null;
         if (documentViewCoordinator) documentViewCoordinator.closeInfoIfOpen();

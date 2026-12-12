@@ -48,14 +48,7 @@ import {
 import {
   mountManagedDocsViewerDocumentLinks
 } from "./docs-viewer-management-document-links.js";
-import {
-  DIRECTIVE_ACTIONS_CONTROL_ID,
-  SOURCE_TITLE_CONTROL_ID,
-  createDirectiveActionsMainViewControlHandlers,
-  directiveActionsControlRenderer
-} from "./source-editor/directive-actions.js";
-import { handleSourceBoldControl, SOURCE_BOLD_CONTROL_ID } from "./source-editor/source-editor-bold.js";
-import { handleSourceAddDateControl } from "./source-editor/source-editor-date.js";
+import { runSourceAction, SOURCE_ACTIONS } from "./source-editor/source-toolbar.js";
 import { openSavedResults, renderSavedResultsButton } from "./docs-viewer-saved-searches.js";
 import {
   mountLocalFolderLinkActivation
@@ -106,10 +99,7 @@ startDocsViewerManageApp({
     createDocsViewerManagementAppControlRenderers(),
     createDocsViewerManagementControlRenderers(),
     createDocsViewerManagedTableToolControlRenderers(),
-    {
-      "saved-results-button": renderSavedResultsButton,
-      [DIRECTIVE_ACTIONS_CONTROL_ID]: directiveActionsControlRenderer
-    }
+    { "saved-results-button": renderSavedResultsButton }
   ),
   createSourceAdapter: createDocsViewerManagementSourceAdapter,
   createDocumentSidePane: createDocsViewerBookPane,
@@ -128,14 +118,12 @@ startDocsViewerManageApp({
   ),
   mainViewControlHandlerContributions: Object.assign(
     {},
-    createDirectiveActionsMainViewControlHandlers(),
-    { [SOURCE_BOLD_CONTROL_ID]: handleSourceBoldControl, "source-add-date": handleSourceAddDateControl },
+    Object.fromEntries(SOURCE_ACTIONS.map(button => [button.id, context => runSourceAction(context, button)])),
     managedTableTools.controlHandlers()
   ),
   managementShellRenderers: createDocsViewerManagementShellRenderers(),
   openSavedResults: openSavedResults,
   mountDocumentExtras: mountDocsViewerManageExtras,
   reportPresentationAdapter: reportPresentationAdapter,
-  sourceEditorActionControlIds: [DIRECTIVE_ACTIONS_CONTROL_ID, "source-add-date", SOURCE_TITLE_CONTROL_ID],
   tableDetailAdapter: managedTableDetailAdapter
 });

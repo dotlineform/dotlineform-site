@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
-last_updated: "2026-12-01"
+last_updated: "2026-12-12"
 summary: The Related Links directive, Concept symbol tiles, document and Gallery rows, and the relationship records used to build them.
 parent_id: d-20260419-000000-d2e47b
 ---
@@ -13,7 +13,7 @@ Related Links is a generated section inside a document. It lists incoming docume
 
 ## Authoring Decision
 
-Put `[[links|]]` on its own line. **Directives → Insert related links** inserts it with the caret after the pipe. An optional literal heading, as in `[[links|Further reading]]`, renders as H2 in Catalogue documents and H3 elsewhere. Empty or whitespace-only headings render without a heading. Code examples stay literal. A document without the directive, or with no qualifying links, has no generated section or pin.
+Put `[[links|]]` on its own line. Choose **Insert related links** on the Source toolbar to insert it with the caret after the pipe. An optional literal heading, as in `[[links|Further reading]]`, renders as H2 in Catalogue documents and H3 elsewhere. Empty or whitespace-only headings render without a heading. Code examples stay literal. A document without the directive, or with no qualifying links, has no generated section or pin.
 
 To relate a document without naming it in the prose, choose **Insert doc link**, select the destination, and set **Display** to **Related Links only**. For a Concept, choose **concepts** in the Documents filter. Save records the outgoing link and the destination’s incoming backlink. Each document with a `[[links|]]` section can display its side of the relationship.
 

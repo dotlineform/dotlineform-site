@@ -198,7 +198,6 @@ export function resolveDocsViewerAppBootContext(options) {
         mountDocumentExtras: settings.mountDocumentExtras,
         openSavedResults: settings.openSavedResults,
         reportPresentationAdapter: settings.reportPresentationAdapter,
-        sourceEditorActionControlIds: settings.sourceEditorActionControlIds || [],
         tableDetailAdapter: settings.tableDetailAdapter,
         appShellReady: Promise.resolve(appShellResult),
         appShellResult: appShellResult,

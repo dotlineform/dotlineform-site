@@ -41,10 +41,7 @@ import {
   getDocsViewerActionDefinition,
   resolveDocsViewerAction
 } from "./docs-viewer-action-definitions.js";
-import { SOURCE_BOLD_CONTROL_ID } from "./source-editor/source-editor-bold.js";
-import { SOURCE_TITLE_CONTROL_ID } from "./source-editor/directive-actions.js";
-
-const SOURCE_ACTION_CONTROL_IDS = ["source-directives", SOURCE_BOLD_CONTROL_ID, "source-add-date", SOURCE_TITLE_CONTROL_ID];
+import { SOURCE_ACTIONS } from "./source-editor/source-toolbar.js";
 
 export function createDocsViewerManagementActionContext(options = {}) {
   var selectedDocument = options.selectedDocument || {};
@@ -340,23 +337,18 @@ export function initDocsViewerManagement(context) {
       hidden: actionsHidden,
       actionContext: actionContext
     });
-    if (typeof context.projectMainViewControlState === "function") {
-      context.projectMainViewControlState("edit", projectedReportControls.editDocument.state);
+    if (typeof context.projectMainViewControlStates === "function") {
       var sourceAction = resolveAction(DOCS_VIEWER_ACTION_IDS.EDIT_DOCUMENT, actionContext.documentTarget);
-      context.projectMainViewControlState("collection-open-source", {
-        hidden: actionsHidden || !actionContext.documentTarget?.collection || sourceAction.hidden,
-        disabled: actionsDisabled || sourceAction.disabled
-      });
-      context.projectMainViewControlState("return-to-doc", projectedReportControls.returnToDoc.state);
-      context.projectMainViewControlState("save-markdown-source", {
-        hidden: actionsHidden,
-        disabled: actionsDisabled
-      });
-      SOURCE_ACTION_CONTROL_IDS.forEach(function (controlId) {
-        context.projectMainViewControlState(controlId, {
-          hidden: actionsHidden || !markdownMode,
-          disabled: actionsDisabled
-        });
+      const sourceState = { hidden: actionsHidden || !markdownMode, disabled: actionsDisabled };
+      context.projectMainViewControlStates({
+        edit: projectedReportControls.editDocument.state,
+        "collection-open-source": {
+          hidden: actionsHidden || !actionContext.documentTarget?.collection || sourceAction.hidden,
+          disabled: actionsDisabled || sourceAction.disabled
+        },
+        "return-to-doc": projectedReportControls.returnToDoc.state,
+        "save-markdown-source": { hidden: actionsHidden, disabled: actionsDisabled },
+        ...Object.fromEntries(SOURCE_ACTIONS.map(({ id }) => [id, sourceState]))
       });
     }
     if (editMenuController) editMenuController.render();
@@ -416,7 +408,7 @@ export function initDocsViewerManagement(context) {
       actionController.handleMarkdownSave();
       return true;
     }
-    if (management.managementBusy && SOURCE_ACTION_CONTROL_IDS.includes(controlId)) return false;
+    if (management.managementBusy && SOURCE_ACTIONS.some(button => button.id === controlId)) return false;
     var contributions = context.mainViewControlHandlerContributions || {};
     var contribution = typeof contributions[controlId] === "function"
       ? contributions[controlId]

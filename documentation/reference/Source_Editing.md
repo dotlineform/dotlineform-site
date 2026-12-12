@@ -12,9 +12,9 @@ Manage opens one exact Working source, keeps one complete Markdown buffer and aw
 
 ## Follow a Save
 
-1. **Open the target.** In the Context collection, open a document and choose **Source editor**. The edit action uses the validated detail target `{collection: "works", doc_id}`. On the collection list itself, the Source action targets its ordinary host. An invalid or loading detail cannot supply a target. The editor captures this identity at mount and retains it for read, Save and Directives.
+1. **Open the target.** In the Context collection, open a document and choose **Source editor**. The edit action uses the validated detail target `{collection: "works", doc_id}`. On the collection list itself, the Source action targets its ordinary host. An invalid or loading detail cannot supply a target. The editor captures this identity at mount and retains it for reading, saving and toolbar actions.
 2. **Load the complete buffer.** `GET /docs/source` resolves the configured owner and reads the exact source. The browser checks that the returned identity matches the mounted document, then sets the text and clean baseline. The rendered report remains mounted behind the editor. Source entry closes a pinned Info panel.
-3. **Edit.** Change the Title, Summary or body in the same buffer. Directives edit the captured range. Choose an image from the catalogue or import one immediately. Downloads retain their native Files pending Save. **Save** becomes available when the buffer differs from the saved text or the current draft references a pending File. Undoing back to the saved text disables **Save** again once there are no pending Files referenced by the draft. On Save, the editor checks the Title field, normalizes newlines and submits the full buffer and only Files referenced by its final text. Existing Concepts accept `title: ""`. Other Source documents require a nonblank Title.
+3. **Edit.** Change the Title, Summary or body in the same buffer. Toolbar actions use the current selection or caret. Choose an image from the catalogue or import one immediately. Downloads retain their native Files pending Save. **Save** becomes available when the buffer differs from the saved text or the current draft references a pending File. Undoing back to the saved text disables **Save** again once there are no pending Files referenced by the draft. On Save, the editor checks the Title field, normalizes newlines and submits the full buffer and only Files referenced by its final text. Existing Concepts accept `title: ""`. Other Source documents require a nonblank Title.
 4. **Validate, persist and generate.** The service resolves the exact source, parses the candidate, prepares selected media, writes completed bytes before source, and atomically writes changed Markdown. It passes the prepared record, relationship inputs and media effects to exact generation. Generation writes the by-ID document and affected metadata, completes Links and publication handoff, and returns the committed effects.
 5. **Show the result.** The management source adapter projects the committed record to Index and retained lists. The editor accepts the returned saved text as clean, including any rewritten media paths. The route owner awaits an exact fresh by-ID read and checks request, target and mode before replacing the rendered payload in the same history entry. Position stays with the document. [Source editor](../../docs-viewer/runtime/js/management/source-editor/source-editor.js) · [Save service](../../docs-viewer/services/docs_management_source_service.py) · [Committed records](../../docs-viewer/runtime/js/management/docs-viewer-management-source-adapter.js) · [Fresh display](../../docs-viewer/runtime/js/shared/docs-viewer-route-workflow.js)
 
@@ -26,7 +26,7 @@ Open **Source editor** from the displayed document's controls. In Manage, Option
 
 ## `GET /docs/source`
 
-Use `doc_id` and add `collection` only for a named document. The response carries `ok`, the target, complete `source_text`, a display-safe `path`, `media_options` for image/file suffixes and upload limits, and `supports_page_breaks` and `supports_title_directive` for the Directives menu.
+Use `doc_id` and add `collection` only for a named document. The response carries `ok`, the target, complete `source_text`, a display-safe `path`, `media_options` for image/file suffixes and upload limits, and `supports_page_breaks` and `supports_title_directive` for the **Page break** and **Title** buttons.
 
 Working resolves the exact owner, confines the direct-child Markdown path and checks the immutable front-matter ID against the request. For ordinary documents it also checks membership and parentage in `index-order.json`. Saved Draft and report rules are validated on Save, so an exactly identified source with a readiness or report problem can still be opened for correction. From the exact source the editor loads its own metadata and body together. [Target resolver](../../docs-viewer/services/docs_management_document_target.py)
 
@@ -44,20 +44,29 @@ In a table cell, use `\lvert` or `\rvert` for vertical bars so the Markdown tabl
 
 ## Directives
 
-The menu captures the current adapter, selection and revision before moving focus. Apply serializes into the buffer. The source service handles any later persistence.
+The Source toolbar groups buttons by task. Hover over a button to see its name. When the toolbar needs another row, each group stays together.
+
+- **Document** includes Return to doc, Return to collection when available, and Save Markdown source. A Book chapter uses Table of contents for the collection button.
+- **Formatting** includes Bold, Add date and Title.
+- **Media** includes Add image, Add Catalogue reference, Add file and Insert icon.
+- **Links** includes Insert doc link and Insert related links.
+- **Structure** includes Table options and Page break.
+- **External editor** contains Open in VS Code, which opens the saved file.
+
+The editor shows **Title** and **Page break** only where supported. A toolbar action captures the selection and buffer revision before opening a dialog. **Apply** updates the buffer and **Save** persists it.
 
 | Control | Effect in source |
 | --- | --- |
 | **Add image** / **Edit image** | **Add image** opens the searchable Image Catalogue picker. **Use image** selects an existing record. **Import and insert** saves a new image in Working before you edit the occurrence. Check the suggested alt text and caption. With the caret in an image token or the exact token selected, **Edit image** restores all its fields, including **Image detail**. **Choose image** changes the selection while retaining the occurrence settings. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail](Document_Image_Detail.md) |
 | **Add file** | Insert or edit an exact download reference. The editor holds a new File until Save. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) |
-| **Add Catalogue reference** / **Edit Catalogue reference** | When Directives opens, the item reads **Edit Catalogue reference** if the caret is inside a supported Catalogue token or the selection covers that token exactly. Edit restores its saved fields. Choose a Work, then **Image**, **Inline link**, **Related Links only** or **Hidden**. For **Image** and **Inline link**, choose **Catalogue entry** under **Opens** to link to the Work document. The inline choice inserts an ordinary Markdown link using **Link text**. **Related Links only** adds a Catalogue entry row to the document’s generated section. **This Work in Media View** is the default for a new Work. Selecting a Gallery directly offers Inline link or Hidden. [Catalogue source forms](Document_And_Catalogue_References.md#supported-source-forms) |
+| **Add Catalogue reference** / **Edit Catalogue reference** | The button reads **Edit Catalogue reference** if the caret is inside a supported Catalogue token or the selection covers that token exactly. Edit restores its saved fields. Choose a Work, then **Image**, **Inline link**, **Related Links only** or **Hidden**. For **Image** and **Inline link**, choose **Catalogue entry** under **Opens** to link to the Work document. The inline choice inserts an ordinary Markdown link using **Link text**. **Related Links only** adds a Catalogue entry row to the document’s generated section. **This Work in Media View** is the default for a new Work. Selecting a Gallery directly offers Inline link or Hidden. [Catalogue source forms](Document_And_Catalogue_References.md#supported-source-forms) |
 | **Insert doc link** | **Inline link** inserts a Markdown link using the selected document’s title. **Related Links only** inserts a document reference at the caret or after the selected prose. Save records the relationship. Place `[[links|]]` where its row should appear. [Picker request](#get-docsdocument-link-targets) |
 | **Table options** | Edit the selected table’s column widths and text styles, rules, header row, shading, text size and detail view. [Table options](#table-options) |
 | **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
 | **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |
 
-[Directives owner](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js)
+[Toolbar groups and actions](../../docs-viewer/runtime/js/management/source-editor/source-toolbar.js) · [Directive insertion](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js)
 
 Place the caret between top-level Markdown blocks before choosing **Page break**. When typing `[[pagebreak]]` by hand, put it on its own line with a blank line on either side. Keep code examples in a code block to display the directive literally.
 
@@ -65,7 +74,7 @@ Edit a document’s optional `summary` field in front matter and write its openi
 
 ### Title
 
-In Library, Texts, Context, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar, or use **Directives → Title**. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
+In Library, Texts, Context, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
 
 The **List title** preview in Living Memory shows the main title only, matching its flat list. Move the standalone `[[title]]` in Source if a piece opens with content before the heading. To convert an existing Markdown heading and subtitle in place, replace them with a standalone `[[title]]`. A handwritten Markdown heading remains available when the reading-page wording or formatting is authored independently.
 
@@ -79,7 +88,7 @@ Edit both passages and the continuation as ordinary Markdown and choose **Save**
 
 ### Table options
 
-In Source, place the caret anywhere in a standalone Markdown table or select the table, then choose **Directives → Table options**. The dialog opens with the table’s existing settings. For **Relative widths**, enter one positive whole number per column, separated by spaces. Both `20 40 40` and `1 2 2` give the last two columns equal space. A blank field uses automatic widths.
+In Source, place the caret anywhere in a standalone Markdown table or select the table, then choose **Table options**. The dialog opens with the table’s existing settings. For **Relative widths**, enter one positive whole number per column, separated by spaces. Both `20 40 40` and `1 2 2` give the last two columns equal space. A blank field uses automatic widths.
 
 **Bold columns** and **Large-text columns** each accept a space-separated list of column numbers, counting from 1 on the left. Enter `2 4` to style the second and fourth columns, or leave the field blank. A column can use both styles. Bold and large text (1.375rem) apply to body cells in the reader and Table Detail. With **First row is a header** turned off, the first row also receives the column styles.
 

@@ -67,6 +67,14 @@ function applyControlIdentity(parts, control, surfaceId) {
   }
 }
 
+// Keep stable controls mounted through state changes so keyboard focus survives.
+function placeChildren(parent, children) {
+  if (parent.children.length !== children.length || children.some((child, i) => parent.children[i] !== child)) {
+    parent.replaceChildren(...children);
+  }
+  parent.hidden = children.every(child => child.hidden);
+}
+
 export function createDocsViewerControlSurfaceHost(options) {
   var settings = options || {};
   var mount = settings.mount || null;
@@ -109,6 +117,27 @@ export function createDocsViewerControlSurfaceHost(options) {
     bound = true;
   }
 
+  function renderControl(control, parent) {
+    var renderer = rendererFor(renderers, control.renderer);
+    if (!renderer) {
+      throw new Error("Docs Viewer control " + control.id + " has no renderer contribution: " + control.renderer);
+    }
+    var existingRoot = Array.from(parent.children).find(function (child) {
+      return child.dataset && child.dataset.docsViewerControl === control.id;
+    }) || null;
+    var parts = renderedParts(renderer({
+      control: control,
+      document: mount.ownerDocument,
+      existingRoot: existingRoot,
+      mount: mount,
+      surfaceId: surfaceId
+    }));
+    if (!parts.root) throw new Error("Docs Viewer control renderer returned no element: " + control.renderer);
+    applyControlIdentity(parts, control, surfaceId);
+    applyControlState(parts, control);
+    return parts.root;
+  }
+
   function render(state) {
     if (!mount) return [];
     var activeState = state || {};
@@ -118,32 +147,30 @@ export function createDocsViewerControlSurfaceHost(options) {
       controlStateById: activeState.controlStateById,
       surfaceId: surfaceId
     });
-    var roots = controls.map(function (control) {
-      var renderer = rendererFor(renderers, control.renderer);
-      if (!renderer) {
-        throw new Error("Docs Viewer control " + control.id + " has no renderer contribution: " + control.renderer);
+    const roots = [];
+    let index = 0;
+    while (index < controls.length) {
+      const { groupLabel } = controls[index];
+      if (!groupLabel) {
+        roots.push(renderControl(controls[index++], mount));
+        continue;
       }
-      var existingRoot = Array.from(mount.children).find(function (child) {
-        return child.dataset && child.dataset.docsViewerControl === control.id;
-      }) || null;
-      var parts = renderedParts(renderer({
-        control: control,
-        document: mount.ownerDocument,
-        existingRoot: existingRoot,
-        mount: mount,
-        surfaceId: surfaceId
-      }));
-      if (!parts.root) throw new Error("Docs Viewer control renderer returned no element: " + control.renderer);
-      applyControlIdentity(parts, control, surfaceId);
-      applyControlState(parts, control);
-      return parts.root;
-    });
-    var currentRoots = Array.from(mount.children);
-    var orderChanged = currentRoots.length !== roots.length || roots.some(function (root, index) {
-      return currentRoots[index] !== root;
-    });
-    if (orderChanged) mount.replaceChildren.apply(mount, roots);
-    mount.hidden = roots.every(function (root) { return root.hidden; });
+      // Adjacent controls with the same label wrap as one accessible group.
+      let group = mount.children[roots.length];
+      if (group?.dataset.docsViewerControlGroup !== groupLabel) {
+        group = mount.ownerDocument.createElement("div");
+        group.dataset.docsViewerControlGroup = groupLabel;
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", groupLabel);
+      }
+      const buttons = [];
+      while (controls[index]?.groupLabel === groupLabel) {
+        buttons.push(renderControl(controls[index++], group));
+      }
+      placeChildren(group, buttons);
+      roots.push(group);
+    }
+    placeChildren(mount, roots);
     bind();
     return controls;
   }

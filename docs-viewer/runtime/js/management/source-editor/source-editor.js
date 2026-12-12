@@ -7,8 +7,8 @@ import {
 } from "../docs-viewer-management-document-target.js";
 import { localFolderPasteReplacement } from "./local-folder-links.js";
 import { sourceBodyStart, sourceTitleError } from "./source-buffer.js";
-import { SOURCE_BOLD_CONTROL_ID } from "./source-editor-bold.js";
-import { SOURCE_TITLE_CONTROL_ID } from "./directive-actions.js";
+import { SOURCE_ACTIONS } from "./source-toolbar.js";
+import { createMediaTokenLookup } from "./media-token-contribution.js";
 import { createPendingSourceMedia } from "./source-editor-pending-media.js";
 
 function cleanString(value) {
@@ -98,36 +98,35 @@ function dirtyNow(state) {
   return source !== state.lastCleanSource || state.pendingMedia.selected(source).length > 0;
 }
 
-function projectBoldControl(state) {
-  if (typeof state.projectMainViewControlState !== "function") return;
-  var disabled = state.busy || !state.loaded || !state.textarea
-    || state.textarea.selectionStart === state.textarea.selectionEnd;
-  if (state.boldControlDisabled === disabled) return;
-  state.boldControlDisabled = disabled;
-  state.projectMainViewControlState(SOURCE_BOLD_CONTROL_ID, { disabled: disabled });
+function projectSourceControls(state) {
+  if (!state.projectMainViewControlStates) return;
+  const { busy, loaded, dirtyValue, textarea, sourceEditorAdapter: adapter } = state;
+  const selection = { start: textarea.selectionStart, end: textarea.selectionEnd };
+  const hasSelection = selection.start !== selection.end;
+  const family = loaded ? adapter.mediaTokenAtSelection(selection)?.family : undefined;
+  const previous = state.toolbarState;
+  if (previous && previous.busy === busy && previous.loaded === loaded && previous.dirtyValue === dirtyValue
+    && previous.hasSelection === hasSelection && previous.family === family) return;
+  state.toolbarState = { busy, loaded, dirtyValue, hasSelection, family };
+  const controls = {
+    "save-markdown-source": { busy, disabled: busy || !loaded || !dirtyValue },
+    "return-to-doc": { busy, disabled: busy }
+  };
+  for (const button of SOURCE_ACTIONS) {
+    controls[button.id] = {
+      busy,
+      disabled: busy || !loaded || Boolean(button.requiresSelection && !hasSelection),
+      hidden: Boolean(button.capability && !adapter[button.capability])
+    };
+    if (family && button.family === family) controls[button.id].label = button.editLabel;
+  }
+  state.projectMainViewControlStates(controls);
 }
 
 function projectDirty(state) {
   state.dirtyValue = dirtyNow(state);
   setHidden(state.dirty, !state.dirtyValue);
-  if (typeof state.projectMainViewControlState === "function") {
-    state.projectMainViewControlState("save-markdown-source", {
-      busy: state.busy,
-      disabled: state.busy || !state.loaded || !state.dirtyValue
-    });
-    state.projectMainViewControlState("return-to-doc", {
-      busy: state.busy,
-      disabled: state.busy
-    });
-    (state.sourceActionControlIds || []).forEach(function (controlId) {
-      state.projectMainViewControlState(controlId, {
-        hidden: controlId === SOURCE_TITLE_CONTROL_ID && !state.sourceEditorAdapter?.supportsTitleDirective,
-        busy: state.busy,
-        disabled: state.busy || !state.loaded
-      });
-    });
-    projectBoldControl(state);
-  }
+  projectSourceControls(state);
 }
 
 function setBusy(state, busy) {
@@ -180,6 +179,7 @@ function replaceCapturedRange(state, capture, value, selectionMode) {
 }
 
 function createSourceEditorContextAdapter(context, state) {
+  const lookupMediaToken = createMediaTokenLookup();
   function isCurrent() { return state.sourceEditorAdapter === adapter && state.loaded && Boolean(state.textarea); }
   var adapter = {
     isCurrent: isCurrent,
@@ -187,6 +187,9 @@ function createSourceEditorContextAdapter(context, state) {
     supportsTitleDirective: false,
     captureSelection: function () {
       return Object.assign(sourceSelection(state), { revision: state.bufferRevision });
+    },
+    mediaTokenAtSelection: function (selection) {
+      return lookupMediaToken(adapter.getBufferSnapshot(), selection);
     },
     addSourceMedia: function (mediaKind, action, source) {
       if (!isCurrent() || !capturedRangeIsCurrent(state, action.capture)) return Promise.resolve(null);
@@ -420,15 +423,12 @@ function addSourceMedia(context, state, mediaKind, action, source) {
 function bindEvents(context, state) {
   var root = context.root || document;
   var services = context.sourceEditorServices || {};
-  state.projectMainViewControlState = services.projectMainViewControlState;
-  state.sourceActionControlIds = Array.isArray(services.sourceEditorActionControlIds)
-    ? services.sourceEditorActionControlIds.map(cleanString).filter(Boolean)
-    : [];
+  state.projectMainViewControlStates = services.projectMainViewControlStates;
   state.onInput = function () {
     state.bufferRevision += 1;
     projectDirty(state);
   };
-  state.onSelectionChange = function () { projectBoldControl(state); };
+  state.onSelectionChange = function () { projectSourceControls(state); };
   state.onPaste = function (event) {
     var capability = typeof services.localFolderLinksCapability === "function" ? services.localFolderLinksCapability() : null;
     if (!state.loaded || state.busy || !capability || capability.authoring !== true) return;
@@ -471,7 +471,6 @@ function bindEvents(context, state) {
   if (state.root) state.root.addEventListener("click", state.onClick);
   if (root && state.onToolbarSave) root.addEventListener("docs-viewer-source-editor-save", state.onToolbarSave);
   window.addEventListener("beforeunload", state.onBeforeUnload);
-  projectDirty(state);
 }
 
 function unbindEvents(context, state) {
@@ -482,9 +481,8 @@ function unbindEvents(context, state) {
   if (state.root && state.onClick) state.root.removeEventListener("click", state.onClick);
   if (root && state.onToolbarSave) root.removeEventListener("docs-viewer-source-editor-save", state.onToolbarSave);
   if (state.onBeforeUnload) window.removeEventListener("beforeunload", state.onBeforeUnload);
-  state.projectMainViewControlState = null;
-  state.boldControlDisabled = null;
-  state.sourceActionControlIds = [];
+  state.projectMainViewControlStates = null;
+  state.toolbarState = null;
 }
 
 function restoreRenderedContent(context, state) {
@@ -503,7 +501,7 @@ function restoreRenderedContent(context, state) {
 
 export function createDocsViewerSourceEditorMode() {
   var state = {
-    boldControlDisabled: null,
+    toolbarState: null,
     busy: false,
     saving: false,
     bufferRevision: 0,
@@ -516,11 +514,10 @@ export function createDocsViewerSourceEditorMode() {
     root: null,
     renderedScrollTop: 0,
     renderedTextNodes: [],
-    sourceActionControlIds: [],
     status: null,
     target: null,
     textarea: null,
-    projectMainViewControlState: null
+    projectMainViewControlStates: null
   };
 
   return {
@@ -547,8 +544,8 @@ export function createDocsViewerSourceEditorMode() {
         clearMore: true
       });
       renderEditorShell(context, state);
-      bindEvents(context, state);
       state.sourceEditorAdapter = createSourceEditorContextAdapter(context, state);
+      bindEvents(context, state);
       var services = context.sourceEditorServices || {};
       if (typeof services.setActiveSourceEditorContextAdapter === "function") {
         services.setActiveSourceEditorContextAdapter(state.sourceEditorAdapter);

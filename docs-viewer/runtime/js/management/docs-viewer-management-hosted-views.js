@@ -1,10 +1,7 @@
 import {
   DOCS_VIEWER_ACTION_IDS
 } from "./docs-viewer-action-definitions.js";
-import {
-  directiveActionsControlDefinition, SOURCE_TITLE_CONTROL_ID
-} from "./source-editor/directive-actions.js";
-import { SOURCE_BOLD_CONTROL_ID } from "./source-editor/source-editor-bold.js";
+import { SOURCE_TOOLBAR } from "./source-editor/source-toolbar.js";
 
 export function createDocsViewerManagementViewDefinitions() {
   return {
@@ -81,74 +78,16 @@ export function createDocsViewerManagementViewDefinitions() {
         features: ["management", "source-editing"],
         renderer: "collection-open-source"
       },
-      {
-        id: "return-to-doc",
-        label: "Return to doc",
+      ...SOURCE_TOOLBAR.map(({ id, label, actionId, groupLabel }) => ({
+        id, label, actionId, groupLabel,
         ownerType: "view",
         ownerViewId: "rendered-document",
         modeIds: ["markdown-source"],
         surfaceId: "main-view",
         appKinds: ["manage"],
         features: ["source-editing"],
-        renderer: "return-to-doc"
-      },
-      {
-        id: "return-to-collection",
-        label: "Return to collection",
-        ownerType: "view",
-        ownerViewId: "rendered-document",
-        modeIds: ["markdown-source"],
-        surfaceId: "main-view",
-        appKinds: ["manage"],
-        features: ["source-editing"],
-        renderer: "return-to-collection"
-      },
-      {
-        id: "save-markdown-source",
-        actionId: DOCS_VIEWER_ACTION_IDS.MARKDOWN_SAVE,
-        label: "Save Markdown source",
-        ownerType: "view",
-        ownerViewId: "rendered-document",
-        modeIds: ["markdown-source"],
-        surfaceId: "main-view",
-        appKinds: ["manage"],
-        features: ["source-editing"],
-        renderer: "markdown-source-save"
-      },
-      directiveActionsControlDefinition(),
-      {
-        id: SOURCE_BOLD_CONTROL_ID,
-        label: "Bold",
-        ownerType: "view",
-        ownerViewId: "rendered-document",
-        modeIds: ["markdown-source"],
-        surfaceId: "main-view",
-        appKinds: ["manage"],
-        features: ["source-editing"],
-        renderer: SOURCE_BOLD_CONTROL_ID
-      },
-      {
-        id: "source-add-date",
-        label: "Add date",
-        ownerType: "view",
-        ownerViewId: "rendered-document",
-        modeIds: ["markdown-source"],
-        surfaceId: "main-view",
-        appKinds: ["manage"],
-        features: ["source-editing"],
-        renderer: "source-add-date"
-      },
-      {
-        id: SOURCE_TITLE_CONTROL_ID,
-        label: "Title",
-        ownerType: "view",
-        ownerViewId: "rendered-document",
-        modeIds: ["markdown-source"],
-        surfaceId: "main-view",
-        appKinds: ["manage"],
-        features: ["source-editing"],
-        renderer: SOURCE_TITLE_CONTROL_ID
-      }
+        renderer: id
+      }))
     ]
   };
 }

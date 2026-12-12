@@ -36,13 +36,7 @@ function normalizeCalendarDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : "";
 }
 
-export function handleSourceAddDateControl(context) {
-  var detail = context.detail;
-  if (detail.eventType !== "click" || detail.target.disabled || detail.target.hidden) return;
-  var adapter = context.sourceEditorServices?.getActiveSourceEditorContextAdapter?.();
-  if (!adapter?.isCurrent()) return;
-
-  var capture = adapter.captureSelection();
+export function handleSourceAddDateControl({ root, adapter, capture }) {
   var source = adapter.getBufferSnapshot().value;
   var header = /^(---[ \t]*\n)([\s\S]*?)\n(---[ \t]*(?:\n|$))/.exec(source);
   if (!header) {
@@ -68,7 +62,7 @@ export function handleSourceAddDateControl(context) {
   }
 
   return openDocsViewerManagementModal({
-    root: context.root,
+    root,
     title: editing ? "Edit date" : "Add date",
     size: "compact",
     submitOnEnter: !editing,

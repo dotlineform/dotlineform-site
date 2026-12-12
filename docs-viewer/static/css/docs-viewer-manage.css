@@ -45,25 +45,39 @@
   right: max(2 * (var(--docs-viewer-control-height) + var(--docs-viewer-top-row-gap)), 100% - var(--docs-viewer-document-start) - var(--docs-viewer-document-width));
 }
 
-/* Source's three controls share the document's left edge and one row. */
-.docsViewer[data-docs-viewer-app-kind="manage"][data-document-display-mode="markdown-source"] .docsViewer__topRow .docsViewer__mainViewToolbar{
-  position: absolute;
-  top: 0;
-  left: var(--docs-viewer-document-start);
-  font-size: inherit;
-  flex-wrap: nowrap;
-}
+/* Keep Source on the document axis and let whole groups wrap above the editor. */
+.docsViewer[data-document-display-mode="markdown-source"] .docsViewer__topRow{
+  grid-template-columns:
+    auto
+    minmax(0, calc(var(--docs-viewer-document-start) - 2 * var(--docs-viewer-toolbar-icon-size) - 2 * var(--docs-viewer-top-row-gap)))
+    minmax(0, 1fr)
+    auto
+    auto;
 
-.docsViewer[data-docs-viewer-app-kind="manage"][data-document-display-mode="markdown-source"] .docsViewer__mainViewToolbarControlGroup{
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.38rem;
-}
+  & .docsViewer__topBar{
+    display: contents;
+  }
 
-@media (width <= 820px), (width <= 960px) and (height < 35rem){
-  .docsViewer[data-docs-viewer-app-kind="manage"][data-document-display-mode="markdown-source"] .docsViewer__topRow .docsViewer__mainViewToolbar{
-    position: static;
+  & .docsViewer__mainViewToolbar{
+    grid-column: 3;
+    font-size: inherit;
+    max-width: none;
+    justify-content: flex-start;
+  }
+
+  & .docsViewer__mainViewToolbarActions{
+    display: flex;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    margin-left: 0;
+    gap: 0.38rem 1.25rem;
+  }
+
+  & [data-docs-viewer-control-group]:not([hidden]){
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.38rem;
   }
 }
 
@@ -159,6 +173,10 @@
   mask-image: url("../icons/globe.svg");
 }
 
+.docsViewer__icon--graph-star{
+  mask-image: url("../icons/graph-star.svg");
+}
+
 .docsViewer__icon--heading-1{
   mask-image: url("../icons/heading-1.svg");
 }
@@ -195,12 +213,12 @@
   mask-image: url("../icons/pen.svg");
 }
 
-.docsViewer__icon--puzzle{
-  mask-image: url("../icons/puzzle.svg");
-}
-
 .docsViewer__icon--refresh-cw{
   mask-image: url("../icons/refresh-cw.svg");
+}
+
+.docsViewer__icon--shapes{
+  mask-image: url("../icons/shapes.svg");
 }
 
 .docsViewer__icon--square-arrow-right-exit{
@@ -1473,7 +1491,6 @@ html:has(.docsViewer[data-image-catalogue]){
 }
 
 .imageCatalogue__heading,
-.imageCatalogue__content figcaption,
 .imageCatalogue__details dl div{
   justify-content: space-between;
 }
@@ -1619,10 +1636,17 @@ html:has(.docsViewer[data-image-catalogue]){
 
 .imageCatalogue__content figcaption,
 .imageCatalogue__details dl div{
-  display: flex;
-  gap: 0.75rem;
   color: var(--docs-viewer-muted);
   padding-block: 0.6rem;
+}
+
+.imageCatalogue__content figcaption{
+  text-align: right;
+}
+
+.imageCatalogue__details dl div{
+  display: flex;
+  gap: 0.75rem;
 }
 
 .imageCatalogue__details{

@@ -20,7 +20,7 @@ function imageDetails(stem, image, client) {
         <div class="imageCatalogue__preview">
           <img src="${escapeHtml(imagePreviewUrl(client, image.preview))}" alt="${escapeHtml(image.display_name)}">
         </div>
-        <figcaption><span>Image preview</span><span>${escapeHtml(format)} <span data-dimensions></span></span></figcaption>
+        <figcaption>${escapeHtml(format)} <span data-dimensions></span></figcaption>
       </figure>
       <div class="imageCatalogue__details">
         <h2>Image details</h2>

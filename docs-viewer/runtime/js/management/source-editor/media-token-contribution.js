@@ -6,36 +6,26 @@ import {
 } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
-/** Resolve both menu labels and their modal selections from the same source snapshot. */
-export function captureMediaTokenActions(snapshot, selection) {
-  var source = snapshot.value;
-  var bodyStart = sourceBodyStart(source);
-  var tokens = parseSourceTokens(source.slice(bodyStart), function (raw, location) {
-    return parseImageToken(raw, location) || parseCatalogueToken(raw, location);
-  });
-  var token = sourceTokenAtSelection(tokens, {
-    start: selection.start - bodyStart,
-    end: selection.end - bodyStart
-  });
-  var tokenCapture = token && {
-    start: token.start + bodyStart,
-    end: token.end + bodyStart,
-    text: token.raw,
-    revision: snapshot.revision
-  };
-  var imageToken = token?.family === "image" ? token : null;
-  var catalogueToken = token?.family === "catalogue" ? token : null;
-  return {
-    source: source,
-    image: {
-      label: imageToken ? "Edit image" : "Add image",
-      token: imageToken,
-      capture: imageToken ? tokenCapture : selection
-    },
-    catalogue: {
-      label: catalogueToken ? "Edit Catalogue reference" : "Add Catalogue reference",
-      token: catalogueToken,
-      capture: catalogueToken ? tokenCapture : selection
+/** One mounted editor shares parsed occurrences between tooltips and activation. */
+export function createMediaTokenLookup() {
+  let parsedRevision;
+  let tokens;
+  return function mediaTokenAtSelection({ value, revision }, selection) {
+    if (revision !== parsedRevision) {
+      // Tokens are single-line. Avoid parsing the buffer while typing ordinary prose.
+      const { start, end } = selection;
+      const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+      const lineEnd = value.indexOf("\n", start);
+      const line = value.slice(lineStart, lineEnd < 0 ? value.length : lineEnd);
+      const opening = line.indexOf("[[");
+      if (opening < 0 || lineStart + opening > start || line.lastIndexOf("]]") < end - lineStart - 2) return null;
+      const bodyStart = sourceBodyStart(value);
+      tokens = parseSourceTokens(value.slice(bodyStart), (raw, location) => {
+        const absolute = { start: bodyStart + location.start };
+        return parseImageToken(raw, absolute) || parseCatalogueToken(raw, absolute);
+      });
+      parsedRevision = revision;
     }
+    return sourceTokenAtSelection(tokens, selection);
   };
 }

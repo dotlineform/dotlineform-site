@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260528-224754-964108
 title: Panel Hosts and Control Surfaces
 added_date: "2026-05-28 22:47:54"
-last_updated: "2026-11-18"
+last_updated: "2026-12-12"
 summary: Current panel lifecycle, five control surfaces and exact caller-owned targets.
 parent_id: d-20260424-000000-50b63f
 
@@ -40,7 +40,7 @@ Manage contributes [definitions](../../docs-viewer/runtime/js/management/docs-vi
 
 The displayed-document owner supplies an exact ordinary or `{collection, doc_id}` target. A collection-list display supplies its ordinary report host; validated detail supplies its member. Loading or invalid detail does not fall back to the host. Edit supplies Source, Rebuild, VS Code, readiness, Star, Thumb and Copy link according to current action policy. Collection contributions retain their own handlers and may be placed in this host without changing their target.
 
-Source owns an immutable session target and the unsaved buffer. Its return, Save, Directives and Add date controls belong to `main-view`; directives capture the adapter and selection before moving focus. [Source Editing](Source_Editing.md) owns validation, persistence, rebuild and fresh display.
+Source owns an immutable session target and the unsaved buffer. Its [toolbar](../../docs-viewer/runtime/js/management/source-editor/source-toolbar.js) registers individual buttons on `main-view`. The surface host keeps adjacent controls with the same `groupLabel` together in a named group. The editor submits button state changes together so the host renders once and retains focus. [Source Editing](Source_Editing.md) owns validation, persistence, rebuild and fresh display.
 
 Collection Actions uses immutable checked IDs from that mounted report for Export/package, and its explicit collection for import/new. The ordinary Index has no checkbox-selection owner. Its row context menu supplies the invoked ordinary document independently of whichever document is displayed. Structural/delete commands retain their subtree semantics. [Source Organisation](Source_Organisation.md) and [Collections and Books](Collections_And_Books.md) own those workflows.
 
@@ -56,6 +56,6 @@ Hosted stateful modules can implement `load → mount → update → unmount →
 
 ## Changing A Control
 
-Trace one change through the focused browser owner, definition/eligibility, existing mount, renderer, state projection and dispatch. If it performs an operation, carry the resolved target into that operation's existing workflow; required server work remains with persistence/generation/transfer owners. Keep composite controls, including Review packages and Source Directives, together while their internal items share that lifecycle.
+Trace one change through the focused browser owner, definition/eligibility, existing mount, renderer, state projection and dispatch. If it performs an operation, carry the resolved target into that operation's existing workflow; required server work remains with persistence/generation/transfer owners. Use a composite control for items that share a lifecycle, such as Review packages. Use `groupLabel` for independently dispatched buttons that should wrap together.
 
 Then locate its [styles](CSS_Ownership.md), [artwork](Toolbar_Icons.md) and actual entrypoint. A shared/public change must follow [explicit public projection](Public_Docs_Route_Shell.md#maintenance). Readiness is a separate [route state](Route_Ready_State.md), and public/private import boundaries remain with [Runtime Ownership](Runtime_Module_Ownership.md).

@@ -67,7 +67,7 @@ Working records distinct stems under collection and document ID in `working/gene
 
 ## Add A New Image Or Download
 
-1. In Source, choose **Directives → Add image**. Search for an image and choose **Use image**, or choose **Import and insert** to add a new one to Working. Check the alt text, caption, summary, placement and detail setting for this occurrence. A completed import remains in the catalogue even if you cancel insertion or discard the draft.
+1. On the Source toolbar, choose **Add image**. Search for an image and choose **Use image**, or choose **Import and insert** to add a new one to Working. Check the alt text, caption, summary, placement and detail setting for this occurrence. A completed import remains in the catalogue even if you cancel insertion or discard the draft.
 2. For a download, choose **Add file** and review the link label. **Save** uploads only the downloads still referenced in the buffer, copies prepared images to the document's media paths, writes the source and awaits generation and publication handoff. Discard releases pending downloads.
 3. Use **Edit → Thumb** separately when the document needs artwork in collection lists. [Assigned document thumbnails](#assigned-document-thumbnails)
 
@@ -77,7 +77,7 @@ The token keeps its authored filename. For the catalogue reference `sheet.webp`,
 
 For an iPhone JPEG containing an auxiliary HDR gain map, import uses the primary photograph. Images migrated from the previous 800px workflow keep their available pixels. To use a larger source for one occurrence, import it with a distinct stem and choose that image for the occurrence. [Migration and reader checks](../deliveries/Shared_Media_Encoder_And_Document_Images.md#reader-evidence)
 
-To reopen an image occurrence, place the caret inside its token or select the exact token, then choose **Directives → Edit image**. Turning on **Add caption** fills an empty Caption field with the current alt text. **Choose image** lets you switch to a different catalogue image while keeping the current presentation fields. Review the alt text and caption before applying. Use **Add file** from an authored download link to reopen its dialog and change its label or replace its file. Identical prepared bytes are reused. Competing selected Files for one destination report a conflict. [Source media preparation](../../docs-viewer/services/docs_source_media_service.py) · [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
+To reopen an image occurrence, place the caret inside its token or select the exact token, then choose **Edit image**. Turning on **Add caption** fills an empty Caption field with the current alt text. **Choose image** lets you switch to a different catalogue image while keeping the current presentation fields. Review the alt text and caption before applying. Use **Add file** from an authored download link to reopen its dialog and change its label or replace its file. Identical prepared bytes are reused. Competing selected Files for one destination report a conflict. [Source media preparation](../../docs-viewer/services/docs_source_media_service.py) · [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
 
 ## Source Save Media Adoption
 
