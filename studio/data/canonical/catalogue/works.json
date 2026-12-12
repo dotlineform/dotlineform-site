@@ -87352,6 +87352,22 @@
       "medium": "digital c-type print",
       "width_px": 1200,
       "height_px": 1200
+    },
+    "05450": {
+      "work_id": "05450",
+      "series_id": "037",
+      "project_folder": "doll",
+      "project_filename": "doll still life 1 (mesh).jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "doll still life 1 (mesh)",
+      "width_cm": 10.2,
+      "height_cm": 10.2,
+      "year": 2005,
+      "year_display": "2005",
+      "medium": "giclée print",
+      "width_px": 1200,
+      "height_px": 1200
     }
   }
 }
