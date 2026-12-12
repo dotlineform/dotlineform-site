@@ -44,7 +44,11 @@ export const imageListHtml = `
   <div class="imageCatalogue__collections docsViewerReport__collectionFilters" role="group" aria-label="Filter images by collection"></div>
   <div class="imageCatalogue__list" aria-label="Images" role="group"></div>`;
 
-export function mountImageList(host, catalogue, { client, docsBasePath }, onSelect, setError, view = { filter: "", query: "" }) {
+function imageListView() {
+  return { filter: "", query: "", selection: new Set() };
+}
+
+export function mountImageList(host, catalogue, { client, docsBasePath, multiple = false }, onSelect, setError, view = imageListView()) {
   const search = host.querySelector('[type="search"]');
   search.value = view.query;
   addCollectionFilters(host, catalogue.collections);
@@ -54,13 +58,18 @@ export function mountImageList(host, catalogue, { client, docsBasePath }, onSele
   const empty = document.createElement("p");
   empty.textContent = "No images found.";
   list.append(empty);
+  let visible;
   let selected;
+  let anchor;
 
-  function select(stem) {
-    rows.get(selected)?.button.setAttribute("aria-pressed", "false");
-    selected = stem;
-    rows.get(stem)?.button.setAttribute("aria-pressed", "true");
-    onSelect(stem);
+  function select(stem, next) {
+    for (const key of view.selection) {
+      if (!next.has(key)) rows.get(key)?.button.setAttribute("aria-pressed", "false");
+    }
+    view.selection = next;
+    for (const key of next) rows.get(key).button.setAttribute("aria-pressed", "true");
+    selected = next.has(stem) ? stem : next.values().next().value;
+    onSelect(selected, next.size);
   }
 
   function matches(stem, image) {
@@ -75,13 +84,20 @@ export function mountImageList(host, catalogue, { client, docsBasePath }, onSele
 
   function filterRows(preferred = selected) {
     const query = view.query.trim().toLowerCase();
-    let first;
+    const next = new Set();
+    visible = [];
     for (const [stem, row] of rows) {
       row.button.hidden = !matches(stem, row.image) || !row.search.includes(query);
-      if (!row.button.hidden) first ??= stem;
+      if (row.button.hidden) continue;
+      visible.push(stem);
+      if (multiple && view.selection.has(stem)) next.add(stem);
     }
-    empty.hidden = Boolean(first);
-    select(rows.has(preferred) && !rows.get(preferred).button.hidden ? preferred : first);
+    empty.hidden = visible.length > 0;
+    if (!next.size && visible.length) {
+      next.add(rows.has(preferred) && !rows.get(preferred).button.hidden ? preferred : visible[0]);
+    }
+    select(preferred, next);
+    anchor = selected;
     rows.get(selected)?.button.scrollIntoView({ block: "nearest" });
   }
 
@@ -166,10 +182,29 @@ export function mountImageList(host, catalogue, { client, docsBasePath }, onSele
   });
   list.addEventListener("click", event => {
     const row = event.target.closest("button");
-    if (row && row.dataset.stem !== selected) select(row.dataset.stem);
+    if (!row) return;
+    const stem = row.dataset.stem;
+    if (multiple && event.shiftKey && anchor) {
+      const start = visible.indexOf(anchor);
+      const end = visible.indexOf(stem);
+      select(stem, new Set(visible.slice(Math.min(start, end), Math.max(start, end) + 1)));
+      return;
+    }
+    anchor = stem;
+    if (multiple && event.metaKey) {
+      const next = new Set(view.selection);
+      if (!next.delete(stem)) next.add(stem);
+      select(stem, next);
+    } else if (stem !== selected || view.selection.size > 1) {
+      select(stem, new Set([stem]));
+    }
   });
   return {
     render,
+    selectedImages() {
+      if (view.selection.size === 1) return [rows.get(selected).image];
+      return visible.filter(stem => view.selection.has(stem)).map(stem => rows.get(stem).image);
+    },
     get collection() { return view.filter === UNUSED ? "" : view.filter; },
     updateUses() {
       if (view.filter !== UNUSED) return;
@@ -184,18 +219,20 @@ export function mountImageList(host, catalogue, { client, docsBasePath }, onSele
   };
 }
 
-/** The import commits independently. Only the chosen image goes to the occurrence dialog. */
-export async function pickCatalogueImage(options) {
+/** An import commits independently and supplies just the newly imported image. */
+export async function pickCatalogueImages(options) {
   const catalogue = await loadImageCatalogue(options.client);
-  const view = { filter: "", query: "" };
+  const view = imageListView();
   let selected;
   while (true) {
+    let list;
     const choice = await openDocsViewerManagementModal({
       root: options.root, title: "Add image", size: "imagePicker", focusSelector: '[type="search"]',
       bodyHtml: `<div class="imageCatalogue__picker">
         <div class="imageCatalogue__rail">${imageListHtml}</div>
         <div class="imageCatalogue__preview"></div>
-      </div>`,
+      </div>
+      ${options.multiple ? '<p class="docsViewer__modalNote muted small">Shift-click to select a range. ⌘-click to add or remove an image.</p>' : ""}`,
       actions: [
         { role: "import-and-insert", label: "Import and insert" },
         { role: "modal-cancel", label: "Cancel" },
@@ -204,10 +241,11 @@ export async function pickCatalogueImage(options) {
       onOpen(api) {
         const preview = api.host.querySelector(".imageCatalogue__preview");
         const primary = api.host.querySelector('[data-role="modal-primary"]');
-        const list = mountImageList(api.host, catalogue, options, stem => {
+        list = mountImageList(api.host, catalogue, options, (stem, count) => {
+          primary.disabled = !count;
+          primary.textContent = count > 1 ? `Use ${count} images` : "Use image";
           if (stem && stem === selected && preview.firstElementChild) return;
           selected = stem;
-          primary.disabled = !stem;
           const image = catalogue.images[stem];
           preview.innerHTML = image
             ? `<img src="${escapeHtml(imagePreviewUrl(options.client, image.preview))}" alt="${escapeHtml(image.display_name)}">`
@@ -218,8 +256,8 @@ export async function pickCatalogueImage(options) {
           api.close({ import: true, collection: list.collection }));
       }
     });
-    if (!choice.import) return choice.confirmed ? catalogue.images[selected] : null;
+    if (!choice.import) return choice.confirmed ? list.selectedImages() : null;
     const imported = await chooseCatalogueImageImport(catalogue, { ...options, collection: choice.collection });
-    if (imported.confirmed) return { ...imported.result.image, warnings: imported.result.warnings };
+    if (imported.confirmed) return [{ ...imported.result.image, warnings: imported.result.warnings }];
   }
 }

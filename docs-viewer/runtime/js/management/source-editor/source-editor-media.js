@@ -1,4 +1,4 @@
-import { pickCatalogueImage } from "../docs-viewer-image-picker.js";
+import { pickCatalogueImages } from "../docs-viewer-image-picker.js";
 import {
   escapeHtml,
   openDocsViewerManagementModal
@@ -77,16 +77,20 @@ function chooseSourceFile(root, mediaOptions, token) {
 function occurrenceFields(host) {
   return {
     ...readImagePresentation(host),
-    alt: host.querySelector('[data-role="media-label"]').value.trim(),
+    alt: host.querySelector('[data-role="media-label"]')?.value.trim(),
     detail: host.querySelector('[data-role="image-detail"]').checked
   };
 }
 
-function editImageOccurrence(root, draft, editing) {
-  return openDocsViewerManagementModal({
-    root, title: editing ? "Edit image" : "Add image", size: "standard",
-    focusSelector: '[data-role="media-label"]',
-    bodyHtml: `
+function imageIdentityHtml(drafts) {
+  const draft = drafts[0];
+  if (drafts.length > 1) {
+    return `<div class="docsViewer__fieldGroup">
+        <strong>${escapeHtml(draft.alt)} … ${escapeHtml(drafts.at(-1).alt)}</strong>
+        <span>Each image uses its own display name as alt text.</span>
+      </div>`;
+  }
+  return `
       ${draft.warnings?.length ? `<p class="docsViewer__modalNote" data-state="warn">${escapeHtml(draft.warnings.join(" "))}</p>` : ""}
       <div class="docsViewer__field">
         <span class="docsViewer__fieldLabel">Image file name</span>
@@ -99,15 +103,27 @@ function editImageOccurrence(root, draft, editing) {
       <label class="docsViewer__field">
         <span class="docsViewer__fieldLabel">Alt text</span>
         <input class="docsViewer__fieldInput" data-role="media-label" type="text" required value="${escapeHtml(draft.alt)}">
-      </label>
-      ${imagePresentationHtml()}
+      </label>`;
+}
+
+function editImageOccurrences(root, drafts, editing) {
+  const draft = drafts[0];
+  const multiple = drafts.length > 1;
+  const addLabel = multiple ? `Add ${drafts.length} images` : "Add image";
+  return openDocsViewerManagementModal({
+    root, title: editing ? "Edit image" : addLabel, size: "standard",
+    focusSelector: multiple ? '[data-role="media-caption"]' : '[data-role="media-label"]',
+    bodyHtml: `
+      ${imageIdentityHtml(drafts)}
+      ${imagePresentationHtml({ multiple })}
       <label class="docsViewer__field docsViewer__field--checkbox">
         <input class="docsViewer__checkboxInput" data-role="image-detail" type="checkbox"${draft.detail ? " checked" : ""}>
         <span class="docsViewer__fieldLabel">Image detail</span>
       </label>`,
-    actions: [{ role: "modal-primary", label: editing ? "Apply" : "Add image" }, { role: "modal-cancel", label: "Cancel" }],
+    actions: [{ role: "modal-primary", label: editing ? "Apply" : addLabel }, { role: "modal-cancel", label: "Cancel" }],
     onOpen(api) {
       mountImagePresentation(api.host, draft);
+      if (multiple) return;
       const alt = api.host.querySelector('[data-role="media-label"]');
       const caption = api.host.querySelector('[data-role="media-caption-text"]');
       let linked = !editing && caption.value === alt.value;
@@ -122,7 +138,7 @@ function editImageOccurrence(root, draft, editing) {
     },
     onSubmit(api) {
       const fields = occurrenceFields(api.host);
-      if (!fields.alt || (fields.addCaption && !fields.caption)) {
+      if (!multiple && (!fields.alt || (fields.addCaption && !fields.caption))) {
         api.setStatus(!fields.alt ? "Enter alt text." : "Enter caption text or turn off Add caption.");
         return false;
       }
@@ -131,32 +147,42 @@ function editImageOccurrence(root, draft, editing) {
   });
 }
 
-async function chooseSourceImage({ root, mediaOptions, docsBasePath, target, action }) {
-  let draft = action.token && { ...action.token, addCaption: Boolean(action.token.caption) };
+async function chooseSourceImages({ root, mediaOptions, docsBasePath, target, action }) {
+  let drafts = action.token ? [{ ...action.token, addCaption: Boolean(action.token.caption) }] : [];
   async function choose() {
-    const image = await pickCatalogueImage({ root, docsBasePath, client: { baseUrl: mediaOptions.catalogueBaseUrl } });
-    if (!image) return;
-    const prefix = mediaOptions.prefixes[image.filename.endsWith(".svg") ? "svg" : "img"];
-    if (!prefix) throw new Error("This image format is unavailable for this document.");
-    draft ??= { alt: image.display_name, caption: image.display_name };
-    draft.warnings = image.warnings;
-    draft.mediaPath = [prefix, target.doc_id, image.filename].join("/");
+    const current = drafts[0];
+    const images = await pickCatalogueImages({
+      root, docsBasePath, client: { baseUrl: mediaOptions.catalogueBaseUrl }, multiple: !current
+    });
+    if (!images) return;
+    drafts = images.map(image => {
+      const prefix = mediaOptions.prefixes[image.filename.endsWith(".svg") ? "svg" : "img"];
+      if (!prefix) throw new Error("This image format is unavailable for this document.");
+      return {
+        ...(current ?? { alt: image.display_name, caption: image.display_name }),
+        warnings: image.warnings,
+        mediaPath: [prefix, target.doc_id, image.filename].join("/")
+      };
+    });
   }
-  if (!draft) await choose();
-  if (!draft) return null;
+  if (!drafts.length) await choose();
+  if (!drafts.length) return null;
   while (true) {
-    const choice = await editImageOccurrence(root, draft, Boolean(action.token));
+    const choice = await editImageOccurrences(root, drafts, Boolean(action.token));
     if (choice.change) {
-      Object.assign(draft, choice);
+      Object.assign(drafts[0], choice);
       await choose();
       continue;
     }
     if (!choice.confirmed) return null;
-    const markdown = serializeImageToken({
-      ...choice, mediaPath: draft.mediaPath, caption: choice.addCaption ? choice.caption : ""
+    const tokens = drafts.map(draft => {
+      const { alt, caption } = drafts.length > 1 ? draft : choice;
+      const token = serializeImageToken({ ...choice, mediaPath: draft.mediaPath, alt, caption: choice.addCaption ? caption : "" });
+      if (!token) throw new Error("Image fields are invalid.");
+      return token;
     });
-    if (!markdown) throw new Error("Image fields are invalid.");
-    return { markdown, summary_text: action.token ? "Image updated." : "Image inserted. Save to record its use." };
+    const inserted = tokens.length > 1 ? `${tokens.length} images inserted. Save to record their use.` : "Image inserted. Save to record its use.";
+    return { markdown: tokens.join("\n\n"), summary_text: action.token ? "Image updated." : inserted };
   }
 }
 
@@ -208,7 +234,7 @@ export async function prepareAndInsertSourceMedia(options) {
     throw new Error("Media intake is unavailable on this route.");
   }
   if (options.mediaKind === "image") {
-    const payload = await chooseSourceImage(options);
+    const payload = await chooseSourceImages(options);
     if (payload && !adapter.insertSourceMedia(options.action.capture, payload)) throw new Error("The Source occurrence changed.");
     return payload;
   }

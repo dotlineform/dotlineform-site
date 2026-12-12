@@ -1767,6 +1767,7 @@ html:has(.docsViewer[data-image-catalogue]){
 
 .imageCatalogue__picker{
   height: min(52dvh, 26rem);
+  grid-template-rows: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -1778,6 +1779,11 @@ html:has(.docsViewer[data-image-catalogue]){
 
 .imageCatalogue__picker .imageCatalogue__preview{
   height: 100%;
+}
+
+.imageCatalogue__picker .imageCatalogue__list{
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 @media (width <= 960px){
