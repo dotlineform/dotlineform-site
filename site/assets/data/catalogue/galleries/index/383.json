@@ -1,0 +1,45 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-12T16:51:22Z",
+    "gallery_id": "383"
+  },
+  "gallery": {
+    "gallery_id": "383",
+    "title": "bird nature"
+  },
+  "member_works": [
+    {
+      "work_id": "05361",
+      "title": "bird nature"
+    },
+    {
+      "work_id": "05363",
+      "title": "bird nature - darkness"
+    },
+    {
+      "work_id": "05364",
+      "title": "bird nature - hide"
+    },
+    {
+      "work_id": "05365",
+      "title": "bird nature - nest"
+    },
+    {
+      "work_id": "05366",
+      "title": "bird nature - sad"
+    },
+    {
+      "work_id": "05367",
+      "title": "bird nature - sleep"
+    },
+    {
+      "work_id": "05368",
+      "title": "bird nature - wild"
+    },
+    {
+      "work_id": "05369",
+      "title": "bird nature - wire"
+    }
+  ]
+}

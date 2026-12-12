@@ -1,0 +1,73 @@
+{
+  "doc_id": "05362",
+  "title": "bird nature (haiku symbols)",
+  "added_date": "2026-12-12 16:51:31",
+  "last_updated": "2026-12-12 16:51:31",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05362"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "196",
+      "entry": {
+        "metadata_lines": [
+          "2009",
+          "pencil on print",
+          "42 × 29.7 cm",
+          "",
+          "cat. 05362"
+        ],
+        "resources": [],
+        "credit": [
+          {
+            "text": "thanks to Jane Reichhold and Kodansha International for permission to use text from Basho: The Complete Haiku (2008)"
+          }
+        ]
+      },
+      "image": {
+        "alt": "bird nature (haiku symbols)",
+        "width_px": 7008,
+        "height_px": 9912,
+        "version": 1,
+        "default": "05362-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05362-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05362-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05362-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05362-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "384",
+          "label": "bird nature symbols",
+          "relation": "direct"
+        },
+        {
+          "id": "383",
+          "label": "bird nature",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}

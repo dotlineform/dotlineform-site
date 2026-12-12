@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-10T21:51:00Z"
+    "generated_at_utc": "2026-12-12T16:51:22Z"
   },
   "galleries": {
     "001": {
@@ -851,6 +851,14 @@
     "382": {
       "gallery_id": "382",
       "title": "body form"
+    },
+    "383": {
+      "gallery_id": "383",
+      "title": "bird nature"
+    },
+    "384": {
+      "gallery_id": "384",
+      "title": "bird nature symbols"
     }
   }
 }

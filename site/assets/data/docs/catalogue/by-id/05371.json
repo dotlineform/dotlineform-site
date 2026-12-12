@@ -1,0 +1,59 @@
+{
+  "doc_id": "05371",
+  "title": "bird nature (haiku symbols) - 216",
+  "added_date": "2026-12-12 16:51:31",
+  "last_updated": "2026-12-12 16:51:31",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05371"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "196",
+      "entry": {
+        "metadata_lines": [
+          "2009",
+          "pencil on print",
+          "",
+          "cat. 05371"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "bird nature (haiku symbols) - 216",
+        "width_px": 800,
+        "height_px": 739,
+        "version": 1,
+        "default": "05371-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05371-primary-800.webp",
+            "width_px": 800
+          }
+        ]
+      },
+      "full_image": "05371-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "384",
+          "label": "bird nature symbols",
+          "relation": "direct"
+        },
+        {
+          "id": "383",
+          "label": "bird nature",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}

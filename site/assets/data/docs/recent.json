@@ -1,8 +1,20 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-10T22:22:51Z",
+  "generated_at": "2026-12-12T16:53:36Z",
   "docs": [
+    {
+      "kind": "catalogue-gallery",
+      "id": "383",
+      "title": "bird nature",
+      "timestamp": "2026-12-12"
+    },
+    {
+      "kind": "catalogue-gallery",
+      "id": "384",
+      "title": "bird nature symbols",
+      "timestamp": "2026-12-12"
+    },
     {
       "kind": "catalogue-gallery",
       "id": "382",
@@ -112,22 +124,6 @@
       "collection": "works",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
-    },
-    {
-      "doc_id": "d-20261129-111733-451669",
-      "title": "beauty",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
-    },
-    {
-      "doc_id": "d-20261129-111733-2e1535",
-      "title": "bird",
-      "timestamp": "2026-11-29",
-      "collection": "concepts",
-      "report_doc_id": "d-20260624-213316-478639",
-      "collection_title": "Concepts"
     }
   ]
 }

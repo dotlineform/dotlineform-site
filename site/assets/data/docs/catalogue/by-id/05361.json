@@ -1,0 +1,68 @@
+{
+  "doc_id": "05361",
+  "title": "bird nature",
+  "added_date": "2026-12-12 15:48:15",
+  "last_updated": "2026-12-12 15:48:15",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05361"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "196",
+      "entry": {
+        "metadata_lines": [
+          "2009",
+          "mixed media",
+          "76.2 × 76.2 cm",
+          "",
+          "cat. 05361"
+        ],
+        "resources": [],
+        "credit": [
+          {
+            "text": "thanks to Jane Reichhold and Kodansha International for permission to use text from Basho: The Complete Haiku (2008)"
+          }
+        ]
+      },
+      "image": {
+        "alt": "bird nature",
+        "width_px": 9000,
+        "height_px": 9000,
+        "version": 1,
+        "default": "05361-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05361-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05361-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05361-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05361-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "383",
+          "label": "bird nature",
+          "relation": "direct"
+        }
+      ]
+    }
+  }
+}
