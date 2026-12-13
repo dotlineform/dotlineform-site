@@ -115,7 +115,9 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHre
       left: "docsViewerFigure--image-left",
       right: "docsViewerFigure--image-right",
       "wrap-left": "docsViewerFigure--wrap-left",
-      "wrap-right": "docsViewerFigure--wrap-right"
+      "wrap-right": "docsViewerFigure--wrap-right",
+      "column-left": "docsViewerFigure--column-left",
+      "column-right": "docsViewerFigure--column-right"
     }[options.placement];
     var classes = placement + (options.fill_width ? "" : " docsViewerFigure--natural-width");
     if (options.left_size === "third") classes += " docsViewerFigure--left-third";

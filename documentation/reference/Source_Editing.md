@@ -93,7 +93,7 @@ Edit a Concept’s `title` and `concept_symbol` in front matter. Its saved `hexa
 
 Put each marker in its own top-level paragraph, with a blank line around it. Write the Concept opening after `[[concepts_titles]]` and the hexagram reading after `[[hexagram_reading]]`. Aim for two short passages of roughly equal length so they can be read together. Both use the reader’s small type. Close the pair with `[[/concepts_titles]]`. Continue a longer essay below that marker in ordinary paragraphs, which use the full document width and normal body type. Place `[[links|]]` after the continuation.
 
-Edit both passages and the continuation as ordinary Markdown and choose **Save**. Both passages accept the existing **Add image** and **Add Catalogue reference** controls. [Images and placement](Document_And_Catalogue_References.md#wrap-body-text)
+Edit both passages and the continuation as ordinary Markdown and choose **Save**. Both passages accept the existing **Add image** and **Add Catalogue reference** controls. [Images and placement](Document_And_Catalogue_References.md#body-text-beside-an-image)
 
 ### Table options
 

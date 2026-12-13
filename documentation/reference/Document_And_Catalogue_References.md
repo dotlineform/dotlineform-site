@@ -58,17 +58,27 @@ Work image fields use canonical percent encoding and field order. The required f
 
 **Opens → Catalogue entry** appends `open_entry=true` to a Work image. The image links to the pictured Work's exact Catalogue document. A Work image without that field opens in Media View. A Gallery-paired image uses its Gallery as the Media View destination.
 
+### Body text beside an image
+
+For a document or Catalogue image, choose **Left** or **Right** and set **Body text**. Put each image token on its own line with a blank line before the first paragraph. The caption and optional summary sit beside the image when space allows. **Full** places them underneath and hides the body text choices.
+
+| Body text | Reading layout | Source placement |
+| --- | --- | --- |
+| **Below image** | The body starts below the complete figure. | `left`, `right` |
+| **Wrap around image** | Prose starts below the caption and summary, then flows under the image at full width. | `wrap-left`, `wrap-right` |
+| **In a column** | The caption, summary and following paragraphs stay together beside the image, even when the text extends below it. | `column-left`, `column-right` |
+
+With **In a column**, write as many paragraphs as you need, including source credits and Concept links. The next image, heading, horizontal rule, list, table or other non-paragraph block ends the column. A horizontal rule (`---` on its own line between blank lines) lets you resume full-width prose. Each image starts its own section without opening or closing column tokens. Below 36rem of available reading width, the image comes first and the text stacks underneath. Reading pages and paired Concept passages each keep their own boundaries. [Reader grouping](../../docs-viewer/runtime/js/shared/docs-viewer-image-rows.js)
+
+Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
+
 ### Wrap Body Text
 
-With **Thumbnail** and **Wrap body text** selected, prose flows beside a single 96px thumbnail in reading columns at least 18rem wide. In a paired Concept, each passage supplies its own reading width. A single image set to **Wrap left, 33%** in a Concept passage also wraps at 18rem and takes one third of the passage width after the gutter. Below 18rem the prose starts underneath. The other wrapped layouts use a 36rem threshold. [Concept paired readings](Source_Editing.md#concept-paired-readings)
-
-Choose a left or right placement and **Wrap body text** to serialize `wrap-left` or `wrap-right`. Put the token on its own line with a blank line before prose. A new heading starts at full width, and narrow reading columns stack the image and text. The other placements are `full`, `left` and `right`. Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
-
-For a single left or right image, the caption and optional summary sit beside the image, on the opposite side. With **Wrap body text** on, the first paragraph begins just below the caption and summary. With wrapping off, the body starts below the entire figure. Full-width images and images stacked in narrow columns keep the caption and summary underneath.
+With **Wrap around image** selected, prose flows beside a single 96px thumbnail in reading columns at least 18rem wide. In a paired Concept, each passage supplies its own reading width. A single left image set to **33%** in a Concept passage also wraps at 18rem and takes one third of the passage width after the gutter. Below 18rem the prose starts underneath. The other wrapped layouts use a 36rem threshold. [Concept paired readings](Source_Editing.md#concept-paired-readings)
 
 To give each image its own description, put one or more paragraphs after each wrapped image. Long descriptions continue below the image. The next wrapped image and its text start together below the preceding image, caption and prose. No manual break is needed. The **Related Links** section and **Previous** and **Next** navigation span the full reading width below the final image and text.
 
-Consecutive images with **Wrap body text** on the same side share a row in source order. You can mix document images and Catalogue images. Each caption sits under its image, followed by its optional summary in the same column. The row uses the chosen widths where space allows and shrinks the columns to fit, with an 8px gap between them. Thumbnails keep their size. A narrow reading column lets items continue on the next line. Following prose can wrap beside a partial row. A paragraph, heading, unwrapped image or change of side ends the group.
+Consecutive images with **Wrap around image** on the same side share a row in source order. You can mix document images and Catalogue images. Each caption sits under its image, followed by its optional summary in the same column. The row uses the chosen widths where space allows and shrinks the columns to fit, with an 8px gap between them. Thumbnails keep their size. A narrow reading column lets items continue on the next line. Following prose can wrap beside a partial row. A paragraph, heading, unwrapped image or change of side ends the group.
 
 ### Docs-Owned Images
 
@@ -76,9 +86,9 @@ Consecutive images with **Wrap body text** on the same side share a row in sourc
 [[image:docs/img/example.jpg|alt=Evening%20light&placement=full&fill_width=true]]
 ```
 
-In **Add image** or **Edit image**, choose **Left** to set **Image width** to **50%** (the default), **33%** or **Thumbnail**. All three support **Wrap body text**. **Thumbnail** caps the displayed image at 96 CSS pixels wide and hides **Fill available width**. Turn on **Image detail** to let readers open the same asset at a larger size. [Document image detail](Document_Image_Detail.md)
+In **Add image** or **Edit image**, choose **Left** to set **Image width** to **50%** (the default), **33%** or **Thumbnail**. All three support the [body text choices](#body-text-beside-an-image). **Thumbnail** caps the displayed image at 96 CSS pixels wide and hides **Fill available width**. Turn on **Image detail** to let readers open the same asset at a larger size. [Document image detail](Document_Image_Detail.md)
 
-Use the exact registered `img` or `svg` logical path under the document's owner. Slash separators stay literal. Segments and fields use canonical UTF-8 percent encoding with uppercase escapes. Field order is required `alt`, optional `caption`, optional `summary`, required `placement`, required `fill_width`, optional `left_size` and optional `detail=true`. A left or wrap-left placement accepts `left_size=third` or `left_size=thumbnail`. Thumbnail uses `fill_width=false`. The default half width omits `left_size`. Optional text fields are independent. Build emits an escaped figure with no caption block when both optional text fields are empty. **Thumb** separately assigns document thumbnails. [Image grammar](../../docs-viewer/services/docs_image_tokens.py) · [Media and asset handling](Media_And_Asset_Handling.md#assigned-document-thumbnails)
+Use the exact registered `img` or `svg` logical path under the document's owner. Slash separators stay literal. Segments and fields use canonical UTF-8 percent encoding with uppercase escapes. Field order is required `alt`, optional `caption`, optional `summary`, required `placement`, required `fill_width`, optional `left_size` and optional `detail=true`. The placements `left`, `wrap-left` and `column-left` accept `left_size=third` or `left_size=thumbnail`. Thumbnail uses `fill_width=false`. The default half width omits `left_size`. Optional text fields are independent. Build emits an escaped figure with no caption block when both optional text fields are empty. **Thumb** separately assigns document thumbnails. [Image grammar](../../docs-viewer/services/docs_image_tokens.py) · [Media and asset handling](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
 ## Source editing
 

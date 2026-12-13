@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-12"
+last_updated: "2026-12-13"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -85,9 +85,9 @@ Working records distinct stems under collection and document ID in `working/gene
 
 To insert several catalogue images, click the first image in **Add image** and **Shift-click** the last. **⌘-click** adds or removes individual images. A plain click selects just that image. Only visible rows count. After changing a filter or search, check the count on the button, for example **Use 3 images**.
 
-Choose the layout, wrapping and **Image detail** once. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
+Choose the layout, **Body text** and **Image detail** once. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
 
-Confirm with **Add 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image**. To give each wrapped image its own description, type a paragraph after each directive. Consecutive wrapped images on the same side share a row until you add the text. [Wrap body text](Document_And_Catalogue_References.md#wrap-body-text)
+Confirm with **Add 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
 
 Raster import uses Studio’s WebP recipe. It prepares 800, 1200 and 1600 width targets and a centre-cropped 96 × 96 thumbnail. Small images keep their available width. **Preserve original resolution** adds a full-size detail file when the source is wider than 1600px. SVG is sanitized and stored as SVG. **Add file** keeps supported downloads such as PDF, ZIP, CSV, ordinary JSON/JSONL and supported Office files as opaque bytes. The Source upload limit is 64 MiB per file and combined, with a 1 MiB source/metadata limit and 1 MiB multipart overhead allowance. [Image processing](../../docs-viewer/services/docs_source_image_conversion.py) · [Upload limits](../../docs-viewer/services/docs_source_media_upload.py)
 

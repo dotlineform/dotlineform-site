@@ -72,8 +72,8 @@ The title on the image is `architecture 3`. The project-relative filename is `fr
 ## Add the sheets to the Project Note
 
 1. In **Source**, put the cursor between the inventory table and `### Notes`. Use **Add image** to select each sheet from `frames/`. Describe the four frames in the alt text. Choose **Add caption** and enter the cut title or version and its runtime. Turn on **Image detail** so the timestamps can be read at a larger size.
-2. To compare cuts, insert the short cut followed by its longer source. For the first pair, choose **Left** and turn on **Wrap body text** and **Fill available width** for both images. Use the default half width. Keep each image token on its own line.
-3. For the next pair, choose **Right** with **Wrap body text** and **Fill available width** on both. The change of side starts the second row. Within each row, the first image in Source appears on the left. A blank line alone leaves adjacent images in the same group. Narrow panes can wrap the images to fit. [Image row layout](../reference/Document_And_Catalogue_References.md#wrap-body-text)
+2. To compare cuts, insert the short cut followed by its longer source. For the first pair, choose **Left**, set **Body text** to **Wrap around image** and turn on **Fill available width** for both images. Use the default half width. Keep each image token on its own line.
+3. For the next pair, choose **Right** with **Wrap around image** and **Fill available width** on both. The change of side starts the second row. Within each row, the first image in Source appears on the left. A blank line alone leaves adjacent images in the same group. Narrow panes can wrap the images to fit. [Image row layout](../reference/Document_And_Catalogue_References.md#wrap-body-text)
 4. **Save**, then read the rendered note. Check that each caption matches its inventory row and open the sheets to check the frame labels. In *a world of non-linearity*, the 10:15 cut sits beside the 33:20 original, and the 10:19 *nerve* cut sits beside the 1:03:20 source. [Project Note](</docs/?collection=project-notes&doc=d-20261204-144454-ff53fb>)
 
 ## Other uses for the finished image

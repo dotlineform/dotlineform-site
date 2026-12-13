@@ -2128,8 +2128,9 @@ body.docs-viewer-service{
   }
 }
 
-/* Keep each passage's floats inside its own reading column. */
+/* Keep image layouts inside the width of their own reading passage. */
 :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage):has(
+  > .docsViewerImageColumns,
   > .docsViewerImageRow,
   > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
   > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right)
@@ -2145,6 +2146,68 @@ body.docs-viewer-service{
     content: "";
     display: block;
     clear: both;
+  }
+}
+
+.docsViewerImageColumns{
+  display: flow-root;
+  clear: both;
+  margin-block: var(--docs-viewer-space-5);
+  overflow-wrap: anywhere;
+}
+
+.docsViewer__content .docsViewerImageColumns .docsViewerFigure,
+.docsViewerImageColumns__body > p:last-child{
+  margin: 0;
+}
+
+.docsViewerImageColumns__body:not(:empty){
+  margin-block-start: var(--docs-viewer-space-3);
+}
+
+/* The image spans both rows. The caption takes just its own height, so the
+   following paragraphs start immediately below it even beside a tall image. */
+@container docs-image-layout (min-width: 36rem){
+  .docsViewerImageColumns{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--docs-viewer-space-5);
+    align-items: start;
+
+    &:has(.docsViewerFigure--left-third){
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    &:has(.docsViewerFigure--left-thumbnail){
+      grid-template-columns: var(--docs-viewer-thumbnail-width) minmax(0, 1fr);
+    }
+
+    & > [data-docs-catalogue-ref],
+    & .docsViewerFigure{
+      display: contents;
+    }
+
+    & .docsViewerFigure > :is(img, .docsViewerFigure__imageLink){
+      grid-row: 1 / 3;
+      grid-column: 1;
+    }
+
+    &[data-placement="column-right"] .docsViewerFigure > :is(img, .docsViewerFigure__imageLink){
+      grid-column: 2;
+      justify-self: end;
+    }
+
+    & .docsViewerFigure > figcaption{
+      grid-row: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    & > .docsViewerImageColumns__body{
+      grid-row: 2;
+      min-width: 0;
+      margin: 0;
+    }
   }
 }
 

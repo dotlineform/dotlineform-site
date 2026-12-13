@@ -14,6 +14,8 @@ FIGURE_PLACEMENT_CLASSES = {
     "right": "docsViewerFigure--image-right",
     "wrap-left": "docsViewerFigure--wrap-left",
     "wrap-right": "docsViewerFigure--wrap-right",
+    "column-left": "docsViewerFigure--column-left",
+    "column-right": "docsViewerFigure--column-right",
 }
 LEFT_IMAGE_SIZE_CLASSES = {
     "third": "docsViewerFigure--left-third",
@@ -44,7 +46,7 @@ class ImageToken:
 
 def valid_image_left_size(left_size: str, placement: str, fill_width: bool) -> bool:
     return left_size == "" or (
-        placement in ("left", "wrap-left")
+        placement in ("left", "wrap-left", "column-left")
         and (left_size == "third" or (left_size == "thumbnail" and not fill_width))
     )
 

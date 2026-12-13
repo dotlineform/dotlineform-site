@@ -403,9 +403,11 @@
   justify-self: start;
 }
 
-.docsViewerSourceEditorMedia__wrap{
-  grid-column: 2;
-  justify-self: start;
+.docsViewerSourceEditorMedia__bodyText{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
 }
 
 .docsViewerCatalogueTokenModal__searchStatus{

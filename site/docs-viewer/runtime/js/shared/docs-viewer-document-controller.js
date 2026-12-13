@@ -2,7 +2,7 @@ import { documentTarget, documentTargetKey } from "./docs-viewer-document-target
 import { mountDocsContentHtml } from "./docs-viewer-asset-url.js";
 import { createCollectionNavigation, registerBookTocLinks } from "./docs-viewer-collection-navigation.js";
 import { mountDocsViewerReadingPages } from "./docs-viewer-reading-pages.js";
-import { groupWrappedImages } from "./docs-viewer-image-rows.js";
+import { groupDocumentImages } from "./docs-viewer-image-rows.js";
 import { pauseCatalogueEntryPlayback } from "./docs-viewer-catalogue-rendering.js";
 
 export function initDocsViewerDocumentController(context) {
@@ -538,7 +538,7 @@ export function initDocsViewerDocumentController(context) {
     releaseImageDetails();
     const mountResponsiveImages = mountDocumentContent(content, payload);
     record.readingPages = mountDocsViewerReadingPages(content, context.replaceReadingPage);
-    groupWrappedImages(content, payload.catalogue?.references || []);
+    groupDocumentImages(content, payload.catalogue?.references || []);
     record.readingPages?.setPage(readingPage);
     projectReadingNavigation(true);
     if (!target.collection) {

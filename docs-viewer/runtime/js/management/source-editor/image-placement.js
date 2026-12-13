@@ -1,8 +1,17 @@
-export const IMAGE_PLACEMENTS = new Set(["full", "left", "right", "wrap-left", "wrap-right"]);
+export const IMAGE_PLACEMENTS = new Set(["full", "left", "right", "wrap-left", "wrap-right", "column-left", "column-right"]);
 
 export function validImageLeftSize(leftSize, placement, fillWidth) {
-  return leftSize === "" || ((placement === "left" || placement === "wrap-left")
+  return leftSize === "" || (["left", "wrap-left", "column-left"].includes(placement)
     && (leftSize === "third" || (leftSize === "thumbnail" && !fillWidth)));
+}
+
+function radioOptions(name, role, choices) {
+  return choices.map(([value, label]) =>
+    '<label class="docsViewerSourceEditorMedia__placementOption">' +
+      '<input class="docsViewerSourceEditorMedia__radioInput" data-role="' + role + '" type="radio" name="' + name + '" value="' + value + '">' +
+      '<span>' + label + '</span>' +
+    '</label>'
+  ).join("");
 }
 
 /** Shared layout controls for document and Catalogue image occurrences. */
@@ -11,18 +20,7 @@ export function imageLayoutHtml(idPrefix) {
       '<span class="docsViewer__fieldLabel" id="' + idPrefix + 'PlacementLabel">Layout</span>' +
       '<div class="docsViewerSourceEditorMedia__layoutControls">' +
         '<div class="docsViewerSourceEditorMedia__placementOptions" role="radiogroup" aria-labelledby="' + idPrefix + 'PlacementLabel">' +
-          '<label class="docsViewerSourceEditorMedia__placementOption">' +
-            '<input class="docsViewerSourceEditorMedia__radioInput" data-role="image-placement" type="radio" name="' + idPrefix + 'Placement" value="full" checked>' +
-            '<span>Full</span>' +
-          "</label>" +
-          '<label class="docsViewerSourceEditorMedia__placementOption">' +
-            '<input class="docsViewerSourceEditorMedia__radioInput" data-role="image-placement" type="radio" name="' + idPrefix + 'Placement" value="left">' +
-            '<span>Left</span>' +
-          "</label>" +
-          '<label class="docsViewerSourceEditorMedia__placementOption">' +
-            '<input class="docsViewerSourceEditorMedia__radioInput" data-role="image-placement" type="radio" name="' + idPrefix + 'Placement" value="right">' +
-            '<span>Right</span>' +
-          "</label>" +
+          radioOptions(idPrefix + "Placement", "image-placement", [["full", "Full"], ["left", "Left"], ["right", "Right"]]) +
         "</div>" +
         '<label class="docsViewer__field docsViewer__field--checkbox">' +
           '<input class="docsViewer__checkboxInput" data-role="image-fill-width" type="checkbox" checked>' +
@@ -37,23 +35,26 @@ export function imageLayoutHtml(idPrefix) {
           '<option value="thumbnail">Thumbnail</option>' +
         "</select>" +
       "</label>" +
-      '<label class="docsViewer__field docsViewer__field--checkbox docsViewerSourceEditorMedia__wrap" hidden>' +
-        '<input class="docsViewer__checkboxInput" data-role="image-wrap" type="checkbox">' +
-        '<span class="docsViewer__fieldLabel">Wrap body text</span>' +
-      "</label>" +
+      '<div class="docsViewerSourceEditorMedia__bodyText" data-role="image-body-options" role="radiogroup" aria-labelledby="' + idPrefix + 'BodyLabel" hidden>' +
+        '<span class="docsViewer__fieldLabel" id="' + idPrefix + 'BodyLabel">Body text</span>' +
+        '<div class="docsViewerSourceEditorMedia__placementOptions">' +
+          radioOptions(idPrefix + "Body", "image-body", [["", "Below image"], ["wrap", "Wrap around image"], ["column", "In a column"]]) +
+        "</div>" +
+      "</div>" +
     "</div>";
 }
 
 export function mountImageLayout(host, { placement = "full", fillWidth = true, leftSize = "" }) {
-  const side = placement.replace(/^wrap-/, "");
-  const wrapInput = host.querySelector('[data-role="image-wrap"]');
+  const [body, side] = placement.includes("-") ? placement.split("-") : ["", placement];
+  const bodyOptions = host.querySelector('[data-role="image-body-options"]');
   const sizeInput = host.querySelector('[data-role="image-left-size"]');
   const fillInput = host.querySelector('[data-role="image-fill-width"]');
-  const wrapField = wrapInput.closest("label");
   const sizeField = sizeInput.closest("label");
   const fillField = fillInput.closest("label");
 
-  wrapInput.checked = placement.startsWith("wrap-");
+  bodyOptions.querySelectorAll('[data-role="image-body"]').forEach((radio) => {
+    radio.checked = radio.value === body;
+  });
   sizeInput.value = leftSize;
   fillInput.checked = leftSize === "thumbnail" || fillWidth;
 
@@ -61,7 +62,7 @@ export function mountImageLayout(host, { placement = "full", fillWidth = true, l
     fillField.hidden = !sizeField.hidden && sizeInput.value === "thumbnail";
   }
   function showSideOptions(selectedSide) {
-    wrapField.hidden = selectedSide === "full";
+    bodyOptions.hidden = selectedSide === "full";
     sizeField.hidden = selectedSide !== "left";
     showFillWidth();
   }
@@ -75,10 +76,10 @@ export function mountImageLayout(host, { placement = "full", fillWidth = true, l
 
 export function readImageLayout(host) {
   const side = host.querySelector('[data-role="image-placement"]:checked').value;
-  const wrap = side !== "full" && host.querySelector('[data-role="image-wrap"]').checked;
+  const body = side === "full" ? "" : host.querySelector('[data-role="image-body"]:checked').value;
   const leftSize = side === "left" ? host.querySelector('[data-role="image-left-size"]').value : "";
   return {
-    placement: wrap ? "wrap-" + side : side,
+    placement: body ? body + "-" + side : side,
     leftSize,
     fillWidth: leftSize !== "thumbnail" && host.querySelector('[data-role="image-fill-width"]').checked
   };
