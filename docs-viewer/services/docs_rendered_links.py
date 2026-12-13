@@ -17,7 +17,7 @@ def normalize_text(value: Any) -> str:
 
 
 class AnchorCollector(HTMLParser):
-    """Exclude code, generated rows and Concept links already counted from source tokens."""
+    """Exclude code, generated rows and links already counted from source tokens."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -36,7 +36,7 @@ class AnchorCollector(HTMLParser):
             self._code_depth += 1
         if normalized_tag != "a" or self._code_depth > 0:
             return
-        if any(key.lower() in {"data-docs-related-link", "data-docs-concept-link"} for key, _ in attrs):
+        if any(key.lower() in {"data-docs-related-link", "data-docs-concept-link", "data-docs-image-link", "data-docs-inline-link"} for key, _ in attrs):
             return
         href = ""
         for key, value in attrs:

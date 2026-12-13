@@ -10,7 +10,7 @@ export function groupDocumentImages(root, catalogueReferences) {
   function placement(node) {
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     if (node.dataset.docsCatalogueRef) return cataloguePlacements.get(node.dataset.docsCatalogueRef);
-    if (node.tagName !== "FIGURE") return;
+    if (!node.classList.contains("docsViewerFigure")) return;
     if (node.classList.contains("docsViewerFigure--wrap-left")) return "wrap-left";
     if (node.classList.contains("docsViewerFigure--wrap-right")) return "wrap-right";
     if (node.classList.contains("docsViewerFigure--column-left")) return "column-left";

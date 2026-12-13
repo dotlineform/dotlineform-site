@@ -4,7 +4,7 @@ doc_id: d-20261213-120251-d4ad64
 title: Image Links to Documents
 added_date: "2026-12-13 12:02:51"
 last_updated: "2026-12-13"
-summary: Deliver Insert image or link first with the existing tokens and reader. Add new image destinations, presentation and shared image fields in a second stage.
+summary: The unified Source editor, shared image fields, reader changes and completed Working migration. Desktop and physical iPad acceptance remain open.
 ui_status: active
 parent_id: d-20261118-235100-64ad2e
 ---
@@ -12,9 +12,9 @@ parent_id: d-20261118-235100-64ad2e
 
 **Active delivery · 13 December 2026.** One **Insert image or link** button replaces **Add image**, **Add Catalogue reference** and **Insert doc link** on the Source toolbar. The same editor handles pictures, inline links, references shown only in Related Links and hidden Catalogue associations.
 
-**Current state.** [Stage 1](#stage-1-with-the-existing-reader) is implemented locally and ready for desktop author acceptance. The [Source editor guide](../reference/Source_Editing.md#insert-image-or-link) describes the controls available now. The reader, generated formats and saved documents are unchanged.
+**Current state.** The author accepted [Stage 1](#stage-1-with-the-existing-reader) after using the desktop editor. [Stage 2](#stage-2-with-new-image-capabilities) is implemented locally. The [approved image conversion](#one-time-migration) and targeted regeneration are complete. The [inline link follow-up](#editable-inline-links) and conversion of 134 document links are complete in Working. See [Source Editing](../reference/Source_Editing.md#insert-image-or-link) for the current controls.
 
-**Next step.** Complete [first acceptance](#first-acceptance) in ordinary use, including a real Save and review of the rendered result. The [reader changes](#reader-changes-for-stage-2), new image fields and [one-time migration](#one-time-migration) remain in Stage 2.
+**Next step.** Restart the local services with `bin/local-all` and reload Manage before saving. Review the desktop and iPad experience. Changes to captions, titles and destinations belong to the [editorial review](#separate-editorial-review). Release the reader code and published data together once accepted.
 
 ## Delivery boundary
 
@@ -23,14 +23,14 @@ The three previous dialogs served as proofs of concept. The new editor shares on
 | Area | Stage 1 · New modal with current capabilities | Stage 2 · Additional image capabilities |
 |---|---|---|
 | Doc image | Static or **Image detail**, with authored alt text, caption and summary. Default new images to Image detail. | Also open a Work, Gallery, Catalogue document or other document. |
-| Work image | Open the pictured Work in Media View or its Catalogue document. Keep the Work title caption option and summary. | Also open another document and allow a custom caption. |
+| Work image | Open the pictured Work in Media View or its Catalogue document. Keep the Work title caption option and summary. | Also open [another Work in Media View](#another-work-in-media-view) or a document and allow a custom caption. |
 | Presentation | Full, Left and Right. For both sides retain Below image, Wrap around image and In a column. Left has 50%, 33% and Thumbnail. Right uses the existing half width. | Add the separate semibold Title, put small italic captions under the picture and offer 33% and Thumbnail on the right. |
 | Other references | Reproduce inline links, Related Links only and hidden associations, including Work and Gallery pairs. Preserve ordinary Markdown. | Keep these source forms and reader behaviours. |
 | Source and output | Use the current parsers and writers. Save and reopen through the existing generation and reader paths. | Introduce `opens` and `image_size`, extend generation and rendering, then convert existing image tokens once within the agreed scope. |
 
-Stage 1 includes the agreed authoring changes that the current reader can already handle. Use visible option groups and the read-only Doc image picker. Keep import and management in the Image Catalogue. Exclude Gallery as a new Work image destination. When editing an existing pairing, show and preserve its saved choice, IDs and label until the author explicitly changes it. A layout edit alone must leave that link intact.
+Stage 1 kept the existing grammar through desktop acceptance. It preserved previously paired Work images during layout edits while omitting Gallery from the choices for new Work images.
 
-Keep later options out of the modal until they can be saved, reopened and displayed. Use one destination choice in the draft from day one. For example, Stage 1 writes `detail=true` for **Image detail** and omits it for **No link**. Stage 2 changes how the same answers are written. Each stage has a single active grammar.
+Stage 2 uses one current image grammar. The reader and Working output changed together. The [migration table](#one-time-migration) records the previous spellings.
 
 ## One button, four questions
 
@@ -45,7 +45,7 @@ In [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09), 
 | **3. What does it link to?** | Work in Media View · [00392 · forest 1](/docs/?collection=catalogue&doc=00392) |
 | **4. What does it look like?** | Title **forest**, caption *detail from forest*, Left, 33%, Fill available width, In a column |
 
-In Stage 1, reopen the existing *forest* crop with its caption, left third and column layout intact. Its separate text link still opens Gallery `059`. The example above becomes possible in Stage 2. Updating the essay itself belongs to the [editorial review](#separate-editorial-review).
+The saved *forest* crop retains its caption, left third and column layout. Its separate text link still opens Gallery `059`. Updating the essay itself belongs to the [editorial review](#separate-editorial-review).
 
 Show the questions together in one modal. Let the author revise any answer in place. Show only relevant choices, state a fixed destination once and omit sections that have no purpose. Summarise the result using the selected names and IDs, for example **doll-components-08.webp → Work 00392 · forest 1 in Media View**. The commentary and Concept tiles remain ordinary Markdown after the image.
 
@@ -84,7 +84,7 @@ Remove **Import and insert** and the individual image’s right-click menu, incl
 | Create | Subject | Destination or association |
 |---|---|---|
 | Image | Doc image | **Image detail** by default. Also offer a Work’s Catalogue document, a Work or Gallery in Media View, a document or **No link**. |
-| Image | Work | **This Work in Media View** by default, this Work’s Catalogue document or a document. Omit Gallery from Work image destinations. |
+| Image | Work | **This Work in Media View** by default, **This Work’s Catalogue document**, **Another Work in Media View** or **Document**. Omit Gallery from Work image destinations. |
 | Inline link | Work | This Work in Media View, its Catalogue document or one of its Galleries in Media View. |
 | Inline link | Gallery | The selected Gallery in Media View. |
 | Inline link | Document | The selected document. |
@@ -99,9 +99,22 @@ Use the subject already chosen wherever possible. Switching between a Work’s C
 
 Keep **Change…** for the subject separate from **Change…** for the destination. For *forest*, [Image detail](../reference/Document_Image_Detail.md) enlarges the crop. **Work in Media View** reveals the whole artwork. Changing the destination keeps the displayed crop, alt text and layout.
 
+#### Another Work in Media View
+
+When a detail already has its own Catalogue number, choose **Image → Work** and use that Work directly. For example, show [03058 · *kylie structure 1.1*](/docs/?collection=catalogue&doc=03058) in the passage and open [00520 · *kylie structure 1*](/docs/?collection=catalogue&doc=00520) when the reader taps it. This needs no extra copy in the Image Catalogue.
+
+1. In section 2, choose the pictured Work. It supplies the image, alt text and optional Work title caption.
+2. In section 3, select **Another Work in Media View**. Show **Search Works…** beside that option. The first two Work choices use the pictured Work directly and need no search.
+3. Reuse the [Work picker](../../docs-viewer/runtime/js/management/source-editor/reference-picker.js), its loaded targets, thumbnails and [search ranking](../../docs-viewer/runtime/js/management/source-editor/catalogue-media-targets.js). Start with the search used to choose the picture. If it was an exact Work ID or there is no previous search, start with the pictured Work’s title. Focus and select the query so the author can shorten or replace it. Omit the pictured Work from the results and require an explicit choice.
+4. **Choose** returns the destination to section 3. Show its ID, title and **Change…** there. **Cancel** returns to the draft without changing either Work. Keep **Insert** or **Apply** unavailable until the required destination is selected. Show the result as **03058 · kylie structure 1.1 → 00520 · kylie structure 1 in Media View**.
+
+Keep search text only for this editor session. Reopening a saved token restores the two exact Works by ID. Changing the destination leaves the picture and its layout intact. Switching back to **This Work in Media View** removes the separate target on Apply.
+
+The search is a convenience. With the current Catalogue, `kylie structure 1.1` places the full Work second, immediately after the detail. A search for `kylie structure 1.2` misses it. Shortening the query to `kylie structure 1` brings the full Work to the top. Leave the visual relationship to the author. Do not infer a parent Work from punctuation, numbering or shared Series.
+
 ### 4. What does it look like?
 
-For **Inline link**, offer **Link text**. Use selected prose or the destination title as the starting point and preserve authored wording. For **Related Links only**, a Work can have its own row label. A document uses its current title. **Hidden** needs no presentation section. Preserve stored Catalogue labels used for associations and Gallery rows.
+For **Inline link**, offer **Link text**, **Small text** and **Show destination icon**. Both checkboxes start off and remain independent. Use selected prose or the destination title as the starting point and preserve authored wording. For **Related Links only**, a Work can have its own row label. A document uses its current title. **Hidden** needs no presentation section. Preserve stored Catalogue labels used for associations and Gallery rows.
 
 For **Image**, keep **Title** and **Caption** together, followed by **Layout**, **Image width**, **Body text** and **Fill available width**. Put Doc image alt text and the optional summary in the expandable area. A Work supplies its own alt text. These choices belong to this occurrence.
 
@@ -151,7 +164,7 @@ When adding Doc images, Shift-click selects a range and ⌘-click toggles indivi
 ### Authoring guidance
 
 - **Image detail.** Look at the page on an iPad in portrait and landscape. Tap the picture. Can you now read the lettering, follow the lines or examine a detail that was hard to see? A much larger view earns the tap. If it looks the same size or only slightly larger, reconsider the picture, its size in the passage, the available original or the destination.
-- **Work.** Open the pictured Work in Media View or its Catalogue document. A Doc image of a detail can reveal the whole Work, as with *forest*.
+- **Work.** Open the pictured Work in Media View or its Catalogue document. To reveal a whole Work from a detail, use **Another Work in Media View** for a catalogued detail such as *kylie structure 1.1*, or **Work in Media View** for a Doc image such as the *forest* crop.
 - **Document.** The destination should open with that same picture, visible immediately. Use a text link or Concept tile for a more indirect connection.
 - **Gallery.** Use a screenshot of the Gallery as a Doc image so that the reader recognises the arrangement on arrival. A named Gallery link in the prose is another way in.
 
@@ -161,7 +174,7 @@ The author judges the visual connection and the value of the enlargement. The ed
 
 | Picture | Suggested action | Reason |
 |---|---|---|
-| First image in [*3 symbols*](/docs/?collection=context&doc=d-20260801-212422-df11f3) | Open Work `00638` in Media View | The next picture already opens its own Work. Give Gallery `005` a separate route if wanted. |
+| First image in [*3 symbols*](/docs/?collection=context&doc=d-20260801-212422-df11f3) | Review its existing Catalogue entry link for Work `00638` | The next picture opens its own Work in Media View. Decide whether a separate Gallery link would be helpful. |
 | *3 primary symbols* in the same essay | Compare the full-width illustration with Image detail | Its largest prepared picture is 800 × 273 pixels. The reader may already see most of what it offers. |
 | [*a doll story - doll 12*](/docs/?collection=catalogue&doc=00652) on the [opening page](/docs/?doc=d-20260426-164043-e14f49) | Keep opening Work `00652` | To lead to *doll components* instead, use the component grid and put that picture at the start of the essay. |
 | *mannequin* in *doll components* | Review the enlargement and keep the [*frame*](/docs/?collection=concepts&doc=d-20260727-225608-f9d97a) tile | The Concept opens with prose. The tile expresses the association. |
@@ -171,13 +184,13 @@ The author judges the visual connection and the value of the enlargement. The ed
 
 ### How the editor chooses a source form
 
-Keep one draft with four answers per occurrence. The browser holds the kind of reference, the subject and its identity, the destination or association, and the presentation. On **Insert** or **Apply**, one function chooses the [source form](../reference/Document_And_Catalogue_References.md#supported-source-forms) from those answers. Opening a supported token restores the same draft. Ordinary prose links remain editable as Markdown.
+Keep one draft with four answers per occurrence. The browser holds the kind of reference, the subject and its identity, the destination or association, and the presentation. On **Insert** or **Apply**, one function chooses the [source form](../reference/Document_And_Catalogue_References.md#supported-source-forms) from those answers. Opening a supported token restores the same draft. The editor writes a token for every inline link it creates. Existing Markdown links remain editable directly in Source.
 
 | Selection | Source written by the editor |
 |---|---|
 | Doc image, including a detail that opens a Work | `[[image:…]]` with the document’s logical media path |
-| Work image, including one that opens an essay | `[[catalogue:image:work:…]]` with the pictured Work ID |
-| Inline link to a document or a Work’s Catalogue entry | Ordinary Markdown link |
+| Work image, including one that opens a different Work or an essay | `[[catalogue:image:work:…]]` with the pictured Work ID |
+| Inline link to a document or a Work’s Catalogue entry | `[[doc:inline:…|label]]` with the exact document identity and the author’s words |
 | Inline Media View link or hidden Work or Gallery association | `[[catalogue:media:…]]` with the selected identities and existing visibility rules |
 | Related Links only · Work | `[[catalogue:media:work:…]]` with `:related=entry` and the authored row label |
 | Related Links only · Document | `[[doc:related:…]]` with the document identity |
@@ -186,7 +199,7 @@ The picture determines the image token. The Doc image path identifies the file f
 
 ### Shared image fields
 
-The field changes and examples below apply to Stage 2. Stage 1 continues to read and write the [current image forms](../reference/Document_And_Catalogue_References.md#catalogue-image).
+The [image reference](../reference/Document_And_Catalogue_References.md#catalogue-image) describes the shared Stage 2 fields.
 
 Use one set of image controls and one implementation of the common field parsing and writing in each language. Share text handling, field order, encoding, placement, width, fill and the rules for allowed destinations across both image families. Share figure layout and styling wherever the rendering paths meet.
 
@@ -198,7 +211,7 @@ Use one set of image controls and one implementation of the common field parsing
 
 Both image tokens use a single `opens` field for question 3. Changing the answer replaces the entire value. Keep labels such as a Gallery title separate from the destination ID. Non-image link and association syntax stays unchanged.
 
-The proposed spelling makes every image choice explicit, including defaults. These values are shown before percent encoding.
+The saved spelling makes every image choice explicit, including defaults. These values are shown before percent encoding.
 
 | Destination | Doc image | Work image |
 |---|---|---|
@@ -206,17 +219,18 @@ The proposed spelling makes every image choice explicit, including defaults. The
 | No link | `opens=none` | — |
 | Work in Media View | `opens=work:00392` | `opens=work` (default) |
 | Work’s Catalogue document | `opens=entry:00392` | `opens=entry` |
+| Another Work in Media View | Use **Work in Media View** above | `opens=work:00520` |
 | Gallery in Media View | `opens=gallery:005` | — |
 | Ordinary document | `opens=doc:d-20260426-164043-e14f49` | Same form |
 | Document in a collection | `opens=doc:context:d-20260801-212422-df11f3` | Same form |
 
-For a Work image, `work` and `entry` use the ID already in the token. For a Doc image they carry the chosen Work ID. When a picker offers the same Catalogue entry by two routes, write the same entry form for that target. Resolve reader URLs from the identities at render time.
+For a Work image, `work` and `entry` use the pictured Work ID. Use `work:<id>` for a different Work in Media View, exactly as for a Doc image opening a Work. If the two IDs coincide after changing the picture, show **This Work in Media View** and write `opens=work`. The token needs no additional field. When a picker offers the same Catalogue entry by two routes, write the same entry form for that target. Resolve reader URLs from the identities at render time.
 
 For example, replacing Work `00392` with a Doc image of the *forest* detail while retaining the destination changes `opens=work` to `opens=work:00392`. The picture changes and the reader still reaches the same Work.
 
 ### Proposed source examples
 
-Use the existing UTF-8 percent encoding for field values, so a colon within `opens` becomes `%3A`. The examples show the opening Work, a diagram that enlarges, a Work leading to the *3 symbols* essay and the *forest* crop leading to the complete Work.
+Use the existing UTF-8 percent encoding for field values, so a colon within `opens` becomes `%3A`. The examples show the opening Work, a diagram that enlarges, a Work leading to the *3 symbols* essay, the *forest* crop and the catalogued *kylie structure 1.1* detail.
 
 ```text
 [[catalogue:image:work:00652|use_work_title_caption=false&placement=wrap-left&fill_width=true&image_size=third&opens=work]]
@@ -226,11 +240,15 @@ Use the existing UTF-8 percent encoding for field values, so a colon within `ope
 [[catalogue:image:work:00638|use_work_title_caption=false&placement=left&fill_width=true&opens=doc%3Acontext%3Ad-20260801-212422-df11f3]]
 
 [[image:docs/collections/context/img/d-20261212-182453-acad09/doll-components-08.webp|alt=doll%20components%2008&title=forest&caption=detail%20from%20forest&placement=column-left&fill_width=true&image_size=third&opens=work%3A00392]]
+
+[[catalogue:image:work:03058|use_work_title_caption=true&placement=left&fill_width=true&opens=work%3A00520]]
 ```
 
 ### Relationships
 
 Record a chosen document as an explicit link with the usual incoming backlink, whether or not either page contains `[[links|]]`. Apply the [normal Related Links rules](../reference/Related_Links.md#authoring-decision). Keep the pictured Work’s association or the Doc image’s saved use. A Work image linking to an essay creates two relationships from the referring document. It creates no relationship between the Work and the essay. For Media View destinations, reuse the existing [Work and Gallery associations](../reference/Catalogue_Media_View.md#what-links-appear). A title or caption alone creates no relationship.
+
+For a Work image opening another Work, associate the referring document with both Works. Each Catalogue document gets the usual incoming backlink. For Context and Texts, include both IDs once in the Media View backlink data. This creates no Work-to-Work relationship and adds no explicit Catalogue document rows to the referring page. Changing the destination retains the pictured Work’s association and any independent references to the former destination.
 
 ## Readiness review
 
@@ -250,6 +268,7 @@ Separate changes to authored syntax from changes to what the reader can display.
 | Existing destinations in the new `opens` field | Parse the new spelling and carry the same resolved target forward. | A spelling change alone needs no new reader action. Keep existing Image detail, Work and Catalogue entry behaviour. |
 | Doc image opens a document or Catalogue entry | Generate a normal link around the picture and record the document relationship. Retain the displayed file’s [saved use](../reference/Media_And_Asset_Handling.md#using-a-catalogue-image). | Reuse ordinary navigation. Check figure styling, keyboard focus, Back and exported link rewriting. |
 | Doc image opens a Work or Gallery | Keep the Doc image as the visible asset and supply the chosen Catalogue target and accessible label. Record the corresponding associations. | Reuse the [Media View opener](../../docs-viewer/runtime/js/shared/docs-viewer-media-detail.js). Verify that opening and returning preserves the crop and never substitutes the target Work’s picture. |
+| Work image opens another Work | Reuse the existing separation of pictured `work_id` and opening `target` in [generated references](../../docs-viewer/build/docs_builder/source_tokens.py). Prepare the rendition from `03058`, target Work `00520` and record both associations. | The [Work renderer](../../docs-viewer/runtime/js/shared/docs-viewer-catalogue-rendering.js) keeps the detail’s alt and caption. Name the button “Open kylie structure 1” and use the existing Media View action. [Static export](../../docs-viewer/services/docs_catalogue_static.py) must use the destination Work’s primary image for the link while displaying the detail. |
 | Work image opens another document | Carry the chosen document separately from the pictured Work. Record the explicit document link alongside the Work association. | Extend Work rendering and [static output](../../docs-viewer/services/docs_catalogue_static.py) to link the picture to that document and label the action correctly. |
 | Title, custom Work caption and caption position | Separate the picture and its caption from the title and summary in Doc figures. Supply equivalent presentation data for Work images. | Update Work markup and [figure styles](../../docs-viewer/static/css/docs-viewer.css). Keep the caption with the picture and the title with the commentary in wrapped, column and stacked layouts. Check existing captions too. |
 | Widths on the right | Allow both sides in the parsers. Select the rendition by width for Doc images and [Work images](../../docs-viewer/services/docs_catalogue_projection.py). | Update the Work renderer, shared layout rules and static output. Verify the right column, wrap, grouped rows and thumbnail width. |
@@ -258,33 +277,35 @@ Extend the [Links builder](../../docs-viewer/build/docs_builder/links_builder.py
 
 ### Decisions before Stage 2
 
-The following decisions concern the new capabilities and conversion. Stage 1 can proceed independently.
+The author approved both Stage 2 implementation and the following conversion on 13 December 2026.
 
-1. **Changing subjects.** Confirm the treatment of source-dependent settings such as a Work-derived caption, a Gallery membership or **Image detail** when the replacement cannot use them. Preserve authored values while switching within the draft. Never silently redirect a link.
-2. **Multiple Doc images.** Each new picture defaults to its own Image detail. Decide whether to offer **Opens for all images** for a shared destination, with titles left blank for later individual editing.
-3. **Existing Work images opening Galleries.** Agree the replacement for each occurrence. Check whether a separate Gallery reference is needed to retain a Related Links row. Keep Gallery choices for Doc images, inline links and hidden associations.
-4. **Migration scope.** Confirm the proposed `opens` spellings, field order, affected source collections and regeneration scope before changing the grammar. Explicit defaults would require visiting both image families, including images with no current destination field.
+1. **Changing subjects.** Keep compatible choices and authored text. When a different image cannot use the previous destination, require a choice before applying the change.
+2. **Multiple Doc images.** Offer Image detail for each picture by default, or No link. Edit individual occurrences for titles or other destinations.
+3. **Existing Work images opening Galleries.** The active sources contain no remaining pairs. Keep the Gallery choices for Doc images, inline links and hidden associations.
+4. **Migration scope.** Convert only the 272 active image occurrences in the 166 identified documents. Keep the current wording, picture, placement, size and destination. Regenerate those documents without media production, Search or publication.
 
 ### One-time migration
 
-In Stage 2, plan one coordinated move to the shared image fields. Obtain separate approval for the exact source changes and regeneration. Apply the agreed mapping to active image tokens only.
+Convert both image families together, leaving examples and inactive source untouched.
 
-| Saved image today | Proposed equivalent |
+| Previous image | Converted source |
 |---|---|
 | Doc image with `detail=true` | `opens=detail` |
 | Static Doc image | `opens=none`, preserving the author’s existing choice |
 | Work image opening the pictured Work | `opens=work` |
 | Work image with `open_entry=true` | `opens=entry` |
-| Work image paired with a Gallery | Separate editorial decision before conversion. Never silently substitute the Work or discard the Gallery association. |
+| Work image paired with a Gallery | No active occurrences at conversion. |
 | Either image with `left_size` | Rename to `image_size` with the same value, alongside the destination change. |
 
-Preserve paths, IDs, alt text, captions, summaries and layout. Leave non-image references, ordinary Markdown and inactive examples untouched. Regenerate the agreed documents and check rendered destinations, saved image uses and relationships. Retire the previous image field spellings at the same time, with no permanent aliases or second grammar.
+Converted 272 active tokens in 166 Working documents on 13 December 2026. The two ordinary documents, 91 Library, 37 Moments, 21 Project Notes, 11 Context, two Concepts and two Texts documents were regenerated by exact ID with `build_docs.py --stage working --write --only-doc-ids … --skip-media-builds` and the appropriate collection option. All seven builds reported zero warnings and zero relationship changes.
+
+Checked all 166 by-ID results against the new source. The 214 Doc image uses include 125 opening Image detail and 89 static pictures. Of the 58 Work images, 53 open the pictured Work and five open its Catalogue entry. Source comparison preserved the existing uncommitted *kylie* edit, inactive examples, whitespace and original file endings. The Working publication queue changed through generation. Search, publication and release remain untouched.
 
 ## Separate editorial review
 
-The styling change will move existing side captions beneath their images even if the source stays untouched. Review representative pages before release to see which passages would lose their introductory label.
+Existing captions now sit below their pictures. Review representative pages before release for passages that need a separate introductory title.
 
-1. In *3 symbols*, review the opening Work and Gallery link and the seven static Doc images. Compare the full-width *3 primary symbols* with the half-width *symbol matrix* on iPad. Consider what each tap reveals before enabling Image detail on existing pictures.
+1. In *3 symbols*, review the opening Work’s Catalogue entry link and the seven static Doc images. Compare the full-width *3 primary symbols* with the half-width *symbol matrix* on iPad. Consider what each tap reveals before enabling Image detail on existing pictures.
 2. Review the 25 component names in *doll components* as possible titles. Check the attribution lines individually. Leave the introductory image’s summary intact.
 3. For *forest*, review moving *detail from forest* into Caption and opening the full Work. The current text link pairs Work `00392` with Gallery `059`. Decide whether to keep a separate Gallery route before removing that link.
 4. Review other embedded Doc images and Work title captions in context. Record which text stays as Caption, moves to Title, belongs in the body or can be omitted. Keep distinct links and authored wording unless an editorial change is agreed.
@@ -307,36 +328,58 @@ The styling change will move existing side captions beneath their images even if
 - **Evidence.** Focused lint passed for the 15 changed or new JavaScript files. In-memory checks covered 62 source examples, JavaScript token reopens, Python parsing, Doc figure output and representative document relationships with and without the Related Links section.
 - **Desktop.** Isolated Chromium exercised all nine combinations, keyboard navigation, cancellation and focus, batch insertion, single edits, a changed-buffer rejection, image filters, the separate Catalogue menu and an in-memory Save and reopen. The running Manage app confirmed the toolbar, the saved *forest* crop, Work `00392` (*forest 1*), *3 symbols* in the document picker and the separate Concept grid. Live checks were read-only.
 - **Redundancy and defensive behaviour.** Removed the three insertion flows and duplicate presentation controls. Picker data lasts for one editor invocation. A saved Doc image or document reference reopens from its token without loading a catalogue or scanning document metadata. Work and Gallery editing uses the selected identity and current Catalogue choices. Only a Work search loads the Catalogue thumbnail settings. The existing range and revision check protects the captured edit, and closing a Source session dismisses its modal. The existing parsers still own token syntax. No new compatibility spellings or server checks were added.
-- **Remaining acceptance.** No live Save, regeneration, publication or release was run. Confirm the desktop workflow and rendered results during normal authoring. Leave the editorial examples unchanged until separately agreed.
+- **Desktop acceptance.** The author reported successful edits in ordinary use and approved continuing to Stage 2.
 
 #### First acceptance
 
-- [ ] On desktop, use one button for all nine [reference and subject combinations](#1-what-do-you-want-to-create). Check option groups, keyboard access, zoom and resizing. Fixed destinations require no second search. **Hidden** has no layout fields. Concept tiles, the Related Links section directive and downloads remain available.
+- [x] The isolated editor checks covered all nine combinations, option groups, keyboard access and resizing. The author accepted the modal after making desktop edits.
 - [x] Filter by collection, **All images** and **Unused**, search within a filter and select one or several images. Verify the picker has no import or management menu, including on right-click and Shift+F10. Confirm those actions remain available in the Image Catalogue.
 - [x] Cancel each picker and recover the draft and focus. Cancel the editor without changing Source. Apply a batch in one edit, then edit one occurrence independently. New Doc images default to their own **Image detail**. Explicit **No link** and existing static images reopen unchanged.
 - [x] Insert ordinary Markdown links, inline Media View links, Related Links-only references and hidden associations. Verify selected prose, labels, IDs and Gallery membership. Switch between a Work image and an inline link without reselecting the Work. Reopen supported tokens at the caret and by exact selection.
-- [ ] Save and reopen examples using Full, Left and Right, all current body text modes and the existing left widths. Verify the current captions, summaries, renditions, targets and relationships with and without a Related Links section. Check both image families in the unchanged reader.
+- [x] The first-stage checks covered in-memory Save and reopening, the supported placements and the original left widths. The author’s desktop edits confirmed ordinary use. The next layout checks use the Stage 2 reader.
 - [x] On an isolated copy of the opening token in *3 symbols*, change only the first image’s layout. Verify Work `00638` still opens Gallery `005` and the association survives an in-memory Save and reopen. Check that a new Work image offers only the Work and its Catalogue document. Reopen the *forest* crop in its existing left column.
-- [ ] **Accept the modal in ordinary desktop use before starting Stage 2.** No token conversion, new reader or public release is required to reach this point.
+- [x] **Accept the modal in ordinary desktop use before starting Stage 2.**
 
 ### Stage 2 with new image capabilities
 
-- [ ] **Scope.** Resolve the [remaining decisions](#decisions-before-stage-2), including the editorial choices for existing Work images opening Galleries. Agree the exact conversion and regeneration scope.
-- [ ] **Source forms.** Share image field parsing and writing across both image families within JavaScript and within Python. Add `opens`, `image_size`, Title and custom Work captions. Keep the established picture identities and non-image forms.
-- [ ] **Generation, reader and export.** Implement the [reader changes](#reader-changes-for-stage-2) with their generation and relationship updates. Check both figure paths, neighbour updates, Catalogue target collection, Review, static export and [Broken Links](../reference/Broken_Links.md#inputs-and-destination-checks). Enable each new option when its complete path works.
-- [ ] **Verification.** Exercise the final acceptance cases and conversion on isolated examples. Run focused diagnostics. Project changed shared files with `bin/site-code-update`, inspect the tracked `site/` delta, then run `bin/site-code-update --check` and `bin/site-validate`.
-- [ ] **Code review.** Complete the [review for this stage](#review-for-each-stage) before converting authored documents.
-- [ ] **Migration.** Coordinate the [separately approved conversion](#one-time-migration) and regeneration with the new parsers and reader. Record the scope and results separately from caption and destination edits.
-- [ ] **Reference and closeout.** Update the authoring and reader references for the new options and the [Builder](../reference/Builder.md#document-relationship-maintenance) for relationship changes. Record acceptance, manual checks and remaining limits.
+- [x] **Scope.** Confirm the [decisions and migration scope](#decisions-before-stage-2).
+- [x] **Work selection.** Add [Another Work in Media View](#another-work-in-media-view) to section 3 for Work images. Let the browser reuse the section 2 search and return the second selection to the destination field. Keep the existing Catalogue lookup service.
+- [x] **Source forms.** Share image field parsing and writing across both image families within JavaScript and within Python. Add `opens`, `image_size`, Title and custom Work captions. Keep the established picture identities and non-image forms.
+- [x] **Generation, reader and export.** Implement the [reader changes](#reader-changes-for-stage-2) with their generation and relationship updates. Check both figure paths, neighbour updates, Catalogue target collection, Review, static export and [Broken Links](../reference/Broken_Links.md#inputs-and-destination-checks). Enable each new option when its complete path works.
+- [x] **Verification.** Exercise the final acceptance cases and conversion on isolated examples. Run focused diagnostics. Project changed shared files with `bin/site-code-update`, inspect the tracked `site/` delta, then run `bin/site-code-update --check` and `bin/site-validate`.
+- [x] **Code review.** Complete the [review for this stage](#review-for-each-stage) before converting authored documents.
+- [x] **Migration.** Coordinate the [separately approved conversion](#one-time-migration) and regeneration with the new parsers and reader. Record the scope and results separately from caption and destination edits.
+- [x] **Reference.** Update the authoring, [Builder](../reference/Builder.md#document-relationship-maintenance), Generated Data, Broken Links, Review and Export references.
+- [ ] **Closeout.** Record ordinary Stage 2 Source Save acceptance after restart and physical iPad observations.
+
+#### Stage 2 checks and review
+
+- **Verification.** Checked 200 Source combinations across JavaScript writing, reopening, Python parsing and representative relationship updates. Isolated Chromium checked the two Work searches, selection and cancellation, route choices, keyboard and pointer activation, and both image families in 72 side, width and stacking cases. Isolated generation checked all ten destination choices, including Review output, static export and selected document link rewriting. Checked duplicated and removed references, renames, saved image use and separate Broken Links findings for unavailable targets.
+- **Redundancy and defensive behaviour.** The browser owns draft transitions, search and exact selections. Both Work pickers use one Catalogue read and shared thumbnail settings for the editor session. Each language has one image writer and one parser. A single canonical round trip rejects malformed or repeated fields. Removed the duplicate encoding check. The Source range and revision check protects the buffered edit. Generation uses the current relationship summaries for destination labels. The rendered anchor collector skips links already diagnosed from image tokens. Export uses the displayed primary where it is also the destination, loading a different primary only when needed. No compatibility grammar, background scan, publication change or extra validation of prepared files was added.
+- **Delivery checks.** Focused lint passed for ten JavaScript and eleven Python files. Checked the five projected files against their canonical copies. The projection check and site validation passed.
+- **Local reader.** A read-only session displayed all 26 pictures and 25 columns in *doll components*. Browser-only examples used the local reader and real Catalogue data. Enter opened `00520` from `03058`, and emulated taps opened `00392` from a Doc crop and `059` from a Doc image. Back restored the pictured detail or crop. Both types of picture opened the selected document and supported browser Back. A separate check exercised light and dark SVG targets. No authored destinations were changed for these checks.
+- **Saved draft.** On reopening the author’s *kylie* image in a read-only Manage session, **Search Works…** started with *kylie structure 1.1* and returned `00520` first. Choosing it displayed **03058 · kylie structure 1.1 → 00520 · kylie structure 1 in Media View**. Cancel left the Source buffer unchanged.
 
 #### Final acceptance
 
-- [ ] Write and reopen every supported image destination. Verify JavaScript and Python agree on encoded values, leading zeros, collection identities and a single `opens` value. Changing only the destination preserves the picture and presentation. Changing a Work image to a Doc image of a detail can retain the Work as its destination.
-- [ ] Add, edit and clear titles, captions and summaries independently. Check a custom Work caption and the Work title option. Verify the small italic caption stays below the picture and the semibold title precedes the commentary without creating a heading. Check long captions, empty fields, real heading boundaries and grouped rows.
+- [x] Write and reopen every supported image destination. Verify JavaScript and Python agree on encoded values, leading zeros, collection identities and a single `opens` value. Changing only the destination preserves the picture and presentation. Changing a Work image to a Doc image of a detail can retain the Work as its destination.
+- [x] Show `03058` and open `00520`. Check a reused title query, an ID search, narrowing and broadening results, Cancel, Change and reopening both selections. Verify the detail’s rendition and caption, the full Work’s accessible opener and Media View, Back to the passage and the exported link. Check both backlinks and Broken Links, then switch to **This Work in Media View** and verify the old destination drops out only if no other reference uses it.
+- [x] Add, edit and clear titles, captions and summaries independently. Check a custom Work caption and the Work title option. Verify the small italic caption stays below the picture and the semibold title precedes the commentary without creating a heading. Check long captions, empty fields, real heading boundaries and grouped rows.
 - [ ] Switch sides with each width and body text mode. Verify proportions, responsive renditions, thumbnail sizing, theme-aware SVG selection and narrow stacking. Check desktop and iPad portrait and landscape, including whether Image detail gives a substantially better view.
-- [ ] Check one activation by touch, pointer or keyboard on the picture alone, with no icon above it. Verify Back to the passage. Use examples where the *forest* crop opens the full Work and a Gallery screenshot opens the Gallery.
-- [ ] Link a Work image to a document opening with that picture. Verify the Work association and intended document backlinks when adding, changing or removing the link. Check duplicate links with and without a Related Links section, renamed, draft and unavailable destinations, and exported links.
-- [ ] Verify the conversion against saved behaviour. Static Doc images stay static, widths survive and every Work and Gallery pairing follows its agreed decision. Check saved image uses, associations and generated results. Leave masters, unrelated occurrences, non-image references, ordinary Markdown and literal examples untouched.
+- [x] Check one activation by touch, pointer or keyboard on the picture alone, with no icon above it. Verify Back to the passage. Use examples where the *forest* crop opens the full Work and a Doc image opens the Gallery.
+- [x] Check an image link to a document, the independent Work association, duplicate destinations, additions, removals, renamed and unavailable targets, with and without a Related Links section. Verify selected document links in static export.
+- [ ] During desktop acceptance, save and reopen a Stage 2 example. Check a draft destination and the editorial connection between the picture and the opening of the chosen document.
+- [x] Verify the conversion against saved behaviour. Static Doc images stay static, widths survive and every Work and Gallery pairing follows its agreed decision. Check saved image uses, associations and generated results. Leave masters, unrelated occurrences, non-image references, ordinary Markdown and literal examples untouched.
+
+### Editable inline links
+
+- [x] **Authoring.** The desktop editor restores inline links by caret or exact selection. A Catalogue document reopens as a Work with **This Work’s Catalogue document** selected. Keep [Concept tile and current-title links](../reference/Document_And_Catalogue_References.md#concept-links) in the Concept editor.
+- [x] **Presentation.** Share optional `:small` and `:icon` suffixes across [inline links](../reference/Document_And_Catalogue_References.md#inline-links). Make the icon and text one control. Keep the authored label independent of destination renames, including in Search.
+- [x] **Ownership and review.** The browser selects identities and writes the token. Removed the Markdown writer, the Source URL callback and per-document URL construction from the picker. Reopening a document uses its saved identity. A Catalogue entry uses the Work picker’s existing membership lookup. Generation builds the URL or Media View slot and derives any icon from the destination. Literal label escaping, exact identity parsing and source ranges keep markup safe and prevent duplicate Broken Links findings. Reused document edges for backlinks without adding a Media View association. No new compatibility form, routine source scan or rebuild.
+- [x] **Isolated checks.** Chromium exercised selected prose, insertion, both checkboxes, sizing, caret and range editing, escaping, cancellation, the Work destination switch, paired Galleries, hidden and Related Links-only forms, and the icon hit area. In-memory generation covered Search labels, literal examples, graph additions and removals, Related Links, Review and static HTML export. Focused lint passed for seven JavaScript and six Python files. Only the Catalogue renderer changed in the tracked projection for this follow-up. Projection check and site validation passed.
+- [x] **Document link migration · 13 December 2026.** Converted 134 direct Markdown links in 46 Working documents to `doc:inline`, including 97 links to Catalogue documents. Kept both `catalogue-search` URLs as Markdown. Preserved the saved wording and appearance in *doll components*, including the author’s *formaldehyde* edit, the small *doll movement* link and the smaller phrase “detail from form symbol (superimposed)”. Existing Media View tokens and icon choices were unchanged.
+- [x] **Regeneration and verification.** Regenerated four ordinary, five Library, five Context, six Concepts and 26 Project Notes documents by exact ID with media builds skipped. All five builds completed without warnings or changes to relationships. All 46 generated bodies matched their preceding HTML after excluding the new inline link marker, including all 79 tables. Search and publication were outside the conversion.
+- [ ] **Author acceptance.** After restarting local services and reloading Manage, Save and reopen a link in normal use. Check icon spacing on desktop and iPad. Release remains a separate decision.
 
 ### Review for each stage
 

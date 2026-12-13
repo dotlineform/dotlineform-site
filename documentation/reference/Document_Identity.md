@@ -55,7 +55,7 @@ Put `[[links|Further reading]]` and `[[toc]]` on their own lines. `[[date]]` emi
 
 ## Document Links
 
-**Insert image or link → Inline link → Document** writes an ordinary Markdown link with exact document identity. Authored `/docs/?doc=<id>` links add `collection=<id>` for a named owner. Build converts recognized reader locations into query-relative output, allowing the active reader to compose navigation. A label can differ from the target's current Title. [Link authoring](Source_Editing.md#directives)
+**Insert image or link → Inline link → Document** writes a [document token](Document_And_Catalogue_References.md#inline-links) with the exact document identity and authored label. Authored `/docs/?doc=<id>` links add `collection=<id>` for a named owner. Build converts recognized reader locations into query-relative output, allowing the active reader to compose navigation. A label can differ from the target's current Title. [Link authoring](Source_Editing.md#insert-image-or-link)
 
 The relationship builder retains unique directed endpoints keyed by collection and ID. Supported Work references contribute exact Catalogue document edges. Gallery references retain their separate media/Context role. Rendering a Related section consumes prepared relationships. Explicit Broken Links diagnoses unresolved targets independently. [Relationships](Related_Links.md) · [Audit](Broken_Links.md#inputs-and-destination-checks)
 

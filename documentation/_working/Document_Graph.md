@@ -114,6 +114,17 @@ These are alternatives to try. The actual draft currently names Gallery `084` al
 
 The [primary Work proposal](Concept_And_Context_Gallery_Coverage.md#a-primary-work-for-a-gallery) compares an insertion suggestion with a live route through the Gallery. Decide which should change when a Gallery is edited before assigning any derived links to the document graph.
 
+## Concept discovery
+
+In the opening sentence of [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09), the work was compiled “to reflect the associations I felt”. Linking [*reflect*](/docs/?collection=concepts&doc=d-20261129-111733-93d6eb) while testing the Concept picker led to the idea that we might all be participating in something unreal. How many other ordinary words in the writing might open up a second reading?
+
+There are two ways we could explore this later.
+
+- **Across the writing.** Look for the names of the 64 Concepts in the prose of all documents. For each Concept, count occurrences and distinct documents. Which documents mention it without linking to it? Which link to it without ever using the word?
+- **In Source.** On request, highlight matches in the current draft and step through them in context. Try this first with *doll components*. Where a match suggests a connection worth following, use [Insert Concept link → Selected text](../reference/Source_Editing.md#concept-links) to keep the writer’s words. Leave the others alone.
+
+The scan would suggest passages to reread. Only a link the author chooses would add a line to the graph.
+
 ## Sources and limits
 
 - **Documents.** The [builder](../reference/Builder.md#document-relationship-maintenance) maintains directed relationships by collection and document ID. A Work has a Catalogue document. Use existing outgoing records once, with the incoming view available from the other end. Rendered lists already apply presentation rules and cannot supply the whole graph.

@@ -79,13 +79,13 @@ Working records distinct stems under collection and document ID in `working/gene
 
 ## Add A New Image Or Download
 
-1. Import any new pictures in **Actions → Image Catalogue**. In Source, choose **Insert image or link → Image → Doc image**. Choose an existing picture from the catalogue. Check the caption, layout and **Alt text and summary** for this occurrence. Keep **Image detail** to open the picture itself or select **No link**. Choose **Insert**.
+1. Import any new pictures in **Actions → Image Catalogue**. In Source, choose **Insert image or link → Image → Doc image**. Choose an existing picture from the catalogue. Check the title, caption, layout and **Alt text and summary** for this occurrence. Choose **Image detail**, **No link**, or a [Work, Gallery or document](Document_And_Catalogue_References.md#docs-owned-images). A linked crop keeps its own file and saved use. Choose **Insert**.
 2. For a download, choose **Add file** and review the link label. **Save** uploads only the downloads still referenced in the buffer, copies prepared images to the document's media paths, writes the source and awaits generation and publication handoff. Discard releases pending downloads.
 3. Use **Edit → Thumb** separately when the document needs artwork in collection lists. [Assigned document thumbnails](#assigned-document-thumbnails)
 
 To insert several catalogue images, click the first image in the Doc image picker and **Shift-click** the last. **⌘-click** adds or removes individual images. A plain click selects just that image. Only visible rows count. After changing a filter or search, check the count on the button, for example **Choose 3 images**.
 
-Choose the layout, **Body text** and **Image detail** once. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption from each image’s display name** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
+Choose the layout, **Body text** and either **Image detail** or **No link** once. Edit individual tokens to add titles or other destinations. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption from each image’s display name** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
 
 Confirm with **Insert 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image or link**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
 

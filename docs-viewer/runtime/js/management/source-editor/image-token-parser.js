@@ -1,7 +1,26 @@
-import { decodeImageValue, encodeImageValue } from "./source-token-parser.js";
-import { IMAGE_PLACEMENTS, validImageLeftSize } from "./image-placement.js";
+import { IMAGE_PLACEMENTS, validImageSize } from "./image-placement.js";
 
-var FIELDS = new Set(["alt", "caption", "summary", "placement", "fill_width", "left_size", "detail"]);
+const workId = /^[0-9]{5}$/;
+const galleryId = /^(?:[0-9]{3}|[1-9][0-9]{3,})$/;
+
+function validDestination(opens, pictured) {
+  if (typeof opens !== "string") return false;
+  const parts = opens.split(":");
+  if (parts.length === 1) return (pictured ? ["work", "entry"] : ["detail", "none"]).includes(opens);
+  const kind = parts[0], id = parts.at(-1);
+  if (kind === "doc") {
+    return (parts.length === 2 || (parts.length === 3 && parts[1] !== "catalogue" && /^[a-z0-9][a-z0-9_-]*$/.test(parts[1])))
+      && /^d-\d{8}-\d{6}-[0-9a-f]{6}$/.test(id);
+  }
+  if (parts.length !== 2) return false;
+  if (kind === "gallery") return !pictured && galleryId.test(id);
+  return (kind === "work" || (kind === "entry" && !pictured)) && id !== pictured && workId.test(id);
+}
+
+function encodeImageValue(value) {
+  return encodeURIComponent(value).replace(/[!'()*]/g, character => "%" + character.charCodeAt(0).toString(16).toUpperCase());
+}
+
 var TEXT_SPACE = /[\t\n\v\f\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+/g;
 
 function imageText(value, multiline) {
@@ -29,62 +48,65 @@ function validPath(value) {
     && value.split("/").every(function (part) { return part && part !== "." && part !== ".."; });
 }
 
-/** Serialize decoded identity and literal authored fields; invalid inputs return empty text. */
-export function serializeImageToken(options = {}) {
-  var caption = options.caption === undefined ? "" : options.caption;
-  var summary = options.summary === undefined ? "" : options.summary;
-  if (typeof options.mediaPath !== "string" || !validPath(options.mediaPath)
-    || [options.alt, caption, summary, options.placement].some(function (value) { return typeof value !== "string"; })
-    || typeof options.fillWidth !== "boolean" || (options.detail !== undefined && typeof options.detail !== "boolean")) return "";
-  var alt = imageText(options.alt, false);
-  var placement = imageText(options.placement, false).toLowerCase();
-  var leftSize = options.leftSize === undefined ? "" : options.leftSize;
-  caption = imageText(caption, false);
-  summary = imageText(summary, true);
-  if (!alt || !IMAGE_PLACEMENTS.has(placement) || !validImageLeftSize(leftSize, placement, options.fillWidth)) return "";
-  var fields = [["alt", alt]];
-  if (caption) fields.push(["caption", caption]);
-  if (summary) fields.push(["summary", summary]);
-  fields.push(["placement", placement], ["fill_width", options.fillWidth ? "true" : "false"]);
-  if (leftSize) fields.push(["left_size", leftSize]);
-  if (options.detail) fields.push(["detail", "true"]);
+/** Both image identities use the same ordered fields and destination grammar. */
+export function serializeImageToken({
+  targetId = "", mediaPath, alt = "", useWorkTitleCaption, title = "", caption = "", summary = "",
+  placement, fillWidth, imageSize = "", opens, galleryLabel = ""
+}) {
+  if (!IMAGE_PLACEMENTS.has(placement) || typeof fillWidth !== "boolean"
+      || !validImageSize(imageSize, placement, fillWidth) || !validDestination(opens, targetId)) return "";
+  const fields = [];
+  let identity;
   try {
-    return "[[image:" + encodePath(options.mediaPath) + "|" + fields.map(function (field) {
-      return field[0] + "=" + encodeImageValue(field[1]);
-    }).join("&") + "]]";
-  } catch (_error) {
-    return "";
+    if (targetId) {
+      if (!workId.test(targetId) || typeof useWorkTitleCaption !== "boolean") return "";
+      identity = "catalogue:image:work:" + targetId;
+      fields.push(["use_work_title_caption", String(useWorkTitleCaption)]);
+    } else {
+      if (!mediaPath || !validPath(mediaPath) || !imageText(alt)) return "";
+      identity = "image:" + encodePath(mediaPath);
+      fields.push(["alt", imageText(alt)]);
+    }
+    title = imageText(title);
+    caption = imageText(caption);
+    summary = imageText(summary, true);
+    galleryLabel = imageText(galleryLabel);
+    if (Boolean(galleryLabel) !== opens.startsWith("gallery:") || (useWorkTitleCaption && caption)) return "";
+    if (title) fields.push(["title", title]);
+    if (caption) fields.push(["caption", caption]);
+    if (summary) fields.push(["summary", summary]);
+    fields.push(["placement", placement], ["fill_width", String(fillWidth)]);
+    if (imageSize) fields.push(["image_size", imageSize]);
+    fields.push(["opens", opens]);
+    if (galleryLabel) fields.push(["gallery_label", galleryLabel]);
+    return "[[" + identity + "|" + fields.map(([key, value]) => key + "=" + encodeImageValue(value)).join("&") + "]]";
+  } catch (error) {
+    if (error instanceof URIError) return "";
+    throw error;
   }
 }
 
-/** Parse only the canonical source form, preserving source ranges without applying defaults. */
-export function parseImageToken(raw, options = {}) {
-  if (typeof raw !== "string" || !raw.startsWith("[[image:") || !raw.endsWith("]]") || /[\r\n]/.test(raw)) return null;
-  var separator = raw.indexOf("|", 8);
-  if (separator < 0) return null;
-  var mediaPath;
+/** Re-encoding enforces required fields, ordering and canonical UTF-8 escapes. */
+export function parseImageToken(raw, { start = 0 } = {}) {
+  const match = /^\[\[(image|catalogue:image:work):([^|]+)\|([^\r\n]+)\]\]$/.exec(raw);
+  if (!match) return null;
+  const work = match[1] !== "image";
+  const fields = Object.create(null);
+  let picture;
   try {
-    mediaPath = decodeURIComponent(raw.slice(8, separator));
-    if (encodePath(mediaPath) !== raw.slice(8, separator)) return null;
-  } catch (_error) { return null; }
-  var fields = {};
-  for (var pair of raw.slice(separator + 1, -2).split("&")) {
-    var split = pair.indexOf("=");
-    if (split < 1) return null;
-    var key = pair.slice(0, split);
-    if (!FIELDS.has(key) || Object.prototype.hasOwnProperty.call(fields, key)) return null;
-    var value = decodeImageValue(pair.slice(split + 1));
-    if (value === null || !value) return null;
-    fields[key] = value;
-  }
-  if (!["true", "false"].includes(fields.fill_width)) return null;
-  var token = {
-    mediaPath: mediaPath, alt: fields.alt, caption: fields.caption || "", summary: fields.summary || "",
-    placement: fields.placement, fillWidth: fields.fill_width === "true", leftSize: fields.left_size || "",
-    detail: fields.detail === "true"
+    picture = work ? { family: "catalogue", targetType: "work", targetId: match[2] }
+      : { family: "image", mediaPath: decodeURIComponent(match[2]) };
+    for (const pair of match[3].split("&")) {
+      const split = pair.indexOf("=");
+      fields[pair.slice(0, split)] = decodeURIComponent(pair.slice(split + 1));
+    }
+  } catch { return null; }
+  const token = {
+    ...picture, raw, start, end: start + raw.length, presentation: "image", visible: true,
+    alt: fields.alt || "", useWorkTitleCaption: work && fields.use_work_title_caption === "true",
+    title: fields.title || "", caption: fields.caption || "", summary: fields.summary || "",
+    placement: fields.placement, fillWidth: fields.fill_width === "true", imageSize: fields.image_size || "",
+    opens: fields.opens, galleryLabel: fields.gallery_label || ""
   };
-  if (serializeImageToken(token) !== raw) return null;
-  var start = Number.isInteger(options.start) ? options.start : 0;
-  return Object.assign(token, { raw: raw, family: "image", presentation: "image",
-    start: start, end: start + raw.length });
+  return serializeImageToken(token) === raw ? token : null;
 }

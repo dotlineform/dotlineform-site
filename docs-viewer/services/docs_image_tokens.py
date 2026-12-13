@@ -1,11 +1,14 @@
-"""Source grammar for Docs-owned images and shared semantic figure classes."""
+"""Shared image grammar and figure presentation for Doc images and Catalogue Works."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import html
 import re
-from typing import Any
 from urllib.parse import quote, unquote_to_bytes
+
+from docs_document_identity import CATALOGUE_WORK_DOC_ID_PATTERN, IMMUTABLE_DOC_ID_PATTERN
+from docs_workspace_config import COLLECTION_ID_PATTERN
 
 
 FIGURE_PLACEMENT_CLASSES = {
@@ -17,11 +20,11 @@ FIGURE_PLACEMENT_CLASSES = {
     "column-left": "docsViewerFigure--column-left",
     "column-right": "docsViewerFigure--column-right",
 }
-LEFT_IMAGE_SIZE_CLASSES = {
-    "third": "docsViewerFigure--left-third",
-    "thumbnail": "docsViewerFigure--left-thumbnail",
+IMAGE_SIZE_CLASSES = {
+    "third": "docsViewerFigure--third",
+    "thumbnail": "docsViewerFigure--thumbnail",
 }
-IMAGE_FIELDS = frozenset({"alt", "caption", "summary", "placement", "fill_width", "left_size", "detail"})
+GALLERY_ID_PATTERN = re.compile(r"(?:[0-9]{3}|[1-9][0-9]{3,})")
 TEXT_SPACE = re.compile(r"[\t\n\v\f\r \x1c-\x1f\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 IMAGE_PATH = re.compile(r"docs/(?:collections/[a-z0-9][a-z0-9-]*/)?(?P<media_type>img|svg)/.+")
 
@@ -36,28 +39,45 @@ class ImageToken:
     summary: str
     placement: str
     fill_width: bool
-    left_size: str = ""
-    detail: bool = False
+    title: str = ""
+    image_size: str = ""
+    opens: str = "detail"
+    work_id: str = ""
+    use_work_title_caption: bool | None = None
+    gallery_label: str = ""
 
     @property
     def media_type(self) -> str:
         return IMAGE_PATH.fullmatch(self.media_path).group("media_type")
 
 
-def valid_image_left_size(left_size: str, placement: str, fill_width: bool) -> bool:
-    return left_size == "" or (
-        placement in ("left", "wrap-left", "column-left")
-        and (left_size == "third" or (left_size == "thumbnail" and not fill_width))
+def valid_destination(opens: str, work_id: str) -> bool:
+    """Self destinations use the short form. Catalogue documents use entry."""
+    parts = opens.split(":")
+    if len(parts) == 1:
+        return opens in (("work", "entry") if work_id else ("detail", "none"))
+    kind, identity = parts[0], parts[-1]
+    if kind == "doc":
+        if len(parts) == 3 and (parts[1] == "catalogue" or not COLLECTION_ID_PATTERN.fullmatch(parts[1])):
+            return False
+        return len(parts) in (2, 3) and bool(IMMUTABLE_DOC_ID_PATTERN.fullmatch(identity))
+    if len(parts) != 2:
+        return False
+    if kind == "gallery":
+        return not work_id and bool(GALLERY_ID_PATTERN.fullmatch(identity))
+    return (
+        (kind == "work" or (kind == "entry" and not work_id))
+        and identity != work_id and bool(CATALOGUE_WORK_DOC_ID_PATTERN.fullmatch(identity))
     )
 
 
-def image_figure_classes(placement: str, fill_width: bool, left_size: str) -> str:
+def image_figure_classes(placement: str, fill_width: bool, image_size: str) -> str:
     """Render the authored layout for either image family."""
     classes = ["docsViewerFigure", FIGURE_PLACEMENT_CLASSES[placement]]
     if not fill_width:
         classes.append("docsViewerFigure--natural-width")
-    if left_size:
-        classes.append(LEFT_IMAGE_SIZE_CLASSES[left_size])
+    if image_size:
+        classes.append(IMAGE_SIZE_CLASSES[image_size])
     return " ".join(classes)
 
 
@@ -86,79 +106,80 @@ def valid_image_path(value: str) -> bool:
     )
 
 
-def decode_image_value(value: str, *, path: bool = False) -> str | None:
-    """Decode only canonical UTF-8 escapes, using slash separators for identities."""
-    try:
-        decoded = unquote_to_bytes(value).decode("utf-8")
-        encoded = encode_image_path(decoded) if path else encode_image_value(decoded)
-    except (UnicodeError, ValueError):
-        return None
-    return decoded if encoded == value else None
-
-
 def serialize_image_token(
-    *, media_path: Any, alt: Any, caption: Any = "", summary: Any = "",
-    placement: Any, fill_width: Any, left_size: str = "", detail: bool = False,
+    *, media_path: str = "", alt: str = "", work_id: str = "", use_work_title_caption: bool | None = None,
+    title: str = "", caption: str = "", summary: str = "", placement: str, fill_width: bool,
+    image_size: str = "", opens: str = "detail", gallery_label: str = "",
 ) -> str:
-    """Return the one canonical source form, or empty text for invalid fields."""
-    if (
-        not isinstance(media_path, str) or not valid_image_path(media_path)
-        or not all(isinstance(value, str) for value in (alt, caption, summary, placement))
-        or type(fill_width) is not bool or type(detail) is not bool
-    ):
+    """Write one canonical spelling for either picture and its independent destination."""
+    if placement not in FIGURE_PLACEMENT_CLASSES or type(fill_width) is not bool or not valid_destination(opens, work_id):
         return ""
-    alt_text = image_text(alt)
-    caption_text = image_text(caption)
-    summary_text = image_text(summary, multiline=True)
-    placement_text = image_text(placement).lower()
-    if (
-        not alt_text or placement_text not in FIGURE_PLACEMENT_CLASSES
-        or not valid_image_left_size(left_size, placement_text, fill_width)
-    ):
+    if image_size and (placement == "full" or image_size not in IMAGE_SIZE_CLASSES or (image_size == "thumbnail" and fill_width)):
         return ""
-    fields = [("alt", alt_text)]
-    if caption_text:
-        fields.append(("caption", caption_text))
-    if summary_text:
-        fields.append(("summary", summary_text))
-    fields.extend((("placement", placement_text), ("fill_width", "true" if fill_width else "false")))
-    if left_size:
-        fields.append(("left_size", left_size))
-    if detail:
-        fields.append(("detail", "true"))
-    try:
-        query = "&".join(f"{key}={encode_image_value(value)}" for key, value in fields)
-        return f"[[image:{encode_image_path(media_path)}|{query}]]"
-    except UnicodeError:
+    title = image_text(title)
+    caption = image_text(caption)
+    summary = image_text(summary, multiline=True)
+    gallery_label = image_text(gallery_label)
+    if bool(gallery_label) != opens.startswith("gallery:"):
         return ""
+    if work_id:
+        if not CATALOGUE_WORK_DOC_ID_PATTERN.fullmatch(work_id) or type(use_work_title_caption) is not bool:
+            return ""
+        if use_work_title_caption and caption:
+            return ""
+        identity = f"catalogue:image:work:{work_id}"
+        fields = [("use_work_title_caption", str(use_work_title_caption).lower())]
+    else:
+        alt = image_text(alt) if alt else ""
+        if not valid_image_path(media_path) or not alt:
+            return ""
+        identity = f"image:{encode_image_path(media_path)}"
+        fields = [("alt", alt)]
+    fields.extend((key, value) for key, value in (("title", title), ("caption", caption), ("summary", summary)) if value)
+    fields.extend((("placement", placement), ("fill_width", str(fill_width).lower())))
+    if image_size:
+        fields.append(("image_size", image_size))
+    fields.append(("opens", opens))
+    if gallery_label:
+        fields.append(("gallery_label", gallery_label))
+    query = "&".join(f"{key}={encode_image_value(value)}" for key, value in fields)
+    return f"[[{identity}|{query}]]"
 
 
 def parse_image_token(raw: str) -> ImageToken | None:
-    """Accept only canonical fields/order/UTF-8 encoding; never supply defaults."""
-    if not raw.startswith("[[image:") or not raw.endswith("]]") or "\n" in raw or "\r" in raw:
+    """Round-trip the decoded fields to enforce order, encoding and required choices."""
+    if not raw.startswith(("[[image:", "[[catalogue:image:work:")) or not raw.endswith("]]"):
         return None
-    identity, separator, query = raw[8:-2].partition("|")
-    media_path = decode_image_value(identity, path=True)
-    if not separator or media_path is None:
-        return None
-    fields: dict[str, str] = {}
-    for pair in query.split("&"):
-        key, separator, encoded = pair.partition("=")
-        if not separator or key not in IMAGE_FIELDS or key in fields or not encoded:
-            return None
-        value = decode_image_value(encoded)
-        if value is None:
-            return None
-        fields[key] = value
-    if not {"alt", "placement", "fill_width"}.issubset(fields) or fields["fill_width"] not in {"true", "false"}:
+    identity, _, query = raw[2:-2].partition("|")
+    work = identity.startswith("catalogue:")
+    try:
+        media_path = "" if work else unquote_to_bytes(identity.removeprefix("image:")).decode("utf-8")
+        fields = {}
+        for pair in query.split("&"):
+            key, _, encoded = pair.partition("=")
+            fields[key] = unquote_to_bytes(encoded).decode("utf-8")
+    except UnicodeError:
         return None
     token = ImageToken(
-        media_path, fields["alt"], fields.get("caption", ""), fields.get("summary", ""),
-        fields["placement"], fields["fill_width"] == "true", fields.get("left_size", ""),
-        detail=fields.get("detail") == "true",
+        media_path=media_path, work_id=identity.removeprefix("catalogue:image:work:") if work else "",
+        alt=fields.get("alt", ""), use_work_title_caption=fields.get("use_work_title_caption") == "true" if work else None,
+        title=fields.get("title", ""), caption=fields.get("caption", ""), summary=fields.get("summary", ""),
+        placement=fields.get("placement", ""), fill_width=fields.get("fill_width") == "true",
+        image_size=fields.get("image_size", ""), opens=fields.get("opens", ""), gallery_label=fields.get("gallery_label", ""),
     )
-    canonical = serialize_image_token(
-        media_path=token.media_path, alt=token.alt, caption=token.caption, summary=token.summary,
-        placement=token.placement, fill_width=token.fill_width, left_size=token.left_size, detail=token.detail,
-    )
-    return token if canonical == raw else None
+    return token if serialize_image_token(**vars(token)) == raw else None
+
+
+def figure_markup(
+    image: str, *, placement: str, fill_width: bool, image_size: str, title: str, caption: str, summary_html: str,
+    attributes: str = "",
+) -> str:
+    """Float or position the picture and its caption as a unit, separate from commentary."""
+    classes = image_figure_classes(placement, fill_width, image_size)
+    credit = f'<figcaption class="docsViewerFigure__caption">{html.escape(caption)}</figcaption>' if caption else ""
+    copy = f'<span class="docsViewerFigure__title">{html.escape(title)}</span>' if title else ""
+    if summary_html:
+        copy += f'<span class="docsViewerFigure__summary">{summary_html}</span>'
+    commentary = f'<div class="docsViewerFigure__copy">{copy}</div>' if copy else ""
+    return (f'<div class="{classes}"{attributes}><figure class="docsViewerFigure__picture">'
+            f'{image}{credit}</figure>{commentary}</div>')

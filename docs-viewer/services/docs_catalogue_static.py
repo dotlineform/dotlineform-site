@@ -9,7 +9,7 @@ import re
 from typing import Any
 from urllib.parse import quote, urlencode, urlsplit
 
-from docs_image_tokens import image_figure_classes
+from docs_image_tokens import figure_markup
 from docs_catalogue_projection import catalogue_preparation_inputs
 from docs_publication_media import catalogue_public_thumbnail_location
 from docs_workspace_config import DocsWorkspaceConfig
@@ -99,7 +99,7 @@ def image_control(presentation: dict[str, Any], *, entry: bool, destination_labe
     if entry_href:
         return (
             '<a class="docsViewer__mediaImageLink docsViewerFigure__imageLink" '
-            f'href="{html.escape(entry_href, quote=True)}" aria-label="Open Catalogue entry for {title}">'
+            f'href="{html.escape(entry_href, quote=True)}" aria-label="Open {html.escape(destination_label, quote=True)}">'
             f'{image_markup}</a>'
         )
     return (
@@ -128,8 +128,9 @@ def credit_markup(parts: list[dict[str, str]]) -> str:
 def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | None, inputs: CatalogueStaticInputs) -> str:
     target, options = reference["target"], reference["options"]
     entry_href = ""
-    if options.get("open_entry"):
-        query = urlencode({"collection": "catalogue", "doc": target["id"]})
+    if target["kind"] == "document":
+        params = {"collection": target["collection"]} if target["collection"] else {}
+        query = urlencode({**params, "doc": target["id"]})
         entry_href = f"{inputs.viewer_base_url}?{query}"
     attrs = "" if entry_href else (
         f' data-docs-content-detail="media" data-docs-media-kind="{target["kind"]}" '
@@ -137,21 +138,19 @@ def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | N
     )
     mode = reference["presentation"]
     if mode == "media":
+        icon = inputs.icon(options["icon"]) + "&nbsp;" if options.get("icon") else ""
         return (f'<span{attrs}><button type="button" class="docsViewer__mediaTextLink" data-docs-media-open>'
-                f'{html.escape(options["label"])}</button></span>')
+                f'{icon}{html.escape(options["label"])}</button></span>')
     image = image_control(
-        presentation, entry=mode == "entry", destination_label=options.get("gallery_label", presentation["label"]),
+        presentation, entry=mode == "entry", destination_label=options.get("destination_label") or presentation["label"],
         entry_href=entry_href,
     )
     if mode == "image":
-        classes = image_figure_classes(options["placement"], options["fill_width"], options.get("left_size", ""))
-        blocks = []
-        if options["use_work_title_caption"]:
-            blocks.append(f'<span class="docsViewerFigure__caption">{html.escape(presentation["label"])}</span>')
-        if options["summary_html"]:
-            blocks.append(f'<span class="docsViewerFigure__summary">{options["summary_html"]}</span>')
-        caption = f'<figcaption>{"".join(blocks)}</figcaption>' if blocks else ""
-        return f'<figure class="{classes}"{attrs}>{image}{caption}</figure>'
+        return figure_markup(
+            image, placement=options["placement"], fill_width=options["fill_width"], image_size=options["image_size"],
+            title=options["title"], caption=presentation["label"] if options["use_work_title_caption"] else options["caption"],
+            summary_html=options["summary_html"], attributes=attrs,
+        )
     entry = presentation["entry"]
     *details, _, catalogue_number = entry["metadata_lines"]
     metadata = "<p>" + "<br>".join(html.escape(line) for line in details) + "</p>"
@@ -192,19 +191,19 @@ def prepare_catalogue_document(
 
     for reference in envelope["references"]:
         mode = reference["presentation"]
-        opens_work_media = reference["target"]["kind"] == "catalogue-work" and not reference["options"].get("open_entry")
+        target = reference["target"]
         presentation = None
-        left_size = reference["options"].get("left_size", "")
-        work_id = reference.get("work_id", reference["target"]["id"])
+        image_size = reference["options"]["image_size"] if mode == "image" else ""
+        work_id = reference["work_id"] if mode == "image" else target["id"]
         primary_url = ""
-        if mode != "media":
+        if mode in ("entry", "image"):
             if mode == "entry":
                 work = envelope["work"] if export else inputs.projection.work(work_id)
                 image = work["image"]
             elif export:
                 image = reference["render"]
             else:
-                image = inputs.projection.reference_image(work_id, inputs.projection.work(work_id)["image"], left_size)
+                image = inputs.projection.reference_image(work_id, inputs.projection.work(work_id)["image"], image_size)
             media_type = image.get("media_type", "primary")
             src = select(inputs.image_asset(image["default"], image["version"], media_type=media_type))
             if media_type == "primary":
@@ -214,11 +213,14 @@ def prepare_catalogue_document(
                  "width_px": candidate["width_px"]} for candidate in image["candidates"]
             ]
             presentation = {"label": image["alt"], "image": {**image, "src": src, "candidates": candidates}}
-        if export and opens_work_media:
-            if not primary_url:
-                primary = inputs.projection.work(work_id)["image"]
+        if export and target["kind"] == "catalogue-work":
+            destination = target["id"]
+            if not primary_url or work_id != destination:
+                primary = inputs.projection.work(destination)["image"]
                 primary_url = select(inputs.image_asset(primary["default"], primary["version"]))
-            work_links[f"catalogue-work:{work_id}"] = primary_url
+            work_links[f"catalogue-work:{destination}"] = primary_url
+        if mode == "destination":
+            continue
         if mode == "entry":
             entry = work["entry"]
             presentation["galleries"] = work["galleries"]
@@ -234,7 +236,7 @@ def prepare_catalogue_document(
         slot = f'<{tag} data-docs-catalogue-ref="{reference["reference_id"]}">'
         markup = reference_markup(reference, presentation, inputs)
         rendered_slot = slot
-        if left_size == "thumbnail":
+        if image_size == "thumbnail":
             width = presentation["image"]["width_px"]
             rendered_slot = f'{slot[:-1]} style="--docs-viewer-thumbnail-width: {width}px">'
         content = content.replace(f"{slot}</{tag}>", f"{rendered_slot}{markup}</{tag}>")

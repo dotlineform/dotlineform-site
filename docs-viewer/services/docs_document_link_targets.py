@@ -4,13 +4,12 @@ from pathlib import Path
 
 from docs_front_matter import FRONT_MATTER_PATTERN, read_front_matter_fields
 from docs_index_order import index_order_path, read_index_order, tree_parent_ids
-from docs_document_location import canonical_document_viewer_url
 from docs_management_document_target import confined_source_path, resolve_managed_document_collection
 from docs_workspace_config import document_source_path, resolve_workspace_path
 
 
 def read_document_link_targets(repo_root: Path) -> dict[str, object]:
-    """List every configured authoring collection with stage-free document locations.
+    """List selectable document identities and titles for the Source picker.
 
     Workspace configuration owns the exact source collections. Discovery reads
     identity/title metadata without validating Subjects or publication readiness.
@@ -39,18 +38,13 @@ def read_document_link_targets(repo_root: Path) -> dict[str, object]:
             doc_id = metadata.get("doc_id")
             if not isinstance(doc_id, str) or doc_id != path.stem:
                 raise ValueError("Document link targets require an immutable doc_id.")
-            title = metadata["title"]
-            href = canonical_document_viewer_url(
-                doc_id, collection=collection,
-            )
             documents.append({
                 "target": {"collection": collection, "doc_id": doc_id},
-                "title": title,
-                "href": href,
+                "title": metadata["title"],
             })
     return {
         "ok": True,
-        "schema_version": "docs_document_link_targets_v2",
+        "schema_version": "docs_document_link_targets_v3",
         "collections": [owner.collection for owner in config.collections],
         "documents": documents,
     }

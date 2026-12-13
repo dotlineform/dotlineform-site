@@ -1260,6 +1260,10 @@ body.docs-viewer-service{
   text-underline-offset: 2px;
 }
 
+.docsViewer__content :is([data-docs-inline-link], .docsViewer__mediaTextLink) > .docsViewer__inlineIcon{
+  color: var(--docs-viewer-text);
+}
+
 .docsViewer__mediaTextLink:focus-visible,
 .docsViewer__mediaImageLink:focus-visible{
   outline: 2px solid var(--docs-viewer-focus-ring);
@@ -1566,11 +1570,8 @@ body.docs-viewer-service{
 .docsViewer__imageDetailViewport{
   box-sizing: border-box;
   width: 100%;
-  max-height: calc(100vh - 9.5rem);
-  min-height: min(60vh, 30rem);
+  min-height: min(60dvh, 30rem);
   padding: var(--docs-viewer-space-3);
-  overflow: auto;
-  overscroll-behavior: contain;
   border: 1px solid var(--docs-viewer-border);
   border-radius: var(--docs-viewer-radius);
   background: var(--docs-viewer-panel);
@@ -1583,6 +1584,8 @@ body.docs-viewer-service{
 
 .docsViewer__imageDetailViewport > img{
   display: block;
+  width: auto;
+  max-height: calc(100dvh - 12rem);
   margin: 0 auto;
 }
 
@@ -2008,8 +2011,8 @@ body.docs-viewer-service{
   gap: var(--docs-viewer-space-3);
 }
 
-.docsViewer__content .docsViewerFigure > img,
-.docsViewer__content .docsViewerFigure > .docsViewerFigure__imageLink > img{
+.docsViewer__content .docsViewerFigure__picture,
+.docsViewer__content .docsViewerFigure__picture :is(img, .docsViewerFigure__imageLink){
   display: block;
   width: 100%;
   max-width: 100%;
@@ -2022,20 +2025,30 @@ body.docs-viewer-service{
   cursor: zoom-in;
 }
 
-.docsViewer__content .docsViewerFigure > .docsViewerFigure__imageLink{
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.docsViewer__content .docsViewerFigure--natural-width > img,
-.docsViewer__content .docsViewerFigure--natural-width > .docsViewerFigure__imageLink{
-  width: auto;
+.docsViewer__content .docsViewerFigure--natural-width > .docsViewerFigure__picture{
+  width: fit-content;
   justify-self: start;
 }
 
-.docsViewer__content .docsViewerFigure > figcaption{
+.docsViewer__content .docsViewerFigure--thumbnail > .docsViewerFigure__picture{
+  width: min(100%, var(--docs-viewer-thumbnail-width));
+}
+
+/* The caption follows the actual picture width without widening a small original. */
+.docsViewer__content .docsViewerFigure__caption{
+  display: block;
+  contain: inline-size;
+  margin-top: var(--docs-viewer-space-2);
+  font-size: var(--docs-viewer-font-small);
+  font-weight: 400;
+  font-style: italic;
+  line-height: var(--docs-viewer-line-normal);
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--docs-viewer-text);
+}
+
+.docsViewer__content .docsViewerFigure > .docsViewerFigure__copy{
   display: grid;
   align-content: start;
   gap: var(--docs-viewer-space-2);
@@ -2046,65 +2059,54 @@ body.docs-viewer-service{
   font-style: normal;
   line-height: var(--docs-viewer-line-normal);
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
-.docsViewer__content .docsViewerFigure__caption,
-.docsViewer__content .docsViewerFigure__metadata,
-.docsViewer__content .docsViewerFigure__summary{
-  display: block;
-}
-
-.docsViewer__content .docsViewerFigure__caption,
-.docsViewer__content .docsViewerFigure__summary strong{
+.docsViewer__content .docsViewerFigure__title{
+  font-size: var(--docs-viewer-font-body);
   font-weight: 600;
 }
 
-.docsViewer__content .docsViewerFigure__metadata,
 .docsViewer__content .docsViewerFigure__summary{
   white-space: pre-line;
 }
 
-.docsViewer__content .docsViewerFigure--image-left,
-.docsViewer__content .docsViewerFigure--image-right{
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.docsViewer__content .docsViewerFigure__summary strong{
+  font-weight: 600;
+}
+
+.docsViewer__content :is(.docsViewerFigure--image-left, .docsViewerFigure--image-right, .docsViewerImageColumns){
+  --picture-column: minmax(0, 1fr);
+  --text-column: minmax(0, 1fr);
+
+  &:is(.docsViewerFigure--third, :has(.docsViewerFigure--third)){
+    --text-column: minmax(0, 2fr);
+  }
+  &:is(.docsViewerFigure--thumbnail, :has(.docsViewerFigure--thumbnail)){
+    --picture-column: minmax(0, var(--docs-viewer-thumbnail-width));
+  }
+}
+
+.docsViewer__content :is(.docsViewerFigure--image-left, .docsViewerFigure--image-right){
+  grid-template-columns: var(--picture-column) var(--text-column);
   gap: var(--docs-viewer-space-5);
 }
 
-.docsViewer__content .docsViewerFigure--image-left.docsViewerFigure--left-third{
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+.docsViewer__content .docsViewerFigure--image-right{
+  grid-template-columns: var(--text-column) var(--picture-column);
 }
 
-.docsViewer__content .docsViewerFigure--image-left.docsViewerFigure--left-thumbnail{
-  grid-template-columns: minmax(0, var(--docs-viewer-thumbnail-width)) minmax(0, 1fr);
-}
-
-.docsViewer__content .docsViewerFigure--left-thumbnail > .docsViewerFigure__imageLink{
-  width: min(100%, var(--docs-viewer-thumbnail-width));
-}
-
-.docsViewer__content .docsViewerFigure--left-thumbnail > img{
-  max-width: min(100%, var(--docs-viewer-thumbnail-width));
-}
-
-.docsViewer__content :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right) > figcaption{
-  overflow-wrap: anywhere;
-}
-
-.docsViewer__content .docsViewerFigure--image-right > img,
-.docsViewer__content .docsViewerFigure--image-right > .docsViewerFigure__imageLink{
+.docsViewer__content .docsViewerFigure--image-right > .docsViewerFigure__picture{
   grid-column: 2;
   grid-row: 1;
-}
-
-.docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > img,
-.docsViewer__content .docsViewerFigure--image-right.docsViewerFigure--natural-width > .docsViewerFigure__imageLink{
   justify-self: end;
 }
 
-.docsViewer__content .docsViewerFigure--image-right > figcaption{
+.docsViewer__content .docsViewerFigure--image-right > .docsViewerFigure__copy{
   grid-column: 1;
   grid-row: 1;
-  text-align: right;
+
+  & > .docsViewerFigure__summary{ text-align: right; }
 }
 
 .docsViewer--reader .docsViewer__documentMount:has(.docsViewerFigure--image-left, .docsViewerFigure--image-right){
@@ -2117,13 +2119,14 @@ body.docs-viewer-service{
     gap: var(--docs-viewer-space-3);
   }
 
-  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right > :is(img, .docsViewerFigure__imageLink, figcaption){
+  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right > :is(.docsViewerFigure__picture, .docsViewerFigure__copy){
     grid-column: 1;
     grid-row: auto;
-    text-align: left;
+
+    & > .docsViewerFigure__summary{ text-align: left; }
   }
 
-  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right.docsViewerFigure--natural-width > :is(img, .docsViewerFigure__imageLink){
+  :is(.docsViewer--reader .docsViewer__content, .docsViewer__content .docsViewer__conceptPassage) .docsViewerFigure--image-right > .docsViewerFigure__picture{
     justify-self: start;
   }
 }
@@ -2165,22 +2168,17 @@ body.docs-viewer-service{
   margin-block-start: var(--docs-viewer-space-3);
 }
 
-/* The image spans both rows. The caption takes just its own height, so the
-   following paragraphs start immediately below it even beside a tall image. */
+/* The picture and caption span both rows. The body starts just after any title and summary. */
 @container docs-image-layout (min-width: 36rem){
   .docsViewerImageColumns{
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: var(--picture-column) var(--text-column);
     grid-template-rows: auto 1fr;
     column-gap: var(--docs-viewer-space-5);
     align-items: start;
 
-    &:has(.docsViewerFigure--left-third){
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    }
-
-    &:has(.docsViewerFigure--left-thumbnail){
-      grid-template-columns: var(--docs-viewer-thumbnail-width) minmax(0, 1fr);
+    &[data-placement="column-right"]{
+      grid-template-columns: var(--text-column) var(--picture-column);
     }
 
     & > [data-docs-catalogue-ref],
@@ -2188,17 +2186,19 @@ body.docs-viewer-service{
       display: contents;
     }
 
-    & .docsViewerFigure > :is(img, .docsViewerFigure__imageLink){
+    & .docsViewerFigure > .docsViewerFigure__picture{
       grid-row: 1 / 3;
       grid-column: 1;
     }
 
-    &[data-placement="column-right"] .docsViewerFigure > :is(img, .docsViewerFigure__imageLink){
+    &[data-placement="column-right"] .docsViewerFigure > .docsViewerFigure__picture{
       grid-column: 2;
       justify-self: end;
     }
 
-    & .docsViewerFigure > figcaption{
+    &[data-placement="column-right"] .docsViewerFigure__summary{ text-align: right; }
+
+    & .docsViewerFigure > .docsViewerFigure__copy{
       grid-row: 1;
       margin-bottom: 0.4rem;
     }
@@ -2211,29 +2211,25 @@ body.docs-viewer-service{
   }
 }
 
-.docsViewerFigure--wrap-left.docsViewerFigure--left-third{
+:is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third{
   --docs-viewer-wrapped-image-width: calc((100% - var(--docs-viewer-space-5)) / 3);
 }
 
-.docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail{
+:is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail{
   --docs-viewer-wrapped-image-width: var(--docs-viewer-thumbnail-width);
 }
 
 /* Keep a stacked third-width image proportional to its Concept passage. */
 @container docs-image-layout (width < 18rem){
-  .docsViewer__conceptPassage > .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
-  .docsViewer__conceptPassage > [data-docs-catalogue-ref] > .docsViewerFigure--wrap-left.docsViewerFigure--left-third{
-    width: var(--docs-viewer-wrapped-image-width);
-
-    &.docsViewerFigure--natural-width{
-      width: fit-content;
+  .docsViewer__conceptPassage > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
+  .docsViewer__conceptPassage > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third{
+    & > .docsViewerFigure__picture{
       max-width: var(--docs-viewer-wrapped-image-width);
     }
   }
 }
 
-/* Float only the image or its opener. The figure starts a fresh wrap, and the
-   caption and summary stay in normal flow immediately before the body text. */
+/* Float the picture with its caption. Keep the title and summary ahead of the prose. */
 @container docs-image-layout (min-width: 36rem){
   :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage){
     & > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
@@ -2242,47 +2238,54 @@ body.docs-viewer-service{
       clear: both;
       margin: 0;
 
-      & > :is(img, .docsViewerFigure__imageLink){
+      & > .docsViewerFigure__picture{
         float: left;
         max-width: var(--docs-viewer-wrapped-image-width);
         margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
       }
 
-      &.docsViewerFigure--wrap-right > :is(img, .docsViewerFigure__imageLink){
+      &.docsViewerFigure--wrap-right > .docsViewerFigure__picture{
         float: right;
         margin-inline: var(--docs-viewer-space-5) 0;
       }
 
-      & > figcaption{
+      & > .docsViewerFigure__copy{
         padding-top: 0.45rem;
         margin-bottom: 0.4rem;
       }
 
-      &.docsViewerFigure--wrap-right > figcaption{ text-align: right; }
+      &.docsViewerFigure--wrap-right .docsViewerFigure__summary{ text-align: right; }
     }
   }
 }
 
 /* A single thumbnail or a third-width Concept image leaves room for text at 18rem. */
 @container docs-image-layout (18rem <= width < 36rem){
-  .docsViewer__conceptPassage > .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
-  .docsViewer__conceptPassage > [data-docs-catalogue-ref] > .docsViewerFigure--wrap-left.docsViewerFigure--left-third,
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail,
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref] > .docsViewerFigure--wrap-left.docsViewerFigure--left-thumbnail{
+  .docsViewer__conceptPassage > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
+  .docsViewer__conceptPassage > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail,
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail{
     display: block;
     clear: both;
     margin: 0;
 
-    & > :is(img, .docsViewerFigure__imageLink){
+    & > .docsViewerFigure__picture{
       float: left;
       max-width: var(--docs-viewer-wrapped-image-width);
       margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
     }
 
-    & > figcaption{
+    &.docsViewerFigure--wrap-right > .docsViewerFigure__picture{
+      float: right;
+      margin-inline: var(--docs-viewer-space-5) 0;
+    }
+
+    & > .docsViewerFigure__copy{
       padding-top: 0.45rem;
       margin-bottom: 0.4rem;
     }
+
+    &.docsViewerFigure--wrap-right .docsViewerFigure__summary{ text-align: right; }
   }
 }
 
@@ -2312,12 +2315,12 @@ body.docs-viewer-service{
   max-width: var(--image-row-preferred);
 }
 
-.docsViewer__content .docsViewerImageRow > :is(.docsViewerFigure--left-third, [data-docs-catalogue-ref]:has(> .docsViewerFigure--left-third)){
+.docsViewer__content .docsViewerImageRow > :is(.docsViewerFigure--third, [data-docs-catalogue-ref]:has(> .docsViewerFigure--third)){
   --image-row-preferred: calc((100cqw - 2 * var(--image-row-gap)) / 3);
   flex-grow: 2;
 }
 
-.docsViewer__content .docsViewerImageRow > :is(.docsViewerFigure--left-thumbnail, [data-docs-catalogue-ref]:has(> .docsViewerFigure--left-thumbnail)){
+.docsViewer__content .docsViewerImageRow > :is(.docsViewerFigure--thumbnail, [data-docs-catalogue-ref]:has(> .docsViewerFigure--thumbnail)){
   flex: 0 0 auto;
   width: var(--docs-viewer-thumbnail-width);
   min-width: 0;

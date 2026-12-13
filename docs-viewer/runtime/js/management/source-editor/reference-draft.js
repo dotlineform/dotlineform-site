@@ -1,6 +1,6 @@
-import { documentLinkMarkdown, documentTokenSource } from "./document-link.js";
+import { documentTokenSource } from "./document-link.js";
 import { serializeImageToken } from "./image-token-parser.js";
-import { serializeCatalogueImageToken, serializeCatalogueMediaToken } from "./source-token-parser.js";
+import { serializeCatalogueMediaToken } from "./source-token-parser.js";
 
 export const references = {
   image: { label: "Image", subjects: ["image", "work"] },
@@ -16,42 +16,70 @@ export function createReferenceDraft({ token, capture }, catalogueTarget) {
   const prose = token ? "" : capture.text.trim().replace(/\s+/g, " ");
   const draft = {
     kind: prose ? "inline" : "image", subject: prose ? "document" : "image",
-    selections: {}, previousDestinations: {}, label: prose || undefined, summary: "", side: "full", body: "", leftSize: "",
-    fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false
+    selections: {}, previousDestinations: {}, label: prose || undefined, summary: "", side: "full", body: "", imageSize: "",
+    title: "", targets: {}, fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false,
+    smallText: token?.smallText ?? false, showIcon: token?.showIcon ?? false
   };
   if (token?.presentation === "image") {
     const [body, side] = token.placement.includes("-") ? token.placement.split("-") : ["", token.placement];
-    Object.assign(draft, { body, side, leftSize: token.leftSize, fillWidth: token.fillWidth, summary: token.summary });
-  }
-  if (token?.family === "image") {
-    draft.selections.image = [{ mediaPath: token.mediaPath, alt: token.alt, caption: token.caption }];
-    draft.destination = token.detail ? "detail" : "none";
+    Object.assign(draft, { body, side, imageSize: token.imageSize, fillWidth: token.fillWidth, summary: token.summary,
+      title: token.title, caption: token.caption });
+    if (token.family === "image") {
+      draft.selections.image = [{ mediaPath: token.mediaPath, alt: token.alt }];
+    } else {
+      draft.subject = "work";
+      draft.selections.work = catalogueTarget;
+      draft.useWorkTitleCaption = token.useWorkTitleCaption;
+    }
+    const parts = token.opens.split(":");
+    draft.destination = parts.length === 1 ? parts[0] : { work: "toWork", entry: "toEntry", doc: "toDoc", gallery: "toGallery" }[parts[0]];
+    if (parts[0] === "doc") {
+      draft.targets.document = { target: { collection: parts.length === 3 ? parts[1] : "", doc_id: parts.at(-1) } };
+    } else if (parts[0] === "gallery") {
+      draft.targets.gallery = { targetId: parts[1], title: token.galleryLabel };
+    }
   } else if (token?.family === "doc") {
-    draft.kind = "related";
-    draft.subject = "document";
-    draft.selections.document = { target: token.target, title: token.title };
+    draft.kind = token.presentation;
+    if (draft.kind === "inline") draft.label = token.title;
+    if (catalogueTarget) {
+      draft.subject = "work";
+      draft.destination = "entry";
+      draft.selections.work = catalogueTarget;
+    } else {
+      draft.subject = "document";
+      draft.selections.document = { target: token.target, title: token.title };
+    }
   } else if (token?.family === "catalogue") {
     draft.subject = token.targetType;
     draft.selections[draft.subject] = catalogueTarget;
-    if (token.presentation === "image") draft.useWorkTitleCaption = token.useWorkTitleCaption;
-    else {
-      draft.kind = token.relatedEntry ? "related" : token.visible ? "inline" : "hidden";
-      draft.label = token.title;
-    }
+    draft.kind = token.relatedEntry ? "related" : token.visible ? "inline" : "hidden";
+    draft.label = token.title;
     if (token.galleryId) {
-      draft.savedPair = { work: token.targetId, id: token.galleryId, label: token.galleryLabel || token.title,
-        image: token.presentation === "image" };
+      draft.savedPair = { work: token.targetId, id: token.galleryId, label: token.title };
       draft.destination = token.galleryId;
-    } else if (token.openEntry || token.relatedEntry) draft.destination = "entry";
+    } else if (token.relatedEntry) draft.destination = "entry";
   }
   if (!draft.destination) draft.destination = destinations(draft)[0]?.[0];
   return draft;
 }
 
-/** Work memberships are the only variable destinations in the current grammar.
- * A saved pairing remains editable even if membership has changed. */
+export function destinationPicker(draft) {
+  return { toWork: "work", toEntry: "work", toDoc: "document", toGallery: "gallery" }[draft.destination];
+}
+
 export function destinations({ subject, kind, selections, savedPair }) {
-  if (subject === "image") return [["detail", "Image detail"], ["none", "No link"]];
+  if (kind === "image") {
+    if (subject === "work") return [
+      ["work", "This Work in Media View"], ["entry", "This Work’s Catalogue document"],
+      ["toWork", "Another Work in Media View"], ["toDoc", "Document"]
+    ];
+    const choices = [["detail", "Image detail"], ["none", "No link"]];
+    if (!(selections.image?.length > 1)) choices.push(
+      ["toWork", "Work in Media View"], ["toEntry", "Work’s Catalogue document"],
+      ["toGallery", "Gallery in Media View"], ["toDoc", "Document"]
+    );
+    return choices;
+  }
   if (subject === "document") return [["document", "Selected document"]];
   if (subject === "gallery") return kind === "hidden" ? [] : [["gallery", "This Gallery in Media View"]];
   if (kind === "related") return [["entry", "This Work’s Catalogue document"]];
@@ -59,10 +87,8 @@ export function destinations({ subject, kind, selections, savedPair }) {
   if (kind !== "hidden") choices.push(["entry", "This Work’s Catalogue document"]);
   const work = selections.work;
   if (!work) return choices;
-  if (kind !== "image") {
-    for (const gallery of work.galleries) choices.push([gallery.targetId, `Gallery ${gallery.targetId} · ${gallery.title}`]);
-  }
-  if (savedPair?.work === work.targetId && (kind !== "image" || savedPair.image)
+  for (const gallery of work.galleries) choices.push([gallery.targetId, `Gallery ${gallery.targetId} · ${gallery.title}`]);
+  if (savedPair?.work === work.targetId
       && !choices.some(([id]) => id === savedPair.id)) {
     choices.push([savedPair.id, `Gallery ${savedPair.id} · ${savedPair.label} (saved destination)`]);
   }
@@ -71,18 +97,38 @@ export function destinations({ subject, kind, selections, savedPair }) {
 
 export function changeReference(draft, field, value) {
   const previous = draft.subject;
+  const previousKind = draft.kind;
+  const previousChoice = draft.destination;
   draft[field] = value;
   const allowed = references[draft.kind].subjects;
   if (!allowed.includes(draft.subject)) draft.subject = allowed[0];
-  if (previous !== draft.subject) {
-    draft.previousDestinations[previous] = draft.destination;
-    draft.destination = draft.previousDestinations[draft.subject];
+  const changed = previous !== draft.subject || previousKind !== draft.kind;
+  const switchingPictures = previousKind === "image" && draft.kind === "image" && previous !== draft.subject;
+  if (changed) {
+    draft.previousDestinations[previousKind + ":" + previous] = previousChoice;
+    draft.destination = draft.previousDestinations[draft.kind + ":" + draft.subject];
+    if (draft.destination === undefined && previous === draft.subject) draft.destination = previousChoice;
+  }
+  if (switchingPictures && draft.selections[previous]) {
+    if (previous === "image" && draft.caption && !draft.selections.work) draft.useWorkTitleCaption = false;
+    if (previous === "work" && ["work", "entry"].includes(previousChoice)) {
+      draft.targets.work = draft.selections.work;
+      draft.destination = previousChoice === "work" ? "toWork" : "toEntry";
+    } else if (previousChoice === "toDoc" || previousChoice === "toWork") {
+      draft.destination = previousChoice;
+    } else if (previousChoice === "toEntry" && draft.targets.work && draft.targets.work.targetId === draft.selections.work?.targetId) {
+      draft.destination = "entry";
+    }
+  }
+  if (draft.subject === "work" && draft.targets.work && draft.targets.work.targetId === draft.selections.work?.targetId) {
+    if (draft.destination === "toWork") draft.destination = "work";
+    delete draft.targets.work;
   }
   const choices = destinations(draft);
   if (!choices.some(([id]) => id === draft.destination)) {
-    // Ask before replacing a Gallery that the new Work or presentation cannot use.
-    draft.destination = choices.length > 1 && isGalleryId(draft.destination)
-      ? undefined : choices[0]?.[0];
+    const needsChoice = (switchingPictures && draft.selections[previous]) || isGalleryId(previousChoice)
+      || destinationPicker(draft) || (!changed && !previousChoice);
+    draft.destination = choices.length > 1 && needsChoice ? undefined : choices[0]?.[0];
   }
 }
 
@@ -108,47 +154,54 @@ export function selectImages(draft, images, prefixes, docId) {
     return {
       mediaPath: [prefix, docId, image.filename].join("/"),
       alt: keep?.alt ?? image.display_name,
-      caption: keep?.caption ?? image.display_name
+      caption: image.display_name
     };
   });
+  if (images.length === 1) draft.caption ??= images[0].display_name;
+  changeReference(draft, "subject", "image");
 }
 
 function imageLayout(draft) {
   const { side, body, summary } = draft;
-  const leftSize = side === "left" ? draft.leftSize : "";
+  const imageSize = side === "full" ? "" : draft.imageSize;
+  const { destination, targets } = draft;
+  let opens = destination;
+  if (destination === "toDoc") {
+    const { collection, doc_id } = targets.document.target;
+    opens = ["doc", collection, doc_id].filter(Boolean).join(":");
+  } else if (destination === "toWork" || destination === "toEntry") {
+    opens = (destination === "toWork" ? "work:" : "entry:") + targets.work.targetId;
+  } else if (destination === "toGallery") opens = "gallery:" + targets.gallery.targetId;
   return {
-    summary, placement: side !== "full" && body ? body + "-" + side : side,
-    leftSize, fillWidth: leftSize !== "thumbnail" && draft.fillWidth
+    title: draft.title, summary, placement: side !== "full" && body ? body + "-" + side : side,
+    imageSize, fillWidth: imageSize !== "thumbnail" && draft.fillWidth,
+    opens, galleryLabel: destination === "toGallery" ? targets.gallery.title : ""
   };
 }
 
-/** Choose the existing writer once. The caller commits the complete result as one range edit. */
-export function referenceSource(draft, action, documentHref) {
+/** Commit only active answers in one range edit. */
+export function referenceSource(draft, action) {
   const { subject, kind, destination } = draft;
   const selection = draft.selections[subject];
-  if (subject === "image") {
+  if (kind === "image") {
     const layout = imageLayout(draft);
+    if (subject === "work") return serializeImageToken({
+      ...layout, targetId: selection.targetId, useWorkTitleCaption: draft.useWorkTitleCaption,
+      caption: draft.useWorkTitleCaption ? "" : draft.caption
+    });
     const tokens = selection.map(image => serializeImageToken({
-      ...layout, ...image, caption: selection.length === 1 || draft.batchCaptions ? image.caption : "",
-      detail: destination === "detail"
+      ...layout, ...image, title: selection.length === 1 ? draft.title : "",
+      caption: selection.length === 1 ? draft.caption : draft.batchCaptions ? image.caption : ""
     }));
     return tokens.every(Boolean) ? tokens.join("\n\n") : "";
   }
-  const title = referenceLabel(draft);
-  if (subject === "document") {
-    if (kind === "related") return documentTokenSource(selection, "related", action);
-    return documentLinkMarkdown({ title, href: selection.href || documentHref(selection.target) });
+  if (subject === "document" && kind === "related") return documentTokenSource(selection, "related", action);
+  const link = { title: referenceLabel(draft), smallText: draft.smallText, showIcon: draft.showIcon };
+  if (kind === "inline" && (subject === "document" || destination === "entry")) {
+    const target = subject === "document" ? selection.target : { collection: "catalogue", doc_id: selection.targetId };
+    return documentTokenSource({ target, ...link }, "inline", action);
   }
   const { targetType, targetId } = selection;
   const galleryId = isGalleryId(destination) ? destination : "";
-  if (kind === "image") {
-    return serializeCatalogueImageToken({
-      targetType, targetId, galleryId, galleryLabel: galleryId ? draft.savedPair.label : "",
-      openEntry: destination === "entry", useWorkTitleCaption: draft.useWorkTitleCaption, ...imageLayout(draft)
-    });
-  }
-  if (kind === "inline" && destination === "entry") {
-    return documentLinkMarkdown({ title, href: documentHref({ collection: "catalogue", doc_id: targetId }) });
-  }
-  return serializeCatalogueMediaToken({ targetType, targetId, galleryId, title, visible: kind === "inline", relatedEntry: kind === "related" });
+  return serializeCatalogueMediaToken({ targetType, targetId, galleryId, ...link, visible: kind === "inline", relatedEntry: kind === "related" });
 }

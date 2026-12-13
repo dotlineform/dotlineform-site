@@ -1,11 +1,13 @@
 import { conceptPalaceTile } from "../../shared/docs-concept-palaces.js";
 import { openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
 import { documentTokenSource } from "./document-link.js";
+import { supportsSmallDocumentText } from "./source-token-parser.js";
 
 const displays = [
   ["tile", "Tile"],
   ["tile-text", "Tile + text"],
   ["text", "Text link"],
+  ["inline", "Selected text"],
   ["related", "Related Links only"]
 ];
 
@@ -69,7 +71,11 @@ function mountConceptChoices(grid, records, currentId, onSelect) {
 
 /** Apply the chosen destination and presentation to the original Source range. */
 export function openConceptLinkModal({ root, adapter, action }) {
-  const { token, label, capture } = action;
+  const { token, label, capture, selectedText } = action;
+  let display = token?.presentation ?? "tile";
+  // Defaults apply to new choices. A saved full-size label is an explicit choice on edit.
+  const smallByDisplay = new Map([["tile-text", true]]);
+  if (token) smallByDisplay.set(display, token.smallText);
   let selected;
   return openDocsViewerManagementModal({
     root,
@@ -81,9 +87,15 @@ export function openConceptLinkModal({ root, adapter, action }) {
       role="radiogroup" aria-label="Concepts"></div>
       <fieldset class="docsViewer__fieldGroup docsViewer__fieldGroup--horizontal" aria-label="Display" disabled>
         ${displays.map(([value, text]) => `<label class="docsViewer__field docsViewer__field--checkbox">
-          <input class="docsViewer__checkboxInput" type="radio" name="conceptDisplay" value="${value}"${value === (token?.presentation ?? "tile") ? " checked" : ""}>
+          <input class="docsViewer__checkboxInput" type="radio" name="conceptDisplay" value="${value}"
+            ${value === display ? "checked" : ""}
+            ${value === "inline" && !selectedText ? "disabled" : ""}>
           <span class="docsViewer__fieldLabel">${text}</span>
         </label>`).join("")}
+        <label class="docsViewer__field docsViewer__field--checkbox">
+          <input class="docsViewer__checkboxInput" type="checkbox" name="smallText">
+          <span class="docsViewer__fieldLabel">Small text</span>
+        </label>
       </fieldset>`,
     actions: [
       { role: "modal-primary", label: token ? "Apply" : "Insert link", disabled: true },
@@ -91,7 +103,21 @@ export function openConceptLinkModal({ root, adapter, action }) {
     ],
     async onOpen(api) {
       const grid = api.host.querySelector(".docsViewerConceptPicker");
-      const display = api.host.querySelector("fieldset");
+      const fields = api.host.querySelector("fieldset");
+      const small = fields.querySelector('[name="smallText"]');
+      function updateSize() {
+        small.disabled = !supportsSmallDocumentText(display);
+        small.checked = smallByDisplay.get(display) ?? false;
+      }
+      updateSize();
+      fields.addEventListener("change", ({ target }) => {
+        if (target === small) {
+          smallByDisplay.set(display, small.checked);
+        } else {
+          display = target.value;
+          updateSize();
+        }
+      });
       const primary = api.host.querySelector('[data-role="modal-primary"]');
       try {
         const records = await adapter.readConceptLinkTargets();
@@ -100,7 +126,7 @@ export function openConceptLinkModal({ root, adapter, action }) {
           api.setStatus("No Concepts are available.");
           return;
         }
-        display.disabled = false;
+        fields.disabled = false;
         // The Working manifest already supplies title order.
         mountConceptChoices(grid, records, token?.target.doc_id, record => {
           selected = { target: { collection: "concepts", doc_id: record.doc_id }, title: record.title };
@@ -111,8 +137,14 @@ export function openConceptLinkModal({ root, adapter, action }) {
       }
     },
     onSubmit(api) {
-      const display = api.host.querySelector('[name="conceptDisplay"]:checked').value;
-      if (!adapter.replaceCapturedSelection(capture, documentTokenSource(selected, display, action))) {
+      const record = {
+        target: selected.target, title: display === "inline" ? selectedText : selected.title,
+        smallText: smallByDisplay.get(display)
+      };
+      const source = documentTokenSource(record, display, action);
+      // Leave any surrounding whitespace outside the link, including a double-clicked trailing space.
+      const replacement = display === "inline" ? capture.text.replace(selectedText, () => source) : source;
+      if (!adapter.replaceCapturedSelection(capture, replacement)) {
         api.setStatus("Markdown source changed while this editor was open. Cancel and try again.");
         return false;
       }

@@ -101,6 +101,8 @@ def searchable_token_text(token: SourceTokenOccurrence, concepts: Mapping[str, d
     if token.family == "doc":
         if not token.visible:
             return ""
+        if token.presentation == "inline":
+            return html.escape(token.title)
         concept = concepts.get(token.target_id)
         return html.escape(concept["title"] if concept else token.title)
     return " " if token.family == "image" or not token.visible else html.escape(token.title)

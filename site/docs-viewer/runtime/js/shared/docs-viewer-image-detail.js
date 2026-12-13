@@ -147,7 +147,7 @@ export function createDocsViewerImageDetailAdapter(options) {
     }
 
     var state = stateFor(root, context);
-    var images = Array.from(root.querySelectorAll(".docsViewerFigure > img[data-docs-image-detail]"));
+    var images = Array.from(root.querySelectorAll(".docsViewerFigure__picture > img[data-docs-image-detail]"));
     var decorated = images.reduce(function (count, image) {
       var target = imageTarget(image);
       if (!target) return count;

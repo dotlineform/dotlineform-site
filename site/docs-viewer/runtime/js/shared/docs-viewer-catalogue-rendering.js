@@ -32,13 +32,13 @@ export function catalogueCreditMarkup(parts) {
   }).join("");
 }
 
-function imageControl(presentation, entry, destinationLabel, entryHref) {
+function imageControl(presentation, entry, destinationLabel, documentHref) {
   var image = presentation.image;
   var title = escape(presentation.label);
   var imageMarkup = '<img data-docs-media-image alt="' + title + '" width="' + image.width_px + '" height="' + image.height_px + '" decoding="async">';
-  if (entryHref) {
-    return '<a class="docsViewer__mediaImageLink docsViewerFigure__imageLink" href="' + escape(entryHref)
-      + '" aria-label="Open Catalogue entry for ' + title + '">' + imageMarkup + '</a>';
+  if (documentHref) {
+    return '<a class="docsViewer__mediaImageLink docsViewerFigure__imageLink" href="' + escape(documentHref)
+      + '" aria-label="Open ' + escape(destinationLabel) + '">' + imageMarkup + '</a>';
   }
   var frame = entry ? " docsViewerCatalogueEntry__frame" : "";
   var ratio = entry ? ' style="aspect-ratio: ' + image.width_px + " / " + image.height_px + ';"' : "";
@@ -79,8 +79,8 @@ function videoControl(presentation) {
 }
 
 function iconMarkup(name) {
-  var url = new URL("../../../static/icons/" + name + ".svg", import.meta.url).href;
-  return '<span class="docsViewer__inlineIcon" data-docs-icon="' + name + '" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background-color:currentColor;mask-position:center;mask-size:contain;mask-repeat:no-repeat;mask-image:url(' + escape(url) + ');"></span>';
+  var url = new URL("../../../static/icons/" + encodeURIComponent(name) + ".svg", import.meta.url).href;
+  return '<span class="docsViewer__inlineIcon" data-docs-icon="' + escape(name) + '" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background-color:currentColor;mask-position:center;mask-size:contain;mask-repeat:no-repeat;mask-image:url(' + escape(url) + ');"></span>';
 }
 
 function mediaTargetAttributes(target) {
@@ -88,9 +88,9 @@ function mediaTargetAttributes(target) {
     + '" data-docs-media-id="' + escape(target.id) + '"';
 }
 
-function mediaTextLink(target, label) {
+function mediaTextLink(target, label, icon) {
   return '<span ' + mediaTargetAttributes(target) + '><button type="button" class="docsViewer__mediaTextLink" data-docs-media-open>'
-    + escape(label) + "</button></span>";
+    + (icon ? iconMarkup(icon) + "&nbsp;" : "") + escape(label) + "</button></span>";
 }
 
 function galleryLinksMarkup(galleries) {
@@ -102,13 +102,13 @@ function galleryLinksMarkup(galleries) {
   return '<ul class="docsViewerCatalogueEntry__galleries" aria-label="Galleries">' + rows + "</ul>";
 }
 
-function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHref) {
+function catalogueReferenceMarkup(reference, presentation, downloadUrl, documentHref) {
   var options = reference.options;
-  if (reference.presentation === "media") return mediaTextLink(reference.target, options.label);
-  var attrs = entryHref ? "" : " " + mediaTargetAttributes(reference.target);
+  if (reference.presentation === "media") return mediaTextLink(reference.target, options.label, options.icon);
+  var attrs = documentHref ? "" : " " + mediaTargetAttributes(reference.target);
   var image = presentation.videoUrl
     ? videoControl(presentation)
-    : imageControl(presentation, reference.presentation === "entry", options.gallery_label ?? presentation.label, entryHref);
+    : imageControl(presentation, reference.presentation === "entry", options.destination_label || presentation.label, documentHref);
   if (reference.presentation === "image") {
     var placement = {
       full: "docsViewerFigure--full-column",
@@ -120,11 +120,13 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHre
       "column-right": "docsViewerFigure--column-right"
     }[options.placement];
     var classes = placement + (options.fill_width ? "" : " docsViewerFigure--natural-width");
-    if (options.left_size === "third") classes += " docsViewerFigure--left-third";
-    if (options.left_size === "thumbnail") classes += " docsViewerFigure--left-thumbnail";
-    var blocks = options.use_work_title_caption ? '<span class="docsViewerFigure__caption">' + escape(presentation.label) + "</span>" : "";
-    if (options.summary_html) blocks += '<span class="docsViewerFigure__summary">' + options.summary_html + "</span>";
-    return '<figure class="docsViewerFigure ' + classes + '"' + attrs + ">" + image + (blocks ? "<figcaption>" + blocks + "</figcaption>" : "") + "</figure>";
+    if (options.image_size) classes += " docsViewerFigure--" + escape(options.image_size);
+    var caption = options.use_work_title_caption ? presentation.label : options.caption;
+    var credit = caption ? '<figcaption class="docsViewerFigure__caption">' + escape(caption) + "</figcaption>" : "";
+    var copy = options.title ? '<span class="docsViewerFigure__title">' + escape(options.title) + "</span>" : "";
+    if (options.summary_html) copy += '<span class="docsViewerFigure__summary">' + options.summary_html + "</span>";
+    return '<div class="docsViewerFigure ' + classes + '"' + attrs + '><figure class="docsViewerFigure__picture">'
+      + image + credit + "</figure>" + (copy ? '<div class="docsViewerFigure__copy">' + copy + "</div>" : "") + "</div>";
   }
   var entry = presentation.entry;
   // The saved entry ends its metadata lines with a blank separator and the catalogue number.
@@ -144,11 +146,12 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, entryHre
     + "<p>" + catalogueNumber + "</p></footer></article>";
 }
 
-/** Mount prepared images and bind Media View openers or link to the exact Work document. */
+/** Mount prepared images and bind Media View openers or link to a document. */
 export function mountCatalogueDocument(context) {
   var catalogue = context.payload.catalogue;
   var cleanups = [];
   catalogue.references.forEach(function (reference) {
+    if (reference.presentation === "destination") return;
     var slot = context.content.querySelector('[data-docs-catalogue-ref="' + reference.reference_id + '"]');
     if (!slot) return;
     try {
@@ -159,12 +162,12 @@ export function mountCatalogueDocument(context) {
         presentation = { label: image.alt, image: image, entry: work && work.entry, galleries: work && work.galleries };
         if (work?.audio) presentation.audioUrl = context.audioUrl(work.audio);
         if (work?.video) presentation.videoUrl = context.videoUrl(work.video);
-        if (reference.options.left_size === "thumbnail") {
+        if (reference.options.image_size === "thumbnail") {
           slot.style.setProperty("--docs-viewer-thumbnail-width", image.width_px + "px");
         }
       }
-      var entryHref = reference.options.open_entry ? context.catalogueEntryHref(reference.target.id) : "";
-      slot.innerHTML = catalogueReferenceMarkup(reference, presentation, context.downloadUrl, entryHref);
+      var documentHref = reference.target.kind === "document" ? context.documentHref(reference.target) : "";
+      slot.innerHTML = catalogueReferenceMarkup(reference, presentation, context.downloadUrl, documentHref);
       if (presentation?.audioUrl) {
         cleanups.push(mountCatalogueAudio(slot.querySelector(".docsViewerCatalogueEntry__image"), presentation.audioUrl, presentation.label));
       }
@@ -175,7 +178,7 @@ export function mountCatalogueDocument(context) {
         src: image.src, srcset: image.srcset, alt: image.alt,
         widthPx: image.width_px, heightPx: image.height_px
       };
-      if (entryHref) {
+      if (documentHref) {
         cleanups.push(mountDocsViewerResponsiveImage(slot.querySelector("[data-docs-media-image]"), imageData));
       } else {
         context.bind(slot, imageData);

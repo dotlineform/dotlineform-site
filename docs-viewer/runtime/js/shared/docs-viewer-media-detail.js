@@ -345,8 +345,8 @@ export function createDocsViewerMediaDetailAdapter() {
         downloadUrl: context.collectionProvider.catalogueDownloadUrl,
         videoUrl: context.collectionProvider.catalogueVideoUrl,
         audioUrl: context.collectionProvider.catalogueAudioUrl,
-        catalogueEntryHref: function (workId) {
-          return buildViewerUrl({ viewerBaseUrl: state.viewerConfig.viewerBaseUrl, docId: workId, collection: "catalogue" });
+        documentHref: function (target) {
+          return buildViewerUrl({ viewerBaseUrl: state.viewerConfig.viewerBaseUrl, docId: target.id, collection: target.collection });
         },
         bind: bindReferences
       }));

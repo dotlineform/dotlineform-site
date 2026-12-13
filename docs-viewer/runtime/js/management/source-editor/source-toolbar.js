@@ -31,13 +31,13 @@ export const SOURCE_ACTIONS = [
   ]),
   ...group("Media", [
     { actionId: ACTION_IDS.SOURCE_INSERT_REFERENCE, label: "Insert image or link", editLabel: "Edit image or link",
-      edits: token => token.family !== "doc" || token.presentation === "related", artwork: "image", dialog: true, handle: editReference },
+      edits: token => token.family !== "doc" || ["inline", "related"].includes(token.presentation), artwork: "image", dialog: true, handle: editReference },
     { actionId: ACTION_IDS.SOURCE_ADD_FILE, label: "Add file", artwork: "paperclip", dialog: true, handle: addFile },
     { id: "source-insert-icon", label: "Insert icon", artwork: "shapes", handle: insertIcon }
   ]),
   ...group("Links", [
     { id: "source-insert-concept-link", label: "Insert Concept link", editLabel: "Edit Concept link",
-      edits: token => token.family === "doc" && token.target.collection === "concepts", artwork: "dlf-concept", dialog: true, handle: openConceptLinkModal },
+      edits: token => token.family === "doc" && token.presentation !== "inline" && token.target.collection === "concepts", artwork: "dlf-concept", dialog: true, handle: openConceptLinkModal },
     { id: "source-insert-related-links", label: "Insert related links", artwork: "graph-star", handle: insertRelatedLinks }
   ]),
   ...group("Structure", [
@@ -63,7 +63,7 @@ export async function runSourceAction({ detail, sourceEditorServices, root, open
       const token = adapter.tokenAtSelection(capture);
       action = token && button.edits(token)
         ? { token, label: button.editLabel, capture: { start: token.start, end: token.end, text: token.raw, revision: capture.revision } }
-        : { token: null, label: button.label, capture };
+        : { token: null, label: button.label, capture, selectedText: token ? "" : capture.text.trim() };
     }
     await button.handle({ root, adapter, capture, action, openSourceInVsCode });
   } catch (error) {

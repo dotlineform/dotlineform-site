@@ -201,19 +201,14 @@ def audit_docs_broken_links(repo_root: Path, workspace: DocsWorkspaceConfig) -> 
                         **meta.source_fields(),
                     })
             for token in tokens:
-                if token.family == "doc":
-                    target = {"collection": token.collection, "doc_id": token.target_id}
+                document = token.document_target
+                if document and not (token.image and document.collection == "catalogue"):
+                    target = {"collection": document.collection, "doc_id": document.doc_id}
                     if not document_available(target, False):
-                        issue = source_token_issue(meta, token, "missing_document", "document", token.target_id, token.raw)
-                        issue["target_collection"] = token.collection
+                        issue = source_token_issue(meta, token, "missing_document", "document", document.doc_id, token.raw)
+                        issue["target_collection"] = document.collection
                         entries.append(issue)
-                    continue
-                if token.family != "catalogue":
-                    continue
-                identities = [(token.target_type, token.target_id, token.title)]
-                if token.gallery_id:
-                    identities.append(("gallery", token.gallery_id, token.gallery_label or token.title))
-                for target_type, target_id, label in identities:
+                for target_type, target_id, label in token.catalogue_targets():
                     if target_type == "gallery" and media_policy_available is None:
                         try:
                             read_catalogue_media_config(repo_root, workspace=workspace.catalogue.working)

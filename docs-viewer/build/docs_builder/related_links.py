@@ -1,4 +1,4 @@
-"""Render Related Links and inline Concepts from completed relationships."""
+"""Render Related Links, inline document links and Concept references."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from .links_model import DocumentLinks, DocumentSummary, DocumentTarget
 from .links_schema import read_relationship_payload
 from .related_links_directive import RELATED_LINKS_PREFIX
 from docs_document_location import canonical_document_viewer_url
-from docs_workspace_config import is_manage_only
+from docs_workspace_config import DocsCollectionConfig, is_manage_only
 
 if TYPE_CHECKING:
     from .pipeline import DocsDataBuilder
@@ -19,14 +19,18 @@ if TYPE_CHECKING:
 
 
 INLINE_CONCEPT_PRESENTATIONS = ("tile", "tile-text", "text")
-_RELATIONSHIP_PREFIXES = (RELATED_LINKS_PREFIX, *(f"[[doc:{mode}:concepts:" for mode in INLINE_CONCEPT_PRESENTATIONS))
+GALLERY_ICON = "images"
+_RELATIONSHIP_PREFIXES = (
+    RELATED_LINKS_PREFIX, *(f"[[doc:{mode}:concepts:" for mode in INLINE_CONCEPT_PRESENTATIONS),
+    "&opens=doc%3A", "&opens=work%3A", "&opens=entry",
+)
 
 
 def prepare_related_links(
     builder: DocsDataBuilder, docs: list[DocRecord],
     current_records: dict[DocumentTarget, DocumentLinks | None],
 ) -> dict[DocumentTarget, DocumentLinks]:
-    """Select relationship inputs for sections and visible Concept references.
+    """Select relationship inputs for sections, Concept references and image destination labels.
 
     The existing Working Links updater owns relationship maintenance. Reuse its
     results for write and dry-run rendering, without a second refresh or read.
@@ -57,8 +61,18 @@ def prepare_related_links(
     return related_documents
 
 
-def _collection_href(destination: DocumentTarget) -> str:
+def document_href(destination: DocumentTarget) -> str:
     return "?" + canonical_document_viewer_url(destination.doc_id, collection=destination.collection).split("?", 1)[1]
+
+
+def document_icon(destination: DocumentTarget, collections: tuple[DocsCollectionConfig, ...]) -> str:
+    """Scope-level documents use the document icon except for the Catalogue host."""
+    for owner in collections:
+        if owner.collection == destination.collection or (
+            not destination.collection and owner.collection == "catalogue" and destination.doc_id == owner.report_host_doc_id
+        ):
+            return owner.icon
+    return "dlf-doc"
 
 
 def _concept_tile(href: str, label: str, symbol: str, *, related: bool) -> str:
@@ -69,18 +83,24 @@ def _concept_tile(href: str, label: str, symbol: str, *, related: bool) -> str:
     )
 
 
-def render_inline_concept(
+def render_inline_document(
     builder: DocsDataBuilder, document_id: str, token: SourceTokenOccurrence, *, reader_symbols: bool,
 ) -> str:
-    """Use the same refreshed destination as Related Links, including in prose-only documents."""
+    """Authored inline labels stay literal. Concept presentations use refreshed metadata."""
     if builder.config.stage == "review":
         # A source Review package has no Working relationships or collection routes.
         return html.escape(token.title)
+    target = token.document_target
+    href = html.escape(document_href(target))
+    if token.presentation == "inline":
+        label = html.escape(token.title)
+        if token.show_icon:
+            icon = builder.inline_icons.render(document_icon(target, builder.config.collections), decorative=True)
+            label = f"{icon}&nbsp;{label}"
+        return f'<a data-docs-inline-link="true" href="{href}">{label}</a>'
     source = DocumentTarget(getattr(builder, "collection_id", ""), document_id)
-    target = DocumentTarget(token.collection, token.target_id)
     record = builder.related_documents.get(source)
     edge = record.outgoing.get(target) if record else None
-    href = html.escape(_collection_href(target))
     # Deleting a destination removes its edge. Keep the authored link for Broken Links.
     label = html.escape(edge.title if edge else token.title)
     if reader_symbols and edge and edge.concept_symbol:
@@ -110,7 +130,6 @@ def render_related_links(
         entries[destination] = DocumentSummary(destination, label)
     entries.pop(target, None)
     owners = {owner.collection: owner for owner in builder.config.collections}
-    catalogue = owners.get("catalogue")
     tiles: dict[tuple[str, str], str] = {}
     rows: dict[tuple[str, str, str, str], str] = {}
     for summary in entries.values():
@@ -120,9 +139,9 @@ def render_related_links(
             if is_manage_only(owner) and not is_manage_only(builder.media_owner):
                 continue
             icon = owner.icon
-            href = _collection_href(destination)
+            href = document_href(destination)
         else:
-            icon = catalogue.icon if catalogue and destination.doc_id == catalogue.report_host_doc_id else "dlf-doc"
+            icon = document_icon(destination, builder.config.collections)
             href = (builder.rendered_viewer_target_for(destination.doc_id) if builder.config.stage == "review"
                     else "?" + canonical_document_viewer_url(destination.doc_id).split("?", 1)[1])
         href = html.escape(href, quote=True)
@@ -137,7 +156,7 @@ def render_related_links(
             f'<a data-docs-related-link="true" href="{href}">{label}</a></li>'
         )
     if galleries:
-        icon = builder.inline_icons.render("images", decorative=True)
+        icon = builder.inline_icons.render(GALLERY_ICON, decorative=True)
         for gallery_id, label in galleries.items():
             key = (label.casefold(), "gallery", "catalogue", gallery_id)
             item = html.escape(label)

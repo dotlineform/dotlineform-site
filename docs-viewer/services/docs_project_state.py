@@ -79,7 +79,10 @@ def refresh_project_state_metadata(repo_root: Path) -> dict[str, Any]:
         targets = set()
         for reference in payload.get("catalogue", {}).get("references", []):
             target = reference["target"]
-            targets.add((target["kind"], target["id"]))
+            if target["kind"] != "document":
+                targets.add((target["kind"], target["id"]))
+            elif target["collection"] == "catalogue":
+                targets.add(("catalogue-work", target["id"]))
             if "work_id" in reference:
                 targets.add(("catalogue-work", reference["work_id"]))
         documents.append({

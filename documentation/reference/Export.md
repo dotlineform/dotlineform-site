@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260629-152159-ac1af9
 title: Export
 added_date: "2026-06-29 15:21:59"
-last_updated: "2026-12-05"
+last_updated: "2026-12-13"
 summary: create guarded dated HTML snapshots from checked collection documents and their referenced media
 parent_id: d-20260424-000000-50b63f
 ---
@@ -34,7 +34,7 @@ For a Docs raster, the browseable page packages the displayed thumbnail or the d
 
 `portable.html` is a self-contained, text-first reader for devices where multi-file local navigation is unreliable. It inlines styles, links selected documents by article fragment, shows images as alt-text placeholders and prints a reusable viewer Markdown link for each document. Both views use a 50ch reading width for Moments and apply the generated verse/axis styles. [Design rationale](../design/Document_Import_And_Packages.md#two-kinds-of-export)
 
-Catalogue references use the shared static preparer. The browseable result includes Work Entry, captions, the standard image rendition, currently 800 px, and exact linked files emitted in the selected markup. Work openers point to that packaged rendition. It does not package every Gallery member. [Catalogue presentation](Generated_Data_Contracts.md#catalogue-reference-and-presentation)
+Catalogue references use the shared static preparer. The browseable result includes Work Entry, captions, the standard image rendition, currently 800 px, and exact linked files emitted in the selected markup. An image opening a different Work shows the original detail or Doc image and links to the destination Work’s packaged primary rendition. A document link follows the same selection rules as a prose link. A Gallery opener becomes static. The export omits the interactive Gallery grid. [Catalogue presentation](Generated_Data_Contracts.md#catalogue-reference-and-presentation)
 
 ## Service Boundary
 

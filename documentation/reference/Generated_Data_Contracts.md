@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-12-01"
+last_updated: "2026-12-13"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -17,7 +17,11 @@ Manage and Public compose the same provider with an explicit `docs_viewer_config
 
 ### Catalogue Reference And Presentation
 
-The optional `catalogue` document envelope uses `docs_catalogue_presentation_v2`. Its ordered `references` contain `reference_id`, exact `target: {kind, id}`, `presentation` (`entry`, `image` or `media`) and authored `options` where applicable. A visible Work/Gallery pair also carries `work_id`. The pictured Work supplies the image `render` data, and the paired image’s `options.gallery_label` supplies the saved Gallery title. Text openers carry the literal label. Images retain caption choice, restricted summary HTML, placement, width and optional left size. The optional `options.open_entry` flag directs a Work image to its target Work's Catalogue document. The `entry` presentation is identity-only at source.
+The optional `catalogue` document envelope uses `docs_catalogue_presentation_v2`. A rendered slot has a `reference_id`, exact `target`, `presentation` (`entry`, `image` or `media`) and `options`. A Catalogue target has a kind and ID. A document target also names its collection, empty for ordinary documents. A paired Work/Gallery text link carries `work_id` separately. Entry remains identity-only at source.
+
+An inline document link renders as a query-relative anchor marked `data-docs-inline-link`. The source token supplies the exact target to Links and Broken Links. A Media View link uses a `media` slot with `options.label` and an optional generated `options.icon` name. The reader and static renderer place that decorative icon inside the button. For either destination, generation wraps the anchor or slot in `<small>` when selected. [Inline link syntax](Document_And_Catalogue_References.md#inline-links)
+
+For a Work image, `work_id` identifies the picture and supplies its `render` data. The separate `target` identifies what opens. Options carry the destination label, title, caption choice and text, restricted summary HTML, placement, fill and image size. A Doc image is already rendered in the body. Its Catalogue destination contributes a `destination` reference with the target and no slot, so export and Projects can use that target without substituting a Catalogue image.
 
 A Catalogue document's `catalogue.work` holds its adopted facts, `entry`, `image`, `full_image`, optional `series_id` and ordered `galleries`. Gallery references carry ID, label and direct/Series relation. Entry resources carry label, kind and exact download identity or external URL. Regenerate adopts refreshed Work and Gallery facts. The reader resolves filenames using configured media bases and opens the exact selected Work or Gallery in Media View. Selected publication and static consumers use the same adopted Work inputs. [Projection code](../../docs-viewer/services/docs_catalogue_projection.py) · [Media View](Catalogue_Media_View.md) · [Catalogue lifecycle](Catalogue_Save_And_Refresh.md)
 

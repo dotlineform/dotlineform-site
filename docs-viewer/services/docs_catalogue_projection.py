@@ -137,11 +137,11 @@ class CatalogueDocumentProjection:
         image, full_image = prepare_work_image(work_id, work["image"], self.media_policy())
         return {**work, "image": image, "full_image": full_image}
 
-    def reference_image(self, work_id: str, image: dict[str, Any], left_size: str) -> dict[str, Any]:
+    def reference_image(self, work_id: str, image: dict[str, Any], image_size: str) -> dict[str, Any]:
         """Carry only the selected inline renditions, with the Work's title and version."""
-        if left_size == "third":
+        if image_size == "third":
             return {**image, "candidates": []}
-        if left_size == "thumbnail":
+        if image_size == "thumbnail":
             policy = self.media_policy()
             thumbnail = policy["thumbnails"]
             size = min(thumbnail["sizes"])
@@ -187,9 +187,9 @@ class CatalogueDocumentProjection:
         if envelope is not None:
             for reference in envelope["references"]:
                 if reference["presentation"] == "image":
-                    work_id = reference.get("work_id", reference["target"]["id"])
+                    work_id = reference["work_id"]
                     image = self.work(work_id)["image"]
-                    reference["render"] = self.reference_image(work_id, image, reference["options"].get("left_size", ""))
+                    reference["render"] = self.reference_image(work_id, image, reference["options"]["image_size"])
 
 
 def catalogue_preparation_inputs(repo_root: Path, workspace: DocsWorkspaceConfig) -> CatalogueDocumentProjection:

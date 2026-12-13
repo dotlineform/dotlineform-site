@@ -62,7 +62,7 @@ def active_image_paths(body: str, tokens: Iterable[SourceTokenOccurrence]) -> It
     for token in tokens:
         if token.family == "image":
             start = token.start + len("[[image:")
-            yield start, body.index("|", start, token.end), token.media_path, False
+            yield start, body.index("|", start, token.end), token.target_id, False
     if "[[media:" in body and "![" in body:
         for match in INLINE_IMAGE.finditer(body):
             yield match.start("path"), match.end("path"), match["path"].lstrip("/"), True
@@ -150,8 +150,8 @@ def parsed_source_media_references(
             continue
         for media_type, media in media_types.items():
             prefix = media.reference_prefix.as_posix() + "/"
-            if media_type in {"img", "svg"} and token.media_path.startswith(prefix):
-                identity = token.media_path.removeprefix(prefix)
+            if media_type in {"img", "svg"} and token.target_id.startswith(prefix):
+                identity = token.target_id.removeprefix(prefix)
                 facts = lookup_record(config, identity, image_cache) if media_type == "img" else None
                 if facts is not None:
                     if selected_images is not None and identity.startswith(doc_id + "/"):
@@ -159,7 +159,7 @@ def parsed_source_media_references(
                     for name in rendition_files(identity, facts):
                         found.add((media_type, name, prefix + name))
                 else:
-                    found.add((media_type, identity, token.media_path))
+                    found.add((media_type, identity, token.target_id))
     # New token fields and inactive examples must not leak into legacy path scans.
     if surrounding:
         source = " ".join([*surrounding, source[offset:]])

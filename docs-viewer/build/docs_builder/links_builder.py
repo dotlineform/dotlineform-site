@@ -171,12 +171,15 @@ class _DocumentRefresh:
             references[neighbour] = summary.outgoing(explicit)
 
         def token_reference(token: SourceTokenOccurrence) -> str:
-            if token.family == "doc" and token.collection in self.owners:
-                add_reference(DocumentTarget(token.collection, token.target_id), "", explicit=True)
-            elif token.family == "catalogue" and token.target_type == "work":
-                neighbour = DocumentTarget("catalogue", token.target_id)
-                if neighbour != target:
-                    add_reference(neighbour, token.title, explicit=False)
+            document = token.document_target
+            # The pictured Work's own entry retains its established association.
+            if document and document.collection in self.owners and not (token.image and token.image.opens == "entry"):
+                add_reference(document, "", explicit=True)
+            for kind, identity, label in token.catalogue_targets():
+                if kind == "work":
+                    neighbour = DocumentTarget("catalogue", identity)
+                    if neighbour != target and neighbour not in references:
+                        add_reference(neighbour, label, explicit=False)
             return ""
 
         markdown = replace_source_tokens(doc.body_markdown, replacer=token_reference)

@@ -31,14 +31,15 @@ export function createReferencePickers(root, adapter) {
     return { ...record, galleries: ids.map(id => catalogue.byGalleryId.get(id)) };
   }
 
-  async function lookup(subject) {
+  async function lookup(subject, pictured) {
     if (subject === "document") {
       documents ??= await adapter.readDocumentLinkTargets();
+      const scope = pictured ? documents.documents.filter(item => item.target.collection !== "catalogue") : documents.documents;
       const collectionName = id => documents.collectionsById.get(id).title;
       return {
         filters: [["all", "All documents"], ["scope", "Scope-level documents"],
-          ...documents.collections.map(id => ["sub:" + id, collectionName(id)])],
-        matches: (query, filter) => filterDocumentLinkTargets(documents.documents, query,
+          ...documents.collections.filter(id => !pictured || id !== "catalogue").map(id => ["sub:" + id, collectionName(id)])],
+        matches: (query, filter) => filterDocumentLinkTargets(scope, query,
           filter === "all" ? null : filter === "scope" ? "" : filter.slice(4)),
         rows: {
           id: item => item.target.doc_id, title: item => item.title,
@@ -49,7 +50,7 @@ export function createReferencePickers(root, adapter) {
     const [choices, settings] = await Promise.all([
       readCatalogue(), subject === "work" ? (thumbnails ??= adapter.readCatalogueThumbnailSettings().catch(() => null)) : null
     ]);
-    const records = choices[subject];
+    const records = pictured ? choices[subject].filter(item => item.targetId !== pictured.targetId) : choices[subject];
     const rows = { layout: "id-title", id: item => item.targetId, kind: item => item.targetType, title: item => item.title };
     if (settings) rows.thumbnailSrc = item => catalogueWorkThumbnail(item.targetId, item.title, settings).src;
     return {
@@ -59,13 +60,13 @@ export function createReferencePickers(root, adapter) {
   }
 
   return {
-    async savedTarget(token) {
+    async savedTarget(token, { memberships = true } = {}) {
       const records = (await readCatalogue())[token.targetType];
       const target = records.find(item => item.targetId === token.targetId);
       if (!target) throw new Error("The selected Catalogue target is unavailable.");
-      return withMemberships(target);
+      return memberships ? withMemberships(target) : target;
     },
-    async choose(subject, multiple, query, selection) {
+    async choose(subject, multiple, query, selection, pictured) {
       if (subject === "image") {
         const client = { baseUrl: adapter.imageOptions().catalogueBaseUrl };
         const result = await pickCatalogueImages({
@@ -74,8 +75,15 @@ export function createReferencePickers(root, adapter) {
         });
         return result.images;
       }
-      const { record } = await pickTarget(root, adapter, subject, query, () => lookup(subject));
-      return record && withMemberships(record);
+      if (pictured && subject === "work") {
+        const previous = pictured.query?.trim();
+        const id = previous?.replace(/^work\s*/i, "").replace(/^0+(?=\d)/, "");
+        query = !previous || id === pictured.targetIdNorm ? pictured.title : previous;
+      }
+      const result = await pickTarget(root, adapter, subject, query, () => lookup(subject, pictured));
+      if (!result.record) return;
+      if (subject !== "work" || pictured) return result.record;
+      return { ...withMemberships(result.record), query: result.query };
     }
   };
 }
@@ -106,6 +114,7 @@ function pickTarget(root, adapter, subject, query, load) {
       const count = host.querySelector("[data-count]");
       const primary = api.host.querySelector('[data-role="modal-primary"]');
       mountSearchField(search);
+      if (query) search.select();
       let support;
       try {
         support = await load();
@@ -165,6 +174,6 @@ function pickTarget(root, adapter, subject, query, load) {
       }
       refresh();
     },
-    onSubmit() { return { record: list.selectedTarget() }; }
+    onSubmit(api) { return { record: list.selectedTarget(), query: api.host.querySelector("#referenceSearch").value }; }
   }).finally(() => list?.destroy());
 }

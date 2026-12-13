@@ -213,9 +213,6 @@ function createSourceEditorContextAdapter(context, state) {
     getDocumentTarget: function () {
       return state.target ? Object.assign({}, state.target) : null;
     },
-    documentHref: function (target) {
-      return state.collectionProvider.documentHref(target);
-    },
     readCatalogueMediaTargets: function () {
       return state.collectionProvider.readCatalogueMediaTargets();
     },
