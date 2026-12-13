@@ -157,6 +157,10 @@
   mask-image: url("../icons/download.svg");
 }
 
+.docsViewer__icon--dlf-concept{
+  mask-image: url("../icons/dlf-concept.svg");
+}
+
 .docsViewer__icon--file{
   mask-image: url("../icons/file.svg");
 }
@@ -435,6 +439,28 @@
   position: relative;
 }
 
+.docsViewerConceptPicker{
+  display: grid;
+  grid-template-columns: repeat(8, minmax(4.75rem, 1fr));
+  grid-template-rows: repeat(var(--docs-viewer-concept-grid-rows), auto);
+  grid-auto-flow: column;
+}
+
+.docsViewerConceptPicker .docsViewerReport__conceptTile{
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+
+.docsViewerConceptPicker .docsViewerReport__conceptTile[aria-checked="true"]{
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+
+.docsViewerConceptPicker .docsViewerReport__conceptTile:focus-visible{
+  outline: 2px solid var(--docs-viewer-focus-ring);
+  outline-offset: 2px;
+}
+
 .docsViewerReport__conceptTiles > li > .docsViewerReport__collectionSelectionGutter{
   justify-self: center;
   margin-block-end: 3px;
@@ -700,6 +726,14 @@
 .docsViewer__fieldGroup > legend{
   margin-bottom: 0.15rem;
   padding: 0;
+}
+
+.docsViewer__fieldGroup--horizontal{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 1.25rem;
+  align-items: center;
 }
 
 .docsViewerThumb__current{

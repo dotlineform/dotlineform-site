@@ -265,7 +265,7 @@
   }
 }
 
-.docsViewerReport[data-report-collection="concepts"] .docsViewerReport__conceptTile{
+.docsViewerReport__conceptTiles .docsViewerReport__conceptTile{
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -318,7 +318,8 @@
   text-decoration: none;
 }
 
-.docsViewerReport[data-report-collection="concepts"] .docsViewerReport__conceptTiles--tinted .docsViewerReport__conceptTile{
+.docsViewerReport[data-report-collection="concepts"] .docsViewerReport__conceptTiles--tinted .docsViewerReport__conceptTile,
+.docsViewerReport__conceptTiles--tinted > button.docsViewerReport__conceptTile{
   color: var(--palace-ink, var(--docs-viewer-text));
   background: var(--palace-fill, var(--docs-viewer-panel));
   border-color: color-mix(in srgb, var(--palace-fill) 85%, currentColor);

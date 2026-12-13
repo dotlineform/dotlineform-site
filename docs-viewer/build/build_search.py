@@ -97,9 +97,12 @@ SEARCH_V2_CAMEL_BOUNDARY = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z
 SEARCH_V2_CONTENT_HASH = re.compile(r"^[0-9a-f]{64}$")
 
 
-def searchable_token_text(token: SourceTokenOccurrence) -> str:
+def searchable_token_text(token: SourceTokenOccurrence, concepts: Mapping[str, dict[str, Any]]) -> str:
     if token.family == "doc":
-        return ""
+        if not token.visible:
+            return ""
+        concept = concepts.get(token.target_id)
+        return html.escape(concept["title"] if concept else token.title)
     return " " if token.family == "image" or not token.visible else html.escape(token.title)
 
 
@@ -311,6 +314,7 @@ class DocsViewerSearchDataBuilder:
         """Write each completed scope and hand its exact selection to the workflow."""
         root = generated_search_path(self.config).parent
         collection_rows = {owner.collection: (owner, rows) for owner, rows in selection.collections}
+        concepts = collection_rows["concepts"][1] if "concepts" in collection_rows else {}
         results = {}
         portfolio = self.portfolio_rows(selection, galleries)
         for scope in ("portfolio", *COLLECTION_SEARCH_SCOPES):
@@ -319,7 +323,7 @@ class DocsViewerSearchDataBuilder:
             else:
                 fields = ("title", "summary") if scope in ("library", "book") else self.config.search_fields
                 owner_rows = collection_rows.get(scope)
-                rows = self.collection_rows(*owner_rows, fields=fields, documents=documents) if owner_rows else []
+                rows = self.collection_rows(*owner_rows, fields=fields, documents=documents, concepts=concepts) if owner_rows else []
             output, filename = search_artifact(scope)
             path = confined(root, filename)
             payload = build_search_index(documents=rows, search_fields=fields)
@@ -332,17 +336,19 @@ class DocsViewerSearchDataBuilder:
                 manifest = manifests[owner.collection] if manifests is not None else read_discovery_metadata(
                     generated_documents_path(owner) / "manage-manifest.json"
                 )
-                results[owner.collection] = self.write_manage_search(owner, manifest, documents=documents, write=write, force=force)
+                results[owner.collection] = self.write_manage_search(
+                    owner, manifest, documents=documents, concepts=concepts, write=write, force=force,
+                )
         return {key: sum(result[key] for result in results.values()) for key in ("docs", "wrote", "skipped")} | {"scopes": results}
 
     def write_manage_search(
         self, owner: DocsCollectionConfig, manifest: dict[str, Any], *, documents: Mapping[str, list[DocRecord]] | None,
-        write: bool, force: bool = False,
+        concepts: Mapping[str, dict[str, Any]], write: bool, force: bool = False,
     ) -> dict[str, int]:
         """Index every member in the collection's Working storage, including drafts."""
         fields = self.config.search_fields
         selected = {row["doc_id"]: row for row in manifest["docs"]}
-        rows = self.collection_rows(owner, selected, fields=fields, documents=documents)
+        rows = self.collection_rows(owner, selected, fields=fields, documents=documents, concepts=concepts)
         payload = build_search_index(documents=rows, search_fields=fields)
         return self.write_payload(generated_search_path(owner), payload, write=write, force=force)
 
@@ -387,6 +393,7 @@ class DocsViewerSearchDataBuilder:
         *,
         fields: tuple[str, ...],
         documents: Mapping[str, list[DocRecord]] | None,
+        concepts: Mapping[str, dict[str, Any]],
     ) -> list[dict[str, Any]]:
         needs_body = not SEARCH_V2_CONTENT_FIELDS.isdisjoint(fields)
         page_breaks = owner.collection in PAGE_BREAK_COLLECTIONS
@@ -412,7 +419,8 @@ class DocsViewerSearchDataBuilder:
             record["summary"] = metadata.get("summary", "")
             if needs_body:
                 markdown = self.searchable_markdown(
-                    body, report, page_breaks=page_breaks, title_directives=title_directives, concept_pairs=owner.collection == "concepts",
+                    body, report, concepts=concepts, page_breaks=page_breaks, title_directives=title_directives,
+                    concept_pairs=owner.collection == "concepts",
                 )
                 content = extract_markdown_search_fields(markdown, title=row["title"])
                 record.update(heading=content.headings, body=content.body, code=content.code)
@@ -420,7 +428,8 @@ class DocsViewerSearchDataBuilder:
         return rows
 
     def searchable_markdown(
-        self, body: str, report: ReportDescriptor | None, *, page_breaks: bool, title_directives: bool, concept_pairs: bool,
+        self, body: str, report: ReportDescriptor | None, *, concepts: Mapping[str, dict[str, Any]],
+        page_breaks: bool, title_directives: bool, concept_pairs: bool,
     ) -> str:
         markdown = project_report_markdown(
             body,
@@ -428,7 +437,7 @@ class DocsViewerSearchDataBuilder:
             include_host=False,
         )
         markdown = omit_search_directives(markdown, page_breaks=page_breaks, title_directives=title_directives, concept_pairs=concept_pairs)
-        markdown = replace_source_tokens(markdown, replacer=searchable_token_text)
+        markdown = replace_source_tokens(markdown, replacer=lambda token: searchable_token_text(token, concepts))
         markdown = HTML_MEDIA_TOKEN_PATTERN.sub("", markdown)
         return MEDIA_TOKEN_PATTERN.sub("", markdown)
 

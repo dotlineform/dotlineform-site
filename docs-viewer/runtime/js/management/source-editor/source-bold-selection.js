@@ -1,7 +1,7 @@
 import MarkdownIt from "../vendor/markdown-it/markdown-it.mjs";
 import { parseImageToken } from "./image-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
-import { parseCatalogueToken, parseRelatedDocumentToken, parseSourceTokens } from "./source-token-parser.js";
+import { parseCatalogueToken, parseDocumentToken, parseSourceTokens } from "./source-token-parser.js";
 
 const markdown = new MarkdownIt("commonmark").enable("table");
 const emphasisPositions = new WeakMap();
@@ -115,8 +115,8 @@ function maskSourceTokens(body, tokens) {
 }
 
 function markdownRegions(body, start, end) {
-  const tokens = /\[\[(?:image|catalogue|doc:related):/.test(body) ? parseSourceTokens(body, (raw, location) =>
-    parseImageToken(raw, location) || parseCatalogueToken(raw, location) || parseRelatedDocumentToken(raw, location)) : [];
+  const tokens = /\[\[(?:image|catalogue|doc):/.test(body) ? parseSourceTokens(body, (raw, location) =>
+    parseImageToken(raw, location) || parseCatalogueToken(raw, location) || parseDocumentToken(raw, location)) : [];
   const source = maskSourceTokens(body, tokens);
   const blocks = [];
   const environment = {};

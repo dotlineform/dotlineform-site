@@ -6,6 +6,7 @@ from uuid import uuid4
 from dataclasses import dataclass, replace
 from typing import Any, Callable, Iterable
 
+from .related_links import render_inline_concept
 from .summary_formatting import render_summary_inline, render_summary_paragraphs
 from docs_image_renditions import THUMB, image_presentation, lookup_record
 from docs_document_identity import is_document_id
@@ -208,10 +209,13 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
     body = raw[2:-2]
     identity, separator, raw_fields = body.partition("|")
     parts = identity.split(":")
-    if parts[:2] == ["doc", "related"]:
+    if parts[0] == "doc" and len(parts) >= 2 and parts[1] in {"related", "tile", "text"}:
         if len(parts) not in (3, 4):
             return None
+        presentation = parts[1]
         collection = parts[2] if len(parts) == 4 else ""
+        if presentation != "related" and collection != "concepts":
+            return None
         if len(parts) == 4 and not COLLECTION_ID_PATTERN.fullmatch(collection):
             return None
         doc_id = parts[-1]
@@ -222,7 +226,7 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
             return None
         return SourceTokenOccurrence(
             raw=raw, family="doc", target_type="document", target_id=doc_id, collection=collection,
-            title=title, start=0, end=len(raw), presentation="related", visible=False,
+            title=title, start=0, end=len(raw), presentation=presentation, visible=presentation != "related",
         )
     if len(parts) < 4 or parts[0] != "catalogue":
         return None
@@ -396,9 +400,9 @@ class SourceTokensMixin:
     def resolve_source_tokens(
         self,
         markdown: str,
-        *, document_id: str = "",
+        *, document_id: str, reader_symbols: bool,
     ) -> str:
-        """Render media without writes; Entry needs its exact Catalogue document ID."""
+        """Render document references and media using the selected document's inputs."""
         self._source_token_html: dict[str, str] = {}
         self.catalogue_references: list[dict[str, Any]] = []
         self.related_galleries: dict[str, str] = {}
@@ -409,8 +413,10 @@ class SourceTokensMixin:
         def replace(token: SourceTokenOccurrence) -> str:
             nonlocal entry_seen
             if token.family == "doc":
-                return ""
-            if token.family == "image":
+                if not token.visible:
+                    return ""
+                fragment = render_inline_concept(self, document_id, token, reader_symbols=reader_symbols)
+            elif token.family == "image":
                 fragment = self.render_document_image(token)
             elif self.config.stage == "review":
                 if not token.visible:

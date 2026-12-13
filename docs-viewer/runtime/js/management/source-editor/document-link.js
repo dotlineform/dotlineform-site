@@ -1,4 +1,4 @@
-import { serializeRelatedDocumentToken } from "./source-token-parser.js";
+import { serializeDocumentToken } from "./source-token-parser.js";
 
 /** Keep All (null), ordinary (empty string), and exact child filters distinct. */
 export function filterDocumentLinkTargets(documents, query, collection = null) {
@@ -20,12 +20,11 @@ export function documentLinkMarkdown(record) {
   return "[" + title + "](<" + record.href + ">)";
 }
 
-/** A related-only reference follows the captured prose. Inline links replace the selection. */
-export function insertDocumentLink(adapter, capture, record, isCurrent, display) {
+/** New hidden links follow selected prose. Editing always replaces the captured token. */
+export function insertDocumentLink(adapter, capture, record, isCurrent, display, editing = false) {
   if (!isCurrent()) throw new Error("The source document is no longer active. Cancel and try again.");
-  const source = display === "related"
-    ? capture.text + serializeRelatedDocumentToken(record)
-    : documentLinkMarkdown(record);
+  const prefix = display === "related" && !editing ? capture.text : "";
+  const source = display === "inline" ? documentLinkMarkdown(record) : prefix + serializeDocumentToken(record, display);
   if (!adapter.replaceCapturedSelection(capture, source)) {
     throw new Error("Markdown source changed while this modal was open. Cancel and try again.");
   }

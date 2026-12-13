@@ -105,6 +105,10 @@ export function createDocsViewerWorkspaceProvider(options) {
   };
 
   if (source) {
+    provider.readConceptLinkTargets = async function () {
+      const manifest = await provider.readCollectionManifest(collectionConfig().collectionsById.get("concepts"));
+      return manifest.docs;
+    };
     provider.readBookManifest = source.readBookManifest;
     provider.commitBookToc = source.commitBookToc;
     provider.subscribeBookToc = source.subscribeBookToc;

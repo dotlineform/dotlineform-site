@@ -66,6 +66,7 @@ class PayloadBuilderMixin:
             resolved = self.resolve_content_tokens(
                 projected_markdown,
                 document_id=doc.doc_id,
+                reader_symbols=reader_symbols,
             )
             rendered = self.inline_icons.render_markdown(
                 resolved,

@@ -1,16 +1,17 @@
 import { parseImageToken } from "./image-token-parser.js";
 import {
   parseCatalogueToken,
+  parseDocumentToken,
   parseSourceTokens,
   sourceTokenAtSelection
 } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
 /** One mounted editor shares parsed occurrences between tooltips and activation. */
-export function createMediaTokenLookup() {
+export function createSourceTokenLookup() {
   let parsedRevision;
   let tokens;
-  return function mediaTokenAtSelection({ value, revision }, selection) {
+  return function tokenAtSelection({ value, revision }, selection) {
     if (revision !== parsedRevision) {
       // Tokens are single-line. Avoid parsing the buffer while typing ordinary prose.
       const { start, end } = selection;
@@ -22,6 +23,10 @@ export function createMediaTokenLookup() {
       const bodyStart = sourceBodyStart(value);
       tokens = parseSourceTokens(value.slice(bodyStart), (raw, location) => {
         const absolute = { start: bodyStart + location.start };
+        if (raw.startsWith("[[doc:")) {
+          const token = parseDocumentToken(raw, absolute);
+          return token?.target.collection === "concepts" ? token : null;
+        }
         return parseImageToken(raw, absolute) || parseCatalogueToken(raw, absolute);
       });
       parsedRevision = revision;

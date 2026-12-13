@@ -130,11 +130,12 @@ class ContentRenderingMixin:
     def resolve_content_tokens(
         self,
         markdown: str,
-        *, document_id: str = "",
+        *, document_id: str, reader_symbols: bool,
     ) -> str:
         resolved = self.resolve_source_tokens(
             markdown,
             document_id=document_id,
+            reader_symbols=reader_symbols,
         )
         return self.resolve_html_media_tokens(self.resolve_media_tokens(self.resolve_local_folder_links(resolved)))
 

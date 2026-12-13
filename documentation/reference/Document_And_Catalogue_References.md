@@ -3,17 +3,33 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-12"
-summary: Explain current Catalogue media and image tokens, authoring, document relationships, and the public boundary.
+last_updated: "2026-12-13"
+summary: Document links, Concept tiles, Catalogue references and images in Source and the reader.
 parent_id: d-20260424-000000-50b63f
 ---
 # Document and Catalogue References
 
-Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an inline document link or a document shown only in Related Links. Use **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
+Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an inline document link or a document shown only in Related Links. **Insert Concept link** offers the symbol tile, current title or a Related Links-only reference. Use **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
 
 ## Supported Source Forms
 
 **Insert doc link → Related Links only** includes the selected document’s title in Source, for example `[[doc:related:concepts:d-20260727-225608-3bf2bc|fragment]]`. A scope-level reference omits the collection. The label after the pipe records the title at insertion and escapes backslashes, pipes and closing brackets. An untitled document uses the ID-only form, which is valid for any destination. The reference can sit within prose or on its own line. Build omits it from the body and resolves the ID for Related Links, so a renamed document appears there under its current title. **Inline link** writes the usual Markdown link.
+
+### Concept links
+
+These three presentations all address the same Concept document.
+
+```text
+[[doc:tile:concepts:d-20260727-225608-3bf2bc|fragment]]
+[[doc:text:concepts:d-20260727-225608-3bf2bc|fragment]]
+[[doc:related:concepts:d-20260727-225608-3bf2bc|fragment]]
+```
+
+Only Concepts support `tile` and `text`. The reader shows a linked **Fg** tile or the linked word **fragment**. Both use the current destination metadata at generation, independently of `[[links|]]`. The label after the pipe helps the author read Source. A rename updates the rendered link while the saved source keeps its original label until the author edits the token. A missing symbol leaves a title link. A deleted destination retains a link with its saved label for the author to correct.
+
+HTML snapshots keep the inline tile. Text and Markdown conversions of rendered package content use the full title. Standalone Review has no Working relationships and uses the saved label for visible references. [Concept picker](Source_Editing.md#concept-links) · [Relationship maintenance](Builder.md#document-relationship-maintenance)
+
+### Catalogue references
 
 ```text
 [[catalogue:media:work:00638|3 symbols]]
@@ -29,7 +45,7 @@ Source stores exact targets and the author's presentation choices. Use **Insert 
 [[catalogue:entry:work:00638]]
 ```
 
-Use a five-digit Work ID. A Gallery ID has three digits or at least four digits with no leading zero. The required Media View label is literal single-line text. The serializer escapes backslash, pipe and closing bracket. Append `:gallery:<id>` to a Work identity to select the Gallery that opens. Media links are visible by default. **Hidden** adds `:visible=false` after the complete identity and retains every selected association. Direct Gallery links also accept their existing `:visible=true` spelling. Gallery images, Series and Detail targets, Concept tokens and the old three-part Catalogue text form are retired. Document Subjects and **Use document subject** are retired. [Subject retirement](../deliveries/Subject_Retirement.md)
+Use a five-digit Work ID. A Gallery ID has three digits or at least four digits with no leading zero. The required Media View label is literal single-line text. The serializer escapes backslash, pipe and closing bracket. Append `:gallery:<id>` to a Work identity to select the Gallery that opens. Media links are visible by default. **Hidden** adds `:visible=false` after the complete identity and retains every selected association. Direct Gallery links also accept their existing `:visible=true` spelling. Gallery images, Series and Detail targets, numeric Concept IDs and the old three-part Catalogue text form are retired. Document Subjects and **Use document subject** are retired. [Subject retirement](../deliveries/Subject_Retirement.md)
 
 For a Work, **Display → Inline link** with **Opens → Catalogue entry** writes an ordinary Markdown link such as `[3 symbols](</docs/?collection=catalogue&doc=00638>)`. It uses the entered **Link text**. Applying it while editing a Catalogue token replaces that token with the Markdown link. To pair a visible entry link with a Work Media View backlink, retain a separate hidden Work reference. [Media View backlinks](Catalogue_Media_View.md#what-links-appear)
 
@@ -49,7 +65,7 @@ Choose a left or right placement and **Wrap body text** to serialize `wrap-left`
 
 For a single left or right image, the caption and optional summary sit beside the image, on the opposite side. With **Wrap body text** on, the first paragraph begins just below the caption and summary. With wrapping off, the body starts below the entire figure. Full-width images and images stacked in narrow columns keep the caption and summary underneath.
 
-To give each image its own description, put one or more paragraphs after each wrapped image. Long descriptions continue below the image. The next wrapped image and its text start together below the preceding image, caption and prose. No manual break is needed. **Previous** and **Next** span the full reading width below the final image and text.
+To give each image its own description, put one or more paragraphs after each wrapped image. Long descriptions continue below the image. The next wrapped image and its text start together below the preceding image, caption and prose. No manual break is needed. The **Related Links** section and **Previous** and **Next** navigation span the full reading width below the final image and text.
 
 Consecutive images with **Wrap body text** on the same side share a row in source order. You can mix document images and Catalogue images. Each caption sits under its image, followed by its optional summary in the same column. The row uses the chosen widths where space allows and shrinks the columns to fit, with an 8px gap between them. Thumbnails keep their size. A narrow reading column lets items continue on the next line. Following prose can wrap beside a partial row. A paragraph, heading, unwrapped image or change of side ends the group.
 

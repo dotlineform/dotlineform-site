@@ -596,6 +596,23 @@ a {
   color: var(--link);
 }
 
+a.docsViewer__titleSymbol {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  min-width: 2.2em;
+  min-height: 2.2em;
+  padding: 0.15em 0.3em;
+  border: 1px solid var(--border);
+  border-radius: 0.4em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  text-decoration: none;
+}
+
 main img {
   max-width: 100%;
   height: auto;

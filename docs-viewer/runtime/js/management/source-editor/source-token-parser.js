@@ -37,10 +37,10 @@ function escapedTitle(value) {
 }
 
 /** The source label is a single-line snapshot. The picker supplies the exact destination. */
-export function serializeRelatedDocumentToken({ target, title }) {
+export function serializeDocumentToken({ target, title }, presentation) {
   const owner = target.collection ? target.collection + ":" : "";
   const label = title.replace(/[\r\n]+/g, " ").trim();
-  return `[[doc:related:${owner}${target.doc_id}${label ? "|" + escapedTitle(label) : ""}]]`;
+  return `[[doc:${presentation}:${owner}${target.doc_id}${label ? "|" + escapedTitle(label) : ""}]]`;
 }
 
 function unescapeTitle(value) {
@@ -65,13 +65,14 @@ function isCatalogueTargetId(targetType, targetId) {
     && CATALOGUE_TARGET_ID_PATTERNS[targetType].test(targetId);
 }
 
-export function parseRelatedDocumentToken(raw, { start = 0 } = {}) {
-  const match = /^\[\[doc:related:(?:([a-z0-9][a-z0-9_-]*):)?([^:\s|\]]+)(?:\|([^\r\n]*))?\]\]$/.exec(raw);
+export function parseDocumentToken(raw, { start = 0 } = {}) {
+  const match = /^\[\[doc:(related|tile|text):(?:([a-z0-9][a-z0-9_-]*):)?([^:\s|\]]+)(?:\|([^\r\n]*))?\]\]$/.exec(raw);
   if (!match) return null;
-  const [, collection, id, label] = match;
+  const [, presentation, collection = "", id, label] = match;
+  if (presentation !== "related" && collection !== "concepts") return null;
   const idPattern = collection === "catalogue" ? CATALOGUE_TARGET_ID_PATTERNS.work : /^d-\d{8}-\d{6}-[0-9a-f]{6}$/;
   if (!idPattern.test(id) || (label !== undefined && !unescapeTitle(label))) return null;
-  return { raw, start, end: start + raw.length, presentation: "related" };
+  return { raw, start, end: start + raw.length, family: "doc", presentation, target: { collection, doc_id: id } };
 }
 
 function sourceTokenClosingIndex(text, start) {
@@ -300,7 +301,7 @@ function tokenContextSource(markdown) {
   var source = String(markdown || "");
   var parts = [];
   var start = 0;
-  const openingPattern = /\[\[(?:catalogue:|doc:related:)/g;
+  const openingPattern = /\[\[(?:catalogue|doc):/g;
   let match;
   while ((match = openingPattern.exec(source))) {
     var opening = match.index;
@@ -308,7 +309,7 @@ function tokenContextSource(markdown) {
     if (closing < 0) break;
     var end = closing + 2;
     const raw = source.slice(opening, end);
-    if (!tokenOpeningIsEscaped(source, opening) && (parseRelatedDocumentToken(raw) || parseCatalogueToken(raw))) {
+    if (!tokenOpeningIsEscaped(source, opening) && (parseDocumentToken(raw) || parseCatalogueToken(raw))) {
       parts.push(source.slice(start, opening), "x".repeat(end - opening));
       start = end;
     }

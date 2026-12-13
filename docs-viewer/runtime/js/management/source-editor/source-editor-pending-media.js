@@ -1,11 +1,11 @@
-import { parseRelatedDocumentToken, parseSourceTokens, sourceTokenTextRanges } from "./source-token-parser.js";
+import { parseDocumentToken, parseSourceTokens, sourceTokenTextRanges } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
 function sourceMediaPaths(source) {
   const body = source.slice(sourceBodyStart(source));
   const direct = new Set();
-  const related = parseSourceTokens(body, (raw, location) => {
-    if (raw.startsWith("[[doc:related:")) return parseRelatedDocumentToken(raw, location);
+  const documentTokens = parseSourceTokens(body, (raw, location) => {
+    if (raw.startsWith("[[doc:")) return parseDocumentToken(raw, location);
     const match = /^\[\[(?:media|html-media):([^\]\s]+)\]\]$/.exec(raw);
     if (match) direct.add(match[1]);
     return null;
@@ -15,7 +15,7 @@ function sourceMediaPaths(source) {
   sourceTokenTextRanges(body).forEach(([start, end]) => {
     for (const match of body.slice(start, end).matchAll(urls)) {
       const position = start + match.index;
-      if (related.some(token => token.start <= position && position < token.end)) continue;
+      if (documentTokens.some(token => token.start <= position && position < token.end)) continue;
       try { direct.add(decodeURIComponent(match[1])); } catch (_error) { /* Save owns invalid source. */ }
     }
   });

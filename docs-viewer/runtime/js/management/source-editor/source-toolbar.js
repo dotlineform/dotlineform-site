@@ -1,6 +1,7 @@
 import { DOCS_VIEWER_ACTION_IDS as ACTION_IDS } from "../docs-viewer-action-definitions.js";
 import { handleSourceBoldControl } from "./source-editor-bold.js";
 import { handleSourceAddDateControl } from "./source-editor-date.js";
+import { openConceptLinkModal } from "./concept-link-modal.js";
 import {
   addFile, addImage, addCatalogueReference, insertDocLink, insertIcon, insertRelatedLinks,
   insertPageBreak, openTableOptions, openTitle, openVsCode
@@ -31,6 +32,7 @@ export const SOURCE_ACTIONS = [
   ]),
   ...group("Links", [
     { actionId: ACTION_IDS.SOURCE_INSERT_DOC_LINK, label: "Insert doc link", artwork: "file-plus-corner", dialog: true, handle: insertDocLink },
+    { id: "source-insert-concept-link", label: "Insert Concept link", editLabel: "Edit Concept link", family: "doc", artwork: "dlf-concept", dialog: true, handle: openConceptLinkModal },
     { id: "source-insert-related-links", label: "Insert related links", artwork: "graph-star", handle: insertRelatedLinks }
   ]),
   ...group("Structure", [
@@ -53,7 +55,7 @@ export async function runSourceAction({ detail, sourceEditorServices, root, open
   try {
     let action;
     if (button.family) {
-      const token = adapter.mediaTokenAtSelection(capture);
+      const token = adapter.tokenAtSelection(capture);
       action = token?.family === button.family
         ? { token, label: button.editLabel, capture: { start: token.start, end: token.end, text: token.raw, revision: capture.revision } }
         : { token: null, label: button.label, capture };

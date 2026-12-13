@@ -1,4 +1,4 @@
-"""Render related sections from refreshed Working or captured relationship records."""
+"""Render Related Links and inline Concepts from completed relationships."""
 
 from __future__ import annotations
 
@@ -9,30 +9,31 @@ from typing import TYPE_CHECKING
 from .links_model import DocumentLinks, DocumentSummary, DocumentTarget
 from .links_schema import read_relationship_payload
 from .related_links_directive import RELATED_LINKS_PREFIX
-from .source import DocRecord
 from docs_document_location import canonical_document_viewer_url
 from docs_workspace_config import is_manage_only
 
 if TYPE_CHECKING:
     from .pipeline import DocsDataBuilder
+    from .source import DocRecord
+    from .source_tokens import SourceTokenOccurrence
 
 
 def prepare_related_links(
     builder: DocsDataBuilder, docs: list[DocRecord],
     current_records: dict[DocumentTarget, DocumentLinks | None],
 ) -> dict[DocumentTarget, DocumentLinks]:
-    """Use this build's refreshed records or exact saved inputs for its sections.
+    """Select relationship inputs for sections and visible Concept references.
 
     The existing Working Links updater owns relationship maintenance. Reuse its
     results for write and dry-run rendering, without a second refresh or read.
-    Publish captures selected documents' records with their target rows intact.
+    Source package rendering reads only the selected documents' saved records.
     """
     related_documents = {}
     root = builder.related_links_dir
     for doc in docs:
         if builder.only_doc_ids is not None and doc.doc_id not in builder.only_doc_ids:
             continue
-        if RELATED_LINKS_PREFIX not in doc.body_markdown:
+        if not any(prefix in doc.body_markdown for prefix in (RELATED_LINKS_PREFIX, "[[doc:tile:concepts:", "[[doc:text:concepts:")):
             continue
         target = DocumentTarget(getattr(builder, "collection_id", ""), doc.doc_id)
         if target in current_records:
@@ -50,6 +51,37 @@ def prepare_related_links(
             continue
         related_documents[target] = record
     return related_documents
+
+
+def _collection_href(destination: DocumentTarget) -> str:
+    return "?" + canonical_document_viewer_url(destination.doc_id, collection=destination.collection).split("?", 1)[1]
+
+
+def _concept_tile(href: str, label: str, symbol: str, *, related: bool) -> str:
+    marker = 'data-docs-related-link' if related else 'data-docs-concept-link'
+    return (
+        f'<a class="docsViewer__titleSymbol" {marker}="true" href="{href}" '
+        f'title="{label}" aria-label="{label}">{html.escape(symbol)}</a>'
+    )
+
+
+def render_inline_concept(
+    builder: DocsDataBuilder, document_id: str, token: SourceTokenOccurrence, *, reader_symbols: bool,
+) -> str:
+    """Use the same refreshed destination as Related Links, including in prose-only documents."""
+    if builder.config.stage == "review":
+        # A source Review package has no Working relationships or collection routes.
+        return html.escape(token.title)
+    source = DocumentTarget(getattr(builder, "collection_id", ""), document_id)
+    target = DocumentTarget(token.collection, token.target_id)
+    record = builder.related_documents.get(source)
+    edge = record.outgoing.get(target) if record else None
+    href = html.escape(_collection_href(target))
+    # Deleting a destination removes its edge. Keep the authored link for Broken Links.
+    label = html.escape(edge.title if edge else token.title)
+    if reader_symbols and token.presentation == "tile" and edge and edge.concept_symbol:
+        return _concept_tile(href, label, edge.concept_symbol, related=False)
+    return f'<a data-docs-concept-link="true" href="{href}">{label}</a>'
 
 
 def render_related_links(
@@ -77,7 +109,7 @@ def render_related_links(
             if is_manage_only(owner) and not is_manage_only(builder.media_owner):
                 continue
             icon = owner.icon
-            href = "?" + canonical_document_viewer_url(destination.doc_id, collection=destination.collection).split("?", 1)[1]
+            href = _collection_href(destination)
         else:
             icon = catalogue.icon if catalogue and destination.doc_id == catalogue.report_host_doc_id else "dlf-doc"
             href = (builder.rendered_viewer_target_for(destination.doc_id) if builder.config.stage == "review"
@@ -85,10 +117,8 @@ def render_related_links(
         href = html.escape(href, quote=True)
         label = html.escape(summary.title)
         if summary.concept_symbol is not None:
-            tiles[(summary.title.casefold(), destination.doc_id)] = (
-                f'<li><a class="docsViewer__titleSymbol" data-docs-related-link="true" href="{href}" '
-                f'title="{label}" aria-label="{label}">{html.escape(summary.concept_symbol)}</a></li>'
-            )
+            tile = _concept_tile(href, label, summary.concept_symbol, related=True)
+            tiles[(summary.title.casefold(), destination.doc_id)] = f"<li>{tile}</li>"
             continue
         key = (summary.title.casefold(), "document", destination.collection, destination.doc_id)
         rows[key] = (

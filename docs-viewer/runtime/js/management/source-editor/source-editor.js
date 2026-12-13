@@ -8,7 +8,7 @@ import {
 import { localFolderPasteReplacement } from "./local-folder-links.js";
 import { sourceBodyStart, sourceTitleError } from "./source-buffer.js";
 import { SOURCE_ACTIONS } from "./source-toolbar.js";
-import { createMediaTokenLookup } from "./media-token-contribution.js";
+import { createSourceTokenLookup } from "./source-token-lookup.js";
 import { createPendingSourceMedia } from "./source-editor-pending-media.js";
 
 function cleanString(value) {
@@ -103,7 +103,7 @@ function projectSourceControls(state) {
   const { busy, loaded, dirtyValue, textarea, sourceEditorAdapter: adapter } = state;
   const selection = { start: textarea.selectionStart, end: textarea.selectionEnd };
   const hasSelection = selection.start !== selection.end;
-  const family = loaded ? adapter.mediaTokenAtSelection(selection)?.family : undefined;
+  const family = loaded ? adapter.tokenAtSelection(selection)?.family : undefined;
   const previous = state.toolbarState;
   if (previous && previous.busy === busy && previous.loaded === loaded && previous.dirtyValue === dirtyValue
     && previous.hasSelection === hasSelection && previous.family === family) return;
@@ -179,7 +179,8 @@ function replaceCapturedRange(state, capture, value, selectionMode) {
 }
 
 function createSourceEditorContextAdapter(context, state) {
-  const lookupMediaToken = createMediaTokenLookup();
+  const lookupToken = createSourceTokenLookup();
+  let conceptTargets;
   function isCurrent() { return state.sourceEditorAdapter === adapter && state.loaded && Boolean(state.textarea); }
   var adapter = {
     isCurrent: isCurrent,
@@ -188,8 +189,8 @@ function createSourceEditorContextAdapter(context, state) {
     captureSelection: function () {
       return Object.assign(sourceSelection(state), { revision: state.bufferRevision });
     },
-    mediaTokenAtSelection: function (selection) {
-      return lookupMediaToken(adapter.getBufferSnapshot(), selection);
+    tokenAtSelection: function (selection) {
+      return lookupToken(adapter.getBufferSnapshot(), selection);
     },
     addSourceMedia: function (mediaKind, action, source) {
       if (!isCurrent() || !capturedRangeIsCurrent(state, action.capture)) return Promise.resolve(null);
@@ -218,6 +219,10 @@ function createSourceEditorContextAdapter(context, state) {
     },
     readDocumentLinkTargets: function () {
       return state.collectionProvider.readDocumentLinkTargets();
+    },
+    readConceptLinkTargets: async function () {
+      // This adapter lives for one mounted Source session.
+      return conceptTargets ??= await state.collectionProvider.readConceptLinkTargets();
     },
     getSelection: function () {
       return sourceSelection(state);

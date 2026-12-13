@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
-last_updated: "2026-12-12"
+last_updated: "2026-12-13"
 summary: The Related Links directive, Concept symbol tiles, document and Gallery rows, and the relationship records used to build them.
 parent_id: d-20260419-000000-d2e47b
 ---
@@ -15,7 +15,7 @@ Related Links is a generated section inside a document. It lists incoming docume
 
 Put `[[links|]]` on its own line. Choose **Insert related links** on the Source toolbar to insert it with the caret after the pipe. An optional literal heading, as in `[[links|Further reading]]`, renders as H2 in Catalogue documents and H3 elsewhere. Empty or whitespace-only headings render without a heading. Code examples stay literal. A document without the directive, or with no qualifying links, has no generated section or pin.
 
-To relate a document without naming it in the prose, choose **Insert doc link**, select the destination, and set **Display** to **Related Links only**. For a Concept, choose **concepts** in the Documents filter. Save records the outgoing link and the destination’s incoming backlink. Each document with a `[[links|]]` section can display its side of the relationship.
+To relate a document without naming it in the prose, choose **Insert doc link**, select the destination, and set **Display** to **Related Links only**. For a Concept, use **Insert Concept link** to select from the grid. Save records the outgoing link and the destination’s incoming backlink whether or not either document contains `[[links|]]`. The directive controls where each document displays its side of the relationship.
 
 Each exact destination appears once. Concept tiles come first, in case-folded Concept title order. The remaining entries sort by case-folded title or label. Destination identity breaks ties within each group. The first occurrence naming a Gallery supplies its row label, including a paired image or hidden link. A Work association gives the Work’s Catalogue document an incoming backlink. On the referring page, **Related Links only** adds the entry with the first such reference’s label. Explicit links to the entry and links back from it can also qualify the same destination. A Catalogue search URL keeps its query in the original authored link. A direct link to the Catalogue report is a document relationship. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
 
@@ -23,7 +23,7 @@ In the document body, spacing and a thin divider set off the section, and link r
 
 ## Concept Symbol Tiles
 
-Each Concept link displays its authored short symbol in the tile used in column one of the Concept heading. The whole tile opens the Concept, with its full title available on hover and as the link’s accessible name. The row wraps to the available width in the document and the pinned Info panel.
+Related Links shows one tile per Concept even when the prose contains several [inline tiles or text links](Source_Editing.md#concept-links) to it. The tile uses the authored short symbol from column one of the Concept heading. The whole tile opens the Concept, with its full title available on hover and as the link’s accessible name. The row wraps to the available width in the document and the pinned Info panel.
 
 At the default 16 px root font size, the symbol is 12 px and the tile’s minimum tap target is **26.4 × 26.4 CSS px**. Adjacent tiles have **12 px** between them, with **7.2 px** below each tile row. In the Concept document, column one uses the same tile, column two uses a 21 px hexagram, and each mark sits 10.8 px from its heading text. [Shared reader stylesheet](../../docs-viewer/static/css/docs-viewer.css)
 

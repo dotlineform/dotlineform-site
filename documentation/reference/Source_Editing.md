@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-12"
+last_updated: "2026-12-13"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -49,7 +49,7 @@ The Source toolbar groups buttons by task. Hover over a button to see its name. 
 - **Document** includes Return to doc, Return to collection when available, and Save Markdown source. A Book chapter uses Table of contents for the collection button.
 - **Formatting** includes Bold, Add date and Title.
 - **Media** includes Add image, Add Catalogue reference, Add file and Insert icon.
-- **Links** includes Insert doc link and Insert related links.
+- **Links** includes Insert doc link, Insert Concept link and Insert related links.
 - **Structure** includes Table options and Page break.
 - **External editor** contains Open in VS Code, which opens the saved file.
 
@@ -61,6 +61,7 @@ The editor shows **Title** and **Page break** only where supported. A toolbar ac
 | **Add file** | Insert or edit an exact download reference. The editor holds a new File until Save. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) |
 | **Add Catalogue reference** / **Edit Catalogue reference** | The button reads **Edit Catalogue reference** if the caret is inside a supported Catalogue token or the selection covers that token exactly. Edit restores its saved fields. Choose a Work, then **Image**, **Inline link**, **Related Links only** or **Hidden**. For **Image** and **Inline link**, choose **Catalogue entry** under **Opens** to link to the Work document. The inline choice inserts an ordinary Markdown link using **Link text**. **Related Links only** adds a Catalogue entry row to the document’s generated section. **This Work in Media View** is the default for a new Work. Selecting a Gallery directly offers Inline link or Hidden. [Catalogue source forms](Document_And_Catalogue_References.md#supported-source-forms) |
 | **Insert doc link** | **Inline link** inserts a Markdown link using the selected document’s title. **Related Links only** inserts a document reference at the caret or after the selected prose. Save records the relationship. Place `[[links|]]` where its row should appear. [Picker request](#get-docsdocument-link-targets) |
+| **Insert Concept link** / **Edit Concept link** | Select a Concept and choose **Tile**, **Text link** or **Related Links only**. Place the caret inside an existing Concept reference or select it exactly to change its destination or display. [Concept links](#concept-links) |
 | **Table options** | Edit the selected table’s column widths and text styles, rules, header row, shading, text size and detail view. [Table options](#table-options) |
 | **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
@@ -77,6 +78,14 @@ Edit a document’s optional `summary` field in front matter and write its openi
 In Library, Texts, Context, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
 
 The **List title** preview in Living Memory shows the main title only, matching its flat list. Move the standalone `[[title]]` in Source if a piece opens with content before the heading. To convert an existing Markdown heading and subtitle in place, replace them with a standalone `[[title]]`. A handwritten Markdown heading remains available when the reading-page wording or formatting is authored independently.
+
+### Concept links
+
+Choose **Insert Concept link** beside **Insert doc link**. The 8 × 8 grid reads A–Z down each column, with the symbol, title and Palace colour from the Concepts collection. Click a tile or use the arrow keys to select it. Choose an option beneath the grid, then **Insert link**. The [picker](../../docs-viewer/runtime/js/management/source-editor/concept-link-modal.js) reads the Working Concepts manifest once on first use in this Source session.
+
+**Tile** is the default. It inserts a small, neutral symbol in the line of text. **Text link** displays the Concept’s current title. Both replace selected prose. **Related Links only** preserves selected prose and adds the reference after it. It contributes to the relationship even on pages without a Related Links section.
+
+**Edit Concept link** restores the selection and display, including for Concept references inserted with **Insert doc link → Related Links only**. **Apply** replaces the token in place. **Cancel** leaves the buffer unchanged. Use an ordinary Markdown link for wording that should stay as written. [Source forms](Document_And_Catalogue_References.md#concept-links)
 
 ### Concept paired readings
 
