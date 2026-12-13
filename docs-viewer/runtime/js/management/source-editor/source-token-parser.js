@@ -71,8 +71,9 @@ export function parseDocumentToken(raw, { start = 0 } = {}) {
   const [, presentation, collection = "", id, label] = match;
   if (presentation !== "related" && collection !== "concepts") return null;
   const idPattern = collection === "catalogue" ? CATALOGUE_TARGET_ID_PATTERNS.work : /^d-\d{8}-\d{6}-[0-9a-f]{6}$/;
-  if (!idPattern.test(id) || (label !== undefined && !unescapeTitle(label))) return null;
-  return { raw, start, end: start + raw.length, family: "doc", presentation, target: { collection, doc_id: id } };
+  const title = label === undefined ? "" : unescapeTitle(label);
+  if (!idPattern.test(id) || title === null) return null;
+  return { raw, start, end: start + raw.length, family: "doc", presentation, title, target: { collection, doc_id: id } };
 }
 
 function sourceTokenClosingIndex(text, start) {

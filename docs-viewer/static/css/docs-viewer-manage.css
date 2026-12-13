@@ -1468,16 +1468,12 @@ html:has(.docsViewer[data-image-catalogue]){
   font-size: var(--docs-viewer-text-md);
 }
 
-.imageCatalogue,
-.imageCatalogue__picker{
+.imageCatalogue{
   display: grid;
   grid-template-columns: minmax(17rem, 23%) minmax(0, 1fr);
   color: var(--docs-viewer-text);
   font-size: var(--docs-viewer-font-small);
   line-height: 1.45;
-}
-
-.imageCatalogue{
   position: fixed;
   inset: var(--docs-viewer-controls-height, 4rem) 0 0;
   z-index: 90;
@@ -1799,23 +1795,18 @@ html:has(.docsViewer[data-image-catalogue]){
   --docs-viewer-modal-width: 48rem;
 }
 
-.imageCatalogue__picker{
-  height: min(52dvh, 26rem);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.imageCatalogue__picker .imageCatalogue__rail{
+.imageCatalogue__rail.imageCatalogue__picker{
+  height: min(62dvh, 33rem);
   padding: 0;
   border: none;
   background: transparent;
 }
 
-.imageCatalogue__picker .imageCatalogue__preview{
-  height: 100%;
-}
-
 .imageCatalogue__picker .imageCatalogue__list{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  align-content: start;
+  margin: 0;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -1832,7 +1823,7 @@ html:has(.docsViewer[data-image-catalogue]){
 }
 
 @media (width <= 620px){
-  .imageCatalogue, .imageCatalogue__picker{
+  .imageCatalogue{
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(15rem, 40%) minmax(0, 1fr);
   }
@@ -1842,9 +1833,5 @@ html:has(.docsViewer[data-image-catalogue]){
     gap: 0.5rem;
     border-right: none;
     border-bottom: 1px solid var(--docs-viewer-border);
-  }
-
-  .imageCatalogue__picker{
-    height: 60dvh;
   }
 }

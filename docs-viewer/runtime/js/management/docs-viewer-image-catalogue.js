@@ -1,6 +1,6 @@
 import { buildViewerUrl } from "../shared/docs-viewer-router.js";
 import { fetchDocsCollectionManifest } from "../shared/docs-viewer-data.js";
-import { announceCatalogueAdditions, fetchManagementJson, imagePreviewUrl, listenForImageChanges } from "./docs-viewer-management-client.js";
+import { announceCatalogueAdditions, encodeDecodedLocalTarget, fetchManagementJson, imagePreviewUrl, listenForImageChanges, openLocalTarget } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerConfirmModal } from "./docs-viewer-management-modal-shell.js";
 import { chooseCatalogueFolderImport, chooseCatalogueImageImport, prepareCatalogueImage, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
 import { applyImageUses, imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
@@ -219,7 +219,35 @@ export async function openImageCatalogue(options) {
     showUses();
   }
 
-  const list = mountImageList(editor, catalogue, options, show, message => { status.textContent = message; });
+  const actions = {
+    async copyPath(image) {
+      const file = image.original || "prepared/" + image.preview;
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText([options.docsBasePath, catalogue.relative_root, file].join("/"));
+      } catch {
+        status.textContent = "Could not copy the path. Check clipboard access for this site.";
+      }
+    },
+    async showInFinder(image) {
+      status.textContent = "";
+      try {
+        const path = catalogue.relative_root + "/" + image.original;
+        await openLocalTarget("docs:" + encodeDecodedLocalTarget(path), client);
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    },
+    async assign(stem, collection) {
+      try {
+        const result = await fetchManagementJson("/docs/image-catalogue/metadata", "POST", { stem, collection }, client);
+        return result.image;
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    }
+  };
+  const list = mountImageList(editor, catalogue, { client, actions }, show);
   list.render(options.stem);
   function updateRecord(result, reveal = false) {
     const { previous_stem: previous, stem } = result;

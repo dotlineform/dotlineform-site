@@ -22,15 +22,15 @@ Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collecti
 
 Open **Actions → Image Catalogue** in Manage. Choose an image to see its preview, display name, catalogue stem, prepared format and saved uses. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
 
-The catalogue and **Add image** picker share the same filters. Select a collection icon to see images assigned to it. **All images** includes every image, even those without a collection. **Unused** shows every image with no saved document uses anywhere in Working. Search narrows the active list by display name, catalogue stem or original filename.
+The catalogue and the **Doc image** picker share the same filters. Select a collection icon to see images assigned to it. **All images** includes every image, even those without a collection. **Unused** shows every image with no saved document uses anywhere in Working. Search narrows the active list by display name, catalogue stem or original filename.
 
-**Import image**, **Import folder** and **Import and insert** assign new images to the selected collection. Imports under **All images** or **Unused** and images brought in with a document start unassigned. **Replace**, **Re-import…**, renaming and preparing the image again retain its assignment. The catalogue checks duplicate filenames across all collections.
+**Import image** and **Import folder** assign new images to the selected collection. Imports under **All images** or **Unused** and images brought in with a document start unassigned. **Replace**, **Re-import…**, renaming and preparing the image again retain its assignment. The catalogue checks duplicate filenames across all collections.
 
-**Image Catalogue** and **Add image** accept JPEG, PNG, static WebP, single-frame GIF, single-image TIFF (`.tif` or `.tiff`) and SVG. The limit is 64 MiB per image. Working keeps the original bytes, including the full bit depth of a TIFF. Documents use the prepared WebP or sanitized SVG.
+**Image Catalogue** accepts JPEG, PNG, static WebP, single-frame GIF, single-image TIFF (`.tif` or `.tiff`) and SVG. The limit is 64 MiB per image. Working keeps the original bytes, including the full bit depth of a TIFF. Documents use the prepared WebP or sanitized SVG.
 
 For a TIFF from Affinity or Photoshop, export one 8-bit or 16-bit RGB or greyscale image. Uncompressed, LZW and ZIP files work. LZW and ZIP reduce file size without losing detail. For colour work, convert to sRGB on export because the WebP encoder does no colour profile conversion. For transparency, RGB with an alpha channel works at both bit depths. Use RGB for a 16-bit greyscale image with transparency. Export a single page from a multi-page file and convert CMYK artwork to RGB before import. [Studio TIFF settings](Catalogue_Media_Pipeline_Config.md#work-media-sources)
 
-Right-click an image row in either list or focus it and press **Shift+F10**. The menu acts on that row even when a different image is selected. **Copy path** copies the full local path of the managed original or, if there is none, the prepared preview. **Show in Finder** appears just below it when a managed original is available.
+In the Image Catalogue, right-click an image row or focus it and press **Shift+F10**. The menu acts on that row even when a different image is selected. **Copy path** copies the full local path of the managed original or, if there is none, the prepared preview. **Show in Finder** appears just below it when a managed original is available.
 
 Under **Collection** in the same menu, the check mark shows the current assignment. Choose another collection or **None** to clear it. The change saves immediately. Collection is a way to organise the list. For example, an illustration assigned to Library can appear in both Context and Concepts. **Used in** shows the actual saved references, and removing them all leaves the Library assignment intact.
 
@@ -44,7 +44,7 @@ In **Image Catalogue**, select a collection and choose **Import folder**. Choose
 
 Folder import never replaces an existing image. The review marks existing catalogue stems as skipped. If two files in the folder would produce the same stem, both are skipped. For example, `Study 1.jpg` and `study-1.tif` both become `study-1`. Rename one file or use **Import image** to choose a different stem. To update an existing image, use **Re-import…**.
 
-Confirm the count to import the ready images one at a time. The catalogue reports any failures and warnings by filename and continues with the next image. Successful imports stay in Working. You can correct a failed file and choose the same folder again. The original folder stays untouched. Use **Add image** in Source when you want to insert an imported image into a document.
+Confirm the count to import the ready images one at a time. The catalogue reports any failures and warnings by filename and continues with the next image. Successful imports stay in Working. You can correct a failed file and choose the same folder again. The original folder stays untouched. Use **Insert image or link** in Source when you want to insert an imported image into a document.
 
 ### Images brought into the catalogue
 
@@ -61,7 +61,7 @@ Check **Used in** before changing an image. The [image service](../../docs-viewe
 - **Prepare image…** shows the stored filename and affected documents. For a raster, review **Preserve original resolution**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
 - **Re-import…** lets you choose a replacement file with any name under the existing catalogue stem. Import’s **Replace** action uses the same preparation and delivery process. A raster/SVG switch changes the saved media family and extension for every use.
 - **Attach original…** appears when Working has no separate original. It stores the chosen source privately and leaves prepared files and documents unchanged. **Show in Finder** and **Prepare image…** then become available.
-- **Delete image** remains available only for an unused image. To change a single occurrence, import a distinct image and choose it through **Edit image**.
+- **Delete image** remains available only for an unused image. To change a single occurrence, import a distinct image and choose it through **Edit image or link**.
 
 After **Prepare image…**, **Re-import…** or **Replace**, open Image Catalogue tabs refresh the preview and thumbnail wherever the picture changed. Trimming an edge can change the preview while leaving the square thumbnail identical.
 
@@ -79,15 +79,15 @@ Working records distinct stems under collection and document ID in `working/gene
 
 ## Add A New Image Or Download
 
-1. On the Source toolbar, choose **Add image**. Search for an image and choose **Use image**, or choose **Import and insert** to add a new one to Working. Check the alt text, caption, summary, placement and detail setting for this occurrence. A completed import remains in the catalogue even if you cancel insertion or discard the draft.
+1. Import any new pictures in **Actions → Image Catalogue**. In Source, choose **Insert image or link → Image → Doc image**. Choose an existing picture from the catalogue. Check the caption, layout and **Alt text and summary** for this occurrence. Keep **Image detail** to open the picture itself or select **No link**. Choose **Insert**.
 2. For a download, choose **Add file** and review the link label. **Save** uploads only the downloads still referenced in the buffer, copies prepared images to the document's media paths, writes the source and awaits generation and publication handoff. Discard releases pending downloads.
 3. Use **Edit → Thumb** separately when the document needs artwork in collection lists. [Assigned document thumbnails](#assigned-document-thumbnails)
 
-To insert several catalogue images, click the first image in **Add image** and **Shift-click** the last. **⌘-click** adds or removes individual images. A plain click selects just that image. Only visible rows count. After changing a filter or search, check the count on the button, for example **Use 3 images**.
+To insert several catalogue images, click the first image in the Doc image picker and **Shift-click** the last. **⌘-click** adds or removes individual images. A plain click selects just that image. Only visible rows count. After changing a filter or search, check the count on the button, for example **Choose 3 images**.
 
-Choose the layout, **Body text** and **Image detail** once. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
+Choose the layout, **Body text** and **Image detail** once. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption from each image’s display name** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
 
-Confirm with **Add 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
+Confirm with **Insert 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image or link**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
 
 Raster import uses Studio’s WebP recipe. It prepares 800, 1200 and 1600 width targets and a centre-cropped 96 × 96 thumbnail. Small images keep their available width. **Preserve original resolution** adds a full-size detail file when the source is wider than 1600px. SVG is sanitized and stored as SVG. **Add file** keeps supported downloads such as PDF, ZIP, CSV, ordinary JSON/JSONL and supported Office files as opaque bytes. The Source upload limit is 64 MiB per file and combined, with a 1 MiB source/metadata limit and 1 MiB multipart overhead allowance. [Image processing](../../docs-viewer/services/docs_source_image_conversion.py) · [Upload limits](../../docs-viewer/services/docs_source_media_upload.py)
 
@@ -95,7 +95,7 @@ The token keeps its authored filename. For the catalogue reference `sheet.webp`,
 
 For an iPhone JPEG containing an auxiliary HDR gain map, import uses the primary photograph. Images migrated from the previous 800px workflow keep their available pixels. To use a larger source for one occurrence, import it with a distinct stem and choose that image for the occurrence. [Migration and reader checks](../deliveries/Shared_Media_Encoder_And_Document_Images.md#reader-evidence)
 
-To reopen an image occurrence, place the caret inside its token or select the exact token, then choose **Edit image**. Turning on **Add caption** fills an empty Caption field with the current alt text. **Choose image** lets you switch to a different catalogue image while keeping the current presentation fields. Review the alt text and caption before applying. Use **Add file** from an authored download link to reopen its dialog and change its label or replace its file. Identical prepared bytes are reused. Competing selected Files for one destination report a conflict. [Source media preparation](../../docs-viewer/services/docs_source_media_service.py) · [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
+To reopen an image occurrence, place the caret inside its token or select the exact token, then choose **Edit image or link**. Leave Caption empty to omit it. **Change…** lets you switch to a different catalogue image while keeping the current presentation fields. Review the alt text and caption before applying. Use **Add file** from an authored download link to reopen its dialog and change its label or replace its file. Identical prepared bytes are reused. Competing selected Files for one destination report a conflict. [Source media preparation](../../docs-viewer/services/docs_source_media_service.py) · [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
 
 ## Source Save Media Adoption
 

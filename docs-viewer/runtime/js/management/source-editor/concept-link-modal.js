@@ -1,6 +1,6 @@
 import { conceptPalaceTile } from "../../shared/docs-concept-palaces.js";
 import { openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
-import { insertDocumentLink } from "./document-link.js";
+import { documentTokenSource } from "./document-link.js";
 
 const displays = [
   ["tile", "Tile"],
@@ -112,7 +112,10 @@ export function openConceptLinkModal({ root, adapter, action }) {
     },
     onSubmit(api) {
       const display = api.host.querySelector('[name="conceptDisplay"]:checked').value;
-      insertDocumentLink(adapter, capture, selected, adapter.isCurrent, display, Boolean(token));
+      if (!adapter.replaceCapturedSelection(capture, documentTokenSource(selected, display, action))) {
+        api.setStatus("Markdown source changed while this editor was open. Cancel and try again.");
+        return false;
+      }
     }
   });
 }

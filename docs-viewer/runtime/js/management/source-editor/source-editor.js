@@ -103,11 +103,11 @@ function projectSourceControls(state) {
   const { busy, loaded, dirtyValue, textarea, sourceEditorAdapter: adapter } = state;
   const selection = { start: textarea.selectionStart, end: textarea.selectionEnd };
   const hasSelection = selection.start !== selection.end;
-  const family = loaded ? adapter.tokenAtSelection(selection)?.family : undefined;
+  const token = loaded ? adapter.tokenAtSelection(selection) : null;
   const previous = state.toolbarState;
   if (previous && previous.busy === busy && previous.loaded === loaded && previous.dirtyValue === dirtyValue
-    && previous.hasSelection === hasSelection && previous.family === family) return;
-  state.toolbarState = { busy, loaded, dirtyValue, hasSelection, family };
+    && previous.hasSelection === hasSelection && previous.token === token) return;
+  state.toolbarState = { busy, loaded, dirtyValue, hasSelection, token };
   const controls = {
     "save-markdown-source": { busy, disabled: busy || !loaded || !dirtyValue },
     "return-to-doc": { busy, disabled: busy }
@@ -118,7 +118,7 @@ function projectSourceControls(state) {
       disabled: busy || !loaded || Boolean(button.requiresSelection && !hasSelection),
       hidden: Boolean(button.capability && !adapter[button.capability])
     };
-    if (family && button.family === family) controls[button.id].label = button.editLabel;
+    if (token && button.edits?.(token)) controls[button.id].label = button.editLabel;
   }
   state.projectMainViewControlStates(controls);
 }
@@ -180,9 +180,11 @@ function replaceCapturedRange(state, capture, value, selectionMode) {
 
 function createSourceEditorContextAdapter(context, state) {
   const lookupToken = createSourceTokenLookup();
+  state.sourceSession = new AbortController();
   let conceptTargets;
   function isCurrent() { return state.sourceEditorAdapter === adapter && state.loaded && Boolean(state.textarea); }
   var adapter = {
+    signal: state.sourceSession.signal,
     isCurrent: isCurrent,
     supportsPageBreaks: false,
     supportsTitleDirective: false,
@@ -192,9 +194,12 @@ function createSourceEditorContextAdapter(context, state) {
     tokenAtSelection: function (selection) {
       return lookupToken(adapter.getBufferSnapshot(), selection);
     },
-    addSourceMedia: function (mediaKind, action, source) {
-      if (!isCurrent() || !capturedRangeIsCurrent(state, action.capture)) return Promise.resolve(null);
-      return addSourceMedia(context, state, mediaKind, action, source);
+    imageOptions: function () {
+      return state.mediaOptions.image;
+    },
+    addSourceFile: function (capture) {
+      if (!isCurrent() || !capturedRangeIsCurrent(state, capture)) return Promise.resolve(null);
+      return addSourceFile(context, state, capture);
     },
     focus: function () {
       if (isCurrent()) state.textarea.focus();
@@ -393,20 +398,18 @@ async function confirmNavigation(context, state) {
   return true;
 }
 
-function addSourceMedia(context, state, mediaKind, action, source) {
+function addSourceFile(context, state, capture) {
   if (state.busy || !state.loaded) return Promise.resolve(null);
   var provider = context.collectionProvider || {};
   setBusy(state, true);
   setStatus(state, "", false);
   return import("./source-editor-media.js")
     .then(function (module) {
-      return module.prepareAndInsertSourceMedia({
+      return module.prepareAndInsertSourceFile({
         adapter: state.sourceEditorAdapter,
-        action: action,
-        source: source,
-        mediaKind: mediaKind,
-        docsBasePath: mediaKind === "image" ? context.sourceEditorServices.localFolderLinksCapability().docs_base_path : undefined,
-        mediaOptions: state.mediaOptions && state.mediaOptions[mediaKind],
+        capture,
+        source: state.textarea.value,
+        mediaOptions: state.mediaOptions.file,
         provider: provider,
         target: Object.assign({}, state.target),
         root: context.root || document.body
@@ -499,6 +502,7 @@ function restoreRenderedContent(context, state) {
   state.root = null;
   state.textarea = null;
   state.loaded = false;
+  state.sourceSession.abort();
   state.mediaOptions = null;
   state.pendingMedia.clear();
   state.sourceEditorAdapter = null;

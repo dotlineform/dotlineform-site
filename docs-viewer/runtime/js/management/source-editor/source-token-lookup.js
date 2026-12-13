@@ -23,10 +23,7 @@ export function createSourceTokenLookup() {
       const bodyStart = sourceBodyStart(value);
       tokens = parseSourceTokens(value.slice(bodyStart), (raw, location) => {
         const absolute = { start: bodyStart + location.start };
-        if (raw.startsWith("[[doc:")) {
-          const token = parseDocumentToken(raw, absolute);
-          return token?.target.collection === "concepts" ? token : null;
-        }
+        if (raw.startsWith("[[doc:")) return parseDocumentToken(raw, absolute);
         return parseImageToken(raw, absolute) || parseCatalogueToken(raw, absolute);
       });
       parsedRevision = revision;

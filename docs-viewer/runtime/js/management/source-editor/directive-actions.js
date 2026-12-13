@@ -1,6 +1,3 @@
-import { openCatalogueMediaModal } from "./catalogue-media-modal.js";
-import { openDocumentLinkModal } from "./document-link-contribution.js";
-
 function trailingNewlines(source, insertionPoint) {
   if (/^\n+$/.test(source.slice(insertionPoint))) return "";
   if (insertionPoint === source.length) return "\n";
@@ -55,20 +52,8 @@ export async function openTableOptions({ root, adapter, capture }) {
   if (adapter.isCurrent()) return openTableOptionsModal(root, adapter, capture);
 }
 
-export function addImage({ adapter, action }) {
-  return adapter.addSourceMedia("image", action);
-}
-
-export function addCatalogueReference({ root, adapter, action }) {
-  return openCatalogueMediaModal({ root, adapter, action });
-}
-
 export function addFile({ adapter, capture }) {
-  return adapter.addSourceMedia("file", { capture }, adapter.getBufferSnapshot().value);
-}
-
-export function insertDocLink({ root, adapter, capture }) {
-  return openDocumentLinkModal({ root, adapter, capture, isCurrent: adapter.isCurrent });
+  return adapter.addSourceFile(capture);
 }
 
 export function openVsCode({ adapter, openSourceInVsCode }) {

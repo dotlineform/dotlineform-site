@@ -20,12 +20,8 @@ export function documentLinkMarkdown(record) {
   return "[" + title + "](<" + record.href + ">)";
 }
 
-/** New hidden links follow selected prose. Editing always replaces the captured token. */
-export function insertDocumentLink(adapter, capture, record, isCurrent, display, editing = false) {
-  if (!isCurrent()) throw new Error("The source document is no longer active. Cancel and try again.");
-  const prefix = display === "related" && !editing ? capture.text : "";
-  const source = display === "inline" ? documentLinkMarkdown(record) : prefix + serializeDocumentToken(record, display);
-  if (!adapter.replaceCapturedSelection(capture, source)) {
-    throw new Error("Markdown source changed while this modal was open. Cancel and try again.");
-  }
+/** Both the reference editor and Concept grid place new related tokens after selected prose. */
+export function documentTokenSource(record, display, { token, capture }) {
+  const prefix = display === "related" && !token ? capture.text : "";
+  return prefix + serializeDocumentToken(record, display);
 }

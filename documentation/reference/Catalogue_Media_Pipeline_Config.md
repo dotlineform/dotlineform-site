@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260331-154730-b019e0
 title: Catalogue Media Pipeline Config
 added_date: "2026-03-31 15:47:30"
-last_updated: "2026-12-12"
+last_updated: "2026-12-13"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -16,7 +16,7 @@ parent_id: d-20260423-000000-d015e6
 
 The logical identities `projects` and `processing` resolve beneath `DOTLINEFORM_PROJECTS_BASE_DIR/projects/` and `processing/`. Canonical Work source omits `media_source_id` for the default `projects` identity. A supplied identity must match configuration. The shared resolver confines the selected folder/file path and rejects symlink traversal. The source identity changes original lookup while generated Work IDs and rendition names stay stable. [Source resolver](../../studio/shared/python/catalogue_work_media_sources.py)
 
-Studio accepts `.tif` and `.tiff` as Work image sources. For a file you can use in both Studio and [Docs Add image](Media_And_Asset_Handling.md#image-catalogue-import), export a single upright image with LZW or ZIP compression. Choose sRGB for colour work. Apply rotation to the pixels before export because Studio can ignore a TIFF orientation tag. If the image has transparency, choose straight (unassociated) alpha to avoid darkening partially transparent colours in Studio.
+Studio accepts `.tif` and `.tiff` as Work image sources. For a file you can use in both Studio and [Docs Image Catalogue](Media_And_Asset_Handling.md#image-catalogue-import), export a single upright image with LZW or ZIP compression. Choose sRGB for colour work. Apply rotation to the pixels before export because Studio can ignore a TIFF orientation tag. If the image has transparency, choose straight (unassociated) alpha to avoid darkening partially transparent colours in Studio.
 
 ## Save And Refresh
 

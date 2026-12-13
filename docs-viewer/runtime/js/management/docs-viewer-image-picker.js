@@ -1,7 +1,6 @@
-import { encodeDecodedLocalTarget, fetchManagementJson, imagePreviewUrl, openLocalTarget, readImageCatalogue } from "./docs-viewer-management-client.js";
+import { imagePreviewUrl, readImageCatalogue } from "./docs-viewer-management-client.js";
 import { addCollectionFilters, mountImageMenu } from "./docs-viewer-image-collections.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
-import { chooseCatalogueImageImport } from "./docs-viewer-image-catalogue-import.js";
 
 /** Keep both directions so a saved document can replace just its own memberships. */
 export function applyImageUses(catalogue, { collection, doc_id, stems, title }) {
@@ -44,13 +43,9 @@ export const imageListHtml = `
   <div class="imageCatalogue__collections docsViewerReport__collectionFilters" role="group" aria-label="Filter images by collection"></div>
   <div class="imageCatalogue__list" aria-label="Images" role="group"></div>`;
 
-function imageListView() {
-  return { filter: "", query: "", selection: new Set() };
-}
-
-export function mountImageList(host, catalogue, { client, docsBasePath, multiple = false }, onSelect, setError, view = imageListView()) {
+export function mountImageList(host, catalogue, { client, multiple = false, actions, selection = [] }, onSelect) {
   const search = host.querySelector('[type="search"]');
-  search.value = view.query;
+  const view = { filter: "", query: search.value, selection: new Set(selection) };
   addCollectionFilters(host, catalogue.collections);
   const filters = host.querySelectorAll(".imageCatalogue__rail [data-filter]");
   const list = host.querySelector(".imageCatalogue__list");
@@ -59,7 +54,7 @@ export function mountImageList(host, catalogue, { client, docsBasePath, multiple
   empty.textContent = "No images found.";
   list.append(empty);
   let visible;
-  let selected;
+  let selected = selection[0];
   let anchor;
 
   function select(stem, next) {
@@ -79,7 +74,7 @@ export function mountImageList(host, catalogue, { client, docsBasePath, multiple
 
   function describeCollection(button, image) {
     const title = catalogue.collections.find(item => item.collection === image.collection)?.title || "None";
-    button.title = "Collection · " + title + " · Right-click for image actions";
+    button.title = "Collection · " + title + (actions ? " · Right-click for image actions" : "");
   }
 
   function filterRows(preferred = selected) {
@@ -103,7 +98,7 @@ export function mountImageList(host, catalogue, { client, docsBasePath, multiple
 
   // Filtering keeps the loaded thumbnails mounted. Only changed records need new rows.
   function render(preferred = selected) {
-    closeMenu();
+    closeMenu?.();
     const previous = new Map(rows);
     rows.clear();
     const entries = Object.entries(catalogue.images).sort(([, a], [, b]) =>
@@ -117,7 +112,7 @@ export function mountImageList(host, catalogue, { client, docsBasePath, multiple
         button.type = "button";
         button.dataset.stem = stem;
         button.setAttribute("aria-pressed", "false");
-        button.setAttribute("aria-haspopup", "menu");
+        if (actions) button.setAttribute("aria-haspopup", "menu");
         describeCollection(button, image);
         button.innerHTML = `<img loading="lazy" alt="" src="${escapeHtml(imagePreviewUrl(client, image.thumbnail))}">
           <span><strong>${escapeHtml(image.display_name)}</strong><small>${escapeHtml(image.filename)}</small></span>`;
@@ -132,40 +127,19 @@ export function mountImageList(host, catalogue, { client, docsBasePath, multiple
     filterRows(preferred);
   }
 
-  async function copyPath(image) {
-    const file = image.original || "prepared/" + image.preview;
-    setError("");
-    try {
-      await navigator.clipboard.writeText([docsBasePath, catalogue.relative_root, file].join("/"));
-    } catch {
-      setError("Could not copy the path. Check clipboard access for this site.");
-    }
-  }
-
-  async function showInFinder(image) {
-    setError("");
-    try {
-      const relativePath = catalogue.relative_root + "/" + image.original;
-      await openLocalTarget("docs:" + encodeDecodedLocalTarget(relativePath), client);
-    } catch (error) {
-      setError(error.message);
-    }
-  }
-
-  async function assign(stem, collection) {
-    try {
-      const result = await fetchManagementJson("/docs/image-catalogue/metadata", "POST", { stem, collection }, client);
+  const closeMenu = actions && mountImageMenu(list, catalogue, {
+    ...actions,
+    async assign(stem, collection) {
+      const updated = await actions.assign(stem, collection);
+      if (!updated) return;
       const row = rows.get(stem);
-      row.image.collection = result.image.collection;
+      row.image.collection = updated.collection;
       describeCollection(row.button, row.image);
       if (matches(stem, row.image)) return;
       filterRows();
       (rows.get(selected)?.button || search).focus({ preventScroll: true });
-    } catch (error) {
-      setError(error.message);
     }
-  }
-  const closeMenu = mountImageMenu(list, catalogue, { copyPath, showInFinder, assign });
+  });
 
   function filter(value) {
     view.filter = value;
@@ -219,45 +193,33 @@ export function mountImageList(host, catalogue, { client, docsBasePath, multiple
   };
 }
 
-/** An import commits independently and supplies just the newly imported image. */
-export async function pickCatalogueImages(options) {
-  const catalogue = await loadImageCatalogue(options.client);
-  const view = imageListView();
-  let selected;
-  while (true) {
-    let list;
-    const choice = await openDocsViewerManagementModal({
-      root: options.root, title: "Add image", size: "imagePicker", focusSelector: '[type="search"]',
-      bodyHtml: `<div class="imageCatalogue__picker">
-        <div class="imageCatalogue__rail">${imageListHtml}</div>
-        <div class="imageCatalogue__preview"></div>
-      </div>
-      ${options.multiple ? '<p class="docsViewer__modalNote muted small">Shift-click to select a range. ⌘-click to add or remove an image.</p>' : ""}`,
-      actions: [
-        { role: "import-and-insert", label: "Import and insert" },
-        { role: "modal-cancel", label: "Cancel" },
-        { role: "modal-primary", label: "Use image" }
-      ],
-      onOpen(api) {
-        const preview = api.host.querySelector(".imageCatalogue__preview");
-        const primary = api.host.querySelector('[data-role="modal-primary"]');
-        list = mountImageList(api.host, catalogue, options, (stem, count) => {
+/** Select existing images only. Source receives the visible selection in list order. */
+export function pickCatalogueImages({ root, client, multiple, readImages, selection = [], signal }) {
+  let list;
+  return openDocsViewerManagementModal({
+    root, signal, title: "Choose from Image Catalogue", size: "imagePicker", focusSelector: '[type="search"]',
+    bodyHtml: `<div class="imageCatalogue__rail imageCatalogue__picker">${imageListHtml}</div>
+      ${multiple ? '<p class="docsViewer__modalNote muted small">Shift-click to select a range. ⌘-click to add or remove an image.</p>' : ""}`,
+    actions: [
+      { role: "modal-cancel", label: "Cancel" },
+      { role: "modal-primary", label: "Choose", disabled: true }
+    ],
+    async onOpen(api) {
+      const rail = api.host.querySelector(".imageCatalogue__rail");
+      const primary = api.host.querySelector('[data-role="modal-primary"]');
+      try {
+        const catalogue = await readImages();
+        if (!rail.isConnected) return;
+        const stems = selection.map(image => image.mediaPath.split("/").pop().replace(/\.[^.]+$/, ""));
+        list = mountImageList(rail.parentElement, catalogue, { client, multiple, selection: stems }, (_stem, count) => {
           primary.disabled = !count;
-          primary.textContent = count > 1 ? `Use ${count} images` : "Use image";
-          if (stem && stem === selected && preview.firstElementChild) return;
-          selected = stem;
-          const image = catalogue.images[stem];
-          preview.innerHTML = image
-            ? `<img src="${escapeHtml(imagePreviewUrl(options.client, image.preview))}" alt="${escapeHtml(image.display_name)}">`
-            : "Choose or import an image.";
-        }, api.setStatus, view);
-        list.render(selected);
-        api.host.querySelector('[data-role="import-and-insert"]').addEventListener("click", () =>
-          api.close({ import: true, collection: list.collection }));
+          primary.textContent = count > 1 ? `Choose ${count} images` : "Choose";
+        });
+        list.render();
+      } catch (error) {
+        if (rail.isConnected) api.setStatus(error.message);
       }
-    });
-    if (!choice.import) return choice.confirmed ? list.selectedImages() : null;
-    const imported = await chooseCatalogueImageImport(catalogue, { ...options, collection: choice.collection });
-    if (imported.confirmed) return [{ ...imported.result.image, warnings: imported.result.warnings }];
-  }
+    },
+    onSubmit() { return { images: list.selectedImages() }; }
+  });
 }

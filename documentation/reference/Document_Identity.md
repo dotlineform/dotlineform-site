@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260715-094411-2b6e65
 title: Document Identity
 added_date: "2026-07-15 09:44:11"
-last_updated: "2026-12-05"
+last_updated: "2026-12-13"
 parent_id: d-20260424-000000-50b63f
 summary: Immutable document codes, timestamp provenance, creation boundaries, and the distinction between identity and human navigation.
 ---
@@ -25,7 +25,7 @@ Canonical document source combines a leading front-matter block and Markdown bod
 doc_id: d-20261118-200000-a1b2c3
 title: Surface studies
 added_date: "2026-11-18 20:00:00"
-last_updated: "2026-11-18 20:00:00"
+last_updated: "2026-12-13"
 draft: true
 summary: |-
   First line.
@@ -55,7 +55,7 @@ Put `[[links|Further reading]]` and `[[toc]]` on their own lines. `[[date]]` emi
 
 ## Document Links
 
-**Insert doc link** writes an ordinary Markdown link with exact document identity. Authored `/docs/?doc=<id>` links add `collection=<id>` for a named owner. Build converts recognized reader locations into query-relative output, allowing the active reader to compose navigation. A label can differ from the target's current Title. [Link authoring](Source_Editing.md#directives)
+**Insert image or link → Inline link → Document** writes an ordinary Markdown link with exact document identity. Authored `/docs/?doc=<id>` links add `collection=<id>` for a named owner. Build converts recognized reader locations into query-relative output, allowing the active reader to compose navigation. A label can differ from the target's current Title. [Link authoring](Source_Editing.md#directives)
 
 The relationship builder retains unique directed endpoints keyed by collection and ID. Supported Work references contribute exact Catalogue document edges. Gallery references retain their separate media/Context role. Rendering a Related section consumes prepared relationships. Explicit Broken Links diagnoses unresolved targets independently. [Relationships](Related_Links.md) · [Audit](Broken_Links.md#inputs-and-destination-checks)
 
@@ -67,7 +67,7 @@ Source Save sets `last_updated` to the save time when the normalized body, Title
 
 ## Diagrams
 
-Author a diagram externally and import its finished SVG with Source **Add image**. Save sanitizes the SVG and stores it under the document's media owner. Keep the editable diagram source with its external project. The SVG has its authored appearance. Select **Image detail** to let readers open the diagram at a larger size. [Image Detail](Document_Image_Detail.md) · [SVG ownership](Media_And_Asset_Handling.md#add-a-new-image-or-download)
+Author a diagram externally and import its finished SVG through **Actions → Image Catalogue**. In Source choose **Insert image or link → Image → Doc image**. Save stores the prepared SVG under the document's media owner. Keep the editable diagram source with its external project. The SVG has its authored appearance. Keep **Image detail** selected to let readers open the diagram at a larger size. [Image Detail](Document_Image_Detail.md) · [SVG ownership](Media_And_Asset_Handling.md#add-a-new-image-or-download)
 
 Repository Markdown under `documentation/` follows its repository editing workflow. Published Docs diagrams use the imported SVG path above.
 

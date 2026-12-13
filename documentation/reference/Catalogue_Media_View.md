@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260903-154141-7c9e4b
 title: Catalogue Media View
 added_date: "2026-09-03 15:41:41"
-last_updated: "2026-12-12"
+last_updated: "2026-12-13"
 summary: Exact Work and Gallery links, responsive images and film playback, Gallery navigation and static-consumer boundaries.
 ui_status: done
 parent_id: d-20260519-000000-a0da45
@@ -30,7 +30,7 @@ For missing **Gallery links**, check direct Work membership and the separately a
 
 ## Authoring
 
-Choose **Add Catalogue reference** on the Source toolbar. Selecting a Work defaults to **Image** and **This Work in Media View**. With **Image** or **Inline link**, choose **Catalogue entry** under **Opens** to link to the selected Work document. **Related Links only** puts that entry in the document's generated Related Links section and keeps the Work backlink. Choose one of the Work's Galleries to open its grid in Media View. A directly selected Gallery defaults to **Inline link**. **Hidden** records the selected associations and omits the body control. Save the source to update the reader. [Source forms and editing](Document_And_Catalogue_References.md#supported-source-forms)
+Choose **Insert image or link** on the Source toolbar. For **Image → Work**, choose **This Work in Media View** (the default) or **This Work’s Catalogue document**. Existing images opening a Gallery keep that destination until explicitly changed. Choose **Inline link → Work** to offer the same Work destinations or one of its Galleries. **Related Links only → Work** puts the entry in the generated section and keeps the Work backlink. Choose a Gallery directly for an inline link or hidden association. **Hidden** records the selected associations and omits the body control. Save the source to update the reader. [Source forms and editing](Document_And_Catalogue_References.md#supported-source-forms)
 
 ## Gallery Presentations
 

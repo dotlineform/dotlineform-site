@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260508-093841-3e27b1
 title: Publish Media To R2
 added_date: "2026-05-08 09:38:41"
-last_updated: "2026-11-19"
+last_updated: "2026-12-13"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -49,7 +49,7 @@ python3 studio/services/media/publish_media_to_r2.py --scope docs --docs-collect
 
 Use this command for manual maintenance of one local Working file. `--write` applies and verifies the copy. Replacing differing Working bytes requires `--force`. The terminal report identifies the operation as **Docs Working media materialization**.
 
-For a new attachment, use **Add image** or **Add file** and **Save** to add the source reference and queue eligible media. For a file the saved document already references, **Edit doc → Rebuild** selects the current referenced media for an eligible document. **Publish** reads the current Working bytes of each selected file, including a file that was already queued when the CLI replaced it. [Add a new image or download](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Build and Publish flow](Builder.md#docs-build-flow)
+For a new attachment, use **Insert image or link → Image → Doc image** or **Add file** and **Save** to add the source reference and queue eligible media. For a file the saved document already references, **Edit doc → Rebuild** selects the current referenced media for an eligible document. **Publish** reads the current Working bytes of each selected file, including a file that was already queued when the CLI replaced it. [Add a new image or download](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Build and Publish flow](Builder.md#docs-build-flow)
 
 ## Credentials, Reports And Verification
 
