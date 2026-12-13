@@ -17,12 +17,17 @@
           "kind": "catalogue-work",
           "id": "01026"
         },
+        "work_id": "01026",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "droplets (2015-07-13 - 12-46-24)",

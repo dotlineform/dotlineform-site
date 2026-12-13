@@ -14,13 +14,17 @@
           "kind": "catalogue-work",
           "id": "01603"
         },
+        "work_id": "01603",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "wrap-left",
           "fill_width": true,
-          "left_size": "third"
+          "image_size": "third",
+          "destination_label": ""
         },
         "render": {
           "alt": "return 3",

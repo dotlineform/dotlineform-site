@@ -17,12 +17,17 @@
           "kind": "catalogue-work",
           "id": "04648"
         },
+        "work_id": "04648",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "angels",
@@ -52,12 +57,17 @@
           "kind": "catalogue-work",
           "id": "00165"
         },
+        "work_id": "00165",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "angels text",

@@ -15,12 +15,17 @@
           "kind": "catalogue-work",
           "id": "00734"
         },
+        "work_id": "00734",
         "presentation": "image",
         "options": {
           "use_work_title_caption": true,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "a theory of happiness is a theory of everything",
@@ -50,12 +55,17 @@
           "kind": "catalogue-work",
           "id": "00735"
         },
+        "work_id": "00735",
         "presentation": "image",
         "options": {
           "use_work_title_caption": true,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "a theory of happiness is a theory of everything (64°)",

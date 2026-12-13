@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-8246674437a8d7a52d7fcdcb8d4f0eda",
-    "generated_at_utc": "2026-12-13T15:21:00Z",
+    "version": "blake2b-a65835b2a8c8998c8477c35b6811eff9",
+    "generated_at_utc": "2026-12-13T23:01:09Z",
     "count": 358
   },
   "fields": [
@@ -1884,8 +1884,8 @@
     {
       "id": "d-20260801-212422-df11f3",
       "title": "3 symbols",
-      "last_updated": "2026-11-20",
-      "display_meta": "2026-11-20 • Context",
+      "last_updated": "2026-12-13",
+      "display_meta": "2026-12-13 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"

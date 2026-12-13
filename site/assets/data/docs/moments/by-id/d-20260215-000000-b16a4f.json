@@ -17,12 +17,17 @@
           "kind": "catalogue-work",
           "id": "04665"
         },
+        "work_id": "04665",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "landscape for symbols 2021-01-08 00꞉25 detail",

@@ -18,7 +18,7 @@
       "doc_id": "d-20260801-212422-df11f3",
       "title": "3 symbols",
       "added_date": "2026-08-01",
-      "last_updated": "2026-11-20",
+      "last_updated": "2026-12-13",
       "has_thumbnail": true,
       "catalogue_targets": {
         "work_ids": [
@@ -27,9 +27,7 @@
           "04913",
           "04914"
         ],
-        "gallery_ids": [
-          "005"
-        ]
+        "gallery_ids": []
       }
     },
     {
@@ -86,25 +84,32 @@
       "title": "doll components",
       "added_date": "2026-12-12",
       "last_updated": "2026-12-13",
+      "has_thumbnail": true,
       "catalogue_targets": {
         "work_ids": [
+          "00007",
+          "00044",
+          "00055",
+          "00197",
           "00275",
           "00392",
           "00463",
           "00872",
           "00875",
           "00888",
+          "01207",
+          "01508",
           "05242",
+          "05243",
+          "05332",
           "05448",
+          "05449",
           "05450"
         ],
         "gallery_ids": [
           "022",
-          "059",
           "068",
-          "112",
-          "141",
-          "385"
+          "141"
         ]
       }
     },

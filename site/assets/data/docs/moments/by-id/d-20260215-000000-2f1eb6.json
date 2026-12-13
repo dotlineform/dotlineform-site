@@ -17,12 +17,17 @@
           "kind": "catalogue-work",
           "id": "04650"
         },
+        "work_id": "04650",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "creatures of light",
@@ -52,12 +57,17 @@
           "kind": "catalogue-work",
           "id": "04651"
         },
+        "work_id": "04651",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "creatures who understand light",

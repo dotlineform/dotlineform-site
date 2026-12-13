@@ -17,12 +17,17 @@
           "kind": "catalogue-work",
           "id": "04644"
         },
+        "work_id": "04644",
         "presentation": "image",
         "options": {
           "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
           "summary_html": "",
           "placement": "full",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "a feeling of free will",

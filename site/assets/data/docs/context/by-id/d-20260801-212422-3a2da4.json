@@ -15,12 +15,17 @@
           "kind": "catalogue-work",
           "id": "00689"
         },
+        "work_id": "00689",
         "presentation": "image",
         "options": {
           "use_work_title_caption": true,
+          "caption": "",
+          "title": "",
           "summary_html": "photographs\n2024\n\nphotos of doll on shelf, doll shattered with glass\nall that remains are photographs",
           "placement": "right",
-          "fill_width": true
+          "fill_width": true,
+          "image_size": "",
+          "destination_label": ""
         },
         "render": {
           "alt": "a doll story - doll glass 22",

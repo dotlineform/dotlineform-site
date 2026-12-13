@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-a54df5238a1fc6aabd57f055e0b2f5a0",
-    "generated_at_utc": "2026-12-13T16:11:11Z",
+    "version": "blake2b-6901cedebecb91cf2ea354d95aa8898d",
+    "generated_at_utc": "2026-12-13T23:01:09Z",
     "count": 8
   },
   "fields": [
@@ -52,8 +52,8 @@
     {
       "id": "d-20260801-212422-df11f3",
       "title": "3 symbols",
-      "last_updated": "2026-11-20",
-      "display_meta": "2026-11-20 • Context",
+      "last_updated": "2026-12-13",
+      "display_meta": "2026-12-13 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -574,7 +574,8 @@
     },
     "balance": {
       "body": [
-        6
+        6,
+        7
       ]
     },
     "balanced": {
@@ -589,8 +590,7 @@
     },
     "bandage": {
       "body": [
-        4,
-        7
+        4
       ]
     },
     "bandages": {
@@ -1780,8 +1780,7 @@
     },
     "describe": {
       "body": [
-        4,
-        7
+        4
       ]
     },
     "described": {
@@ -1826,11 +1825,6 @@
     "desktop": {
       "body": [
         4
-      ]
-    },
-    "detail": {
-      "body": [
-        7
       ]
     },
     "detailed": {
@@ -3069,11 +3063,6 @@
         6
       ]
     },
-    "hand": {
-      "body": [
-        7
-      ]
-    },
     "hans": {
       "body": [
         0
@@ -3822,8 +3811,7 @@
     },
     "life": {
       "body": [
-        4,
-        7
+        4
       ]
     },
     "life-saving": {
@@ -3883,11 +3871,6 @@
       ]
     },
     "lips": {
-      "body": [
-        7
-      ]
-    },
-    "lipseyes": {
       "body": [
         7
       ]
@@ -3964,6 +3947,11 @@
     "luminance": {
       "body": [
         6
+      ]
+    },
+    "machine": {
+      "body": [
+        7
       ]
     },
     "made": {
@@ -4156,11 +4144,6 @@
         3
       ]
     },
-    "mesh": {
-      "body": [
-        7
-      ]
-    },
     "meta": {
       "body": [
         4
@@ -4351,11 +4334,6 @@
       "body": [
         4,
         5
-      ]
-    },
-    "movement": {
-      "body": [
-        7
       ]
     },
     "movie": {
@@ -4738,8 +4716,7 @@
     "original": {
       "body": [
         1,
-        5,
-        7
+        5
       ]
     },
     "origination": {
@@ -6455,11 +6432,6 @@
         5
       ]
     },
-    "speak": {
-      "body": [
-        7
-      ]
-    },
     "spirit": {
       "body": [
         5,
@@ -6672,11 +6644,6 @@
     "sun": {
       "body": [
         6
-      ]
-    },
-    "superimposed": {
-      "body": [
-        7
       ]
     },
     "supplies": {
@@ -7344,11 +7311,6 @@
       ]
     },
     "unsolvable": {
-      "body": [
-        7
-      ]
-    },
-    "untitled": {
       "body": [
         7
       ]
