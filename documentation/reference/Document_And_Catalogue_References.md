@@ -9,7 +9,7 @@ parent_id: d-20260424-000000-50b63f
 ---
 # Document and Catalogue References
 
-Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an inline document link or a document shown only in Related Links. **Insert Concept link** offers the symbol tile, current title or a Related Links-only reference. Use **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
+Source stores exact targets and the author's presentation choices. Use **Insert doc link** for an inline document link or a document shown only in Related Links. **Insert Concept link** offers the symbol tile, the current title, both together or a Related Links-only reference. Use **Add Catalogue reference** for a Work image, a Work or Gallery link, or a hidden Work/Gallery association, and **Add image** for a Docs-owned image. [Source editor](Source_Editing.md#directives) · [Related Links](Related_Links.md)
 
 ## Supported Source Forms
 
@@ -17,15 +17,16 @@ Source stores exact targets and the author's presentation choices. Use **Insert 
 
 ### Concept links
 
-These three presentations all address the same Concept document.
+These four presentations all address the same Concept document.
 
 ```text
 [[doc:tile:concepts:d-20260727-225608-3bf2bc|fragment]]
+[[doc:tile-text:concepts:d-20260727-225608-3bf2bc|fragment]]
 [[doc:text:concepts:d-20260727-225608-3bf2bc|fragment]]
 [[doc:related:concepts:d-20260727-225608-3bf2bc|fragment]]
 ```
 
-Only Concepts support `tile` and `text`. The reader shows a linked **Fg** tile or the linked word **fragment**. Both use the current destination metadata at generation, independently of `[[links|]]`. The label after the pipe helps the author read Source. A rename updates the rendered link while the saved source keeps its original label until the author edits the token. A missing symbol leaves a title link. A deleted destination retains a link with its saved label for the author to correct.
+Only Concepts support `tile`, `tile-text` and `text`. The reader shows the **Fg** tile, the tile and **fragment** together as a single link, or **fragment** alone. Each inline presentation uses the current destination metadata at generation, independently of `[[links|]]`. The label after the pipe helps the author read Source. A rename updates the rendered link while the saved source keeps its original label until the author edits the token. A missing symbol leaves a title link. A deleted destination retains a link with its saved label for the author to correct.
 
 HTML snapshots keep the inline tile. Text and Markdown conversions of rendered package content use the full title. Standalone Review has no Working relationships and uses the saved label for visible references. [Concept picker](Source_Editing.md#concept-links) · [Relationship maintenance](Builder.md#document-relationship-maintenance)
 

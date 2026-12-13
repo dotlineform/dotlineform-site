@@ -1182,11 +1182,21 @@ body.docs-viewer-service{
   vertical-align: middle;
 }
 
+.docsViewer__conceptTileText{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+.docsViewer__conceptTileText > .docsViewer__titleSymbol,
 :is(.docsViewer__content, .docsViewer__relatedLinksWithTiles) a.docsViewer__titleSymbol:any-link{
   color: var(--docs-viewer-text);
   text-decoration: none;
 }
 
+.docsViewer__conceptTileText:is(:hover, :focus-visible) > .docsViewer__titleSymbol,
 :is(.docsViewer__content, .docsViewer__relatedLinksWithTiles) a.docsViewer__titleSymbol:is(:hover, :focus-visible){
   background: var(--docs-viewer-panel-2);
 }

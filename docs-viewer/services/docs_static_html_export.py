@@ -596,7 +596,16 @@ a {
   color: var(--link);
 }
 
-a.docsViewer__titleSymbol {
+a.docsViewer__conceptTileText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+a.docsViewer__titleSymbol,
+a.docsViewer__conceptTileText > .docsViewer__titleSymbol {
   box-sizing: border-box;
   display: inline-grid;
   place-items: center;

@@ -18,6 +18,10 @@ if TYPE_CHECKING:
     from .source_tokens import SourceTokenOccurrence
 
 
+INLINE_CONCEPT_PRESENTATIONS = ("tile", "tile-text", "text")
+_RELATIONSHIP_PREFIXES = (RELATED_LINKS_PREFIX, *(f"[[doc:{mode}:concepts:" for mode in INLINE_CONCEPT_PRESENTATIONS))
+
+
 def prepare_related_links(
     builder: DocsDataBuilder, docs: list[DocRecord],
     current_records: dict[DocumentTarget, DocumentLinks | None],
@@ -33,7 +37,7 @@ def prepare_related_links(
     for doc in docs:
         if builder.only_doc_ids is not None and doc.doc_id not in builder.only_doc_ids:
             continue
-        if not any(prefix in doc.body_markdown for prefix in (RELATED_LINKS_PREFIX, "[[doc:tile:concepts:", "[[doc:text:concepts:")):
+        if not any(prefix in doc.body_markdown for prefix in _RELATIONSHIP_PREFIXES):
             continue
         target = DocumentTarget(getattr(builder, "collection_id", ""), doc.doc_id)
         if target in current_records:
@@ -79,8 +83,15 @@ def render_inline_concept(
     href = html.escape(_collection_href(target))
     # Deleting a destination removes its edge. Keep the authored link for Broken Links.
     label = html.escape(edge.title if edge else token.title)
-    if reader_symbols and token.presentation == "tile" and edge and edge.concept_symbol:
-        return _concept_tile(href, label, edge.concept_symbol, related=False)
+    if reader_symbols and edge and edge.concept_symbol:
+        if token.presentation == "tile":
+            return _concept_tile(href, label, edge.concept_symbol, related=False)
+        if token.presentation == "tile-text":
+            return (
+                f'<a class="docsViewer__conceptTileText" data-docs-concept-link="true" href="{href}">'
+                f'<span class="docsViewer__titleSymbol" aria-hidden="true">{html.escape(edge.concept_symbol)}</span> '
+                f'{label}</a>'
+            )
     return f'<a data-docs-concept-link="true" href="{href}">{label}</a>'
 
 

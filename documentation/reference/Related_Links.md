@@ -23,7 +23,7 @@ In the document body, spacing and a thin divider set off the section, and link r
 
 ## Concept Symbol Tiles
 
-Related Links shows one tile per Concept even when the prose contains several [inline tiles or text links](Source_Editing.md#concept-links) to it. The tile uses the authored short symbol from column one of the Concept heading. The whole tile opens the Concept, with its full title available on hover and as the link’s accessible name. The row wraps to the available width in the document and the pinned Info panel.
+Related Links shows one tile per Concept even when the prose mixes several [inline presentations](Source_Editing.md#concept-links) of the same Concept. The tile uses the authored short symbol from column one of the Concept heading. The whole tile opens the Concept, with its full title available on hover and as the link’s accessible name. The row wraps to the available width in the document and the pinned Info panel.
 
 At the default 16 px root font size, the symbol is 12 px and the tile’s minimum tap target is **26.4 × 26.4 CSS px**. Adjacent tiles have **12 px** between them, with **7.2 px** below each tile row. In the Concept document, column one uses the same tile, column two uses a 21 px hexagram, and each mark sits 10.8 px from its heading text. [Shared reader stylesheet](../../docs-viewer/static/css/docs-viewer.css)
 

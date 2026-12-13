@@ -6,7 +6,7 @@ from uuid import uuid4
 from dataclasses import dataclass, replace
 from typing import Any, Callable, Iterable
 
-from .related_links import render_inline_concept
+from .related_links import INLINE_CONCEPT_PRESENTATIONS, render_inline_concept
 from .summary_formatting import render_summary_inline, render_summary_paragraphs
 from docs_image_renditions import THUMB, image_presentation, lookup_record
 from docs_document_identity import is_document_id
@@ -209,12 +209,12 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
     body = raw[2:-2]
     identity, separator, raw_fields = body.partition("|")
     parts = identity.split(":")
-    if parts[0] == "doc" and len(parts) >= 2 and parts[1] in {"related", "tile", "text"}:
+    if parts[0] == "doc":
         if len(parts) not in (3, 4):
             return None
         presentation = parts[1]
         collection = parts[2] if len(parts) == 4 else ""
-        if presentation != "related" and collection != "concepts":
+        if presentation != "related" and (collection != "concepts" or presentation not in INLINE_CONCEPT_PRESENTATIONS):
             return None
         if len(parts) == 4 and not COLLECTION_ID_PATTERN.fullmatch(collection):
             return None

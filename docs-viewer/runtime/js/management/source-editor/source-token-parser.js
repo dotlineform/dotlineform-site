@@ -66,7 +66,7 @@ function isCatalogueTargetId(targetType, targetId) {
 }
 
 export function parseDocumentToken(raw, { start = 0 } = {}) {
-  const match = /^\[\[doc:(related|tile|text):(?:([a-z0-9][a-z0-9_-]*):)?([^:\s|\]]+)(?:\|([^\r\n]*))?\]\]$/.exec(raw);
+  const match = /^\[\[doc:(related|tile|tile-text|text):(?:([a-z0-9][a-z0-9_-]*):)?([^:\s|\]]+)(?:\|([^\r\n]*))?\]\]$/.exec(raw);
   if (!match) return null;
   const [, presentation, collection = "", id, label] = match;
   if (presentation !== "related" && collection !== "concepts") return null;

@@ -4,6 +4,7 @@ import { insertDocumentLink } from "./document-link.js";
 
 const displays = [
   ["tile", "Tile"],
+  ["tile-text", "Tile + text"],
   ["text", "Text link"],
   ["related", "Related Links only"]
 ];
