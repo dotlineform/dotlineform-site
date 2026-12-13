@@ -29,6 +29,8 @@ If Publish stops, use the reported phase and target to decide what to fix. Compl
 
 1. Use `bin/site-preview` to review the changed routes in the repository's `site/` tree. Run `bin/site-validate` to check the deploy artifact.
 2. Confirm the intended content checkpoint is on `main`. Review, commit and push any approved site code or runtime changes separately.
-3. Manually run the **Public site** GitHub Pages workflow on `main`. It validates and uploads the tracked `site/` tree. The deploy job requires the repository variable `PUBLIC_SITE_PAGES_DEPLOY_ENABLED` to be `true`. Confirm the deploy job succeeded, then check the affected routes on the live site. [Public site workflow](../../.github/workflows/public-site.yml)
+3. Run [`bin/site-deploy`](../../bin/site-deploy) from the repository root. It starts **Public site** on GitHub’s `main`, prints the run link and shows progress in Terminal. Wait for **Successfully deployed main to GitHub Pages.** Then check the affected routes on the live site.
+
+The [workflow](../../.github/workflows/public-site.yml) validates and uploads the tracked `site/` tree. If `PUBLIC_SITE_PAGES_DEPLOY_ENABLED` is not `true`, GitHub can report a successful workflow while skipping deployment. The command checks the deploy job separately. If you interrupt the watch, open the printed link to check the existing run. Running `bin/site-deploy` again starts a new deployment.
 
 The manual workflow makes the live release a deliberate step after inspecting the exact artifact. The same path deploys static content and public runtime changes. For an overview of the owners, see [How the site fits together](How_The_Site_Fits_Together.md) or return to the [guide contents](README.md).

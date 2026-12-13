@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260612-153500-7eadc8
 title: GitHub Actions
 added_date: 2026-06-12 15:35:00
-last_updated: "2026-11-18"
+last_updated: "2026-12-13"
 parent_id: d-20260419-000000-d2e47b
 ---
 # GitHub Actions
@@ -46,13 +46,13 @@ change checked locally
   -> gated Pages deployment
 ```
 
-Typical CLI trigger:
+From the repository root, use an authenticated GitHub CLI (`gh`) to start and watch the deployment.
 
 ```bash
-gh workflow run public-site.yml --ref main
+bin/site-deploy
 ```
 
-Inspect the resulting run before treating the site as deployed.
+[`bin/site-deploy`](../../bin/site-deploy) dispatches `public-site.yml` on `main` in `dotlineform/dotlineform-site`. It passes the [run ID returned by GitHub](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event) to `gh run watch --exit-status`. After a successful workflow it checks that **Deploy Pages artifact** succeeded, since GitHub can skip that job. Keep the job name in the script aligned with the workflow. If the watch stops early, use the printed run link to inspect that deployment.
 
 Deployment requires all of:
 

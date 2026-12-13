@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if (( $# != 0 )); then
+  echo "Run bin/site-deploy without arguments to deploy main to GitHub Pages." >&2
+  exit 2
+fi
+
+repo=dotlineform/dotlineform-site
+echo "Starting Public site on $repo main…"
+run_id="$(gh api --method POST "repos/$repo/actions/workflows/public-site.yml/dispatches" \
+  -H 'X-GitHub-Api-Version: 2026-03-10' -f ref=main --jq '.workflow_run_id')"
+
+if [[ ! "$run_id" =~ ^[0-9]+$ ]]; then
+  echo "GitHub returned no run ID. Check https://github.com/$repo/actions before starting another deployment." >&2
+  exit 1
+fi
+
+echo "https://github.com/$repo/actions/runs/$run_id"
+gh run watch "$run_id" --repo "$repo" --exit-status
+
+# The workflow can succeed with deployment disabled.
+deployment="$(gh api "repos/$repo/actions/runs/$run_id/jobs" \
+  --jq '.jobs[] | select(.name == "Deploy Pages artifact") | .conclusion')"
+if [[ "$deployment" != success ]]; then
+  echo "Could not confirm deployment. Deploy Pages artifact returned ${deployment:-no result}." >&2
+  exit 1
+fi
+
+echo "Successfully deployed main to GitHub Pages."
