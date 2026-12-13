@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-919a49bc03f879ad0f610b47be3066ed",
-    "generated_at_utc": "2026-12-13T15:08:02Z",
-    "count": 357
+    "version": "blake2b-8246674437a8d7a52d7fcdcb8d4f0eda",
+    "generated_at_utc": "2026-12-13T15:21:00Z",
+    "count": 358
   },
   "fields": [
     "title"
@@ -2312,6 +2312,15 @@
       "collection": "texts",
       "report_doc_id": "d-20261126-214901-86fa12",
       "collection_title": "Texts"
+    },
+    {
+      "id": "d-20261212-182453-acad09",
+      "title": "doll components",
+      "last_updated": "2026-12-13",
+      "display_meta": "2026-12-13 • Context",
+      "collection": "context",
+      "report_doc_id": "d-20260801-073826-8865a8",
+      "collection_title": "Context"
     }
   ],
   "terms": {
@@ -2690,6 +2699,11 @@
         258
       ]
     },
+    "components": {
+      "title": [
+        357
+      ]
+    },
     "composite": {
       "title": [
         23,
@@ -2840,7 +2854,8 @@
         31,
         32,
         237,
-        305
+        305,
+        357
       ]
     },
     "dot": {

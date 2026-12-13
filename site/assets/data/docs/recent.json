@@ -1,7 +1,7 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-12T21:13:23Z",
+  "generated_at": "2026-12-13T15:21:00Z",
   "docs": [
     {
       "kind": "catalogue-gallery",
@@ -14,6 +14,14 @@
       "id": "384",
       "title": "bird nature symbols",
       "timestamp": "2026-12-12"
+    },
+    {
+      "doc_id": "d-20261212-182453-acad09",
+      "title": "doll components",
+      "timestamp": "2026-12-12",
+      "collection": "context",
+      "report_doc_id": "d-20260801-073826-8865a8",
+      "collection_title": "Context"
     },
     {
       "kind": "catalogue-gallery",
@@ -116,12 +124,6 @@
       "id": "371",
       "title": "rain",
       "timestamp": "2026-12-06"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "366",
-      "title": "fault line",
-      "timestamp": "2026-12-05"
     }
   ]
 }
