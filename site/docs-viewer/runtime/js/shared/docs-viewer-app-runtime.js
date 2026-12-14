@@ -150,7 +150,6 @@ export function startDocsViewerRuntime(options) {
   };
   var appViewerControlHost;
   var indexListControlHost = null;
-  var appManagementControlStates = new Map();
   var appManagementControlHost = null;
   var indexViewControlStates = new Map();
   var indexViewControlHost = null;
@@ -644,7 +643,7 @@ export function startDocsViewerRuntime(options) {
       commitDeletedDocument: function (target) { return routeWorkflowCommands.commitDeletedDocument(target); },
       viewRegistry: viewRegistry,
       activeViewState: documentViewCoordinator.activeViewState,
-      projectAppManagementControlState: projectAppManagementControlState,
+      projectAppManagementControlStates: renderAppManagementControls,
       projectIndexViewControlState: projectIndexViewControlState,
       projectMainViewControlStates: function (states) {
         projectMainViewControlStates("management", states);
@@ -749,21 +748,15 @@ export function startDocsViewerRuntime(options) {
     }
   }
 
-  function projectAppManagementControlState(controlId, controlState) {
-    var id = String(controlId || "").trim();
-    if (!id) return;
-    appManagementControlStates.set(id, controlState || {});
-    renderAppManagementControls();
-  }
-
-  function renderAppManagementControls() {
+  function renderAppManagementControls(controlStateById) {
     if (!appManagementControlHost) return [];
-    var controlStateById = {};
-    viewRegistry.listControls({ surfaceId: "app-management" }).forEach(function (control) {
-      controlStateById[control.id] = appManagementControlStates.has(control.id)
-        ? appManagementControlStates.get(control.id)
-        : { hidden: true };
-    });
+    // Mount the controls hidden until Manage supplies the complete toolbar state.
+    if (!controlStateById) {
+      controlStateById = {};
+      viewRegistry.listControls({ surfaceId: "app-management" }).forEach(function (control) {
+        controlStateById[control.id] = { hidden: true };
+      });
+    }
     return appManagementControlHost.render({ controlStateById: controlStateById });
   }
 

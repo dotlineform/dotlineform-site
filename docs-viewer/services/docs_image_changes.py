@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from pathlib import Path
 import re
+import shutil
 from typing import Any
 
 from docs_build_manifest import remove_build_manifest
@@ -198,6 +199,16 @@ def apply_image_updates(
     return use_changes
 
 
+def _file_pairs(previous: dict, record: dict) -> dict[str, str]:
+    """Map the selected image's prepared variants and optional original to a new stem."""
+    pairs = {}
+    if previous.get("original"):
+        pairs[previous["original"]] = record["original"]
+    for old, new in zip(prepared_names(previous), prepared_names(record), strict=True):
+        pairs[f"prepared/{old}"] = f"prepared/{new}"
+    return pairs
+
+
 def _change(
     repo_root: Path, workspace: DocsWorkspaceConfig, images: dict, old_stem: str, stem: str,
     record: dict, *, prepared: dict[str, bytes] | None = None, upload: SourceMediaUpload | None = None,
@@ -222,13 +233,11 @@ def _change(
         targets = {key: [doc_id for doc_id, stems in docs.items() if old_stem in stems] for key, docs in uses.items()}
         moves = {}
         if rename:
-            names = dict(zip(prepared_names(previous), prepared_names(record), strict=True))
-            moves = {"prepared/" + old: "prepared/" + new for old, new in names.items()}
-            if previous.get("original"):
-                moves[previous["original"]] = record["original"]
+            moves = _file_pairs(previous, record)
             if any(targets.values()):
                 phase = "reading prepared files for document copies"
-                prepared = {new: confined(root, Path("prepared") / old).read_bytes() for old, new in names.items()}
+                prepared = {Path(new).name: confined(root, old).read_bytes()
+                            for old, new in moves.items() if old.startswith("prepared/")}
 
         groups = []
         affected = []
@@ -295,11 +304,12 @@ def _change(
     }
 
 
-def rename_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
+def _new_image_name(master: Path, body: dict) -> tuple[dict, str, str, dict]:
+    """Resolve the selected image and retain its file type and theme convention under an unused name."""
     if set(body) != {"stem", "new_stem"}:
         raise ValueError("Choose a catalogue image and an available filename stem")
     old, stem = _stem(body["stem"]), _stem(body["new_stem"])
-    images = read_image_index(confined(workspace.image_catalogue.path, "images.json"))
+    images = read_image_index(master)
     if old not in images or stem in images:
         raise ValueError("Select an existing image and a different, unused filename stem")
     record = dict(images[old])
@@ -308,7 +318,39 @@ def rename_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) ->
     record["filename"] = stem + Path(record["filename"]).suffix
     if record.get("original"):
         record["original"] = f"originals/{stem}{Path(record['original']).suffix}"
+    return images, old, stem, record
+
+
+def rename_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
+    images, old, stem, record = _new_image_name(confined(workspace.image_catalogue.path, "images.json"), body)
     return _change(repo_root, workspace, images, old, stem, record)
+
+
+def duplicate_image(workspace: DocsWorkspaceConfig, body: dict) -> dict:
+    """Copy a complete Working image without re-encoding, reading uses or touching documents."""
+    root = workspace.image_catalogue.path
+    master = confined(root, "images.json")
+    images, old, stem, record = _new_image_name(master, body)
+    record["display_name"] = stem
+    pairs = _file_pairs(images[old], record)
+    completed = []
+    try:
+        for source, destination in pairs.items():
+            phase = f"copying {source} to {destination}"
+            with confined(root, source).open("rb") as src, confined(root, destination).open("xb") as dst:
+                shutil.copyfileobj(src, dst)
+            completed.append(destination)
+        phase = "saving images.json"
+        images[stem] = record
+        write_master(master, images)
+    except (OSError, ValueError) as error:
+        effects = ". Completed: " + ", ".join(completed) if completed else ""
+        reason = error.strerror if isinstance(error, OSError) else str(error)
+        raise RuntimeError(f"Duplicating {old} failed while {phase}: {reason}{effects}") from error
+
+    image = browser_image_record(record)
+    return {"ok": True, "stem": stem, "image": image,
+            "changed_previews": list(dict.fromkeys((image["preview"], image["thumbnail"])))}
 
 
 def import_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict, upload: SourceMediaUpload) -> dict:

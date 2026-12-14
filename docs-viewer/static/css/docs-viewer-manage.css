@@ -37,12 +37,12 @@
   position: relative;
 }
 
-/* Align with the document edge and leave the Actions and theme buttons reachable. */
+/* Reserve Image Catalogue, a button-width gap, Actions and theme at the right edge. */
 .docsViewer[data-docs-viewer-app-kind="manage"] .docsViewer__topRow [data-docs-viewer-control="edit"]{
   position: absolute;
   top: 0;
   font-size: inherit;
-  right: max(2 * (var(--docs-viewer-control-height) + var(--docs-viewer-top-row-gap)), 100% - var(--docs-viewer-document-start) - var(--docs-viewer-document-width));
+  right: max(4 * var(--docs-viewer-control-height) + 2 * var(--docs-viewer-top-row-gap), 100% - var(--docs-viewer-document-start) - var(--docs-viewer-document-width));
 }
 
 /* Keep Source on the document axis and let whole groups wrap above the editor. */
@@ -1112,19 +1112,11 @@ select.docsViewer__positionTargets{
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--docs-viewer-control-height);
 }
 
 .docsViewer__manageRow[hidden]{
   display: none;
-}
-
-.docsViewer__manageActions{
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.55rem;
 }
 
 .docsViewer__content table.docsViewer__tableDetailTable--managedWidths{
@@ -1413,15 +1405,6 @@ select.docsViewer__positionTargets{
 .docsViewer__actionMenuItem:disabled:hover{
   background: transparent;
 }
-.docsViewer__icon--star{
-  mask-image: url("../icons/star.svg");
-}
-
-.docsViewer__toolbarIcon.docsViewer__icon--star-filled{
-  mask-image: url("../icons/star-filled.svg");
-  background-color: #f4c430;
-}
-
 .docsViewer__actionMenuItem:disabled .docsViewer__icon--star-filled{
   background-color: var(--docs-viewer-disabled);
 }

@@ -31,7 +31,7 @@ function fileAction(icon, label) {
 }
 
 /** The menu belongs to the row under the pointer, independently of the preview selection. */
-export function mountImageMenu(list, catalogue, { copyPath, showInFinder, assign }) {
+export function mountImageMenu(list, catalogue, { copyPath, showInFinder, duplicate, assign }) {
   const menu = document.createElement("div");
   menu.className = "docsViewer__contextMenu imageCatalogue__collectionMenu";
   // Some browsers dispatch contextmenu before pointerup, which dismisses an automatic popover.
@@ -39,12 +39,13 @@ export function mountImageMenu(list, catalogue, { copyPath, showInFinder, assign
   menu.setAttribute("role", "menu");
   const copy = fileAction("copy", "Copy path");
   const finder = fileAction("folder-open", "Show in Finder");
+  const duplicateImage = fileAction("images", "Duplicate image…");
   const divider = document.createElement("div");
   divider.className = "docsViewer__contextDivider";
   divider.setAttribute("role", "separator");
   const heading = document.createElement("strong");
   heading.textContent = "Collection";
-  menu.append(copy, finder, divider, heading);
+  menu.append(copy, finder, duplicateImage, divider, heading);
   const choices = [...catalogue.collections, { collection: "", title: "None" }].map(({ collection, title }) => {
     const item = document.createElement("button");
     item.type = "button";
@@ -105,6 +106,7 @@ export function mountImageMenu(list, catalogue, { copyPath, showInFinder, assign
     target.focus({ preventScroll: true });
     if (item === copy) copyPath(catalogue.images[target.dataset.stem]);
     else if (item === finder) showInFinder(catalogue.images[target.dataset.stem]);
+    else if (item === duplicateImage) duplicate(target.dataset.stem, target);
     else if (item.getAttribute("aria-checked") === "false") assign(target.dataset.stem, item.dataset.collection);
   });
   menu.addEventListener("keydown", event => {

@@ -41,6 +41,7 @@ import {
   readProjectMediaFiles,
   readProjectMediaFolders,
   readSelectedCatalogueWorks,
+  setWorkSelected,
   readWorkMediaSources,
   openWorkProjectMedia,
   previewWorkProjectMedia,
@@ -350,8 +351,40 @@ function renderEditorMessage(state, snapshot = {}) {
 }
 
 
+function renderWorkStar(state) {
+  const { starButton, workStar } = state;
+  const selected = Boolean(workStar?.selected);
+  const action = selected ? "Remove star" : "Star Work";
+  starButton.title = workStar?.unavailable || (state.currentWorkId && !workStar
+    ? "Regenerate the Catalogue document and reopen this Work to star it." : action);
+  starButton.setAttribute("aria-label", starButton.title);
+  starButton.setAttribute("aria-pressed", String(selected));
+  starButton.disabled = !workStar || Boolean(workStar.unavailable || workStar.pending)
+    || state.isSaving || state.isBuilding || state.isDeleting;
+}
+
+async function toggleWorkStar(state) {
+  if (state.starButton.disabled) return;
+  const { currentWorkId, workStar } = state;
+  workStar.pending = true;
+  renderWorkStar(state);
+  try {
+    const result = await setWorkSelected(currentWorkId, !workStar.selected);
+    workStar.selected = result.selected;
+  } catch (error) {
+    if (state.workStar === workStar) {
+      state.messageController.setActionTextWithState(state.statusNode, `Work ${currentWorkId} star failed. ${error.message}`, "error");
+    }
+  } finally {
+    workStar.pending = false;
+    if (state.workStar === workStar) renderWorkStar(state);
+  }
+}
+
 function updateEditorState(state, { recordsChanged = false } = {}) {
   syncPendingAttachmentNames(state);
+  if (!state.currentWorkId) state.workStar = null;
+  renderWorkStar(state);
   const busy = state.isSaving || state.isBuilding || state.isDeleting;
   state.searchNode.disabled = busy;
   if (state.workSearchClearButton) {
@@ -492,7 +525,8 @@ function workSelectionOptions(state) {
       }
       setLoadedBulkWorks(state, workIds, recordsById, workRouteStateOptions(state));
     },
-    setLoadedWorkRecord: (workId, record) => {
+    setLoadedWorkRecord: (workId, record, star) => {
+      state.workStar = star;
       applyWorkRecordMutation(state, { workId, record });
       setLoadedWorkRecord(state, workId, record, workRouteStateOptions(state));
     },
@@ -667,6 +701,7 @@ async function init() {
       })),
       saveCurrentWork: () => saveCurrentWork(state, workActionOptions(state)),
       refreshCatalogue: () => runCatalogueRefresh(state),
+      toggleStar: () => toggleWorkStar(state),
       changePlayback: (control, remove) => runPlaybackAction(state, control, remove),
       deleteCurrentWork: () => deleteCurrentWork(state, workActionOptions(state))
     });

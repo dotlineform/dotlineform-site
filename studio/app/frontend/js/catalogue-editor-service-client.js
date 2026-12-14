@@ -22,6 +22,11 @@ export function readSelectedCatalogueWorks(ids) {
   return postJson(CATALOGUE_READ_ENDPOINTS.workLookup, { ids });
 }
 
+/** Change only the Catalogue document's star in Working Selected Documents. */
+export function setWorkSelected(workId, selected) {
+  return postJson(CATALOGUE_WRITE_ENDPOINTS.setWorkSelected, { work_id: workId, selected });
+}
+
 /** Delete exact Work IDs or a UI-confirmed empty Series, without revision comparisons. */
 export function applyCatalogueDelete(payload) {
   return postJson(CATALOGUE_WRITE_ENDPOINTS.deleteApply, payload);

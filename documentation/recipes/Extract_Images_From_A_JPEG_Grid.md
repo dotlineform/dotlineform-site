@@ -86,4 +86,4 @@ For *doll components*, all 25 JPEGs matched their intended positions. **All 36,0
 
 With 4:2:2 or 4:2:0, a decoder can use neighbouring samples to reconstruct colour. A separate tile lacks the neighbours beyond its edges, so [edge pixels can differ](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/main/doc/libjpeg.txt#L788-L798) even with intact coefficients. Use the PNG method if you need an exact pixel match in that case.
 
-The 1200 px squares can go straight into Image Catalogue. At this width, [Preserve original resolution](When_To_Preserve_Original_Resolution.md) makes no difference to the sizes available to readers.
+The 1200 px squares can go straight into Image Catalogue. At this width, [Prepare full-resolution WebP](When_To_Preserve_Original_Resolution.md) makes no difference to the sizes available to readers.

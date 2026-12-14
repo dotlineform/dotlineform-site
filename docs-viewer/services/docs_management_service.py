@@ -219,10 +219,12 @@ def docs_management_post_response(
     if path == routes.IMPORT_SOURCE_PATH:
         payload = handle_import_source(repo_root, body, dry_run)
         return HTTPStatus.OK, payload
-    if path in {routes.IMAGE_METADATA_PATH, routes.IMAGE_DELETE_PATH}:
+    if path in {routes.IMAGE_METADATA_PATH, routes.IMAGE_DELETE_PATH, routes.IMAGE_DUPLICATE_PATH}:
         if dry_run:
             raise ValueError("Image Catalogue edits do not support dry_run")
         workspace = load_docs_workspace_config(repo_root)
+        if path == routes.IMAGE_DUPLICATE_PATH:
+            return HTTPStatus.OK, docs_image_changes.duplicate_image(workspace, body)
         return HTTPStatus.OK, docs_image_catalogue.edit_image(workspace, body, delete=path == routes.IMAGE_DELETE_PATH)
     if path in {routes.IMAGE_RENAME_PATH, routes.IMAGE_PREPARE_PATH}:
         if dry_run:

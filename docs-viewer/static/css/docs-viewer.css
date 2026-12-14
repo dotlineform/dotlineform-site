@@ -769,6 +769,13 @@ body.docs-viewer-service{
 .docsViewer__icon--dices{
   mask-image: url("../icons/dices.svg");
 }
+.docsViewer__icon--star{
+  mask-image: url("../icons/star.svg");
+}
+.docsViewer__toolbarIcon.docsViewer__icon--star-filled{
+  mask-image: url("../icons/star-filled.svg");
+  background-color: #f4c430;
+}
 .docsViewer__icon--layout-grid{
   mask-image: url("../icons/layout-grid.svg");
 }
@@ -2197,8 +2204,8 @@ body.docs-viewer-service{
 
   & > :is(h1, h2, h3, h4, h5, h6){ clear: both; }
 
-  /* A grouped row still floats as a unit. Finish the preceding wrap before the row. */
-  & > p:has(+ .docsViewerImageRow)::after{
+  /* End the preceding wrap so later prose cannot flow above the next floating row or table. */
+  & > p:has(+ .docsViewerImageRow, + .docsViewerTableLayout[data-placement^="wrap-"])::after{
     content: "";
     display: block;
     clear: both;

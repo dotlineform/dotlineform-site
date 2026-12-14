@@ -337,11 +337,7 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
     var host = settings.host;
     if (!host || !settings.actionHost) return;
     clearListToolbar();
-    if (settings.retainedRows) {
-      for (const docId of rowSelections.keys()) {
-        if (!settings.retainedRows.has(docId)) rowSelections.delete(docId);
-      }
-    } else rowSelections.clear();
+    rowSelections.clear();
     currentDocIds = settings.docIds;
     selectionOwner.syncContext({
       collection: settings.collection,

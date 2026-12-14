@@ -299,8 +299,13 @@
   column-gap: 0.5rem;
 }
 
-.docsViewer__modalBody > .docsViewerTitleModal__options{
+.docsViewer__modalBody > .docsViewerTitleModal__options,
+.docsViewer__modalBody > .docsViewerTableOptions__placement{
   align-items: start;
+}
+
+.docsViewerTableOptions__placement > .docsViewer__fieldGroup{
+  justify-items: start;
 }
 
 .docsViewerReference,

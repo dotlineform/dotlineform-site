@@ -119,7 +119,6 @@ export function initDocsViewerManagement(context) {
     return shellRefs[name] || document.getElementById(id);
   }
   var manageRow = document.getElementById("docsViewerManageRow");
-  var manageActions = manageRow ? manageRow.querySelector(".docsViewer__manageActions") : null;
   var manageActionsButton = document.getElementById("docsViewerManageActionsButton");
   var manageActionsMenu = document.getElementById("docsViewerManageActionsMenu");
   var manageImageCatalogueButton = document.getElementById("docsViewerManageImageCatalogueButton");
@@ -229,7 +228,7 @@ export function initDocsViewerManagement(context) {
 
   function showImageCatalogue(stem) {
     return openImageCatalogue({
-      root, stem, client: managementClientOptions(), restoreFocus: manageActionsButton,
+      root, stem, client: managementClientOptions(), restoreFocus: manageImageCatalogueButton,
       docsBasePath: management.managementCapabilities.local_folder_links.docs_base_path,
       documentIndex, collections: domains.workspaceConfig.activeConfig.collectionsById,
       refreshUpdated: refreshChangedImageDocument,
@@ -356,16 +355,6 @@ export function initDocsViewerManagement(context) {
     if (contextActions) contextActions.render();
   }
 
-  function projectAppControl(controlId, controlState) {
-    if (typeof context.projectAppManagementControlState === "function") {
-      context.projectAppManagementControlState(controlId, controlState);
-    }
-  }
-
-  function hideAppManagementControls() {
-    projectAppControl("manage-actions", { hidden: true, disabled: true });
-  }
-
   function handleMainViewControl(detail) {
     var controlId = String(detail && detail.controlId || "").trim();
     var actionId = String(detail && detail.actionId || "").trim();
@@ -447,22 +436,20 @@ export function initDocsViewerManagement(context) {
 
     routeSession.managementContext = typeof context.isManagementContext === "function" && context.isManagementContext();
     if (interactionController) interactionController.render();
+    const workspaceControls = {
+      hidden: !routeSession.managementContext || !management.managementChecked || !management.managementAvailable,
+      disabled: !routeSession.managementContext || management.managementBusy || !management.managementAvailable
+    };
+    context.projectAppManagementControlStates({
+      "image-catalogue": workspaceControls,
+      "manage-actions": workspaceControls
+    });
+    if (workspaceControls.hidden || workspaceControls.disabled) eventRouter.hideManageActionsMenu();
     if (!routeSession.managementContext) {
       syncManagementStatus("", false);
-      hideAppManagementControls();
       context.projectIndexViewControlState("open-recent-exclusions", { hidden: true });
       projectDocumentActionButtons(true, true);
-      eventRouter.hideManageActionsMenu();
       return;
-    }
-
-    manageRow.hidden = false;
-    var managementActionsHidden = !management.managementChecked || !management.managementAvailable;
-    if (manageActions) {
-      manageActions.hidden = !management.managementChecked || !management.managementAvailable;
-      if (manageActions.hidden) {
-        eventRouter.hideManageActionsMenu();
-      }
     }
 
     var noteText;
@@ -478,10 +465,7 @@ export function initDocsViewerManagement(context) {
     }
     syncManagementStatus(noteText, noteIsError);
 
-    context.projectIndexViewControlState("open-recent-exclusions", {
-      hidden: managementActionsHidden,
-      disabled: management.managementBusy || !management.managementAvailable
-    });
+    context.projectIndexViewControlState("open-recent-exclusions", workspaceControls);
 
     if (!manageRefreshDiscoveryButton || !manageNewButton) return;
 
@@ -493,24 +477,12 @@ export function initDocsViewerManagement(context) {
       management.managementCapabilities
     );
 
-    projectAppControl("manage-actions", {
-      hidden: managementActionsHidden,
-      disabled: management.managementBusy || !management.managementAvailable
-    });
-
-    manageImageCatalogueButton.disabled = management.managementBusy || !management.managementAvailable;
-    if (root.hasAttribute("data-open-image-catalogue") && !manageImageCatalogueButton.disabled) {
+    if (root.hasAttribute("data-open-image-catalogue") && !workspaceControls.hidden && !workspaceControls.disabled) {
       const stem = root.dataset.openImageCatalogue;
       delete root.dataset.openImageCatalogue;
       showImageCatalogue(stem);
     }
-    manageRefreshDiscoveryButton.disabled = management.managementBusy || !management.managementAvailable;
-    if (manageActionsButton) {
-      manageActionsButton.disabled = management.managementBusy || !management.managementAvailable;
-      if (manageActionsButton.disabled) {
-        eventRouter.hideManageActionsMenu();
-      }
-    }
+    manageRefreshDiscoveryButton.disabled = workspaceControls.disabled;
     if (managePublishButton) {
       managePublishButton.disabled = management.managementBusy || !publishAvailable;
       managePublishButton.title = publishAvailable ? "Publish" : "Publish is unavailable for this workspace.";

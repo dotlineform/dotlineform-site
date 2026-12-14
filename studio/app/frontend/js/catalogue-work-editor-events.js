@@ -30,6 +30,9 @@ export function bindWorkEditorEvents(state, callbacks = {}) {
   state.saveButton.addEventListener("click", () => {
     runAsync(callbacks.saveCurrentWork, "catalogue_work_editor: unexpected save failure");
   });
+  state.starButton.addEventListener("click", () => {
+    runAsync(callbacks.toggleStar, "catalogue_work_editor: unexpected star change failure");
+  });
   state.refreshButton.addEventListener("click", () => {
     runAsync(callbacks.refreshCatalogue, "catalogue_work_editor: unexpected refresh failure");
   });

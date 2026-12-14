@@ -3,10 +3,7 @@ import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-manage
 import { sourceBodyStart } from "./source-buffer.js";
 
 const markdown = new MarkdownIt("commonmark").enable("table");
-const placements = [
-  ["left", "Left"], ["center", "Centre"], ["right", "Right"],
-  ["wrap-left", "Wrap left"], ["wrap-right", "Wrap right"]
-];
+const placements = [["left", "Left"], ["center", "Centre"], ["right", "Right"]];
 const columnStyles = [
   { name: "boldColumns", attribute: "bold-columns", label: "Bold columns" },
   { name: "largeColumns", attribute: "large-columns", label: "Large-text columns" }
@@ -106,7 +103,7 @@ export function openTableOptionsModal(root, adapter, selection) {
     return;
   }
   adapter.setStatus("", false);
-  let fields, width, placement, caption, widths, detail, title;
+  let fields, width, placement, wrapText, caption, widths, detail, title;
   return openDocsViewerManagementModal({
     root,
     title: "Table options",
@@ -117,13 +114,21 @@ export function openTableOptionsModal(root, adapter, selection) {
         <span class="docsViewer__fieldLabel">Table width (%)</span>
         <input class="docsViewer__fieldInput" type="number" name="width" min="1" max="100" required>
       </label>
-      <label class="docsViewer__field">
-        <span class="docsViewer__fieldLabel">Placement</span>
-        <select class="docsViewer__fieldInput" name="placement" aria-describedby="docsViewerTablePlacementHint">
-          ${placements.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
-        </select>
-      </label>
-      <p class="docsViewer__modalNote muted small" id="docsViewerTablePlacementHint">For wrapping, leave room beside the table for the text that follows. Narrow screens use the full width.</p>
+      <div class="docsViewer__field docsViewerTableOptions__placement">
+        <span class="docsViewer__fieldLabel" id="docsViewerTablePlacementLabel">Placement</span>
+        <div class="docsViewer__fieldGroup">
+          <fieldset class="docsViewer__fieldGroup docsViewer__fieldGroup--horizontal" name="placementOptions" aria-labelledby="docsViewerTablePlacementLabel">
+            ${placements.map(([value, label]) => `<label class="docsViewer__field docsViewer__field--checkbox">
+              <input class="docsViewer__checkboxInput" type="radio" name="placement" value="${value}">
+              <span class="docsViewer__fieldLabel">${label}</span>
+            </label>`).join("")}
+          </fieldset>
+          <label class="docsViewer__field docsViewer__field--checkbox">
+            <input class="docsViewer__checkboxInput" type="checkbox" name="wrapText">
+            <span class="docsViewer__fieldLabel">Wrap text</span>
+          </label>
+        </div>
+      </div>
       <label class="docsViewer__field">
         <span class="docsViewer__fieldLabel">Caption</span>
         <input class="docsViewer__fieldInput" type="text" name="caption" autocomplete="off">
@@ -153,12 +158,22 @@ export function openTableOptionsModal(root, adapter, selection) {
       fields = api.host.querySelector("form").elements;
       width = fields.namedItem("width");
       placement = fields.namedItem("placement");
+      wrapText = fields.namedItem("wrapText");
       caption = fields.namedItem("caption");
       widths = fields.namedItem("widths");
       detail = fields.namedItem("detail");
       title = fields.namedItem("title");
       width.value = table.width.replace(/%$/, "");
-      placement.value = table.placement;
+      placement.value = table.placement.replace(/^wrap-/, "");
+      // Arrow-key navigation between sides passes through Centre.
+      let wrapRequested = table.placement.startsWith("wrap-");
+      function updateWrapping() {
+        wrapText.disabled = placement.value === "center";
+        wrapText.checked = !wrapText.disabled && wrapRequested;
+      }
+      fields.namedItem("placementOptions").addEventListener("change", updateWrapping);
+      wrapText.addEventListener("change", () => { wrapRequested = wrapText.checked; });
+      updateWrapping();
       widths.value = (table.widths ?? "").replaceAll(":", " ");
       for (const { name } of columnStyles) fields.namedItem(name).value = table[name] ?? "";
       for (const { name } of tableCheckboxes) fields.namedItem(name).checked = table[name];
@@ -179,6 +194,7 @@ export function openTableOptionsModal(root, adapter, selection) {
         return false;
       }
       const percentage = `${width.valueAsNumber}%`;
+      const position = wrapText.checked ? `wrap-${placement.value}` : placement.value;
       const encodedCaption = caption.value === caption.defaultValue ? table.encodedCaption : escapeHtml(caption.value.trim());
       const input = widths.value.trim();
       const weights = input ? input.split(/\s+/) : [];
@@ -190,7 +206,7 @@ export function openTableOptionsModal(root, adapter, selection) {
       const ratio = weights.length ? weights.join(":") : null;
       const options = [];
       if (percentage !== "100%") options.push(`width="${percentage}"`);
-      if (placement.value !== "left") options.push(`placement="${placement.value}"`);
+      if (position !== "left") options.push(`placement="${position}"`);
       if (encodedCaption) options.push(`caption="${encodedCaption}"`);
       if (ratio) options.push(`widths="${ratio}"`);
       let columnStylesChanged = false;
@@ -210,7 +226,7 @@ export function openTableOptionsModal(root, adapter, selection) {
       if (detail.checked) {
         encodedTitle = title.value === title.defaultValue ? table.encodedTitle ?? "" : escapeHtml(title.value.trim());
       }
-      if (percentage === table.width && placement.value === table.placement && encodedCaption === table.encodedCaption
+      if (percentage === table.width && position === table.placement && encodedCaption === table.encodedCaption
         && !columnStylesChanged && ratio === table.widths && encodedTitle === table.encodedTitle
         && tableCheckboxes.every(({ name }) => fields.namedItem(name).checked === table[name])) return;
       const comments = [];

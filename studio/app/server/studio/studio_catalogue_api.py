@@ -54,6 +54,8 @@ from catalogue.catalogue_work_attachments import MAX_WORK_ATTACHMENT_BYTES, MAX_
 from catalogue.catalogue_work_source_actions import open_work_source_target  # noqa: E402
 from catalogue.catalogue_work_playback import change_hosted_playback  # noqa: E402
 from catalogue.catalogue_work_video import VIDEO_SOURCE_EXTENSIONS  # noqa: E402
+from docs_management_document_target import confined_document_path, resolve_managed_document_collection  # noqa: E402
+from docs_selected_documents import read_selected, set_selected  # noqa: E402
 
 
 CATALOGUE_READ_KEYS = {
@@ -76,6 +78,7 @@ def catalogue_get_payload(repo_root: Path, api_path: str, query: Mapping[str, li
                 "bulk-save",
                 "delete-apply",
                 "work/lookup",
+                "work/set-selected",
                 "work/create",
                 "work/create-batch",
                 "work/save",
@@ -116,6 +119,12 @@ def catalogue_post_response(
         raise ValueError("Attachments belong to single Work create/Save")
     if api_path == "/work/lookup":
         return HTTPStatus.OK, selected_work_records_payload(repo_root, body)
+    if api_path == "/work/set-selected":
+        if set(body) != {"work_id", "selected"}:
+            raise ValueError("Work star requires work_id and selected")
+        return HTTPStatus.OK, set_selected(repo_root, {
+            "collection": "catalogue", "doc_id": body["work_id"], "selected": body["selected"],
+        }, dry_run=dry_run)
     if api_path == "/project-media/open":
         return HTTPStatus.OK, open_work_source_target(repo_root, body, dry_run=dry_run)
     if api_path in {"/work/prepare-video", "/work/prepare-audio", "/work/remove-hosted-video", "/work/remove-hosted-audio"}:
@@ -152,6 +161,21 @@ def selected_work_records_payload(repo_root: Path, body: Mapping[str, Any]) -> d
     return {"ok": True, "works": selected}
 
 
+def work_star(repo_root: Path, work_id: str) -> dict[str, Any] | None:
+    """Return None until Regenerate creates this Work's Catalogue document."""
+    try:
+        owner = resolve_managed_document_collection(repo_root, collection="catalogue")
+        try:
+            confined_document_path(owner.source_root, work_id)
+        except FileNotFoundError:
+            return None
+        rows = read_selected(owner.parent_config)["docs"]
+        return {"selected": any(row.get("collection") == "catalogue" and row["doc_id"] == work_id for row in rows)}
+    except (OSError, ValueError) as error:
+        # The Work editor remains usable when the separate Docs workspace is unavailable.
+        return {"unavailable": f"Could not read the Work star. {error}"}
+
+
 def catalogue_read_payload(repo_root: Path, query: Mapping[str, list[str]]) -> dict[str, Any]:
     key = str((query.get("key") or [""])[0] or "").strip()
     record_id = str((query.get("record_id") or [""])[0] or "").strip()
@@ -178,6 +202,7 @@ def catalogue_read_payload(repo_root: Path, query: Mapping[str, list[str]]) -> d
         memberships, track_ids = read_gallery_memberships(paths["source_dir"])
         payload["track_ids"] = track_ids.get(work_id, {})
         payload["gallery_ids"] = sorted(memberships.get(work_id, []))
+        payload["star"] = work_star(repo_root, work_id)
         return payload
     if key == "catalogue_lookup_work_search":
         payload = build_work_search_payload(read_source_map(paths["source_dir"], "works"))

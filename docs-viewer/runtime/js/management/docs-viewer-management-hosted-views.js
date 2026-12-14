@@ -47,6 +47,16 @@ export function createDocsViewerManagementViewDefinitions() {
         renderer: "recent-exclusions-open"
       },
       {
+        id: "image-catalogue",
+        actionId: DOCS_VIEWER_ACTION_IDS.IMAGE_CATALOGUE,
+        label: "Image Catalogue",
+        ownerType: "app",
+        surfaceId: "app-management",
+        appKinds: ["manage"],
+        features: ["management"],
+        renderer: "image-catalogue"
+      },
+      {
         id: "manage-actions",
         label: "Actions",
         ownerType: "app",

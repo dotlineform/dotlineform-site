@@ -124,9 +124,9 @@ Copy this starter table into the body. Keep the separator row, even if the first
 | rwanda        | give   | blessing |
 ```
 
-Place the caret in the table and open **Table options**. For a compact table like the one in *3 symbols*, set **Table width (%)** to `50`, choose **Centre** under **Placement** and enter `1 1 1` in **Relative widths**. This gives three equal columns in half the reading width. For a narrow first column and two equal wider ones, use `1 2 2`. To make the first row ordinary data, untick **First row is a header**.
+Place the caret in the table and open **Table options**. For three equal columns in half the reading width, set **Table width (%)** to `50` and enter `1 1 1` in **Relative widths**. For a narrow first column and two equal wider ones, use `1 2 2`. To make the first row ordinary data, untick **First row is a header**.
 
-To run text alongside a table, put the table immediately before the paragraph and choose **Wrap left** or **Wrap right**. The direction names the side occupied by the table. Leave enough width for the text. On narrow screens the table takes the full width and the text follows below.
+Under **Placement**, choose **Left**, **Centre** or **Right**. To run text alongside the table, place it immediately before the paragraph, choose **Left** or **Right** and tick **Wrap text**. On narrow screens the table takes the full width and the text follows below.
 
 Enter an optional **Caption** to keep a line of text beneath the table, including when it wraps. The caption also appears in Table Detail.
 

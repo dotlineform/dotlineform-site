@@ -52,6 +52,7 @@ IMAGE_PREVIEW_PATH = "/docs/image-catalogue/preview"
 IMAGE_METADATA_PATH = "/docs/image-catalogue/metadata"
 IMAGE_DELETE_PATH = "/docs/image-catalogue/delete"
 IMAGE_RENAME_PATH = "/docs/image-catalogue/rename"
+IMAGE_DUPLICATE_PATH = "/docs/image-catalogue/duplicate"
 IMAGE_ATTACH_PATH = "/docs/image-catalogue/attach-original"
 IMAGE_PREPARE_PATH = "/docs/image-catalogue/prepare"
 SOURCE_MEDIA_PREPARE_PATH = "/docs/source/media"
@@ -135,6 +136,7 @@ POST_PATHS = (
     IMAGE_METADATA_PATH,
     IMAGE_DELETE_PATH,
     IMAGE_RENAME_PATH,
+    IMAGE_DUPLICATE_PATH,
     IMAGE_ATTACH_PATH,
     IMAGE_PREPARE_PATH,
     SOURCE_MEDIA_PREPARE_PATH,

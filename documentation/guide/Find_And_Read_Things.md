@@ -16,7 +16,9 @@ In Manage, use **Saved results** after the Recent clock to **Save as new** from 
 
 ## Browse a collection
 
-Open its landing page from the Index. The collection list reads its saved manifest and sorts or filters those rows. For example, Context puts matching starred documents first on page one. Opening a document there captures that list's order for **Previous** and **Next**. Browser Back can restore the immediate calling list. The document's **index** shortcut reopens the collection with its last visible browsing controls in this tab. [Collection data](../reference/Reader_Discovery_And_Return.md#collection-list-preparation) · [Return paths](../reference/Reader_Discovery_And_Return.md#exact-document-navigation-and-return)
+Open the collection from the Index. When you open a document from the list, **Previous** and **Next** follow the order you were browsing. Browser Back returns to the list. The document's **index** shortcut reopens the collection with its last visible browsing controls in this tab. [Collection data](../reference/Reader_Discovery_And_Return.md#collection-list-preparation) · [Return paths](../reference/Reader_Discovery_And_Return.md#exact-document-navigation-and-return)
+
+In Library, choose the **Selected Documents** star to see just the author's picks. Choose it again to return to your previous page and order, including a public **Shuffle**.
 
 On the public site, Concepts shows the full collection in one list. Library, Moments and Context show 20 documents per page. When one of those lists spans more than one page, use the pagination icon to switch between **Show all documents** and **Show pages**.
 
@@ -28,17 +30,19 @@ Open **Catalogue** from the Index. The **work or gallery** field matches titles 
 
 With the field empty, List starts with up to 64 of the most recently added Works. Use **Shuffle** to browse another selection. **Switch to Gallery view** opens a rolling grid where each shuffle adds a column. Returning to List restores its selection and scroll. [Catalogue collection browsing](../reference/Reader_Discovery_And_Return.md#catalogue-collection-browsing)
 
+Choose the star beside the search field for **Selected Works**. It shows the author's selection from the whole Catalogue. An existing search narrows that selection. Clear the field to see all selected Works, or enter a title or Work ID. Choose the star again to return to your previous search, List or grid.
+
 In the Catalogue List and its search results, a film icon after a Work title means its Medium is `video`. A music note means its Medium is `music`.
 
 A Work title or thumbnail opens its Catalogue document. **Previous** and **Next** below the document follow the order captured from the List, rolling grid or search results. Browser Back directly after opening a Work returns to your Catalogue results or browsing position. If you follow **Next** first, browser Back returns to the first Work. Use the Work document’s **index** shortcut to reopen Catalogue and resume its last browsing state, including after a direct Work link. [Collection order and return](../reference/Reader_Discovery_And_Return.md#collection-previous-and-next) · [Reader history](../reference/Reader_Discovery_And_Return.md#browser-history)
 
 ## Open and leave Media View
 
-Select a Gallery search result, follow a Media View link or linked Work image in a document, or use **Open selection in Media View** in the unfiltered Catalogue List. Media View opens in the main pane over the current page. A Gallery opens a paged thumbnail grid. Select a Work to see its larger image, catalogue number and Gallery links. Work and Gallery views show backlinks to Context and Texts documents with matching references. [Media View links](../reference/Catalogue_Media_View.md#what-links-appear) · [Catalogue discovery grid](../reference/Catalogue_Media_View.md#discovery-grid)
+Select a Gallery search result, follow a Media View link or linked Work image in a document, or use **Open selection in Media View** in the unfiltered Catalogue List or **Selected Works**. Media View opens in the main pane over the current page. A Gallery opens a paged thumbnail grid. Select a Work to see its larger image, catalogue number and Gallery links. Work and Gallery views show backlinks to Context and Texts documents with matching references. [Media View links](../reference/Catalogue_Media_View.md#what-links-appear) · [Catalogue discovery grid](../reference/Catalogue_Media_View.md#discovery-grid)
 
 For the Work's full Related Links list, select its **cat.** number to open the Catalogue document. If you expected a Context link in the image view, check how the referring document names the Work. [Which links appear](../reference/Catalogue_Media_View.md#what-links-appear)
 
-- **Return to the grid.** From a Work opened in a Gallery, use **Previous** and **Next** to browse that Gallery’s Works, then select the Gallery link to return to the page containing the current Work. For the grid made from Catalogue List, use the **Catalogue Discovery** link.
+- **Return to the grid.** From a Work opened in a Gallery, use **Previous** and **Next** to browse that Gallery’s Works, then select the Gallery link to return to the page containing the current Work. For a grid opened from Catalogue, use **Catalogue Discovery** or **Selected Works**.
 - **Return to the underlying page.** Use Media View’s **Back to document** control to close it and restore the underlying document or list. Focus returns to the opening control when it is still available. Media View stays within the current browser entry. If you follow a document link from it, such as the Work’s catalogue number, browser Back returns to the underlying page. [Reader history](../reference/Reader_Discovery_And_Return.md#browser-history)
 
 For changes to what appears in discovery, see [Publish and deploy](Publish_And_Deploy.md). Return to the [guide contents](README.md).

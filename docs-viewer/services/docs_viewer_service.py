@@ -12,6 +12,7 @@ import os
 import re
 import shlex
 import sys
+from html import escape
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -62,7 +63,11 @@ MANAGE_PAGE_TEMPLATE = REPO_ROOT / "docs-viewer" / "shell" / "docs-viewer-manage
 REVIEW_PAGE_TEMPLATE = REPO_ROOT / "docs-viewer" / "shell" / "docs-viewer-review.html"
 MANAGE_ROUTE = "/docs/"
 REVIEW_ROUTE = "/docs-review/"
-SOURCE_HELP_ROUTE = "/docs/help/source/"
+HELP_PAGES = {
+    "/docs/help/source/": "guide/Source_Editor_Help.md",
+    "/docs/help/image-catalogue/": "guide/Image_Catalogue_Help.md",
+    "/docs/help/image-catalogue/resolution/": "recipes/When_To_Preserve_Original_Resolution.md",
+}
 STATIC_PREFIXES = (
     "/assets/data/",
     "/assets/docs/",
@@ -429,10 +434,10 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
         if path in {"/docs", MANAGE_ROUTE}:
             self.send_static_html(manage_page_path(self.repo_root))
             return
-        if path == SOURCE_HELP_ROUTE and self.config.management_enabled:
+        if path in HELP_PAGES and self.config.management_enabled:
             self.send_static_html(
-                self.repo_root / "docs-viewer" / "shell" / "docs-viewer-source-help.html",
-                guide=self.repo_root / "documentation" / "guide" / "Source_Editor_Help.md",
+                self.repo_root / "docs-viewer" / "shell" / "docs-viewer-help.html",
+                guide=self.repo_root / "documentation" / HELP_PAGES[path],
             )
             return
         if path in {"/docs-review", REVIEW_ROUTE}:
@@ -893,7 +898,13 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
                 from mdit_py_plugins.anchors import anchors_plugin
 
                 renderer = build_markdown_renderer().use(anchors_plugin)
-                shell = shell.replace("__SOURCE_HELP__", renderer.render(read_page_file(guide)))
+                markdown = read_page_file(guide)
+                title = markdown.partition("\n")[0].removeprefix("# ")
+                content = renderer.render(markdown)
+                # Keep cross-links usable both in the repository and in local help.
+                for route, target in HELP_PAGES.items():
+                    content = content.replace(f'href="../{target}"', f'href="{route}"')
+                shell = shell.replace("__HELP_TITLE__", escape(title)).replace("__HELP_CONTENT__", content)
         except FileNotFoundError:
             self.send_error(HTTPStatus.NOT_FOUND, "Not found")
             return

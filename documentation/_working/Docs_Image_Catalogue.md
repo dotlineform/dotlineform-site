@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261211-174252-6a3f0e
 title: Docs Image Catalogue
 added_date: "2026-12-11 17:42:52"
-last_updated: "2026-12-12"
+last_updated: "2026-12-14"
 summary: Import and manage an image once in Docs Working, then reference it from any document.
 ui_status: active
 parent_id: d-20261118-235100-64ad2e
@@ -65,7 +65,7 @@ Import looks up the proposed stem across the whole catalogue before writing file
 
 ### Editor layout and return
 
-Use Media View as the model for the Manage editor. **Actions → Image Catalogue** opens the editor across the full area beneath the top toolbar. Its **Back to document** control restores the invoking document or report, including scroll and focus. Offer **Open in new tab** in the same row so the catalogue can stay open while the author checks documents in another tab. [Media View controls and return](../reference/Catalogue_Media_View.md#gallery-presentations)
+Use Media View as the model for the Manage editor. The **Image Catalogue** button before **Actions** opens the editor across the full area beneath the top toolbar. Its **Back to document** control restores the invoking document or report, including scroll and focus. Offer **Open in new tab** in the same row so the catalogue can stay open while the author checks documents in another tab. [Media View controls and return](../reference/Catalogue_Media_View.md#gallery-presentations)
 
 The expanded editor has a searchable thumbnail list and a detail pane for the selected image, its prepared format, **Used in** links and catalogue actions. **Source → Add image** uses the compact picker within the document being edited.
 
@@ -280,7 +280,7 @@ The temporary pre-migration Build distinction between existing and catalogue fil
 - [x] Record the migration outcome, review fixes, checks and outstanding manual work.
 - [ ] Record author acceptance and the results of live publication and deployment. Once the agreed outcome is accepted and Reference describes it, move the useful completed record to Deliveries, preserve its document identity and repair its links, including the mockup. [Development workflow](../development/Development_Workflow.md#closeout)
 
-**Acceptance handoff.** In Manage, inspect **Actions → Image Catalogue** and the saved uses for *bird nature*. Check the Context and Library examples, the *Brain Diagrams* embeds and the themed SVG in the reader. For a replacement, choose an intended correction and check the resulting previews and saved uses. The next ordinary Publish includes the queued Library changes and the private catalogue backup. Check the new names after Deploy Public before using **R2 Orphans** for manual review. No live Publish, Git commit or push, deployment or remote cleanup ran during delivery.
+**Acceptance handoff.** In Manage, inspect **Image Catalogue** and the saved uses for *bird nature*. Check the Context and Library examples, the *Brain Diagrams* embeds and the themed SVG in the reader. For a replacement, choose an intended correction and check the resulting previews and saved uses. The next ordinary Publish includes the queued Library changes and the private catalogue backup. Check the new names after Deploy Public before using **R2 Orphans** for manual review. No live Publish, Git commit or push, deployment or remote cleanup ran during delivery.
 
 ## Delivery sequence and completion gates
 

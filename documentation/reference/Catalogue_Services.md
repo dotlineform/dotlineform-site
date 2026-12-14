@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-fb2894
 title: Catalogue Services
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-14"
 parent_id: d-20260423-000000-d015e6
 ---
 
@@ -45,6 +45,7 @@ The Catalogue adapter serves these paths beneath `/studio/api/catalogue`.
 | --- | --- |
 | GET `/health`, `/read` | Service availability and allowlisted live canonical/search reads. Focused `/read` requests use `key` and `record_id`. |
 | POST `/work/lookup` | Exact selected Work records from an `ids` array. |
+| POST `/work/set-selected` | Forward one `work_id` and boolean `selected` to the [Docs star service](../../docs-viewer/services/docs_selected_documents.py) with collection fixed to `catalogue`. |
 | GET `/project-media` | Configured source identities and confined folder/file choices. |
 | POST `/project-media/open`, `/project-media/preview` | Open a selected local original or return a disposable image preview. |
 | POST `/work/create`, `/work/create-batch`, `/work/save` | Individual or confirmed subfolder Work intake and Save. |
@@ -53,6 +54,8 @@ The Catalogue adapter serves these paths beneath `/studio/api/catalogue`.
 | POST `/gallery/create`, `/gallery/save`, `/gallery/delete` | Shared Gallery definition/relevance operations. |
 | POST `/delete-apply` | Exact Work IDs, or the UI-confirmed empty Series. |
 | GET `/refresh-status`, POST `/refresh` | Queue-derived readiness/time, and synchronous empty-body Refresh. |
+
+The focused `catalogue_work_record` read includes the star alongside the Work and its Gallery memberships. It checks the exact Catalogue document path and reads Working Selected membership when the document exists. An unavailable star leaves the Work editable. Star writes use the Docs publication queue and leave Catalogue sources and queues unchanged.
 
 The app additionally serves GET `/health` and `/studio/runtime-config.json`. Requests resolve their filesystem owner on the server. Project-media paths retain confinement and selected input checks. [API dispatch](../../studio/app/server/studio/studio_catalogue_api.py) · [Bounded upload parser](../../studio/app/server/studio/studio_catalogue_upload.py)
 

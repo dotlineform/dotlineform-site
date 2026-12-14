@@ -67,7 +67,7 @@ Source Save sets `last_updated` to the save time when the normalized body, Title
 
 ## Diagrams
 
-Author a diagram externally and import its finished SVG through **Actions → Image Catalogue**. In Source choose **Insert image or link → Image → Doc image**. Save stores the prepared SVG under the document's media owner. Keep the editable diagram source with its external project. The SVG has its authored appearance. Keep **Image detail** selected to let readers open the diagram at a larger size. [Image Detail](Document_Image_Detail.md) · [SVG ownership](Media_And_Asset_Handling.md#add-a-new-image-or-download)
+Author a diagram externally and import its finished SVG through the **Image Catalogue** toolbar button. In Source choose **Insert image or link → Image → Doc image**. Save stores the prepared SVG under the document's media owner. Keep the editable diagram source with its external project. The SVG has its authored appearance. Keep **Image detail** selected to let readers open the diagram at a larger size. [Image Detail](Document_Image_Detail.md) · [SVG ownership](Media_And_Asset_Handling.md#add-a-new-image-or-download)
 
 Repository Markdown under `documentation/` follows its repository editing workflow. Published Docs diagrams use the imported SVG path above.
 

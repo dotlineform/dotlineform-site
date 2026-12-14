@@ -189,6 +189,7 @@ export function mountImageList(host, catalogue, { client, multiple = false, acti
       search.value = view.query = "";
       if (!matches(stem, catalogue.images[stem])) filter("");
       render(stem);
+      return rows.get(stem).button;
     }
   };
 }

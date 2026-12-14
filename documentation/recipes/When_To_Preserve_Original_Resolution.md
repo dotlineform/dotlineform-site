@@ -1,6 +1,6 @@
-# When to preserve original resolution in Docs Viewer
+# When to prepare a full-resolution WebP in Docs Viewer
 
-Leave **Preserve original resolution** unchecked for most imports. Tick it when the image is wider than 1600 pixels and readers will want to inspect fine detail, such as small labels on a diagram.
+Leave **Prepare full-resolution WebP** unchecked for most imports. Tick it when the image is wider than 1600 pixels and readers will want to inspect fine detail, such as small labels on a diagram.
 
 The Image Catalogue always keeps the file you import in `originals/` at its original resolution and quality. The checkbox controls whether Docs Viewer also prepares a full-resolution WebP for readers.
 
@@ -34,16 +34,16 @@ The responsive images offered to the browser in the document’s `srcset` are th
 
 ## Let readers open the image
 
-Two settings work together. **Preserve original resolution** in the Image Catalogue determines the largest version available to readers. **Image detail** in **Add image** or **Edit image** lets readers open the image at that particular point in a document.
+Two settings work together. **Prepare full-resolution WebP** in the Image Catalogue determines the largest version available to readers. **Image detail** in **Add image** or **Edit image** lets readers open the image at that particular point in a document.
 
-For the photograph above, tick **Image detail** and save the document. When a reader opens the photograph, they’ll see the 1600 × 1200 version if you left **Preserve original resolution** unchecked, or the 4032 × 3024 version if you ticked it.
+For the photograph above, tick **Image detail** and save the document. When a reader opens the photograph, they’ll see the 1600 × 1200 version if you left **Prepare full-resolution WebP** unchecked, or the 4032 × 3024 version if you ticked it.
 
 ## Change your mind later
 
-1. Open **Actions → Image Catalogue** and select the image.
+1. Open **Image Catalogue** from the top toolbar and select the image.
 2. Check **Used in** to see which documents share it.
-3. Choose **Prepare image…**, tick or clear **Preserve original resolution** and confirm.
+3. Choose **Prepare image…**, tick or clear **Prepare full-resolution WebP** and confirm.
 
 Working prepares the image from the saved original, updates affected document copies and queues changes for eligible documents. You can leave the original where it is. There’s no need to re-import it.
 
-For more detail, see [Changing a shared image](../reference/Media_And_Asset_Handling.md#changing-a-shared-image) and [Document image detail](../reference/Document_Image_Detail.md).
+[Back to Image Catalogue help](../guide/Image_Catalogue_Help.md)

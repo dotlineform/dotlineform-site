@@ -2,7 +2,7 @@ import { buildViewerUrl } from "../shared/docs-viewer-router.js";
 import { fetchDocsCollectionManifest } from "../shared/docs-viewer-data.js";
 import { announceCatalogueAdditions, encodeDecodedLocalTarget, fetchManagementJson, imagePreviewUrl, listenForImageChanges, openLocalTarget } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerConfirmModal } from "./docs-viewer-management-modal-shell.js";
-import { chooseCatalogueFolderImport, chooseCatalogueImageImport, prepareCatalogueImage, renameCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
+import { chooseCatalogueFolderImport, chooseCatalogueImageImport, chooseCatalogueImageName, prepareCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
 import { applyImageUses, imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
 
 const button = "docsViewer__actionButton docsViewer__actionButton--defaultWidth";
@@ -104,7 +104,8 @@ export async function openImageCatalogue(options) {
   header.innerHTML = `
     <button class="docsViewer__toolbarIconButton" type="button" title="Back to document" aria-label="Back to document">${icon("arrow-left")}</button>
     <strong>Image Catalogue</strong>
-    <a class="docsViewer__toolbarIconButton" target="_blank" rel="noopener" title="Open in new tab" aria-label="Open in new tab">${icon("external-link")}</a>`;
+    <a class="docsViewer__toolbarIconButton" data-role="open-catalogue" target="_blank" rel="noopener" title="Open in new tab" aria-label="Open in new tab">${icon("external-link")}</a>
+    <a class="docsViewer__toolbarIconButton" href="/docs/help/image-catalogue/" target="_blank" rel="noopener" title="Image Catalogue help" aria-label="Image Catalogue help">${icon("info")}</a>`;
   const editor = document.createElement("section");
   editor.className = "imageCatalogue";
   editor.setAttribute("aria-label", "Image Catalogue");
@@ -128,7 +129,7 @@ export async function openImageCatalogue(options) {
   root.append(editor);
   root.dataset.imageCatalogue = "open";
   const back = header.querySelector("button");
-  const separate = header.querySelector("a");
+  const separate = header.querySelector('[data-role="open-catalogue"]');
   const selection = editor.querySelector("[data-selection]");
   const status = editor.querySelector('[role="status"]');
   const importButton = editor.querySelector('[data-role="import-image"]');
@@ -195,7 +196,7 @@ export async function openImageCatalogue(options) {
     });
     const rename = selection.querySelector('[data-role="rename-image"]');
     rename.addEventListener("click", async () => {
-      const choice = await renameCatalogueImage(catalogue, { root, stem, client, restoreFocus: rename });
+      const choice = await chooseCatalogueImageName(catalogue, { root, stem, client, restoreFocus: rename, operation: "rename" });
       if (choice.confirmed) await finish(choice.result, "File renamed.");
     });
     const prepare = selection.querySelector('[data-role="prepare-image"]');
@@ -238,6 +239,15 @@ export async function openImageCatalogue(options) {
         status.textContent = error.message;
       }
     },
+    async duplicate(stem, row) {
+      let focusRow = row;
+      const choice = await chooseCatalogueImageName(catalogue, {
+        root, stem, client, restoreFocus: () => focusRow, operation: "duplicate"
+      });
+      if (!choice.confirmed) return;
+      focusRow = updateRecord(choice.result, true);
+      status.textContent = "Image duplicated.";
+    },
     async assign(stem, collection) {
       try {
         const result = await fetchManagementJson("/docs/image-catalogue/metadata", "POST", { stem, collection }, client);
@@ -254,8 +264,8 @@ export async function openImageCatalogue(options) {
     if (previous) delete catalogue.images[previous];
     if (result.deleted) delete catalogue.images[stem];
     else catalogue.images[stem] = result.image;
-    if (reveal || (previous && selected === previous)) list.reveal(stem);
-    else list.render();
+    if (reveal || (previous && selected === previous)) return list.reveal(stem);
+    list.render();
   }
 
   async function finish(result, message, reveal = true) {

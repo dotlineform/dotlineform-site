@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -22,13 +22,13 @@ In document text, links display their authored labels. For an external website, 
 | **Index Search** | One saved Search scope on demand. Manage uses `/docs/search` with `search-scope`. Public reads the corresponding deployed file. | A document row opens its exact route and passes the ranked document order. A Gallery row opens Media View over the current document. |
 | **Saved results** | Manage opens one named JSON file from Working source. | A document row opens its exact route and passes the file's document order. |
 | **Recent** | The saved `recent.json`. It contains up to 20 eligible additions across Context, Concepts, Moments and Catalogue Galleries. | A document row opens its exact route. A Gallery row opens Media View over the current document. |
-| **Collection host** | The owner's `manage-manifest.json` in Manage or `manifest.json` in Public. Context also reads Selected for first-page stars, and Catalogue uses the prepared Gallery report/search data for Gallery matches. | A Work or other document link opens its by-ID payload. Collection links can carry the invoking document order. Gallery results use Media View. |
+| **Collection host** | The owner's `manage-manifest.json` in Manage or `manifest.json` in Public. Library and Catalogue read Selected when their star filter is active. Catalogue uses the prepared Gallery report/search data for Gallery matches. | A Work or other document link opens its by-ID payload. Collection links can carry the invoking document order. Gallery results use Media View. |
 
 The app retains the tree independently of the current results list. In the visible tree, it opens the current row's ancestors and moves the row into view when needed. While results cover the tree it tracks the current target without expanding or scrolling it. Clearing Search, closing a saved list or toggling Recent off reveals that target. Manage Index Actions and Position are disabled while results occupy the Index. Main-pane document controls follow their own capability rules. [Workspace provider](../../docs-viewer/runtime/js/shared/docs-viewer-workspace-provider.js) · [Recent payload](Generated_Data_Contracts.md#recent-contract) · [Runtime](Docs_Viewer_Runtime.md#document-action-policy)
 
 In side-by-side layouts, Public and Manage use the same 20rem Index width across collections, document views, Search and Recent. Both readers use a collapsible Index at viewport widths up to 820px, or up to 960px when the viewport height is below 35rem. It starts with its search row and an expand button. Search, shared search URLs and Recent open the retained list. Opening a document or collection from the list collapses it. Rotation preserves the open or closed state for the next time the compact layout is shown, and Back restores the previous disclosure state. The collection button sits above the displayed document when available. [Reader layout](../../docs-viewer/static/css/docs-viewer.css) · [Mobile layout implementation](../deliveries/Mobile_Layouts.md#how-css-and-javascript-work-together)
 
-In Manage, the 13 management reports sit under **Reports** after *about*. Expand the branch to browse them in their existing order. Opening a report by link reveals its row in the tree. The Reports parent and its descendants are excluded from public navigation. [Ordinary hierarchy](Source_Organisation.md#document-and-collection-identity)
+In Manage, select **Reports** after *about* to open its page and expand the child reports in the Index. The Index stays open on compact screens until you select a report. Selecting **Reports** again leaves the branch open. Use the triangle to collapse or expand it independently. Opening a report by link reveals its row in the tree. The Reports parent and its descendants are excluded from public navigation. [Ordinary hierarchy](Source_Organisation.md#document-and-collection-identity)
 
 ## Choosing A Scope
 
@@ -89,7 +89,7 @@ Manage lists the `.json` filenames in `working/source/saved-searches/` beneath t
 
 A collection report loads the exact configured manifest and sorts and filters the loaded rows. Opening a direct ordinary or collection document route uses its by-ID payload independently of the list. Manage applies committed document effects to its retained lists. Authored artwork uses the document's assigned thumbnail. Catalogue thumbnails use the Work ID and the configured rendition policy. Collection lists display thumbnails as centre-cropped squares using the saved images. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) · [Collection manifests](Generated_Data_Contracts.md#collection-manifest-ownership) · [Thumbnail assignment](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
-Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Context puts matching starred documents above the regular rows on page one or at the top of the full list. The number of regular rows determines whether Context has a second page.
+Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context leave the list order and page boundaries unchanged.
 
 ### Concepts Collection Browsing
 
@@ -115,6 +115,8 @@ In Manage, **Select** shows a separate checkbox centred above each tile and hold
 
 Public Library defaults to A–Z. **Shuffle** orders the loaded documents randomly in the browser and returns the list to its first page. The tab snapshot stores the shuffle seed with the current page so returning from a document restores the same order for the same manifest, even when the report is rebuilt. Switch back to A–Z, then use **Shuffle** again for a new order. Manage Library offers A–Z and Last added. [Browsing projector](../../docs-viewer/runtime/js/shared/docs-collection-browsing.js)
 
+The **Selected Documents** star filters the current Library order to IDs in [Selected Documents](Source_Organisation.md#selected-documents). The report reads membership on first use or when restoring an active filter. It reuses that list while open and applies star changes from Manage. Sorting, paging and **Previous** and **Next** use the matching documents. Turn the filter off to restore the earlier page, display mode, sort, Shuffle order and scroll position.
+
 ### Catalogue Collection Browsing
 
 The **Painting**, **Video** and **Writing** icons at the end of the Catalogue search toolbar open their curated Galleries directly in Media View. The report binds them to Gallery IDs `362`, `363` and `365` and loads the selected Gallery when opened. **Back to document** restores the report and returns focus to the shortcut. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js)
@@ -125,7 +127,9 @@ The Catalogue host uses the Catalogue document manifest for Work IDs, titles and
 
 Unfiltered List starts with up to 64 of the latest Works. **Shuffle** advances that mode's selection. The rolling Gallery has its own cycle, adding a column of eight and keeping up to eight columns. Switching back to List restores its displayed Works and scroll. The tab remembers the view and displayed Work IDs. A successful Manage Regenerate resets to the default List. The **Open selection in Media View** action uses the unfiltered List sequence. [Shuffle data and cycles](Catalogue_Shuffle_Randomness.md) · [Discovery grid](Catalogue_Media_View.md#discovery-grid)
 
-The Catalogue query uses `catalogue-search` on its host URL, independently of Index `q`. An explicit Catalogue search link applies that query and opens its first page. Manage **Copy search link** supplies a shareable relative Markdown link for a nonempty query. A retained Back uses the report's saved page and controls. [Collection report state](../../docs-viewer/runtime/js/shared/docs-collection-report-state.js)
+**Selected Works** reads [Selected Documents](Source_Organisation.md#selected-documents) on demand. Manage reads the Working list each time you turn the filter on so that changes from Studio appear. The public report reuses the published selection during its lifetime. A retained Manage list receives star changes from Work documents. The report filters the full manifest by Catalogue ID, then shows the matching Works in the current title or Last added order. The query narrows Works by title or ID. Paging, Previous and Next, and Media View use that same Work sequence. Switching off the filter restores the previous search, page, sort, List or grid and scroll position.
+
+The ordinary Catalogue query uses `catalogue-search` on its host URL, independently of Index `q`. An explicit Catalogue search link applies that query and opens its first page. Manage **Copy search link** supplies a shareable relative Markdown link for a nonempty query. Selected Works keeps the filter and its query in the tab's report state and disables copying an ordinary Catalogue search link. A retained Back uses the report's saved page and controls. [Collection report state](../../docs-viewer/runtime/js/shared/docs-collection-report-state.js)
 
 ## Exact Document Navigation And Return
 
@@ -140,7 +144,7 @@ The Catalogue query uses `catalogue-search` on its host URL, independently of In
 
 ### Collection Previous And Next
 
-Same-tab collection links capture their invoking order. Previous and Next use that order across report pages, including starred Context documents followed by other matches. Concepts uses the filtered A–Z tile order in Public and the current filtered tile order in Manage. Catalogue uses its displayed List, captured rolling grid order or matching Work sequence from its own search. Gallery results activate Media View independently. Book uses the saved Manage Tree or the generated web TOC sequence. The TOC host can supply that sequence on direct entry to the TOC. [Collection navigation](../../docs-viewer/runtime/js/shared/docs-viewer-collection-navigation.js) · [Book source and placement](Source_Organisation.md#book-source-and-provenance)
+Same-tab collection links capture their invoking order. Previous and Next use that order across report pages, including the filtered Library sequence. Concepts uses the filtered A–Z tile order in Public and the current filtered tile order in Manage. Catalogue uses its displayed List, captured rolling grid order or matching Work sequence from its own search. Gallery results activate Media View independently. Book uses the saved Manage Tree or the generated web TOC sequence. The TOC host can supply that sequence on direct entry to the TOC. [Collection navigation](../../docs-viewer/runtime/js/shared/docs-viewer-collection-navigation.js) · [Book source and placement](Source_Organisation.md#book-source-and-provenance)
 
 ### Authored Page Breaks
 

@@ -680,6 +680,11 @@ span.studioUi__input--readonlyDisplay {
 .studioUi__icon--link { mask-image: url("/docs-viewer/static/icons/link.svg"); }
 .studioUi__icon--list { mask-image: url("/docs-viewer/static/icons/list.svg"); }
 .studioUi__icon--image { mask-image: url("/docs-viewer/static/icons/image.svg"); }
+.studioUi__icon--star { mask-image: url("/docs-viewer/static/icons/star.svg"); }
+[aria-pressed="true"] > .studioUi__icon--star {
+  mask-image: url("/docs-viewer/static/icons/star-filled.svg");
+  background-color: #f4c430;
+}
 .studioUi__icon--images,
 .catalogueWorkBrowseSearch--gallery > .sharedSearchField__icon {
   mask-image: url("/docs-viewer/static/icons/images.svg");

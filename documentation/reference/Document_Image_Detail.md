@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261018-191000-687cad
 title: Document Image Detail
 added_date: "2026-10-18 19:10:00"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: Open a document image in Content Detail with a click, tap or keyboard.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -23,7 +23,7 @@ Click or tap the image, or focus it and press Enter or Space. Image detail uses 
 
 For a prepared raster, Image detail loads the largest display rendition or its preserved original-resolution WebP. Use **Open in new tab** to inspect the same file at full resolution. **Back to document** restores the passage, scroll position and keyboard focus. [Catalogue Media View](Catalogue_Media_View.md)
 
-Choose **Preserve original resolution** when adding or replacing a raster wider than 1600px that readers need to inspect closely. The generated figure carries its detail target when **Image detail** is selected. Manage and Public fetch it when the reader opens the image. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail adapter](../../docs-viewer/runtime/js/shared/docs-viewer-image-detail.js)
+Choose **Prepare full-resolution WebP** when adding or replacing a raster wider than 1600px that readers need to inspect closely. The generated figure carries its detail target when **Image detail** is selected. Manage and Public fetch it when the reader opens the image. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) · [Image detail adapter](../../docs-viewer/runtime/js/shared/docs-viewer-image-detail.js)
 
 ## Theme-aware SVG images
 

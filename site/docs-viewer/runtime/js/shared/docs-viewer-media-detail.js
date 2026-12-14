@@ -744,6 +744,7 @@ export function createDocsViewerMediaDetailAdapter() {
 
     function renderGallery(gallery) {
       var page = docsViewerMediaGalleryPage(gallery, galleryPage);
+      galleryPage = page.pageIndex;
       var container = documentRef.createElement("div");
       container.className = "docsViewer__mediaDetailFigure";
       var canvas = documentRef.createElement("div");
@@ -851,7 +852,7 @@ export function createDocsViewerMediaDetailAdapter() {
       viewport.replaceChildren(grid
         ? renderGallery(current)
         : renderWork(current));
-      viewport.setAttribute("aria-label", current.label + (grid && groupTarget(current.target) && current.members.length
+      viewport.setAttribute("aria-label", current.label + (grid && current.members.length
         ? ", page " + (galleryPage + 1) : ""));
       section.setAttribute("data-docs-media-kind", current.target.kind);
       section.setAttribute("data-docs-media-id", current.target.id);
@@ -861,9 +862,9 @@ export function createDocsViewerMediaDetailAdapter() {
     }
 
     function selectGalleryPage(pageIndex) {
-      if (!isCurrent() || !groupTarget(current.target)) return;
-      galleryPage = docsViewerMediaGalleryPage(supplied.gallery, pageIndex).pageIndex;
-      selectTarget(supplied.gallery.target);
+      if (!isCurrent() || current !== supplied.gallery) return;
+      galleryPage = pageIndex;
+      selectTarget(current.target);
     }
 
     async function selectTarget(target) {

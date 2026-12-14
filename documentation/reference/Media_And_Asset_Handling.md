@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -20,7 +20,9 @@ Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collecti
 
 ## Image Catalogue Import
 
-Open **Actions → Image Catalogue** in Manage. Choose an image to see its preview, display name, catalogue stem, prepared format and saved uses. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
+In Manage, choose **Image Catalogue** immediately before **Actions** in the top toolbar. Choose an image to see its preview, display name, catalogue stem, prepared format and saved uses. **Save** changes the display name only. **Back to document** returns to the invoking document or report. **Open in new tab** opens the selected image alongside the document.
+
+Choose ⓘ beside **Open in new tab** for [Image Catalogue help](../guide/Image_Catalogue_Help.md). The guide opens in a separate tab and links to the [full-resolution WebP recipe](../recipes/When_To_Preserve_Original_Resolution.md). With management enabled, the local Docs service renders these Markdown files at `/docs/help/image-catalogue/` and `/docs/help/image-catalogue/resolution/`. Reload the help page after editing either file.
 
 The catalogue and the **Doc image** picker share the same filters. Select a collection icon to see images assigned to it. **All images** includes every image, even those without a collection. **Unused** shows every image with no saved document uses anywhere in Working. Search narrows the active list by display name, catalogue stem or original filename.
 
@@ -34,13 +36,21 @@ In the Image Catalogue, right-click an image row or focus it and press **Shift+F
 
 Under **Collection** in the same menu, the check mark shows the current assignment. Choose another collection or **None** to clear it. The change saves immediately. Collection is a way to organise the list. For example, an illustration assigned to Library can appear in both Context and Concepts. **Used in** shows the actual saved references, and removing them all leaves the Library assignment intact.
 
-Choose **Import image** and select a file. Review the proposed lowercase filename without its extension. For a raster, **Preserve original resolution** adds a full-size WebP when the source exceeds 1600 pixels in width. Import always keeps the original file. If the stem already exists, the dialog shows both filenames and the saved uses. Choose **Replace** to update every saved use, enter a different stem to keep both images or choose **Cancel** to leave the catalogue unchanged.
+Choose **Import image** and select a file. Review the proposed lowercase filename without its extension. For a raster, **Prepare full-resolution WebP** adds a full-size WebP when the source exceeds 1600 pixels in width. Import always keeps the original file. If the stem already exists, the dialog shows both filenames and the saved uses. Choose **Replace** to update every saved use, enter a different stem to keep both images or choose **Cancel** to leave the catalogue unchanged.
 
 The [local service](../../docs-viewer/services/docs_image_catalogue.py) saves the selected bytes under `working/assets/media/image-catalogue/originals/`, the responsive WebP set or sanitized SVG under `prepared/`, and the record in `images.json`. The private Docs backup includes this folder. Importing a new image changes only the Working catalogue.
 
+### Duplicate an image
+
+Right-click the source row and choose **Duplicate image…**. Edit the suggested filename without its extension, for example changing `rgb-copy` to `rgb-trimmed`. Choose an unused name across the catalogue. Keep the `-themed` ending on a themed SVG.
+
+The catalogue selects the new image and uses its new filename stem as the initial display name. It keeps the source collection, original filename history and resolution setting. The copy starts **Unused**. It has independent copies of all prepared files and the managed original when one exists. An image with only prepared files still supports **Attach original…**.
+
+For a different crop, use **Show in Finder** on the duplicate, edit its original in place, then choose **Prepare image…** on the duplicate. Until then the preview shows the copied prepared image. In Source, choose **Edit image or link → Change…** on the existing image, select the duplicate and save. Other occurrences keep the original.
+
 ### Import a folder
 
-In **Image Catalogue**, select a collection and choose **Import folder**. Choose the folder containing the finished images. The review lists supported images directly inside it in natural filename order. Hidden files, other formats and subfolders are ignored. Check the proposed filenames and the total size of the ready images. **Preserve original resolution** applies to all eligible raster images in this import.
+In **Image Catalogue**, select a collection and choose **Import folder**. Choose the folder containing the finished images. The review lists supported images directly inside it in natural filename order. Hidden files, other formats and subfolders are ignored. Check the proposed filenames and the total size of the ready images. **Prepare full-resolution WebP** applies to all eligible raster images in this import.
 
 Folder import never replaces an existing image. The review marks existing catalogue stems as skipped. If two files in the folder would produce the same stem, both are skipped. For example, `Study 1.jpg` and `study-1.tif` both become `study-1`. Rename one file or use **Import image** to choose a different stem. To update an existing image, use **Re-import…**.
 
@@ -58,10 +68,10 @@ Check **Used in** before changing an image. The [image service](../../docs-viewe
 
 - **Rename file** changes the catalogue stem. Enter an unused name with lowercase letters, digits and single hyphens. Keep the `-themed` ending on a theme-aware SVG. Working renames managed files, reuses the prepared bytes and updates active image paths in saved Markdown. The source filename, display name, document dates, alt text, captions and layout stay intact.
 - Right-click the image row and choose **Show in Finder** to select the current original on your Mac, including after a catalogue rename. Edit it in place and save with the same name and format. The prepared copies stay unchanged until you choose **Prepare image…**.
-- **Prepare image…** shows the stored filename and affected documents. For a raster, review **Preserve original resolution**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
+- **Prepare image…** shows the stored filename and affected documents. For a raster, review **Prepare full-resolution WebP**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
 - **Re-import…** lets you choose a replacement file with any name under the existing catalogue stem. Import’s **Replace** action uses the same preparation and delivery process. A raster/SVG switch changes the saved media family and extension for every use.
 - **Attach original…** appears when Working has no separate original. It stores the chosen source privately and leaves prepared files and documents unchanged. **Show in Finder** and **Prepare image…** then become available.
-- **Delete image** remains available only for an unused image. To change a single occurrence, import a distinct image and choose it through **Edit image or link**.
+- **Delete image** remains available only for an unused image. To change a single occurrence, [duplicate the image](#duplicate-an-image) or import a distinct one and choose it through **Edit image or link**.
 
 After **Prepare image…**, **Re-import…** or **Replace**, open Image Catalogue tabs refresh the preview and thumbnail wherever the picture changed. Trimming an edge can change the preview while leaving the square thumbnail identical.
 
@@ -79,7 +89,7 @@ Working records distinct stems under collection and document ID in `working/gene
 
 ## Add A New Image Or Download
 
-1. Import any new pictures in **Actions → Image Catalogue**. In Source, choose **Insert image or link → Image → Doc image**. Choose an existing picture from the catalogue. Check the title, caption, layout and **Alt text and summary** for this occurrence. Choose **Image detail**, **No link**, or a [Work, Gallery or document](Document_And_Catalogue_References.md#docs-owned-images). A linked crop keeps its own file and saved use. Choose **Insert**.
+1. Import any new pictures in **Image Catalogue**. In Source, choose **Insert image or link → Image → Doc image**. Choose an existing picture from the catalogue. Check the title, caption, layout and **Alt text and summary** for this occurrence. Choose **Image detail**, **No link**, or a [Work, Gallery or document](Document_And_Catalogue_References.md#docs-owned-images). A linked crop keeps its own file and saved use. Choose **Insert**.
 2. For a download, choose **Add file** and review the link label. **Save** uploads only the downloads still referenced in the buffer, copies prepared images to the document's media paths, writes the source and awaits generation and publication handoff. Discard releases pending downloads.
 3. Use **Edit → Thumb** separately when the document needs artwork in collection lists. [Assigned document thumbnails](#assigned-document-thumbnails)
 
@@ -89,7 +99,7 @@ Choose the layout, **Body text** and either **Image detail** or **No link** once
 
 Confirm with **Insert 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image or link**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
 
-Raster import uses Studio’s WebP recipe. It prepares 800, 1200 and 1600 width targets and a centre-cropped 96 × 96 thumbnail. Small images keep their available width. **Preserve original resolution** adds a full-size detail file when the source is wider than 1600px. SVG is sanitized and stored as SVG. **Add file** keeps supported downloads such as PDF, ZIP, CSV, ordinary JSON/JSONL and supported Office files as opaque bytes. The Source upload limit is 64 MiB per file and combined, with a 1 MiB source/metadata limit and 1 MiB multipart overhead allowance. [Image processing](../../docs-viewer/services/docs_source_image_conversion.py) · [Upload limits](../../docs-viewer/services/docs_source_media_upload.py)
+Raster import uses Studio’s WebP recipe. It prepares 800, 1200 and 1600 width targets and a centre-cropped 96 × 96 thumbnail. Small images keep their available width. **Prepare full-resolution WebP** adds a full-size detail file when the source is wider than 1600px. SVG is sanitized and stored as SVG. **Add file** keeps supported downloads such as PDF, ZIP, CSV, ordinary JSON/JSONL and supported Office files as opaque bytes. The Source upload limit is 64 MiB per file and combined, with a 1 MiB source/metadata limit and 1 MiB multipart overhead allowance. [Image processing](../../docs-viewer/services/docs_source_image_conversion.py) · [Upload limits](../../docs-viewer/services/docs_source_media_upload.py)
 
 The token keeps its authored filename. For the catalogue reference `sheet.webp`, the primary filenames are `sheet-primary-800.webp`, `sheet-primary-1200.webp` and `sheet-primary-1600.webp`. The thumbnail is `sheet-thumb-96.webp` and the optional original-resolution file is `sheet-full.webp`. Working stores the source dimensions and full-size choice under `image-records/<doc_id>.json` beside the owner’s `img/` directory. Generation puts portable URLs and actual candidate widths in the document. The browser needs only the generated figure and the image it selects. [Working image records](../../docs-viewer/services/docs_image_renditions.py)
 

@@ -302,7 +302,14 @@ export function initDocsViewerRouteWorkflow(context) {
         collectionSequence: collectionSequenceForLink(anchor) })
         .then(function (target) {
           if (!target) return;
-          if (selectedFromIndex) context.selectIndexTarget(target);
+          if (selectedFromIndex) {
+            context.selectIndexTarget(target);
+            if (target.doc_id === context.root.dataset.reportsDocId) {
+              if (!index.expandedDocIds.has(target.doc_id)) context.toggleSidebarBranch(target.doc_id);
+              anchor.closest(".docsViewer__navItem").scrollIntoView({ block: "nearest", container: "nearest" });
+              return;
+            }
+          }
           if (selectedFromIndex || anchor.hasAttribute("data-result-doc-id")) {
             context.onIndexDocumentOpened(route.hash);
           }

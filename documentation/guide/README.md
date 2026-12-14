@@ -6,6 +6,8 @@ To use the public reader, start with [Find and read things](Find_And_Read_Things
 
 For examples you can paste while writing, open [Source editor help](Source_Editor_Help.md) from the ⓘ at the end of the Source toolbar.
 
+For image sizes, previews and editing a shared picture, open [Image Catalogue help](Image_Catalogue_Help.md) from the ⓘ beside **Open in new tab** in the Image Catalogue.
+
 ## Contents
 
 1. [How the site fits together](How_The_Site_Fits_Together.md) — the public website, the local apps and the source of each kind of data.

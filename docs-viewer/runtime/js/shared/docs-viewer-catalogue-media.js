@@ -88,12 +88,12 @@ export function catalogueWorkThumbnail(workId, title, settings) {
 }
 
 /** Carry the report's current selection into Media View in display order. */
-export function catalogueDiscoveryMediaPresentation(rows) {
+export function catalogueDiscoveryMediaPresentation(rows, label) {
   const target = { kind: "catalogue-discovery", id: "current" };
   return {
     schema_version: "docs_media_gallery_v1", target,
     gallery: {
-      target, label: "Catalogue Discovery",
+      target, label,
       members: rows.map(row => ({ target: { kind: "catalogue-work", id: row.workId },
         label: row.title, thumbnail: row.workThumbnail }))
     }

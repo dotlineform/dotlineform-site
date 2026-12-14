@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-10"
+last_updated: "2026-12-14"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -18,6 +18,14 @@ Startup sends separate Work and Series search requests. Work search reads canoni
 Member rows sort by title, with numeric title parts in natural order. A Music Gallery uses Track ID order. Click selects a Work, Shift-click selects a range, and Command-click toggles individual selections. The list uses exact Work IDs even when titles repeat.
 
 Choose **Find works…** beside **find work id** to search saved Works by title, Work ID, Medium or Series title. Each result shows a thumbnail, title, ID, Medium and Series. Choose a result to open it in the editor. The left panel keeps the Series or Gallery you were browsing. Reopening the finder restores the query and scroll position for this editor session and shows the latest saved values.
+
+## Star a Work
+
+Open one saved Work and use **Star Work** beside **Find works…**. The filled star means the Work belongs to [Selected Documents](Source_Organisation.md#selected-documents). Click it again to **Remove star**. Both actions take effect immediately and leave the current draft and Save state untouched.
+
+The editor reads the star when you open the Work. If you change it in Docs Manage, reopen the Work in Studio to see that change. For a new Work, complete **Refresh** in Studio and **Regenerate** in Catalogue, then reopen the Work. The star needs its Catalogue document. New and multiple selections have no star action.
+
+Use **Selected Works** in the [Catalogue report](Reader_Discovery_And_Return.md#catalogue-collection-browsing) to browse the selection. Star changes alone require no Refresh or Regenerate. Publish includes the selection in the public site data.
 
 ## Create And Save
 

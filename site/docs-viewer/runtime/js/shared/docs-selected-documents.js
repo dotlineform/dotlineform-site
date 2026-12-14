@@ -12,20 +12,30 @@ function selectedDocumentThumbnailMetadata(record, collection) {
   return {};
 }
 
-/** Order completed selection rows for report presentation. */
-function sortSelectedDocumentRows(rows) {
-  return rows.slice().sort(function (a, b) {
-    return b.last_updated.localeCompare(a.last_updated)
-      || (a.collection || "").localeCompare(b.collection || "")
-      || a.doc_id.localeCompare(b.doc_id);
-  });
-}
-
 /**
  * @typedef {{doc_id: string, title: string, last_updated: string, collection?: string, has_thumbnail?: boolean}} SelectedDocumentRow
- * @typedef {SelectedDocumentRow & {key: string, href: string, collectionIconUrl: string, thumbnailWorkId: string, thumbnailSrc: string}} PreparedSelectedDocumentRow
+ * @typedef {SelectedDocumentRow & {key: string, href: string, collectionTitle: string, sortTitle: string, collectionIconUrl: string, thumbnailWorkId: string, thumbnailSrc: string}} PreparedSelectedDocumentRow
  * @typedef {{rows: PreparedSelectedDocumentRow[], byKey: Map<string, PreparedSelectedDocumentRow>}} SelectedDocumentsData
  */
+
+const sorter = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+// Keep grouped numbers such as 10,000 together for numeric comparison only.
+function titleForSort(title) {
+  return title.replace(/\b\d{1,3}(?:,\d{3})+\b/g, number => number.replaceAll(",", ""));
+}
+
+/** Sort the prepared view in place. Only the primary column changes direction.
+ * @param {PreparedSelectedDocumentRow[]} rows
+ * @param {"collection"|"title"} key
+ * @param {"asc"|"desc"} direction
+ */
+export function sortSelectedDocumentRows(rows, key, direction) {
+  const [primary, secondary] = key === "collection" ? ["collectionTitle", "sortTitle"] : ["sortTitle", "collectionTitle"];
+  const sign = direction === "desc" ? -1 : 1;
+  rows.sort((a, b) => sign * sorter.compare(a[primary], b[primary])
+    || sorter.compare(a[secondary], b[secondary]) || a.key.localeCompare(b.key));
+}
 
 function selectedKey(collection, docId) {
   return (collection || "") + "/" + docId;
@@ -39,20 +49,23 @@ function thumbnailWorkId(row) {
 /** Prepare completed rows once; exact route ownership remains with the reader.
  * @param {SelectedDocumentRow[]} rows Saved selection rows, without another schema audit.
  * @param {function(string, {collection: string}): string} viewerUrlForDocument Active reader's route owner.
- * @param {Map<string, {iconUrl: string}>} collectionsById Configured collection artwork.
- * @returns {SelectedDocumentsData} Ordered view-owned rows with indexed identities.
+ * @param {Map<string, {title: string, iconUrl: string}>} collectionsById Configured collection names and artwork.
+ * @returns {SelectedDocumentsData} View-owned rows with indexed identities.
  */
 export function prepareSelectedDocuments(rows, viewerUrlForDocument, collectionsById) {
-  const prepared = rows.map((row) => ({
-    ...row, key: selectedKey(row.collection, row.doc_id),
-    href: viewerUrlForDocument(row.doc_id, { collection: row.collection || "" }),
-    collectionIconUrl: row.collection ? collectionsById.get(row.collection).iconUrl : "",
-    thumbnailWorkId: thumbnailWorkId(row), thumbnailSrc: ""
-  }));
-  return { rows: sortSelectedDocumentRows(prepared), byKey: new Map(prepared.map((row) => [row.key, row])) };
+  const prepared = rows.map(row => {
+    const collection = row.collection ? collectionsById.get(row.collection) : { title: "Index", iconUrl: "" };
+    return {
+      ...row, key: selectedKey(row.collection, row.doc_id), sortTitle: titleForSort(row.title),
+      href: viewerUrlForDocument(row.doc_id, { collection: row.collection || "" }),
+      collectionTitle: collection.title, collectionIconUrl: collection.iconUrl,
+      thumbnailWorkId: thumbnailWorkId(row), thumbnailSrc: ""
+    };
+  });
+  return { rows: prepared, byKey: new Map(prepared.map((row) => [row.key, row])) };
 }
 
-/** Apply one committed effect; title/thumbnail updates do not affect date ordering.
+/** Apply one committed effect. Only title changes affect the sort keys.
  * Authored thumbnail assignments still reload on a committed update. Deletion
  * preserves the remaining order. Membership additions remain with normal reload.
  * @param {SelectedDocumentsData} data Prepared retained-view state, mutated in place.
@@ -68,15 +81,16 @@ export function applySelectedDocumentChange(data, change) {
     return { row, deleted: true, thumbnailChanged: false };
   }
   const metadata = selectedDocumentThumbnailMetadata(change.record, change.target.collection || "");
-  const orderChanged = row.last_updated !== change.record.last_updated;
+  const titleChanged = row.title !== change.record.title;
   const thumbnailChanged = metadata.has_thumbnail === true
     || row.has_thumbnail !== metadata.has_thumbnail;
-  if (!orderChanged && !thumbnailChanged && row.title === change.record.title) return null;
-  row.title = change.record.title;
-  row.last_updated = change.record.last_updated;
+  if (!titleChanged && !thumbnailChanged) return null;
+  if (titleChanged) {
+    row.title = change.record.title;
+    row.sortTitle = titleForSort(row.title);
+  }
   delete row.has_thumbnail;
   Object.assign(row, metadata);
   row.thumbnailWorkId = thumbnailWorkId(row);
-  if (orderChanged) data.rows = sortSelectedDocumentRows(data.rows);
   return { row, deleted: false, thumbnailChanged };
 }

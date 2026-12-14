@@ -102,11 +102,11 @@ class StudioAppRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixin
         if path == "/studio/runtime-config.json":
             self.send_json(runtime_config(self.repo_root))
             return
-        if self.is_catalogue_media_path(path):
-            self.send_catalogue_media(path)
-            return
         if path.startswith("/studio/api/catalogue/"):
             self.send_catalogue_api_json(path.removeprefix("/studio/api/catalogue"), query)
+            return
+        if self.is_catalogue_media_path(path):
+            self.send_catalogue_media(path)
             return
         if self.is_studio_shell_route(path):
             self.send_studio_shell()

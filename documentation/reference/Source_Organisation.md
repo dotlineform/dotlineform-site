@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-000000-8fd731
 title: Source Organisation
 added_date: "2026-04-23 00:00:00"
-last_updated: "2026-12-12"
+last_updated: "2026-12-14"
 summary: Working source and generated storage, one read-only Preview snapshot, and exact collection and media ownership.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -166,7 +166,11 @@ In Manage, use **Star** or **Remove star** on the displayed document. `POST /doc
 
 The saved `docs_selected_v1` list carries each `doc_id`, `title` and date-only `last_updated`. Collection rows add `collection` and `report_doc_id`. Build refreshes matching selected rows from built documents. Thumbnail assignment updates the selected row's saved thumbnail presence. Delete removes actual deleted targets, including ordinary descendants. Catalogue artwork derives from the five-digit Work ID.
 
-The [Selected Documents report](/docs/?doc=d-20261111-114105-553436) reads the saved Working list when opened. It shows the most recently updated rows first, with collection and document ID breaking ties. Its [data owner](../../docs-viewer/runtime/js/shared/docs-selected-documents.js) prepares exact document links and thumbnail choices, and its [report](../../docs-viewer/runtime/js/reports/selected-documents-report.js) updates known rows from committed effects. It reuses that state across retained navigation. Catalogue thumbnails need at most one policy read for the view.
+The [Studio Work editor](Catalogue_Work_Editor.md#star-a-work) changes the same membership using collection `catalogue` and the five-digit Work ID as `doc_id`. In Manage and Public, [Selected Works in Catalogue](Reader_Discovery_And_Return.md#catalogue-collection-browsing) and [Selected Documents in Library](Reader_Discovery_And_Return.md#library-collection-browsing) match starred IDs from their own collection against the current manifest. Other collections keep their usual list order. Manage-only collections such as Project Notes have no star action because the shared selection is published.
+
+The [Selected Documents report](/docs/?doc=d-20261111-114105-553436) opens in ascending collection order, with ordinary documents under Index. The controls above the collection icons and titles show ▲ for ascending, ▼ for descending and a dash for the other sort. Choose the dash to switch to that column in ascending order, or the arrow to reverse the active column. Ties use the other column in ascending order. Titles sort numerically where applicable, including numbers such as 10,000.
+
+The [data owner](../../docs-viewer/runtime/js/shared/docs-selected-documents.js) prepares exact document links, thumbnail choices and sort keys. The [report](../../docs-viewer/runtime/js/reports/selected-documents-report.js) reorders the existing rows in the browser, retains the selected order on return and updates known rows from committed effects. Catalogue thumbnails need at most one policy read for the view.
 
 Star changes queue the shared Selected artifact. Publish copies the canonical file unchanged to `preview/documents/selected.json` and `site/assets/data/docs/selected.json`. The current report host is excluded from public navigation. Its exclusion does not filter the Selected artifact, so star only targets whose row metadata may be published. [Shared publication](../../docs-viewer/services/docs_selected_publication.py) · [Report hosts](Reports.md#current-reports)
 

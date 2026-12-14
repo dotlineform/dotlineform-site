@@ -143,7 +143,7 @@ export async function openWorkById(state, requestedWorkId, context) {
   if (!record) {
     throw new Error(`work source missing record for ${workId}`);
   }
-  context.setLoadedWorkRecord(workId, record);
+  context.setLoadedWorkRecord(workId, record, lookup.star);
 }
 
 /** Bind Work lookup; the explicit × also releases an unsaved New Work draft. */

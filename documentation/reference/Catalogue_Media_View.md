@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260903-154141-7c9e4b
 title: Catalogue Media View
 added_date: "2026-09-03 15:41:41"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: Exact Work and Gallery links, responsive images and film playback, Gallery navigation and static-consumer boundaries.
 ui_status: done
 parent_id: d-20260519-000000-a0da45
@@ -54,7 +54,7 @@ A prepared track shows its cover and a native audio control beneath it in the Ca
 
 ## Discovery Grid
 
-In the unfiltered Catalogue **List**, **Open selection in Media View** passes its displayed IDs, titles and thumbnails in order for up to 64 Works. **Catalogue Discovery** returns from a Work to that grid. Outer Back returns to the List opener. The rolling Catalogue Gallery opens Work documents directly. [Reader workflow](../guide/Find_And_Read_Things.md)
+In the unfiltered Catalogue **List**, **Open selection in Media View** passes its displayed IDs, titles and thumbnails in order for up to 64 Works. With **Selected Works** active it passes every matching Work across report pages in the current sort order. From a Work, use **Catalogue Discovery** or **Selected Works** to return to the corresponding grid. Outer Back returns to the List opener. The rolling Catalogue Gallery opens Work documents directly. [Reader workflow](../guide/Find_And_Read_Things.md)
 
 ## Data and consumers
 

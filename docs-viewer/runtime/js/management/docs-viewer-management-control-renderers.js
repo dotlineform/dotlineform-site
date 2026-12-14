@@ -21,6 +21,10 @@ function renderDocumentControl(context, { domId, artwork, dialog, href }) {
 
 export function createDocsViewerManagementControlRenderers() {
   return {
+    "image-catalogue": context => renderDocumentControl(context, {
+      domId: "docsViewerManageImageCatalogueButton",
+      artwork: "images"
+    }),
     "recent-exclusions-open": context => renderDocumentControl(context, {
       domId: "docsViewerRecentExclusionsOpenButton",
       artwork: "file-code-corner"

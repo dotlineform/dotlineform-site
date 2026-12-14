@@ -12,7 +12,7 @@ function imageSource(file, suffixes, maxBytes) {
 const resolutionOption = `
   <label class="docsViewer__field docsViewer__field--checkbox">
     <input class="docsViewer__checkboxInput" name="preserve" type="checkbox">
-    <span class="docsViewer__fieldLabel">Preserve original resolution</span>
+    <span class="docsViewer__fieldLabel">Prepare full-resolution WebP</span>
   </label>`;
 
 function savedUses(catalogue, stem) {
@@ -235,21 +235,32 @@ export function chooseCatalogueImageImport(catalogue, options) {
   });
 }
 
-export function renameCatalogueImage(catalogue, { root, stem, client, restoreFocus }) {
+/** Rename and Duplicate both need an unused catalogue stem with the same file type. */
+export function chooseCatalogueImageName(catalogue, { root, stem, client, restoreFocus, operation }) {
   const image = catalogue.images[stem];
-  const count = catalogue.uses.get(stem)?.size || 0;
-  const usage = count === 1 ? "one saved document" : count + " saved documents";
   const themed = image.filename.endsWith("-themed.svg");
+  const duplicate = operation === "duplicate";
+  const title = duplicate ? "Duplicate image" : "Rename file";
+  const suggestion = duplicate ? (themed ? stem.replace(/-themed$/, "-copy-themed") : stem + "-copy") : stem;
+  let note;
+  if (duplicate) {
+    const files = image.original ? "the original and prepared files" : "the prepared files";
+    note = `Copy ${files} for “${image.filename}”. The copy keeps the collection and starts unused.`;
+  } else {
+    const count = catalogue.uses.get(stem)?.size || 0;
+    const usage = count === 1 ? "one saved document" : count + " saved documents";
+    note = `Rename “${image.filename}” in Working${count ? " and update " + usage : ""}. The original filename and display name stay the same.`;
+  }
   return openDocsViewerManagementModal({
-    root, restoreFocus, title: "Rename file", size: "compact", focusSelector: '[name="new-stem"]',
+    root, restoreFocus, title, size: "compact", focusSelector: '[name="new-stem"]',
     bodyHtml: `
-      <p class="docsViewer__modalNote">Rename “${escapeHtml(image.filename)}” in Working${count ? " and update " + usage : ""}. The original filename and display name stay the same.</p>
+      <p class="docsViewer__modalNote">${escapeHtml(note)}</p>
       <label class="docsViewer__field">
         <span class="docsViewer__fieldLabel">Filename without extension</span>
-        <input class="docsViewer__fieldInput" name="new-stem" type="text" value="${escapeHtml(stem)}" spellcheck="false" autocomplete="off">
+        <input class="docsViewer__fieldInput" name="new-stem" type="text" value="${escapeHtml(suggestion)}" spellcheck="false" autocomplete="off">
       </label>
       <p class="docsViewer__modalNote small" data-role="selection" aria-live="polite"></p>`,
-    actions: [{ role: "modal-cancel", label: "Cancel" }, { role: "modal-primary", label: "Rename file", disabled: true }],
+    actions: [{ role: "modal-cancel", label: "Cancel" }, { role: "modal-primary", label: title, disabled: true }],
     onOpen(api) {
       const input = api.host.querySelector('[name="new-stem"]');
       const primary = api.host.querySelector('[data-role="modal-primary"]');
@@ -269,7 +280,7 @@ export function renameCatalogueImage(catalogue, { root, stem, client, restoreFoc
     },
     async onSubmit(api) {
       const newStem = api.host.querySelector('[name="new-stem"]').value;
-      const result = await fetchManagementJson("/docs/image-catalogue/rename", "POST", { stem, new_stem: newStem }, client);
+      const result = await fetchManagementJson("/docs/image-catalogue/" + operation, "POST", { stem, new_stem: newStem }, client);
       return { confirmed: true, result };
     }
   });

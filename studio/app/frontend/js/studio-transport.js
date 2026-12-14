@@ -4,6 +4,7 @@ const CATALOGUE_WRITE_ENDPOINTS = Object.freeze({
   createWork: "/studio/api/catalogue/work/create",
   createWorkBatch: "/studio/api/catalogue/work/create-batch",
   saveWork: "/studio/api/catalogue/work/save",
+  setWorkSelected: "/studio/api/catalogue/work/set-selected",
   preparePlayback: {
     video: "/studio/api/catalogue/work/prepare-video",
     audio: "/studio/api/catalogue/work/prepare-audio"

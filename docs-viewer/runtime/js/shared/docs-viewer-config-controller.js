@@ -36,8 +36,7 @@ export function initDocsViewerConfigController(context) {
       iconUrl: new URL("../../../static/icons/" + icon + ".svg", import.meta.url).href,
       reportHostDocId: reportHostDocId,
       manifestUrl: manifestUrl,
-      byIdUrlBase: byIdUrlBase,
-      pinStarredDocuments: rawCollection.pin_starred_documents === true
+      byIdUrlBase: byIdUrlBase
     };
     return record;
   }

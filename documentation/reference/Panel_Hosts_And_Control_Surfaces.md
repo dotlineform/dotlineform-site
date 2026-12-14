@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260528-224754-964108
 title: Panel Hosts and Control Surfaces
 added_date: "2026-05-28 22:47:54"
-last_updated: "2026-12-12"
+last_updated: "2026-12-14"
 summary: Current panel lifecycle, five control surfaces and exact caller-owned targets.
 parent_id: d-20260424-000000-50b63f
 
@@ -19,7 +19,7 @@ Docs Viewer has three regions, Index, Main and Info, and five registered control
 | `index-lists` | Search input, Portfolio selection and Recent in the Index header |
 | `index-view` | Controls for the active Index view, currently Manage's Recent-exclusions shortcut |
 | `main-view` | Displayed-document actions, Source mode and Content Detail return controls |
-| `app-management` | Manage's workspace Actions menu |
+| `app-management` | Manage’s Image Catalogue button and workspace Actions menu |
 | `app-viewer` | App-level contributions such as Review's composite package controls |
 | Panel chrome | Info close/status; layout-owned presentation |
 | Mounted report/component | Collection search, sort, Select/Actions, row actions and modal controls |

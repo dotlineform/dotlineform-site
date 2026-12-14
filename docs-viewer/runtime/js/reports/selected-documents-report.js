@@ -1,4 +1,4 @@
-import { applySelectedDocumentChange, prepareSelectedDocuments } from "../shared/docs-selected-documents.js";
+import { applySelectedDocumentChange, prepareSelectedDocuments, sortSelectedDocumentRows } from "../shared/docs-selected-documents.js";
 import { appendCollectionThumbnail, loadCatalogueCollectionThumbnailSettings } from "../shared/docs-collection-browsing.js";
 import { catalogueWorkThumbnail } from "../shared/docs-viewer-catalogue-media.js";
 import { requestUrl } from "../shared/docs-viewer-asset-url.js";
@@ -18,6 +18,47 @@ export async function mountSelectedDocumentsReport(context) {
   const pendingThumbnails = new Set();
   root.dataset.reportId = "selected_documents";
   root.dataset.reportColumns = "1";
+
+  const table = documentRef.createElement("div");
+  table.className = "docsViewerReport__table";
+  const head = documentRef.createElement("div");
+  head.className = "docsViewerReport__toolbar docsViewerReport__selectedSort";
+  head.setAttribute("role", "group");
+  head.setAttribute("aria-label", "Sort selected documents");
+  const list = documentRef.createElement("ul");
+  list.className = "docsViewerReport__rows";
+  table.append(head, list);
+  const items = new WeakMap();
+  let sortKey = "collection";
+  let sortDir = "asc";
+  const controls = [["collection", "Collection"], ["title", "Title"]].map(([key, label]) => {
+    const button = documentRef.createElement("button");
+    button.type = "button";
+    button.className = "docsViewer__toolbarIconButton";
+    button.dataset.reportSort = key;
+    button.addEventListener("click", () => {
+      sortDir = key === sortKey && sortDir === "asc" ? "desc" : "asc";
+      sortKey = key;
+      renderOrder();
+    });
+    head.appendChild(button);
+    return { key, label, button };
+  });
+
+  // Move existing links and images so sorting never prepares thumbnails again.
+  function renderOrder() {
+    for (const { key, label, button } of controls) {
+      const active = key === sortKey;
+      button.textContent = active ? (sortDir === "asc" ? "▲" : "▼") : "–";
+      button.title = `Sort by ${label} ${active && sortDir === "asc" ? "descending" : "ascending"}`;
+      button.dataset.state = active ? "active" : "";
+      button.setAttribute("aria-label", active
+        ? `${button.title}. Currently sorted ${sortDir === "asc" ? "ascending" : "descending"}.`
+        : button.title);
+    }
+    sortSelectedDocumentRows(data.rows, sortKey, sortDir);
+    list.replaceChildren(...data.rows.map(row => items.get(row)));
+  }
 
   function prepareThumbnail(row, revision) {
     pendingThumbnails.delete(row);
@@ -45,14 +86,14 @@ export async function mountSelectedDocumentsReport(context) {
   function render() {
     if (released) return;
     const reserveThumbnailSpace = data.rows.some((row) => row.thumbnailSrc);
-    const list = documentRef.createElement("ul");
-    list.className = "docsViewerReport__rows";
+    table.classList.toggle("docsViewerReport__table--thumbnails", reserveThumbnailSpace);
     data.rows.forEach(function (row) {
       const item = documentRef.createElement("li");
       item.className = "docsViewerReport__row";
       const link = documentRef.createElement("a");
       link.className = "docsViewerReport__cellLink docsViewerReport__collectionButton";
       link.href = row.href;
+      link.setAttribute("aria-label", row.title ? `${row.title}, ${row.collectionTitle}` : row.collectionTitle);
       const icon = documentRef.createElement("span");
       icon.className = "docsViewer__listIcon";
       icon.setAttribute("aria-hidden", "true");
@@ -65,10 +106,12 @@ export async function mountSelectedDocumentsReport(context) {
       title.textContent = row.title;
       link.appendChild(title);
       item.appendChild(link);
-      list.appendChild(item);
+      items.set(row, item);
     });
-    if (data.rows.length) root.replaceChildren(list);
-    else {
+    if (data.rows.length) {
+      renderOrder();
+      root.replaceChildren(table);
+    } else {
       const note = documentRef.createElement("p");
       note.className = "docsViewerReport__status";
       note.textContent = "No selected documents.";
@@ -94,8 +137,13 @@ export async function mountSelectedDocumentsReport(context) {
 
   context.registerRetainedView?.({
     id: "selected_documents",
-    capture: () => null,
-    restore: () => {},
+    capture: () => ({ key: sortKey, direction: sortDir }),
+    restore: saved => {
+      if (released || (sortKey === saved.key && sortDir === saved.direction)) return;
+      sortKey = saved.key;
+      sortDir = saved.direction;
+      if (!initialLoading) renderOrder();
+    },
     dispose: () => {
       released = true;
       data = null;
