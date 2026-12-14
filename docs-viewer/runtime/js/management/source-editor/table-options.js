@@ -3,6 +3,10 @@ import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-manage
 import { sourceBodyStart } from "./source-buffer.js";
 
 const markdown = new MarkdownIt("commonmark").enable("table");
+const placements = [
+  ["left", "Left"], ["center", "Centre"], ["right", "Right"],
+  ["wrap-left", "Wrap left"], ["wrap-right", "Wrap right"]
+];
 const columnStyles = [
   { name: "boldColumns", attribute: "bold-columns", label: "Bold columns" },
   { name: "largeColumns", attribute: "large-columns", label: "Large-text columns" }
@@ -15,8 +19,15 @@ const tableCheckboxes = [
   { name: "firstRowIsHeader", flag: "no-header", label: "First row is a header", defaultChecked: true }
 ];
 const flagsPattern = tableCheckboxes.map(option => option.flag).join("|");
-const columnPattern = columnStyles.map(({ name, attribute }) => `(?: ${attribute}="(?<${name}>[^"\\n]*)")?`).join("");
-const optionsComment = new RegExp(`^<!-- dotlineform:table(?= [a-z])(?: widths="(?<widths>[^"\\n]*)")?${columnPattern}(?<flags>(?: (?:${flagsPattern}))*) -->$`);
+const attributes = [
+  { name: "width", attribute: "width" },
+  { name: "placement", attribute: "placement" },
+  { name: "encodedCaption", attribute: "caption" },
+  { name: "widths", attribute: "widths" },
+  ...columnStyles
+];
+const attributePattern = attributes.map(({ name, attribute }) => `(?: ${attribute}="(?<${name}>[^"\\n]*)")?`).join("");
+const optionsComment = new RegExp(`^<!-- dotlineform:table(?= [a-z])${attributePattern}(?<flags>(?: (?:${flagsPattern}))*) -->$`);
 const detailComment = /^<!-- dotlineform:table-detail(?: title="([^"\n]*)")? -->$/;
 
 /** Resolve the selected standalone table and the exact range occupied by its options in the unsaved buffer. */
@@ -41,8 +52,7 @@ export function tableOptionsAtSelection(source, selection) {
     if (selection.start > lastCaret || selection.end > end) continue;
 
     let start = headerStart;
-    let widths = null;
-    const styledColumns = {};
+    const settings = { width: "100%", placement: "left", encodedCaption: "", widths: null };
     const flags = new Set();
     let encodedTitle = null;
     for (let previous = index - 1; previous >= 0; previous--) {
@@ -54,9 +64,8 @@ export function tableOptionsAtSelection(source, selection) {
       const line = source.slice(from, to).replace(/\n$/, "");
       const options = optionsComment.exec(line);
       if (options) {
-        widths = options.groups.widths ?? widths;
-        for (const { name } of columnStyles) {
-          if (options.groups[name] !== undefined) styledColumns[name] = options.groups[name];
+        for (const { name } of attributes) {
+          if (options.groups[name] !== undefined) settings[name] = options.groups[name];
         }
         for (const flag of options.groups.flags.trim().split(" ").filter(Boolean)) flags.add(flag);
       } else {
@@ -75,7 +84,7 @@ export function tableOptionsAtSelection(source, selection) {
     const checkboxes = Object.fromEntries(tableCheckboxes.map(({ name, flag, defaultChecked = false }) =>
       [name, flags.has(flag) !== defaultChecked]));
     return {
-      columns, widths, ...styledColumns, ...checkboxes, encodedTitle,
+      columns, ...settings, ...checkboxes, encodedTitle,
       capture: { start, end: headerStart, revision: selection.revision, text: source.slice(start, headerStart) }
     };
   }
@@ -97,14 +106,29 @@ export function openTableOptionsModal(root, adapter, selection) {
     return;
   }
   adapter.setStatus("", false);
-  let fields, widths, detail, title, originalTitle;
+  let fields, width, placement, caption, widths, detail, title;
   return openDocsViewerManagementModal({
     root,
     title: "Table options",
     size: "compact",
     restoreFocus: adapter,
-    focusSelector: '[name="widths"]',
+    focusSelector: '[name="width"]',
     bodyHtml: `<label class="docsViewer__field">
+        <span class="docsViewer__fieldLabel">Table width (%)</span>
+        <input class="docsViewer__fieldInput" type="number" name="width" min="1" max="100" required>
+      </label>
+      <label class="docsViewer__field">
+        <span class="docsViewer__fieldLabel">Placement</span>
+        <select class="docsViewer__fieldInput" name="placement" aria-describedby="docsViewerTablePlacementHint">
+          ${placements.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
+        </select>
+      </label>
+      <p class="docsViewer__modalNote muted small" id="docsViewerTablePlacementHint">For wrapping, leave room beside the table for the text that follows. Narrow screens use the full width.</p>
+      <label class="docsViewer__field">
+        <span class="docsViewer__fieldLabel">Caption</span>
+        <input class="docsViewer__fieldInput" type="text" name="caption" autocomplete="off">
+      </label>
+      <label class="docsViewer__field">
         <span class="docsViewer__fieldLabel">Relative widths</span>
         <input class="docsViewer__fieldInput" type="text" name="widths" aria-describedby="docsViewerTableWidthsHint" autocomplete="off" spellcheck="false">
       </label>
@@ -127,22 +151,35 @@ export function openTableOptionsModal(root, adapter, selection) {
     actions: [{ role: "modal-primary", label: "Apply" }, { role: "modal-cancel", label: "Cancel" }],
     onOpen(api) {
       fields = api.host.querySelector("form").elements;
+      width = fields.namedItem("width");
+      placement = fields.namedItem("placement");
+      caption = fields.namedItem("caption");
       widths = fields.namedItem("widths");
       detail = fields.namedItem("detail");
       title = fields.namedItem("title");
+      width.value = table.width.replace(/%$/, "");
+      placement.value = table.placement;
       widths.value = (table.widths ?? "").replaceAll(":", " ");
       for (const { name } of columnStyles) fields.namedItem(name).value = table[name] ?? "";
       for (const { name } of tableCheckboxes) fields.namedItem(name).checked = table[name];
       detail.checked = table.encodedTitle !== null;
       title.disabled = !detail.checked;
-      // Decode authored HTML entities as text, including quotes in existing titles.
+      // Retain the authored entity spelling when changing other settings.
       const decoder = root.ownerDocument.createElement("textarea");
-      decoder.innerHTML = (table.encodedTitle ?? "").replaceAll("<", "&lt;");
-      title.value = decoder.value;
-      originalTitle = title.value;
+      for (const [field, encoded] of [[caption, table.encodedCaption], [title, table.encodedTitle ?? ""]]) {
+        decoder.innerHTML = encoded.replaceAll("<", "&lt;");
+        field.defaultValue = decoder.value;
+      }
       detail.addEventListener("change", () => { title.disabled = !detail.checked; });
     },
     onSubmit(api) {
+      if (!width.validity.valid) {
+        api.setStatus("Enter a whole number from 1 to 100 for Table width (%).");
+        width.focus();
+        return false;
+      }
+      const percentage = `${width.valueAsNumber}%`;
+      const encodedCaption = caption.value === caption.defaultValue ? table.encodedCaption : escapeHtml(caption.value.trim());
       const input = widths.value.trim();
       const weights = input ? input.split(/\s+/) : [];
       if (weights.length && (weights.length !== table.columns || weights.some(weight => !/^0*[1-9][0-9]*$/.test(weight)))) {
@@ -152,6 +189,9 @@ export function openTableOptionsModal(root, adapter, selection) {
       }
       const ratio = weights.length ? weights.join(":") : null;
       const options = [];
+      if (percentage !== "100%") options.push(`width="${percentage}"`);
+      if (placement.value !== "left") options.push(`placement="${placement.value}"`);
+      if (encodedCaption) options.push(`caption="${encodedCaption}"`);
       if (ratio) options.push(`widths="${ratio}"`);
       let columnStylesChanged = false;
       for (const { name, attribute, label } of columnStyles) {
@@ -168,9 +208,10 @@ export function openTableOptionsModal(root, adapter, selection) {
       }
       let encodedTitle = null;
       if (detail.checked) {
-        encodedTitle = title.value === originalTitle ? table.encodedTitle ?? "" : escapeHtml(title.value.trim());
+        encodedTitle = title.value === title.defaultValue ? table.encodedTitle ?? "" : escapeHtml(title.value.trim());
       }
-      if (!columnStylesChanged && ratio === table.widths && encodedTitle === table.encodedTitle
+      if (percentage === table.width && placement.value === table.placement && encodedCaption === table.encodedCaption
+        && !columnStylesChanged && ratio === table.widths && encodedTitle === table.encodedTitle
         && tableCheckboxes.every(({ name }) => fields.namedItem(name).checked === table[name])) return;
       const comments = [];
       for (const { name, flag, defaultChecked = false } of tableCheckboxes) {

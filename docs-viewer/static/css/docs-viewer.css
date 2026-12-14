@@ -1487,6 +1487,44 @@ body.docs-viewer-service{
   border-collapse: collapse;
 }
 
+/* Keep the scroll area and Open control with the inline table, outside Table Detail. */
+.docsViewerTableLayout{
+  clear: both;
+  margin-block: var(--docs-viewer-space-3) var(--docs-viewer-space-4);
+  overflow-x: auto;
+}
+
+.docsViewer__content .docsViewerTableLayout > table{
+  display: table;
+  margin: 0;
+}
+
+.docsViewerTableLayout > .docsViewer__tableDetailControlRow{
+  margin: 0 0 var(--docs-viewer-space-1);
+}
+
+@container docs-image-layout (min-width: 40rem){
+  .docsViewerTableLayout{
+    width: var(--docs-viewer-table-width);
+
+    &[data-placement="center"]{ margin-inline: auto; }
+    &[data-placement="right"]{ margin-left: auto; }
+    &[data-placement="wrap-left"]{
+      float: left;
+      margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
+    }
+    &[data-placement="wrap-right"]{
+      float: right;
+      margin: 0.45em 0 var(--docs-viewer-space-3) var(--docs-viewer-space-5);
+    }
+  }
+}
+
+.docsViewerTable__caption{
+  caption-side: bottom;
+  padding-top: var(--docs-viewer-space-2);
+}
+
 .docsViewer__content th,
 .docsViewer__content td{
   padding: 10px;
@@ -2035,11 +2073,7 @@ body.docs-viewer-service{
   width: min(100%, var(--docs-viewer-thumbnail-width));
 }
 
-/* The caption follows the actual picture width without widening a small original. */
-.docsViewer__content .docsViewerFigure__caption{
-  display: block;
-  contain: inline-size;
-  margin-top: var(--docs-viewer-space-2);
+.docsViewer__content :is(.docsViewerFigure__caption, .docsViewerTable__caption){
   font-size: var(--docs-viewer-font-small);
   font-weight: 400;
   font-style: italic;
@@ -2047,6 +2081,13 @@ body.docs-viewer-service{
   text-align: left;
   overflow-wrap: anywhere;
   color: var(--docs-viewer-text);
+}
+
+/* The caption follows the actual picture width without widening a small original. */
+.docsViewer__content .docsViewerFigure__caption{
+  display: block;
+  contain: inline-size;
+  margin-top: var(--docs-viewer-space-2);
 }
 
 .docsViewer__content .docsViewerFigure > .docsViewerFigure__copy{
@@ -2142,8 +2183,9 @@ body.docs-viewer-service{
   }
 }
 
-/* Keep image layouts inside the width of their own reading passage. */
+/* Resolve image and table layouts against their own reading passage. */
 :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel):has(
+  > .docsViewerTableLayout,
   > .docsViewerImageColumns,
   > .docsViewerImageRow,
   > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),

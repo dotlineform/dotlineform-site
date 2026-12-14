@@ -130,7 +130,13 @@ The [Source lookup](../../docs-viewer/runtime/js/management/source-editor/source
 
 ### Table options
 
-In Source, place the caret anywhere in a standalone Markdown table or select the table, then choose **Table options**. The dialog opens with the table’s existing settings. For **Relative widths**, enter one positive whole number per column, separated by spaces. Both `20 40 40` and `1 2 2` give the last two columns equal space. A blank field uses automatic widths.
+In Source, place the caret anywhere in a standalone Markdown table or select the table, then choose **Table options**. The dialog opens with the table’s existing settings.
+
+**Table width (%)** accepts a whole number from 1 to 100, initially 100. **Placement** starts at **Left**. Choose **Left**, **Centre** or **Right** to position a narrower table on its own line. **Wrap left** or **Wrap right** places the table on that side and lets following text flow alongside it. Use a width below 100 to leave room for prose. When the reading column is narrower than 40rem, the table uses the full available width and text follows below. Table Detail uses its own full viewport at every width.
+
+**Caption** is optional plain text. It appears below the table in the same style as an image caption. The renderer uses an HTML `caption` inside the table so it stays with the cells in the reader and Table Detail. A separate paragraph in the source remains ordinary prose.
+
+For **Relative widths**, enter one positive whole number per column, separated by spaces. Both `20 40 40` and `1 2 2` give the last two columns equal space within the chosen table width. A blank field uses automatic column sizing.
 
 **Bold columns** and **Large-text columns** each accept a space-separated list of column numbers, counting from 1 on the left. Enter `2 4` to style the second and fourth columns, or leave the field blank. A column can use both styles. Bold and large text (1.375rem) apply to body cells in the reader and Table Detail. With **First row is a header** turned off, the first row also receives the column styles.
 
@@ -142,7 +148,11 @@ In Source, place the caret anywhere in a standalone Markdown table or select the
 
 Select **Enable detail view** to give the reader an Open button. This enables **Table title**. A blank title uses “Table”. **Apply** updates the comments above this table in the current buffer. Restoring all defaults removes the table options. **Cancel** discards the modal edits. **Save** persists the buffer and rebuilds the document.
 
-For hand editing, place the options comment immediately above the table. The hexagram assignments table uses `<!-- dotlineform:table bold-columns="2" large-columns="4" small-text horizontal-rules center-body-vertically -->`. When combining settings, put the optional attributes in the order `widths`, `bold-columns`, `large-columns`, followed by the chosen flags from `shade-first-column`, `small-text`, `horizontal-rules`, `center-body-vertically` and `no-header`. Widths use colon-separated weights in source, such as `widths="20:40:40"`. Column numbers use spaces. The separate `<!-- dotlineform:table-detail title="Theorems" -->` comment can go immediately before or after the options. The local editor uses the bundled markdown-it 15.0.3 block parser to locate the table and count its columns in unsaved text. The shared Python renderer owns generated output. Manage places its temporary resize handles on the first data row when the header is off. [Table options](../../docs-viewer/runtime/js/management/source-editor/table-options.js) · [Shared Markdown renderer](../../studio/shared/python/markdown_renderer.py)
+For hand editing, place the options comment immediately above the table. The first table in *3 symbols* uses `<!-- dotlineform:table width="50%" placement="center" caption="21 selected image search terms" widths="1:1:1" small-text no-header -->`. The hexagram assignments table uses `<!-- dotlineform:table bold-columns="2" large-columns="4" small-text horizontal-rules center-body-vertically -->`.
+
+Put the optional attributes in the order `width`, `placement`, `caption`, `widths`, `bold-columns`, `large-columns`, followed by the chosen flags from `shade-first-column`, `small-text`, `horizontal-rules`, `center-body-vertically` and `no-header`. Include the percent sign in `width`. Placement values are `left`, `center`, `right`, `wrap-left` and `wrap-right`. Use HTML entities for special characters in the caption, including `&quot;` for double quotes. Column weights use colons, such as `widths="20:40:40"`. Column numbers use spaces. The separate `<!-- dotlineform:table-detail title="Theorems" -->` comment can go immediately before or after the options.
+
+The local editor uses the bundled markdown-it 15.0.3 block parser to locate the table and count its columns in unsaved text. The shared Python renderer owns generated output. The reader applies width and placement to a wrapper around the inline table and its Open control. Manage places its temporary resize handles on the first data row when the header is off. [Table options](../../docs-viewer/runtime/js/management/source-editor/table-options.js) · [Shared Markdown renderer](../../studio/shared/python/markdown_renderer.py)
 
 ### `GET /docs/document-link-targets`
 

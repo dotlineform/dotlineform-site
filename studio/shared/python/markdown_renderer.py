@@ -41,8 +41,11 @@ TABLE_STYLE_CLASSES = {
     "no-header": "docsViewerTable--noHeader",
 }
 TABLE_COLUMN_STYLES = {"bold": "docsViewerTable__boldCell", "large": "docsViewerTable__largeCell"}
+TABLE_PLACEMENTS = ("left", "center", "right", "wrap-left", "wrap-right")
 TABLE_OPTIONS_DIRECTIVE_PATTERN = re.compile(
-    r'<!-- dotlineform:table(?= [a-z])(?: widths="(?P<widths>[^"\r\n]*)")?'
+    r'<!-- dotlineform:table(?= [a-z])(?: width="(?P<width>[^"\r\n]*)")?'
+    r'(?: placement="(?P<placement>[^"\r\n]*)")?(?: caption="(?P<caption>[^"\r\n]*)")?'
+    r'(?: widths="(?P<widths>[^"\r\n]*)")?'
     r'(?: bold-columns="(?P<bold>[^"\r\n]*)")?(?: large-columns="(?P<large>[^"\r\n]*)")?'
     rf'(?P<styles>(?: (?:{"|".join(TABLE_STYLE_CLASSES)}))*) -->(?:\r\n|\r|\n)?'
 )
@@ -112,6 +115,20 @@ def _style_table_body(tokens: list[Token], table_index: int, column_count: int, 
         index += 1
 
 
+def _wrap_table(tokens: list[Token], start: int, end: int, width: str, placement: str) -> None:
+    """Keep the inline layout and its Open control outside the table cloned for Detail."""
+    if not re.fullmatch(r"(?:[1-9][0-9]?|100)%", width):
+        raise ValueError(f'Table width "{width}" must be a whole percentage from 1% to 100%.')
+    if placement not in TABLE_PLACEMENTS:
+        raise ValueError(f'Table placement "{placement}" must be one of {", ".join(TABLE_PLACEMENTS)}.')
+    wrapper = Token("table_layout_open", "div", 1, block=True)
+    wrapper.attrSet("class", "docsViewerTableLayout")
+    wrapper.attrSet("style", f"--docs-viewer-table-width:{width}")
+    wrapper.attrSet("data-placement", placement)
+    tokens.insert(end + 1, Token("table_layout_close", "div", -1, block=True))
+    tokens.insert(start, wrapper)
+
+
 def project_table_directives(state: StateCore) -> None:
     """Apply consecutive standalone table comments to the following parsed table."""
     if state.md.options.get("content_detail_default_table"):
@@ -122,10 +139,15 @@ def project_table_directives(state: StateCore) -> None:
     if "<!-- dotlineform:table" not in state.src:
         return
     lines = state.src.splitlines(keepends=True)
-    for index, table in enumerate(state.tokens):
+    # Work backwards so inserting a wrapper or caption leaves earlier table positions intact.
+    for index in range(len(state.tokens) - 1, -1, -1):
+        table = state.tokens[index]
+        if table.type == "table_close":
+            table_end = index
+            continue
         if table.type != "table_open" or not table.map:
             continue
-        widths = None
+        settings = {}
         has_header = True
         column_styles = {}
         boundary = table.map[0]
@@ -142,8 +164,9 @@ def project_table_directives(state: StateCore) -> None:
                 if title := detail.group("title"):
                     table.attrSet(TABLE_DETAIL_TITLE_ATTRIBUTE, unescape(title))
             elif options := TABLE_OPTIONS_DIRECTIVE_PATTERN.fullmatch(source):
-                if options["widths"] is not None:
-                    widths = options["widths"]
+                for name in ("width", "placement", "caption", "widths"):
+                    if options[name] is not None:
+                        settings[name] = options[name]
                 for style in TABLE_COLUMN_STYLES:
                     if options[style] is not None:
                         column_styles[style] = options[style]
@@ -154,10 +177,20 @@ def project_table_directives(state: StateCore) -> None:
             else:
                 break
             boundary = start
+        if "width" in settings or "placement" in settings:
+            _wrap_table(state.tokens, index, table_end, settings.get("width", "100%"), settings.get("placement", "left"))
+            index += 1
+        widths = settings.get("widths")
         if widths is not None or not has_header or column_styles:
             column_count = _format_first_table_row(state.tokens, index, widths, has_header)
             if column_styles:
                 _style_table_body(state.tokens, index, column_count, column_styles)
+        if caption := settings.get("caption"):
+            state.tokens[index + 1:index + 1] = [
+                Token("caption_open", "caption", 1, attrs={"class": "docsViewerTable__caption"}),
+                Token("text", "", 0, content=unescape(caption)),
+                Token("caption_close", "caption", -1, block=True),
+            ]
 
 
 def normalize_plain_text(value: str | None) -> str:
@@ -503,6 +536,8 @@ def markdown_renderer_contract(options: MarkdownRenderOptions | None = None) -> 
         "allow_raw_html": render_options.allow_raw_html,
         "content_detail_default_table": render_options.content_detail_default_table,
         "table_detail_directive": TABLE_DETAIL_DIRECTIVE,
+        "table_layout_directive": '<!-- dotlineform:table width="50%" placement="center" caption="Search terms" -->',
+        "table_placements": list(TABLE_PLACEMENTS),
         "table_widths_directive": '<!-- dotlineform:table widths="1:2:2" -->',
         "table_column_styles": [f"{style}-columns" for style in TABLE_COLUMN_STYLES],
         "table_style_options": list(TABLE_STYLE_CLASSES),
