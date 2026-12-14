@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-a65835b2a8c8998c8477c35b6811eff9",
-    "generated_at_utc": "2026-12-13T23:01:09Z",
+    "version": "blake2b-d50e95e7eb328a49b490e902ac8d5ffa",
+    "generated_at_utc": "2026-12-14T11:22:04Z",
     "count": 358
   },
   "fields": [
@@ -1866,8 +1866,8 @@
     {
       "id": "d-20260801-212422-3a2da4",
       "title": "doll",
-      "last_updated": "2026-12-01",
-      "display_meta": "2026-12-01 • Context",
+      "last_updated": "2026-12-14",
+      "display_meta": "2026-12-14 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -2316,8 +2316,8 @@
     {
       "id": "d-20261212-182453-acad09",
       "title": "doll components",
-      "last_updated": "2026-12-13",
-      "display_meta": "2026-12-13 • Context",
+      "last_updated": "2026-12-14",
+      "display_meta": "2026-12-14 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"

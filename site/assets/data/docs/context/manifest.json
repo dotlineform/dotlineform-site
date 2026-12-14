@@ -68,7 +68,7 @@
       "doc_id": "d-20260801-212422-3a2da4",
       "title": "doll",
       "added_date": "2026-08-01",
-      "last_updated": "2026-12-01",
+      "last_updated": "2026-12-14",
       "has_thumbnail": true,
       "catalogue_targets": {
         "work_ids": [
@@ -83,7 +83,7 @@
       "doc_id": "d-20261212-182453-acad09",
       "title": "doll components",
       "added_date": "2026-12-12",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "has_thumbnail": true,
       "catalogue_targets": {
         "work_ids": [
@@ -96,6 +96,7 @@
           "00463",
           "00872",
           "00875",
+          "00876",
           "00888",
           "01207",
           "01508",

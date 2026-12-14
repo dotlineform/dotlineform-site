@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-6901cedebecb91cf2ea354d95aa8898d",
-    "generated_at_utc": "2026-12-13T23:01:09Z",
+    "version": "blake2b-fda9942447597a954c33aa3b80875834",
+    "generated_at_utc": "2026-12-14T11:22:04Z",
     "count": 8
   },
   "fields": [
@@ -34,8 +34,8 @@
     {
       "id": "d-20260801-212422-3a2da4",
       "title": "doll",
-      "last_updated": "2026-12-01",
-      "display_meta": "2026-12-01 • Context",
+      "last_updated": "2026-12-14",
+      "display_meta": "2026-12-14 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -79,8 +79,8 @@
     {
       "id": "d-20261212-182453-acad09",
       "title": "doll components",
-      "last_updated": "2026-12-13",
-      "display_meta": "2026-12-13 • Context",
+      "last_updated": "2026-12-14",
+      "display_meta": "2026-12-14 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -244,11 +244,6 @@
         7
       ]
     },
-    "afterwards": {
-      "body": [
-        7
-      ]
-    },
     "again": {
       "body": [
         0,
@@ -352,8 +347,7 @@
       "body": [
         2,
         4,
-        5,
-        7
+        5
       ]
     },
     "answer": {
@@ -449,8 +443,7 @@
     },
     "around": {
       "body": [
-        0,
-        7
+        0
       ]
     },
     "arousing": {
@@ -511,11 +504,6 @@
       ]
     },
     "associated": {
-      "body": [
-        7
-      ]
-    },
-    "associations": {
       "body": [
         7
       ]
@@ -645,8 +633,7 @@
         0,
         3,
         4,
-        5,
-        7
+        5
       ]
     },
     "become": {
@@ -1012,8 +999,7 @@
     },
     "came": {
       "body": [
-        2,
-        7
+        2
       ]
     },
     "can": {
@@ -1389,8 +1375,7 @@
     },
     "compiled": {
       "body": [
-        0,
-        7
+        0
       ]
     },
     "complete": {
@@ -1455,14 +1440,12 @@
       ],
       "body": [
         4,
-        6,
-        7
+        6
       ]
     },
     "concepts": {
       "body": [
-        6,
-        7
+        6
       ]
     },
     "conditions": {
@@ -2493,11 +2476,6 @@
         6
       ]
     },
-    "felt": {
-      "body": [
-        7
-      ]
-    },
     "fetched": {
       "body": [
         5
@@ -2760,11 +2738,6 @@
         7
       ]
     },
-    "foundations": {
-      "body": [
-        7
-      ]
-    },
     "four": {
       "body": [
         5,
@@ -2901,11 +2874,6 @@
         0,
         4,
         5
-      ]
-    },
-    "given": {
-      "body": [
-        7
       ]
     },
     "gives": {
@@ -3455,11 +3423,6 @@
         0
       ]
     },
-    "instead": {
-      "body": [
-        7
-      ]
-    },
     "intangible": {
       "body": [
         4
@@ -3477,8 +3440,7 @@
     },
     "intention": {
       "body": [
-        4,
-        7
+        4
       ]
     },
     "interaction": {
@@ -3639,11 +3601,6 @@
       "body": [
         0,
         6
-      ]
-    },
-    "kept": {
-      "body": [
-        7
       ]
     },
     "ki": {
@@ -3977,7 +3934,6 @@
     },
     "make": {
       "body": [
-        2,
         5
       ]
     },
@@ -4157,11 +4113,6 @@
     "metal": {
       "body": [
         6
-      ]
-    },
-    "metaphor": {
-      "body": [
-        7
       ]
     },
     "method": {
@@ -4546,7 +4497,6 @@
     "not": {
       "body": [
         0,
-        2,
         3,
         4,
         5,
@@ -4642,8 +4592,7 @@
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "ones": {
@@ -4811,8 +4760,7 @@
     },
     "painting": {
       "body": [
-        4,
-        7
+        4
       ]
     },
     "paired": {
@@ -5587,8 +5535,7 @@
     "recurring": {
       "body": [
         0,
-        3,
-        7
+        3
       ]
     },
     "red": {
@@ -5628,8 +5575,7 @@
     },
     "reflect": {
       "body": [
-        6,
-        7
+        6
       ]
     },
     "reflection": {
@@ -5662,24 +5608,9 @@
         4
       ]
     },
-    "relates": {
-      "body": [
-        7
-      ]
-    },
-    "relation": {
-      "body": [
-        7
-      ]
-    },
     "released": {
       "body": [
         4
-      ]
-    },
-    "relevant": {
-      "body": [
-        2
       ]
     },
     "relieve": {
@@ -6198,7 +6129,7 @@
         6
       ]
     },
-    "signifying": {
+    "signifies": {
       "body": [
         7
       ]
@@ -6366,11 +6297,6 @@
         3,
         4,
         5
-      ]
-    },
-    "sometime": {
-      "body": [
-        7
       ]
     },
     "somewhere": {
@@ -6573,6 +6499,11 @@
     "stock": {
       "body": [
         5
+      ]
+    },
+    "stored": {
+      "body": [
+        7
       ]
     },
     "story": {
@@ -6805,8 +6736,7 @@
     },
     "text": {
       "body": [
-        0,
-        7
+        0
       ]
     },
     "tf": {
@@ -7280,6 +7210,7 @@
     },
     "unknown": {
       "body": [
+        2,
         6,
         7
       ]
@@ -7356,8 +7287,7 @@
       "body": [
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "utc": {
@@ -7490,8 +7420,7 @@
       "body": [
         0,
         4,
-        5,
-        7
+        5
       ]
     },
     "we": {
@@ -7516,7 +7445,6 @@
     },
     "were": {
       "body": [
-        2,
         4,
         5,
         6,
@@ -7673,8 +7601,7 @@
       "body": [
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "works": {
