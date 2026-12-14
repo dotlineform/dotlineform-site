@@ -8,25 +8,13 @@ Use standard Markdown for ordinary lists. Use short bold lead-ins where they hel
 
 A panel gives a short example, comparison or definition a simple border. Its contents are ordinary Markdown. A panel may have a short title, rendered as a separately styled label within the border. Use that label for names such as **Neuroscience (Memory)** and **Biology (Life)**. The house outline uses `h1` through `h3` for document structure, and panel labels sit outside that outline.
 
-### Proposed Panel Layout and Authoring
+### Panel Layout and Authoring
 
-| Arrangement | Reading behaviour |
-| --- | --- |
-| One full-width panel | The border spans the reading column. Prose continues below. |
-| One half-width or third-width panel | Position it left or right. Following prose wraps beside it and continues below. The next document-body heading starts at full width. |
-| Two or three consecutive panels | Panels separated only by blank lines form a row of equal halves or thirds. The tallest panel sets the height for the row and the contents align at the top. Prose continues below the row. Width and position choices apply to standalone panels. |
+In [Tao as a symbol for nature and essence](/docs/?collection=library&doc=d-20261124-173514-106db4), the opening definition of *ziran* sits beside the passage that uses it. The short final comparisons of **Word**, **Mark** and **Light** form an equal row. The two longer paragraphs on Chinese and Western perspectives stay in the main argument. Compare all three passages when deciding how much text belongs in a panel.
 
-Use the available reading width to decide when to stack. On a phone, each panel occupies the full reading width and panels stack in source order. The 11-inch iPad can retain the desktop arrangement when its reading pane has room. Check the cutoff with real panel text, particularly in a row of three. The existing wrapped-image layout provides the starting point for prose wrapping and clearing at a body heading. [Existing image placement rules](../../reference/Document_And_Catalogue_References.md#wrap-body-text)
+Use a single side panel for an independent definition or short biography. A thumbnail can sit beside the biography inside the panel. Use adjacent panels for brief examples that benefit from direct comparison. Give them comparable amounts of text and read them again in source order, as they will appear on a phone.
 
-In Manage, **Source → Directives → Panel** would wrap the selected Markdown blocks in a paired directive. The author supplies width, side where applicable, and an optional title. **Apply** changes the editor buffer and the usual **Save** generates the document. This is an illustrative source form.
-
-```md
-:::panel width=third position=right title="Neuroscience (Memory)"
-- *Constructive memory* describes how recall depends on context.
-:::
-```
-
-The document renderer would render the selected blocks as Markdown inside the border and group consecutive panels for the reader. Shared reader CSS would float a single side panel for prose wrapping, clear it at the next document-body heading, and use Grid to stretch the panels of a row to the same height. Start by checking a single side panel, a two-panel row and a three-panel row on desktop, iPad and phone widths. [Source Directives workflow](../../reference/Source_Editing.md#directives)
+Select Markdown in Source and choose **Insert panel**. Keep short labels in the title field and write the contents in Source. [Examples](../../guide/Source_Editor_Help.md#panels) · [Placement, grouping and editing](../../reference/Source_Editing.md#panels)
 
 The original HTML examples and their imported Markdown show what changes when the panel layout falls away. [Structured Instability — Why Life & Memory Are Alive](/docs/?collection=library&doc=d-20261124-134035-68e613) · [Symmetry & Geometry — Laws, Breaking, and Brains](/docs/?collection=library&doc=d-20261124-154430-75ca91)
 

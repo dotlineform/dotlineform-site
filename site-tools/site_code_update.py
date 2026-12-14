@@ -64,6 +64,7 @@ PROJECTION_POLICIES = {
         suffix=".css",
         exact_files=frozenset(
             {
+                "docs-viewer-panels.css",
                 "docs-viewer-reports.css",
                 "docs-viewer-theme.css",
                 "docs-viewer.css",

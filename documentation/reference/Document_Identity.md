@@ -44,7 +44,7 @@ Ordinary organisation comes from `index-order.json`. Collection membership comes
 | --- | --- |
 | Resolve and parse | The source owner reads the exact file, establishes its identity, fields, report declaration and body, and carries the prepared record onward. |
 | Project special content | The payload builder projects reports and resolves supported document-media and Catalogue forms. |
-| Render Markdown | The shared CommonMark renderer enables tables and raw HTML. Its extensions expand icons, Date, standalone Summary, Related Links and the Book TOC at their defined contexts. |
+| Render Markdown | The shared CommonMark renderer enables tables and raw HTML. Its extensions group [panels](Source_Editing.md#panels) and expand icons, Date, standalone Summary, Related Links and the Book TOC at their defined contexts. |
 | Finish reader output | Link rewriting preserves target IDs and collection selectors in reader-relative query URLs. By-ID output carries `content_html`, metadata and prepared Catalogue references. |
 
 [Source loader](../../docs-viewer/build/docs_builder/source.py) · [Payload pipeline](../../docs-viewer/build/docs_builder/payloads.py) · [Shared renderer](../../studio/shared/python/markdown_renderer.py) · [Link rewriting](../../docs-viewer/build/docs_builder/rendering.py)

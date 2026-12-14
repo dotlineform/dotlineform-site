@@ -221,9 +221,11 @@ function tokenContextSource(markdown) {
   return parts.join("") + source.slice(start);
 }
 
-export function sourceTokenTextRanges(markdown) {
+/** Panel labels are literal. Share the fence and comment walk with panel selection. */
+export function scanSourceBlocks(markdown) {
   var contextSource = tokenContextSource(markdown);
-  var ranges = [];
+  const ranges = [];
+  const markers = [];
   var lines = contextSource.match(/[^\n]*\n|[^\n]+$/g) || [];
   var offset = 0;
   var inFence = false;
@@ -242,22 +244,25 @@ export function sourceTokenTextRanges(markdown) {
         fenceCharacter = fence[1][0];
         fenceLength = fence[1].length;
       }
+    } else if (!inFence && !inLiteral && /^ {0,3}:::(?:panel(?:[ \t].*)?)?[ \t]*\n?$/.test(line)) {
+      const end = offset + line.length - (line.endsWith("\n") ? 1 : 0);
+      markers.push({ start: offset, end, line: markdown.slice(offset, end).trim() });
     } else if (!inFence && (inLiteral || !/^(?: {4}|\t)/.test(line))) {
       var result = outsideLiteralRanges(contextSource, offset, offset + line.length, inLiteral);
-      ranges = ranges.concat(result.ranges);
+      ranges.push(...result.ranges);
       inLiteral = result.inLiteral;
     }
     offset += line.length;
   });
-  return ranges;
+  return { ranges, markers };
 }
 
 /** Scan tokens of the supplied grammar through the shared inactive-source boundaries. */
-export function parseSourceTokens(markdown, parseToken) {
+export function parseSourceTokens(markdown, parseToken, ranges) {
   var source = String(markdown || "");
   if (source.indexOf("[[") < 0) return [];
   var tokens = [];
-  sourceTokenTextRanges(source).forEach(function (range) {
+  (ranges ?? scanSourceBlocks(source).ranges).forEach(function (range) {
     var index = range[0];
     while (index < range[1]) {
       var opening = source.indexOf("[[", index);

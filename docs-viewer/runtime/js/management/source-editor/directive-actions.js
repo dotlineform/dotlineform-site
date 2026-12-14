@@ -1,4 +1,4 @@
-function trailingNewlines(source, insertionPoint) {
+export function trailingNewlines(source, insertionPoint) {
   if (/^\n+$/.test(source.slice(insertionPoint))) return "";
   if (insertionPoint === source.length) return "\n";
   var count = 0;
@@ -6,7 +6,7 @@ function trailingNewlines(source, insertionPoint) {
   return "\n".repeat(2 - count);
 }
 
-function leadingNewlines(source, insertionPoint, requiredCount) {
+export function leadingNewlines(source, insertionPoint, requiredCount) {
   if (insertionPoint === 0) return "";
   var count = 0;
   while (count < requiredCount && source.charAt(insertionPoint - count - 1) === "\n") count += 1;
@@ -19,14 +19,11 @@ function insertDirective({ adapter, capture }, text, { inline, blankLines, place
   const leading = inline ? "" : leadingNewlines(value, capture.start, blankLines ? 2 : 1);
   const trailing = inline ? "" : trailingNewlines(value, capture.start);
   const inserted = leading + text + trailing;
-  if (!adapter.replaceCapturedRange(capture, inserted + capture.text, "end")) return;
   const start = placeholder === undefined ? inserted.length : leading.length + placeholder;
   const end = placeholder === undefined ? start : leading.length + text.length - 2;
-  adapter.selectCapturedRange({
+  adapter.replaceCapturedRange(capture, inserted + capture.text, {
     start: capture.start + start,
-    end: capture.start + end,
-    text: inserted.slice(start, end),
-    revision: adapter.getBufferSnapshot().revision
+    end: capture.start + end
   });
 }
 
@@ -50,6 +47,11 @@ export async function openTitle({ root, adapter, capture }) {
 export async function openTableOptions({ root, adapter, capture }) {
   const { openTableOptionsModal } = await import("./table-options.js");
   if (adapter.isCurrent()) return openTableOptionsModal(root, adapter, capture);
+}
+
+export async function openPanel({ root, adapter, capture }) {
+  const { openPanelModal } = await import("./panel-modal.js");
+  if (adapter.isCurrent()) return openPanelModal(root, adapter, capture);
 }
 
 export function addFile({ adapter, capture }) {

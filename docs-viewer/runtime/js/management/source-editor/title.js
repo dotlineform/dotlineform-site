@@ -138,12 +138,11 @@ export function openTitleModal(root, adapter, selection, marker) {
       }
       const subtitle = subtitleInput.value.trim();
       const nextHeader = header[1] + updatedHeader(lines, fields, { title, subtitle, style: styleChoice.value }) + "\n" + header[3] + "\n";
-      if (!adapter.replaceCapturedRange(capture, nextHeader + bodyPrefix + body, "end")) {
+      const point = nextHeader.length + bodyPrefix.length + Math.max(0, selection.start - bodyStart);
+      if (!adapter.replaceCapturedRange(capture, nextHeader + bodyPrefix + body, { start: point, end: point })) {
         api.setStatus("The Source buffer changed. Close this dialog and try again.");
         return false;
       }
-      const point = nextHeader.length + bodyPrefix.length + Math.max(0, selection.start - bodyStart);
-      adapter.selectCapturedRange({ start: point, end: point, text: "", revision: adapter.getBufferSnapshot().revision });
     }
   });
 }

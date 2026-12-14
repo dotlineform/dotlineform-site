@@ -8,7 +8,7 @@ Use a **one-off pass** when it answers a bounded question or makes a finite set 
 
 | Area | One-off work | Durable home or workflow |
 | --- | --- | --- |
-| Lists and panels | Review representative imports and rewrite list-heavy passages during chapter editing. | Use standard Markdown for ordinary lists. Try the proposed panel directive for short examples, comparisons and definitions. |
+| Lists and panels | Review representative imports and rewrite list-heavy passages during chapter editing. | Use standard Markdown for ordinary lists. Use [panels](doc_styles.md#panel-layout-and-authoring) for short examples, comparisons and definitions. |
 | Titles, subtitles and headings | Audit the imported heading structure and review compact headings in a few essays. | Use ordered heading levels, an optional subtitle style and the proposed compact heading annotation. |
 | Inline labels | Identify useful sequences and recurring terms in the imported designs. | Start with text conventions. Adopt structured tags when there is a defined use such as filtering or term discovery. |
 | References | The Library extraction and removal pass is complete. Reuse its JSON for per-document shortlisting. | Keep the inventory as Working editorial data. Maintain Selected Reading and any book bibliography as authored pages. |

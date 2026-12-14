@@ -4,7 +4,7 @@ import { handleSourceAddDateControl } from "./source-editor-date.js";
 import { openConceptLinkModal } from "./concept-link-modal.js";
 import {
   addFile, insertIcon, insertRelatedLinks,
-  insertPageBreak, openTableOptions, openTitle, openVsCode
+  insertPageBreak, openPanel, openTableOptions, openTitle, openVsCode
 } from "./directive-actions.js";
 
 function group(groupLabel, buttons) {
@@ -41,6 +41,7 @@ export const SOURCE_ACTIONS = [
     { id: "source-insert-related-links", label: "Insert related links", artwork: "graph-star", handle: insertRelatedLinks }
   ]),
   ...group("Structure", [
+    { id: "source-panel", label: "Insert panel", editLabel: "Edit panel", artwork: "panel", dialog: true, handle: openPanel },
     { id: "source-table-options", label: "Table options", artwork: "table", dialog: true, handle: openTableOptions },
     { id: "source-page-break", label: "Page break", artwork: "between-horizontal-start", capability: "supportsPageBreaks", handle: insertPageBreak }
   ]),

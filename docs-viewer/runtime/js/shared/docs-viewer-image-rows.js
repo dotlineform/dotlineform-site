@@ -17,7 +17,7 @@ export function groupDocumentImages(root, catalogueReferences) {
     if (node.classList.contains("docsViewerFigure--column-right")) return "column-right";
   }
 
-  for (const parent of [root, ...root.querySelectorAll(".docsViewer__readingPage, .docsViewer__conceptPassage")]) {
+  for (const parent of [root, ...root.querySelectorAll(".docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel")]) {
     let body;
     let wrapSide;
     let firstWrapped;

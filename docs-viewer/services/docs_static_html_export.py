@@ -559,6 +559,7 @@ def markdown_document_link(payload: dict[str, Any], *, collection: str, viewer_b
 
 
 def render_styles_css() -> str:
+    panel_css = Path(__file__).resolve().parents[1] / "static/css/docs-viewer-panels.css"
     return """\
 :root {
   color-scheme: light;
@@ -566,6 +567,7 @@ def render_styles_css() -> str:
   --text: #222;
   --muted: #64635e;
   --border: #d9d6cf;
+  --docs-viewer-border-strong: var(--border);
   --link: #1f5f8f;
   --code-bg: #ece9e1;
 }
@@ -682,6 +684,27 @@ main img {
 
 .docsViewerFigure--thumbnail .docsViewerFigure__picture {
   width: min(100%, var(--docs-viewer-thumbnail-width, 96px));
+}
+
+.docsViewerPanel:has(.docsViewerFigure--thumbnail) {
+  container-type: inline-size;
+}
+
+@container (min-width: 18rem) {
+  .docsViewerPanel .docsViewerFigure--thumbnail:is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right) {
+    display: block;
+    margin: 0;
+  }
+
+  .docsViewerPanel .docsViewerFigure--thumbnail.docsViewerFigure--wrap-left .docsViewerFigure__picture {
+    float: left;
+    margin: 0.4em 1em 0.5em 0;
+  }
+
+  .docsViewerPanel .docsViewerFigure--thumbnail.docsViewerFigure--wrap-right .docsViewerFigure__picture {
+    float: right;
+    margin: 0.4em 0 0.5em 1em;
+  }
 }
 
 @media (min-width: 36rem) {
@@ -835,11 +858,11 @@ body[data-docs-collection="moments"] :is(nav, main) {
     content: " ";
   }
 }
-"""
+""" + panel_css.read_text(encoding="utf-8")
 
 
-def render_portable_styles_css() -> str:
-    return render_styles_css() + """\
+def render_portable_styles_css(styles: str) -> str:
+    return styles + """\
 
 .docsExport__portableIndex {
   padding-bottom: 1.5rem;
@@ -952,7 +975,7 @@ def render_doc_html(
     )
 
 
-def render_portable_html(plan: StaticHtmlSnapshotPlan) -> str:
+def render_portable_html(plan: StaticHtmlSnapshotPlan, styles: str) -> str:
     has_index = len(plan.doc_ids) > 1
     document_links = {doc_id: f"#doc-{doc_id}" for doc_id in plan.doc_ids}
     index_section = []
@@ -992,7 +1015,7 @@ def render_portable_html(plan: StaticHtmlSnapshotPlan) -> str:
             '  <meta name="viewport" content="width=device-width, initial-scale=1">',
             f"  <title>{html.escape(plan.title)}</title>",
             "  <style>",
-            render_portable_styles_css(),
+            render_portable_styles_css(styles),
             "  </style>",
             "</head>",
             f'<body data-docs-collection="{html.escape(plan.collection, quote=True)}">',
@@ -1028,9 +1051,10 @@ def snapshot_provenance(plan: StaticHtmlSnapshotPlan, *, generated_at: str) -> d
 def compute_snapshot_files(plan: StaticHtmlSnapshotPlan, *, generated_at: str) -> dict[Path, bytes]:
     """Render planned pages and shared snapshot files without filesystem writes."""
     document_links = {doc_id: quote_url_path(path.name, safe="-._~") for doc_id, path in plan.document_paths.items()}
+    styles = render_styles_css()
     files: dict[Path, bytes] = {
-        Path("styles.css"): render_styles_css().encode("utf-8"),
-        Path("portable.html"): render_portable_html(plan).encode("utf-8"),
+        Path("styles.css"): styles.encode("utf-8"),
+        Path("portable.html"): render_portable_html(plan, styles).encode("utf-8"),
         Path(SNAPSHOT_PROVENANCE_FILENAME): (
             json.dumps(snapshot_provenance(plan, generated_at=generated_at), ensure_ascii=False, indent=2) + "\n"
         ).encode("utf-8"),

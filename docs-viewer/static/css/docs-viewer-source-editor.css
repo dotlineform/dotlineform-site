@@ -6,6 +6,25 @@
   mask-image: url("../icons/bold.svg");
 }
 
+.docsViewer__icon--panel{
+  mask-image: url("../icons/panel.svg");
+}
+
+.docsViewerPanelEditor__choices{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+}
+
+.docsViewerPanelEditor__choices > legend{
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.docsViewerPanelEditor__choices[hidden]{
+  display: none;
+}
+
 .docsViewerSourceEditor{
   display: flex;
   flex-direction: column;

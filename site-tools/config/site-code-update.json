@@ -110,6 +110,7 @@
       "source_root": "docs-viewer/static/css",
       "destination_root": "site/docs-viewer/static/css",
       "files": [
+        "docs-viewer-panels.css",
         "docs-viewer-reports.css",
         "docs-viewer-theme.css",
         "docs-viewer.css"

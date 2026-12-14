@@ -179,7 +179,7 @@ function editDraft(root, adapter, action, draft, returning) {
         api.setStatus("Check the image or link fields before applying.");
         return false;
       }
-      if (!adapter.replaceCapturedSelection(capture, source)) {
+      if (!adapter.replaceCapturedRange(capture, source)) {
         api.setStatus("Markdown source changed while this editor was open. Cancel and try again.");
         return false;
       }

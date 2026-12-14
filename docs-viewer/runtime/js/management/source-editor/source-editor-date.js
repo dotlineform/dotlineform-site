@@ -66,7 +66,7 @@ export function handleSourceAddDateControl({ root, adapter, capture }) {
     title: editing ? "Edit date" : "Add date",
     size: "compact",
     submitOnEnter: !editing,
-    restoreFocus: { focus: function () { adapter.focus(); } },
+    restoreFocus: adapter,
     focusSelector: "#docsViewerSourceDateLabel",
     bodyHtml:
       '<label class="docsViewer__field">' +
@@ -130,7 +130,7 @@ export function handleSourceAddDateControl({ root, adapter, capture }) {
       var prefix = header[1] + nextLines.join("\n") + "\n" + closing + source.slice(bodyStart, insertionPoint);
       // Apply the fields and any insertion as one buffer edit.
       var range = { start: 0, end: insertionPoint, text: source.slice(0, insertionPoint), revision: capture.revision };
-      if (!adapter.replaceCapturedSelection(range, prefix + insertion)) {
+      if (!adapter.replaceCapturedRange(range, prefix + insertion)) {
         api.setStatus("The Source buffer changed. Close this dialog and try again.");
         return false;
       }

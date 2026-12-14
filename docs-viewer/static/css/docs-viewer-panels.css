@@ -1,0 +1,61 @@
+/* The reader and both HTML snapshots use the width of the local reading passage. */
+:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsExport__document):has(> :is(.docsViewerPanel, .docsViewerPanelRow)){
+  display: flow-root;
+  container-type: inline-size;
+
+  & > :is(h1, h2, h3, h4, h5, h6, hr){ clear: both; }
+}
+
+.docsViewerPanel,
+.docsViewerPanelRow{
+  clear: both;
+  margin-block: 1rem;
+}
+
+.docsViewerPanel{
+  display: flow-root;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0.875rem;
+  border: 1px solid var(--docs-viewer-border-strong);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.docsViewerPanel__title{
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+
+.docsViewerPanel > :first-child{ margin-top: 0; }
+.docsViewerPanel > :last-child{ margin-bottom: 0; }
+
+.docsViewerPanelRow{
+  display: grid;
+  gap: 0.75rem;
+}
+
+.docsViewerPanelRow > .docsViewerPanel{ margin: 0; }
+
+@container (min-width: 36rem){
+  .docsViewerPanelRow:not(:has(> :nth-child(3))){
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :not(.docsViewerPanelRow) > .docsViewerPanel[data-position]{
+    width: calc((100% - 1.375rem) / 2);
+    margin-block: 0 0.75rem;
+
+    &[data-width="third"]{ width: calc((100% - 1.375rem) / 3); }
+    &[data-position="right"]{ float: right; margin-left: 1.375rem; }
+    &[data-position="left"]{ float: left; margin-right: 1.375rem; }
+  }
+}
+
+@container (min-width: 40rem){
+  .docsViewerPanelRow:has(> :nth-child(3)){
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

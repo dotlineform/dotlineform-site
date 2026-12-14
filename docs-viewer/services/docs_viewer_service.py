@@ -298,6 +298,7 @@ def asset_version(repo_root: Path) -> str:
         repo_root / "docs-viewer" / "shell" / "docs-viewer-review.html",
         repo_root / "docs-viewer" / "static" / "css" / "docs-viewer-theme.css",
         repo_root / "docs-viewer" / "static" / "css" / "docs-viewer.css",
+        repo_root / "docs-viewer" / "static" / "css" / "docs-viewer-panels.css",
         repo_root / "docs-viewer" / "static" / "css" / "docs-viewer-reports.css",
         repo_root / "docs-viewer" / "static" / "css" / "docs-viewer-local-reports.css",
         repo_root / "docs-viewer" / "static" / "css" / "docs-viewer-manage.css",

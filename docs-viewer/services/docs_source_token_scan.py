@@ -56,6 +56,9 @@ def active_source_ranges(text: str, *, parse_token: Callable[[str], Any] | None 
                     fence_character = ""
             else:
                 fence_character, fence_length = marker[0], len(marker)
+        elif not fence_character and not literal and re.match(r" {0,3}:::panel[ \t]", line):
+            # Panel attributes are plain text, even when the title contains a token example.
+            pass
         elif not fence_character and (literal or not re.match(r"(?: {4}|\t)", line)):
             index, end = offset, offset + len(line)
             while index < end:

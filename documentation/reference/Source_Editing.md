@@ -50,7 +50,7 @@ The Source toolbar groups buttons by task. Hover over a button to see its name. 
 - **Formatting** includes Bold, Add date and Title.
 - **Media** includes Insert image or link, Add file and Insert icon.
 - **Links** includes Insert Concept link and Insert related links.
-- **Structure** includes Table options and Page break.
+- **Structure** includes Insert panel, Table options and Page break.
 - **External editor** contains Open in VS Code, which opens the saved file.
 - **Help** opens [Source editor help](../guide/Source_Editor_Help.md) in a new tab. This link leaves the selection and unsaved text in place.
 
@@ -63,6 +63,7 @@ The editor shows **Title** and **Page break** only where supported. A toolbar ac
 | **Insert image or link** / **Edit image or link** | Choose an image, an inline link, a Related Links-only reference or a hidden Catalogue association. Place the caret inside a supported token or select it exactly to edit that occurrence. [Using the editor](#insert-image-or-link) |
 | **Add file** | Insert or edit an exact download reference. The editor holds a new File until Save. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) |
 | **Insert Concept link** / **Edit Concept link** | Select a Concept and choose **Tile**, **Tile + text**, **Text link**, **Selected text** or **Related Links only**. Place the caret inside a tile, title or Related Links-only Concept reference or select it exactly to change its destination or display. [Concept links](#concept-links) |
+| **Insert panel** / **Edit panel** | Wrap selected Markdown or insert an empty panel. Edit the settings or remove the surrounding markers at the caret. [Panels](#panels) |
 | **Table options** | Edit the selected table’s column widths and text styles, rules, header row, shading, text size and detail view. [Table options](#table-options) |
 | **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
@@ -114,6 +115,18 @@ Edit a Concept’s `title` and `concept_symbol` in front matter. Its saved `hexa
 Put each marker in its own top-level paragraph, with a blank line around it. Write the Concept opening after `[[concepts_titles]]` and the hexagram reading after `[[hexagram_reading]]`. Aim for two short passages of roughly equal length so they can be read together. Both use the reader’s small type. Close the pair with `[[/concepts_titles]]`. Continue a longer essay below that marker in ordinary paragraphs, which use the full document width and normal body type. Place `[[links|]]` after the continuation.
 
 Edit both passages and the continuation as ordinary Markdown and choose **Save**. Use **Insert image or link** in either passage. [Images and placement](Document_And_Catalogue_References.md#body-text-beside-an-image)
+
+### Panels
+
+Choose **Insert panel** with the caret in the document body or with Markdown blocks selected. Set an optional plain title and choose **Full**, **50%** or **33%**. For the two smaller widths choose **Left** or **Right**. **Apply** wraps the selection or places the caret inside an empty panel. The contents remain ordinary Markdown in the editor. The caret can address both an inline reference and its enclosing panel through their respective toolbar buttons.
+
+**Edit panel** changes the opening line. **Remove panel** unwraps the Markdown and removes the title. The browser works from the captured buffer revision. No separate request or panel record is needed. [Panel markers](../../docs-viewer/runtime/js/management/source-editor/panel-markers.js) · [Panel editor](../../docs-viewer/runtime/js/management/source-editor/panel-modal.js)
+
+Write `:::panel` and `:::` on their own lines. The opening marker takes an optional `width=half` or `width=third`, followed by `position=left` or `position=right` (default right), then an optional double-quoted `title`. The editor escapes quotes and backslashes in titles. A complete top-level pair creates a panel. Nested pairs and unfinished markers stay literal. Titles render as text outside the outline. The Markdown pass groups consecutive panels in source order, up to three per row. An intervening block ends the row. A panel on its own uses its saved placement. [Examples](../guide/Source_Editor_Help.md#panels) · [Markdown rendering](../../docs-viewer/build/docs_builder/panels.py)
+
+The reader, Review and static HTML use the same [panel styles](../../docs-viewer/static/css/docs-viewer-panels.css). Side panels and pairs need a reading width of 36rem, triples need 40rem. Narrower layouts stack in source order. A body heading or horizontal rule clears the float. Images inside a panel use the panel’s own width. Search keeps panel titles and contents and omits paired markers on its next build.
+
+The [Source lookup](../../docs-viewer/runtime/js/management/source-editor/source-token-lookup.js) shares active text ranges between inline references and panel markers for each buffer revision. Fenced examples stay literal. The editor checks the captured range before replacement so an edit cannot overwrite a later change. The builder escapes the label and excludes its attributes from link and media discovery. Grouping uses the document’s existing Markdown pass. A static export reads the shared panel styles once for both HTML layouts.
 
 ### Table options
 

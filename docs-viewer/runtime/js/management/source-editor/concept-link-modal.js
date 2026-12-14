@@ -144,7 +144,7 @@ export function openConceptLinkModal({ root, adapter, action }) {
       const source = documentTokenSource(record, display, action);
       // Leave any surrounding whitespace outside the link, including a double-clicked trailing space.
       const replacement = display === "inline" ? capture.text.replace(selectedText, () => source) : source;
-      if (!adapter.replaceCapturedSelection(capture, replacement)) {
+      if (!adapter.replaceCapturedRange(capture, replacement)) {
         api.setStatus("Markdown source changed while this editor was open. Cancel and try again.");
         return false;
       }

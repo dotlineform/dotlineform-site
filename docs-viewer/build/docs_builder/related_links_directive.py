@@ -7,6 +7,7 @@ from markdown_it.rules_block import StateBlock
 from markdown_renderer import normalize_markdown_blank_lines
 
 from .math_rendering import build_docs_markdown_renderer
+from .panels import PANEL_OPEN, install_panel_rule
 
 
 RELATED_LINKS_PREFIX = "[[links|"
@@ -43,6 +44,8 @@ def install_related_links_rule(renderer: Any, render_section: Callable[[str], st
 def render_for_link_collection(markdown: str) -> str:
     """Render authored anchors while treating related-link headings and TeX as text."""
     renderer = build_docs_markdown_renderer(typeset_math=False)
+    if PANEL_OPEN in markdown:
+        install_panel_rule(renderer)
     if RELATED_LINKS_PREFIX in markdown:
         install_related_links_rule(renderer, lambda heading: "")
     return renderer.render(normalize_markdown_blank_lines(markdown))

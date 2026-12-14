@@ -15,6 +15,7 @@ from markdown_it.rules_inline import StateInline
 from .concept_readings import PAIR_OPEN, install_concept_pair_rule
 from .math_rendering import build_docs_markdown_renderer
 from .page_break_directive import PAGE_BREAK_DIRECTIVE, install_page_break_rule
+from .panels import PANEL_OPEN, install_panel_rule
 from .related_links_directive import RELATED_LINKS_PREFIX, install_related_links_rule
 from .standalone_directive import install_standalone_directive
 from .title_directive import TITLE_DIRECTIVE, install_title_rule
@@ -90,6 +91,8 @@ class InlineIconRenderer(InlineIconArtwork):
         has_toc = toc_html is not None and TOC_DIRECTIVE in markdown
         has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
         renderer = build_docs_markdown_renderer()
+        if PANEL_OPEN in markdown:
+            install_panel_rule(renderer)
         if concept_pair_html is not None and PAIR_OPEN in markdown:
             install_concept_pair_rule(renderer, concept_pair_html)
         if title_html is not None and TITLE_DIRECTIVE in markdown:

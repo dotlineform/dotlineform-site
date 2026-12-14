@@ -1,6 +1,6 @@
 # Source editor help
 
-[Inline formatting](#inline-formatting) · [Columns](#columns) · [Lines and spaces](#lines-and-spaces) · [Body text](#body-text) · [Tables](#tables) · [Maths](#maths)
+[Inline formatting](#inline-formatting) · [Columns](#columns) · [Panels](#panels) · [Lines and spaces](#lines-and-spaces) · [Body text](#body-text) · [Tables](#tables) · [Maths](#maths)
 
 ## Inline formatting
 
@@ -47,6 +47,46 @@ Choose **Left** or **Right** and **In a column** in the image editor. Put the im
 - **Keep the text beside the picture** by using ordinary paragraphs. A Markdown heading ends the column. Use the image’s **Title** field for a heading that stays beside the picture.
 - **Return to full width** with `---` on a line of its own, with a blank line above and below. This draws a horizontal rule. A new image, heading, table or list also ends the column.
 - **Let text flow under the picture** by choosing **Wrap around image** instead.
+
+## Panels
+
+Select one or more paragraphs and choose **Insert panel** beside **Table options**. With no selection, the editor leaves the caret inside an empty panel. Write the contents in Source as usual. You can include a list, a link or a thumbnail with text wrapped around it.
+
+For a definition beside the opening paragraph, choose **33%** and **Right**.
+
+```text
+:::panel width=third position=right title="自然 (ziran)"
+
+“Of-itself-so” or “self-so-ness”. The way a thing unfolds when it is not being forced toward an external goal.
+
+:::
+```
+
+Use `:::panel` alone for full width without a title. The optional title sits inside the border and stays out of the document outline. A heading in the body below a side panel returns to full width.
+
+To make a row, put two or three panels together with only blank lines between them. Each gets an equal share of the space. A fourth starts another row. The panels stack in reading order when space is tight.
+
+```text
+:::panel title="Word"
+
+Poetry
+
+:::
+
+:::panel title="Mark"
+
+Drawing and painting
+
+:::
+
+:::panel title="Light"
+
+Photography
+
+:::
+```
+
+Place the caret anywhere inside a panel and choose **Edit panel** to change its settings. **Remove panel** keeps its contents and removes the title and border. Keep panels separate from one another. A panel cannot contain another panel.
 
 ## Lines and spaces
 

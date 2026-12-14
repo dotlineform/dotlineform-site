@@ -104,10 +104,11 @@ function projectSourceControls(state) {
   const selection = { start: textarea.selectionStart, end: textarea.selectionEnd };
   const hasSelection = selection.start !== selection.end;
   const token = loaded ? adapter.tokenAtSelection(selection) : null;
+  const editingPanel = loaded && Boolean(adapter.panelAtSelection(selection)?.opening);
   const previous = state.toolbarState;
   if (previous && previous.busy === busy && previous.loaded === loaded && previous.dirtyValue === dirtyValue
-    && previous.hasSelection === hasSelection && previous.token === token) return;
-  state.toolbarState = { busy, loaded, dirtyValue, hasSelection, token };
+    && previous.hasSelection === hasSelection && previous.token === token && previous.editingPanel === editingPanel) return;
+  state.toolbarState = { busy, loaded, dirtyValue, hasSelection, token, editingPanel };
   const controls = {
     "save-markdown-source": { busy, disabled: busy || !loaded || !dirtyValue },
     "return-to-doc": { busy, disabled: busy }
@@ -119,6 +120,7 @@ function projectSourceControls(state) {
       hidden: Boolean(button.capability && !adapter[button.capability])
     };
     if (token && button.edits?.(token)) controls[button.id].label = button.editLabel;
+    if (button.id === "source-panel") controls[button.id].label = editingPanel ? button.editLabel : button.label;
   }
   state.projectMainViewControlStates(controls);
 }
@@ -164,22 +166,25 @@ function capturedRangeIsCurrent(state, capture) {
   return { start: start, end: end };
 }
 
-function replaceCapturedRange(state, capture, value, selectionMode) {
+function replaceCapturedRange(state, capture, value, selection = "end") {
   if (state.saving || !state.loaded) return false;
-  var range = capturedRangeIsCurrent(state, capture);
+  const range = capturedRangeIsCurrent(state, capture);
   if (!range) return false;
-  var mode = ["select", "start", "end", "preserve"].includes(selectionMode)
-    ? selectionMode
-    : "end";
-  var previous = state.textarea.value;
-  state.textarea.setRangeText(String(value || ""), range.start, range.end, mode);
-  if (state.textarea.value !== previous) state.textarea.dispatchEvent(new Event("input", { bubbles: true }));
-  state.textarea.focus();
+  const { textarea } = state;
+  const { value: previous, scrollTop } = textarea;
+  // The toolbar and the browser should see only the final caret or placeholder.
+  const explicit = typeof selection === "object";
+  textarea.setRangeText(value, range.start, range.end, explicit ? "preserve" : selection);
+  if (explicit) textarea.setSelectionRange(selection.start, selection.end);
+  if (textarea.value !== previous) textarea.dispatchEvent(new Event("input", { bubbles: true }));
+  // Restore the viewport before focus so the browser can reveal a caret pushed below it.
+  textarea.scrollTop = scrollTop;
+  textarea.focus();
   return true;
 }
 
 function createSourceEditorContextAdapter(context, state) {
-  const lookupToken = createSourceTokenLookup();
+  const lookup = createSourceTokenLookup();
   state.sourceSession = new AbortController();
   let conceptTargets;
   function isCurrent() { return state.sourceEditorAdapter === adapter && state.loaded && Boolean(state.textarea); }
@@ -192,7 +197,10 @@ function createSourceEditorContextAdapter(context, state) {
       return Object.assign(sourceSelection(state), { revision: state.bufferRevision });
     },
     tokenAtSelection: function (selection) {
-      return lookupToken(adapter.getBufferSnapshot(), selection);
+      return lookup.tokenAtSelection(adapter.getBufferSnapshot(), selection);
+    },
+    panelAtSelection(selection) {
+      return lookup.panelAtSelection(adapter.getBufferSnapshot(), selection);
     },
     imageOptions: function () {
       return state.mediaOptions.image;
@@ -202,7 +210,8 @@ function createSourceEditorContextAdapter(context, state) {
       return addSourceFile(context, state, capture);
     },
     focus: function () {
-      if (isCurrent()) state.textarea.focus();
+      if (!isCurrent() || state.textarea.ownerDocument.activeElement === state.textarea) return;
+      state.textarea.focus({ preventScroll: true });
     },
     getBufferSnapshot: function () {
       return {
@@ -229,25 +238,15 @@ function createSourceEditorContextAdapter(context, state) {
     getSelection: function () {
       return sourceSelection(state);
     },
-    replaceCapturedSelection: function (capture, value) {
-      return isCurrent() && replaceCapturedRange(state, capture, value, "end");
-    },
     insertSourceMedia: function (capture, payload, pending) {
       if (pending) state.pendingMedia.check(pending, pending.editedPath);
-      if (!isCurrent() || !replaceCapturedRange(state, capture, payload.markdown, "end")) return false;
+      if (!isCurrent() || !replaceCapturedRange(state, capture, payload.markdown)) return false;
       if (pending) state.pendingMedia.add(pending);
       projectDirty(state);
       return true;
     },
-    replaceCapturedRange: function (capture, value, selectionMode) {
-      return isCurrent() && replaceCapturedRange(state, capture, value, selectionMode);
-    },
-    selectCapturedRange: function (capture) {
-      var range = isCurrent() && capturedRangeIsCurrent(state, capture);
-      if (!range) return false;
-      state.textarea.setSelectionRange(range.start, range.end);
-      state.textarea.focus();
-      return true;
+    replaceCapturedRange: function (capture, value, selection) {
+      return isCurrent() && replaceCapturedRange(state, capture, value, selection);
     },
     setStatus: function (message, isError) {
       setStatus(state, message, isError);

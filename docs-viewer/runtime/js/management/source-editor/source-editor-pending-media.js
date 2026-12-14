@@ -1,18 +1,19 @@
-import { parseDocumentToken, parseSourceTokens, sourceTokenTextRanges } from "./source-token-parser.js";
+import { parseDocumentToken, parseSourceTokens, scanSourceBlocks } from "./source-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
 
 function sourceMediaPaths(source) {
   const body = source.slice(sourceBodyStart(source));
+  const { ranges } = scanSourceBlocks(body);
   const direct = new Set();
   const documentTokens = parseSourceTokens(body, (raw, location) => {
     if (raw.startsWith("[[doc:")) return parseDocumentToken(raw, location);
     const match = /^\[\[(?:media|html-media):([^\]\s]+)\]\]$/.exec(raw);
     if (match) direct.add(match[1]);
     return null;
-  });
+  }, ranges);
   // Retain pending bytes when the author rewrites a token as a Markdown/HTML URL.
   const urls = /(?:\]\(\s*|(?:src|href)\s*=\s*["']?|^\s{0,3}\[[^\]\n]+\]:\s*<?)(docs\/[^\s)\]"'<>?#]+)/gm;
-  sourceTokenTextRanges(body).forEach(([start, end]) => {
+  ranges.forEach(([start, end]) => {
     for (const match of body.slice(start, end).matchAll(urls)) {
       const position = start + match.index;
       if (documentTokens.some(token => token.start <= position && position < token.end)) continue;

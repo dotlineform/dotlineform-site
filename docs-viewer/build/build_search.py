@@ -43,6 +43,7 @@ from docs_builder.page_break_directive import (  # noqa: E402
 from docs_builder.source_tokens import SourceTokenOccurrence, replace_source_tokens  # noqa: E402
 from docs_builder.source import DocRecord  # noqa: E402
 from docs_builder.concept_readings import PAIR_OPEN, PAIR_TOKEN, install_concept_pair_rule  # noqa: E402
+from docs_builder.panels import PANEL_OPEN, PANEL_TOKEN, install_panel_rule  # noqa: E402
 from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_title_rule  # noqa: E402
 from docs_workspace_config import (  # noqa: E402
     DocsCollectionConfig,
@@ -113,7 +114,8 @@ def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives
     has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
     has_title = title_directives and TITLE_DIRECTIVE in markdown
     has_pair = concept_pairs and PAIR_OPEN in markdown
-    if not (has_page_break or has_title or has_pair):
+    has_panels = PANEL_OPEN in markdown
+    if not (has_page_break or has_title or has_pair or has_panels):
         return markdown
     normalized = normalize_markdown_blank_lines(markdown)
     renderer = build_markdown_renderer()
@@ -126,8 +128,15 @@ def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives
         directives[TITLE_TOKEN] = TITLE_DIRECTIVE
     if has_pair:
         install_concept_pair_rule(renderer, lambda _: "")
+    if has_panels:
+        install_panel_rule(renderer)
     lines = normalized.splitlines(keepends=True)
     for token in renderer.parse(normalized):
+        if token.type == PANEL_TOKEN and token.meta.get("paired"):
+            # A literal label must not become an active link or media token in the next pass.
+            label = html.escape(token.meta.get("title", "")).replace("[", "&#91;")
+            lines[token.map[0]] = label + "\n"
+            continue
         directive = token.content if token.type == PAIR_TOKEN else directives.get(token.type)
         if directive:
             line = token.map[0]

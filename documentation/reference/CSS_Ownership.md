@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260511-200845-2a03a0
 title: CSS Ownership
 added_date: "2026-05-11 20:08:45"
-last_updated: "2026-12-01"
+last_updated: "2026-12-14"
 parent_id: d-20260424-000000-50b63f
 
 ---
@@ -16,7 +16,8 @@ Docs Viewer owns reader presentation across Public, Manage and Review. Local rou
 | Change | Maintained owner |
 | --- | --- |
 | Docs light/dark colour roles | [docs-viewer-theme.css](../../docs-viewer/static/css/docs-viewer-theme.css) |
-| Reader shell, typography, panels, prose, shared controls and artwork classes | [docs-viewer.css](../../docs-viewer/static/css/docs-viewer.css) |
+| Reader shell, typography, prose, shared controls and artwork classes | [docs-viewer.css](../../docs-viewer/static/css/docs-viewer.css) |
+| Authored panels, responsive rows and side placement in the reader and static HTML | [docs-viewer-panels.css](../../docs-viewer/static/css/docs-viewer-panels.css) |
 | Public-safe report presentation | [docs-viewer-reports.css](../../docs-viewer/static/css/docs-viewer-reports.css) |
 | Manage/reports/Source/Import/Review-only presentation | Focused styles under [Docs CSS](../../docs-viewer/static/css/) loaded by that route shell |
 | Reusable field/list/picker interaction presentation | [shared/frontend/css](../../shared/frontend/css/) |

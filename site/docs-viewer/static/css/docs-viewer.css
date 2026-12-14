@@ -1,5 +1,6 @@
 /* docs-viewer/static/css/docs-viewer.css */
 @import url("../../../shared/frontend/css/search-field.css");
+@import url("docs-viewer-panels.css");
 
 .docsViewer{
   --shared-search-text: var(--docs-viewer-text);
@@ -2118,7 +2119,8 @@ body.docs-viewer-service{
   & > .docsViewerFigure__summary{ text-align: right; }
 }
 
-.docsViewer--reader .docsViewer__documentMount:has(.docsViewerFigure--image-left, .docsViewerFigure--image-right){
+.docsViewer--reader .docsViewer__documentMount:has(.docsViewerFigure--image-left, .docsViewerFigure--image-right),
+.docsViewerPanel:has(.docsViewerFigure--image-left, .docsViewerFigure--image-right){
   container: docs-image-layout / inline-size;
 }
 
@@ -2141,7 +2143,7 @@ body.docs-viewer-service{
 }
 
 /* Keep image layouts inside the width of their own reading passage. */
-:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage):has(
+:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel):has(
   > .docsViewerImageColumns,
   > .docsViewerImageRow,
   > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
@@ -2240,7 +2242,7 @@ body.docs-viewer-service{
 
 /* Float the picture with its caption. Keep the title and summary ahead of the prose. */
 @container docs-image-layout (min-width: 36rem){
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel){
     & > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
     & > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right){
       display: block;
@@ -2272,8 +2274,8 @@ body.docs-viewer-service{
 @container docs-image-layout (18rem <= width < 36rem){
   .docsViewer__conceptPassage > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
   .docsViewer__conceptPassage > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail,
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail{
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel) > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail,
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail{
     display: block;
     clear: both;
     margin: 0;
