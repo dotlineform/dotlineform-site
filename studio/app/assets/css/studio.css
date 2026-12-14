@@ -671,6 +671,9 @@ span.studioUi__input--readonlyDisplay {
 .studioUi__icon--chevron-right { mask-image: url("/docs-viewer/static/icons/chevron-right.svg"); }
 .studioUi__icon--pen { mask-image: url("/docs-viewer/static/icons/pen.svg"); }
 .studioUi__icon--file { mask-image: url("/docs-viewer/static/icons/file.svg"); }
+.studioUi__icon--paper-portrait,
+.studioUi__icon--paper-landscape { mask-image: url("/docs-viewer/static/icons/paper-portrait.svg"); }
+.studioUi__icon--paper-landscape { transform: rotate(90deg); }
 .studioUi__icon--download { mask-image: url("/docs-viewer/static/icons/download.svg"); }
 .studioUi__icon--refresh-cw { mask-image: url("/docs-viewer/static/icons/refresh-cw.svg"); }
 .studioUi__icon--trash { mask-image: url("/docs-viewer/static/icons/trash.svg"); }
@@ -1594,6 +1597,7 @@ label.catalogueGalleryWorks__row:focus-within {
 }
 
 .catalogueWorkForm__field > .studioUi__input,
+.catalogueWorkForm__field > .studioUi__inputRow,
 .catalogueWorkForm__field > .sharedSearchList__control,
 .catalogueWorkForm__field > .catalogueWorkMediaSource__button,
 .catalogueWorkForm__field > .catalogueWorkSeriesPicker__control,
@@ -1605,6 +1609,48 @@ label.catalogueGalleryWorks__row:focus-within {
 
 .catalogueWorkMediaSource__button {
   justify-self: start;
+}
+
+.cataloguePaperSizes {
+  --studio-modal-width-compact: 20rem;
+}
+
+.cataloguePaperSizes .studioModal__header {
+  align-items: center;
+}
+
+.cataloguePaperSizes .studioModal__title,
+.cataloguePaperSizes__list > li {
+  margin: 0;
+}
+
+.cataloguePaperSizes .cataloguePaperSizes__list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cataloguePaperSizes__list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--studio-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cataloguePaperSizes__list button:hover {
+  background: var(--border);
+}
+
+.cataloguePaperSizes__list button:focus-visible {
+  outline: 2px solid var(--studio-focus);
 }
 
 .catalogueWorkSeriesPicker__control {

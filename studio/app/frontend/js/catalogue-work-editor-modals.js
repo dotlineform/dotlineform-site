@@ -12,9 +12,57 @@ import {
 import {
   normalizeText
 } from "./catalogue-work-fields.js";
+import { createStudioIcon } from "./studio-icon.js";
 
 const ENTRY_SAVE_ROLE = "entry-modal-save";
 const ENTRY_CANCEL_ROLE = "entry-modal-cancel";
+
+// Paper dimensions in centimetres. Store each sheet once, short edge first.
+const PAPER_SIZES = [
+  { name: "A1", short: 59.4, long: 84.1 },
+  { name: "A2", short: 42, long: 59.4 },
+  { name: "A3", short: 29.7, long: 42 },
+  { name: "A4", short: 21, long: 29.7 }
+];
+
+export function openWorkPaperSizes(state, orientation, opener) {
+  const host = state.modalHost;
+  host.innerHTML = renderStudioModalFrame({
+    hidden: false, size: "compact", dialogClass: "cataloguePaperSizes",
+    title: `${orientation} paper sizes`, titleId: "cataloguePaperSizesTitle",
+    actionsHtml: '<ul class="cataloguePaperSizes__list"></ul>'
+  });
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "studioUi__iconButton";
+  close.dataset.role = "modal-cancel";
+  close.title = "Close";
+  close.setAttribute("aria-label", close.title);
+  close.append(createStudioIcon(document, "x"));
+  host.querySelector(".studioModal__header").append(close);
+
+  const list = host.querySelector(".cataloguePaperSizes__list");
+  for (const { name, short, long } of PAPER_SIZES) {
+    const [height, width] = orientation === "Portrait" ? [long, short] : [short, long];
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", `${name}, height ${height} cm, width ${width} cm`);
+    const size = document.createElement("span");
+    size.textContent = `${height} × ${width} cm`;
+    button.append(name, size);
+    button.addEventListener("click", () => controller.close({ confirmed: true, height, width }));
+    item.append(button);
+    list.append(item);
+  }
+  const controller = activateStudioModalFrame(host, {
+    restoreFocus: opener, focusSelector: ".cataloguePaperSizes__list button", submitOnEnter: false
+  });
+  state.activeModalController = controller;
+  return controller.promise.finally(() => {
+    if (state.activeModalController === controller) state.activeModalController = null;
+  });
+}
 
 export function closeCatalogueWorkModal(state) {
   if (state && state.activeModalController) {

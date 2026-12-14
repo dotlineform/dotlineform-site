@@ -87368,6 +87368,23 @@
       "medium": "giclée print",
       "width_px": 1200,
       "height_px": 1200
+    },
+    "05451": {
+      "work_id": "05451",
+      "series_id": "197",
+      "project_folder": "100 grasping hands",
+      "project_filename": "100 grasping hands.jpg",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "100 grasping hands",
+      "width_cm": 42,
+      "height_cm": 59.4,
+      "year": 2023,
+      "year_display": "2023",
+      "medium": "pen on paper",
+      "storage_location": "A2 book",
+      "width_px": 2148,
+      "height_px": 2765
     }
   }
 }

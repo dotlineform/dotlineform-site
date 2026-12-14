@@ -1,5 +1,6 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { createStudioIcon } from "./studio-icon.js";
+import { openWorkPaperSizes } from "./catalogue-work-editor-modals.js";
 import { createWorkGalleryPicker, renderWorkGalleryPicker, setWorkGalleryPickerAvailability } from "./catalogue-work-gallery-picker.js";
 import { bindSearchList } from "/shared/frontend/js/search-list.js";
 import { renderWorkMediumField } from "./catalogue-work-medium.js";
@@ -23,9 +24,9 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function notifyFieldInput(options, fieldKey) {
+function notifyFieldInput(options, ...fieldKeys) {
   if (options && typeof options.onFieldInput === "function") {
-    options.onFieldInput(fieldKey);
+    options.onFieldInput(...fieldKeys);
   }
 }
 
@@ -140,6 +141,31 @@ export function renderSeriesPicker(state) {
   state.seriesPicker.searchController.close();
 }
 
+function renderHeightControl(input, state, options) {
+  const row = document.createElement("div");
+  row.className = "studioUi__inputRow";
+  row.append(input);
+  state.paperSizeButtons = ["Portrait", "Landscape"].map(orientation => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "studioUi__iconButton";
+    button.title = `${orientation} paper sizes`;
+    button.setAttribute("aria-label", button.title);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.append(createStudioIcon(document, `paper-${orientation.toLowerCase()}`));
+    button.addEventListener("click", async () => {
+      const choice = await openWorkPaperSizes(state, orientation, button);
+      if (!choice.confirmed) return;
+      input.value = choice.height;
+      state.fieldNodes.get("width_cm").value = choice.width;
+      notifyFieldInput(options, "height_cm", "width_cm");
+    });
+    row.append(button);
+    return button;
+  });
+  return row;
+}
+
 function renderField(field, fieldsNode, state, options) {
   if (field.key === "medium") {
     renderWorkMediumField(field, fieldsNode, state, options);
@@ -170,11 +196,11 @@ function renderField(field, fieldsNode, state, options) {
     return;
   }
 
-  const wrapper = document.createElement(field.readonly ? "div" : "label");
+  const wrapper = document.createElement("div");
   wrapper.className = "studioForm__field catalogueWorkForm__field";
-  if (!field.readonly) wrapper.htmlFor = `catalogueWorkField-${field.key}`;
 
-  const label = document.createElement("span");
+  const label = document.createElement(field.readonly ? "span" : "label");
+  if (!field.readonly) label.htmlFor = `catalogueWorkField-${field.key}`;
   label.className = "studioForm__label";
   label.textContent = field.label;
   wrapper.appendChild(label);
@@ -206,7 +232,7 @@ function renderField(field, fieldsNode, state, options) {
   if (field.description) {
     input.setAttribute("aria-describedby", `catalogueWorkFieldHelp-${field.key}`);
   }
-  wrapper.appendChild(input);
+  wrapper.appendChild(field.key === "height_cm" ? renderHeightControl(input, state, options) : input);
 
   if (field.description) {
     const help = document.createElement("span");
@@ -619,6 +645,7 @@ export function setModeFieldAvailability(state) {
     if (required) control.setAttribute("aria-required", "true");
     else control.removeAttribute("aria-required");
   });
+  for (const button of state.paperSizeButtons) button.disabled = busy;
   if (state.fieldNodes.get("medium").disabled) state.mediumSearch?.close();
   const workIdRequired = !state.pendingWorkBatch && isWorkFieldRequired(WORK_FIELD_DEFINITIONS.work_id, state.mode);
   state.searchNode.readOnly = Boolean(state.pendingWorkBatch);

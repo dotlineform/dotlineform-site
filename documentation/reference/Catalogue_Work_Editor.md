@@ -83,6 +83,10 @@ Work Delete confirms the exact saved Work or selected batch. It removes canonica
 
 ### Image Preview And Dimensions
 
+Choose **Portrait paper sizes** or **Landscape paper sizes** beside **height cm** to see A1–A4 in height × width order. Selecting a row fills both fields and closes the list. Use **×** or **Escape** to close it without changing anything. You can adjust either value before Save. The choice counts as a manual edit to both dimensions, including in bulk editing, and leaves Depth alone.
+
+Studio keeps each paper size once in [the Work editor’s size list](../../studio/app/frontend/js/catalogue-work-editor-modals.js), with the short edge first in centimetres. The Catalogue stores only the resulting dimensions.
+
 **Choose image** uses the current draft folder, or the highest-ID cached Work with a folder in the displayed Series as a provisional starting point. Cancel leaves the draft intact. Confirm requests a temporary still WebP at up to 512px on its long edge, without generating persistent renditions. For still images, the preview shows the pixel dimensions and a print size at 300 dpi. Original pixel dimensions fill initially blank physical fields using `round(pixels × 2.54 ÷ 300, 1)`. Existing or manually edited values, including a deliberate clear, take precedence.
 
 When **Medium** is **video** or **music**, Studio omits both size lines below the poster or cover image and skips print-size autofill. Choosing either medium after selecting an image clears any size suggestions from that selection. Catalogue entries for films and music tracks omit physical dimensions. The image’s pixel dimensions still determine its renditions.

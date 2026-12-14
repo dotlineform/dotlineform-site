@@ -436,15 +436,19 @@ function updateEditorState(state, { recordsChanged = false } = {}) {
   syncWorkRouteBusyState(state);
 }
 
-function onFieldInput(state, fieldKey) {
-  if (workBulkEditingPaused(state) || (state.mode === "bulk" && !BULK_WORK_METADATA_FIELDS.some(field => field.key === fieldKey))) return;
-  const node = state.fieldNodes.get(fieldKey);
-  if (!node) return;
+function onFieldInput(state, ...fieldKeys) {
+  if (workBulkEditingPaused(state)) return;
+  const bulk = state.mode === "bulk";
+  for (const key of fieldKeys) {
+    if (bulk && !BULK_WORK_METADATA_FIELDS.some(field => field.key === key)) return;
+    const node = state.fieldNodes.get(key);
+    if (!node) return;
+    state.draft[key] = getFieldNodeValue(node);
+    noteManualWorkDimension(state, key);
+    if (key === "medium") syncWorkImageDimensions(state);
+    if (bulk) state.bulkTouchedFields.add(key);
+  }
   clearActionMessages(state);
-  state.draft[fieldKey] = getFieldNodeValue(node);
-  noteManualWorkDimension(state, fieldKey);
-  if (fieldKey === "medium") syncWorkImageDimensions(state);
-  if (state.mode === "bulk") state.bulkTouchedFields.add(fieldKey);
   updateEditorState(state);
 }
 
@@ -460,7 +464,7 @@ function workDefinitionOptions(state) {
 
 function workFormOptions(state) {
   return {
-    onFieldInput: (fieldKey) => onFieldInput(state, fieldKey),
+    onFieldInput: (...keys) => onFieldInput(state, ...keys),
     onBrowseSeries: seriesId => state.seriesBrowser.selectSeries(seriesId),
     onEditDefinition: (kind, id, restoreFocus) => editWorkDefinition(state, {
       ...workDefinitionOptions(state), kind, id, restoreFocus
