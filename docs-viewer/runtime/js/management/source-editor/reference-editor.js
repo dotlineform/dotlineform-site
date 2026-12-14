@@ -1,4 +1,5 @@
 import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
+import { workCaption } from "./catalogue-media-targets.js";
 import {
   changeReference, createReferenceDraft, destinationPicker, destinations, referenceLabel, references, referenceSource, selectImages, subjects
 } from "./reference-draft.js";
@@ -20,9 +21,9 @@ function check(field, label, checked) {
     <input class="docsViewer__checkboxInput" name="${field}" type="checkbox"${checked ? " checked" : ""}>${label}</label>`;
 }
 
-function textField(field, label, value) {
+function textField(field, label, value, readOnly = false) {
   return `<label class="docsViewerReference__line"><span>${label}</span>
-    <input class="docsViewer__fieldInput" type="text" autocomplete="off" name="${field}" value="${escapeHtml(value)}"></label>`;
+    <input class="docsViewer__fieldInput" type="text" autocomplete="off" name="${field}" value="${escapeHtml(value)}"${readOnly ? " readonly" : ""}></label>`;
 }
 
 function section(number, label, content) {
@@ -47,11 +48,18 @@ function imageFields(draft) {
   const single = images?.length === 1;
   const multiple = images?.length > 1;
   const thumbnail = draft.side !== "full" && draft.imageSize === "thumbnail";
-  const caption = draft.subject === "work"
-    ? check("useWorkTitleCaption", "Use Work title as caption", draft.useWorkTitleCaption)
-      + (draft.useWorkTitleCaption ? "" : textField("caption", "Caption", draft.caption ?? ""))
-    : multiple ? check("batchCaptions", "Add caption from each image’s display name", draft.batchCaptions)
-      : single ? textField("caption", "Caption", draft.caption) : "";
+  let caption = "";
+  if (draft.subject === "work") {
+    const automatic = draft.useWorkTitleCaption;
+    const work = draft.selections.work;
+    const value = automatic ? (work ? workCaption(work) : "") : draft.caption;
+    caption = check("useWorkTitleCaption", "Use Work title and year as caption", automatic)
+      + textField("caption", "Caption", value, automatic);
+  } else if (multiple) {
+    caption = check("batchCaptions", "Add caption from each image’s display name", draft.batchCaptions);
+  } else if (single) {
+    caption = textField("caption", "Caption", draft.caption);
+  }
   const layout = choices("side", "Layout", [["full", "Full"], ["left", "Left"], ["right", "Right"]], draft.side);
   const width = choices("imageSize", "Image width", [["", "50%"], ["third", "33%"], ["thumbnail", "Thumbnail"]], draft.imageSize);
   const body = choices("body", "Body text", [["", "Below image"], ["wrap", "Wrap around image"], ["column", "In a column"]], draft.body);

@@ -48,7 +48,7 @@ def generate_documents(
     from docs_builder.media_builds import build_collection_media_snapshot
     from docs_builder.ordinary_metadata import navigation_rows, read_saved_navigation, targeted_document_metadata
     from docs_builder.related_links import prepare_related_links
-    from docs_catalogue_projection import CatalogueDocumentProjection
+    from docs_catalogue_projection import CatalogueDocumentProjection, work_year_display
     from docs_workspace_config import generated_documents_path, is_curated_book
 
     collection = getattr(builder, "collection_id", "")
@@ -186,6 +186,8 @@ def generate_documents(
         if collection == "catalogue":
             for row in selected_manifest_rows:
                 work = item_payloads[row["doc_id"]]["catalogue"]["work"]
+                if builder.config.stage == "working":
+                    row["year_display"] = work_year_display(work)
                 if "work_marker" in work:
                     row["work_marker"] = work["work_marker"]
 

@@ -148,7 +148,7 @@ def reference_markup(reference: dict[str, Any], presentation: dict[str, Any] | N
     if mode == "image":
         return figure_markup(
             image, placement=options["placement"], fill_width=options["fill_width"], image_size=options["image_size"],
-            title=options["title"], caption=presentation["label"] if options["use_work_title_caption"] else options["caption"],
+            title=options["title"], caption=options["caption"],
             summary_html=options["summary_html"], attributes=attrs,
         )
     entry = presentation["entry"]
@@ -200,10 +200,10 @@ def prepare_catalogue_document(
             if mode == "entry":
                 work = envelope["work"] if export else inputs.projection.work(work_id)
                 image = work["image"]
-            elif export:
-                image = reference["render"]
             else:
-                image = inputs.projection.reference_image(work_id, inputs.projection.work(work_id)["image"], image_size)
+                if not export:
+                    inputs.projection.prepare_image_reference(reference)
+                image = reference["render"]
             media_type = image.get("media_type", "primary")
             src = select(inputs.image_asset(image["default"], image["version"], media_type=media_type))
             if media_type == "primary":

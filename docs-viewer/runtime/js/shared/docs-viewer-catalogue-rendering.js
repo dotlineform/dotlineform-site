@@ -121,7 +121,7 @@ function catalogueReferenceMarkup(reference, presentation, downloadUrl, document
     }[options.placement];
     var classes = placement + (options.fill_width ? "" : " docsViewerFigure--natural-width");
     if (options.image_size) classes += " docsViewerFigure--" + escape(options.image_size);
-    var caption = options.use_work_title_caption ? presentation.label : options.caption;
+    var caption = options.caption;
     var credit = caption ? '<figcaption class="docsViewerFigure__caption">' + escape(caption) + "</figcaption>" : "";
     var copy = options.title ? '<span class="docsViewerFigure__title">' + escape(options.title) + "</span>" : "";
     if (options.summary_html) copy += '<span class="docsViewerFigure__summary">' + options.summary_html + "</span>";

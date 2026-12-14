@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -22,6 +22,8 @@ The optional `catalogue` document envelope uses `docs_catalogue_presentation_v2`
 An inline document link renders as a query-relative anchor marked `data-docs-inline-link`. The source token supplies the exact target to Links and Broken Links. A Media View link uses a `media` slot with `options.label` and an optional generated `options.icon` name. The reader and static renderer place that decorative icon inside the button. For either destination, generation wraps the anchor or slot in `<small>` when selected. [Inline link syntax](Document_And_Catalogue_References.md#inline-links)
 
 For a Work image, `work_id` identifies the picture and supplies its `render` data. The separate `target` identifies what opens. Options carry the destination label, title, caption choice and text, restricted summary HTML, placement, fill and image size. A Doc image is already rendered in the body. Its Catalogue destination contributes a `destination` reference with the target and no slot, so export and Projects can use that target without substituting a Catalogue image.
+
+The first line of the adopted Work’s `entry.metadata_lines` holds its exact `year_display`. Catalogue builds carry that value into the Working manifest for the Source picker. When `use_work_title_caption` is true, image preparation fills `options.caption` with the pictured Work’s title, a spaced middle dot and its display year. The reader and HTML export use the prepared caption directly. Document packages use the same preparation when rendering from Source. Image alt text retains the Work title alone.
 
 A Catalogue document's `catalogue.work` holds its adopted facts, `entry`, `image`, `full_image`, optional `series_id` and ordered `galleries`. Gallery references carry ID, label and direct/Series relation. Entry resources carry label, kind and exact download identity or external URL. Regenerate adopts refreshed Work and Gallery facts. The reader resolves filenames using configured media bases and opens the exact selected Work or Gallery in Media View. Selected publication and static consumers use the same adopted Work inputs. [Projection code](../../docs-viewer/services/docs_catalogue_projection.py) · [Media View](Catalogue_Media_View.md) · [Catalogue lifecycle](Catalogue_Save_And_Refresh.md)
 

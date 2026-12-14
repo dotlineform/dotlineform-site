@@ -2,7 +2,7 @@ import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { catalogueWorkThumbnail } from "../../shared/docs-viewer-catalogue-media.js";
 import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
 import { loadImageCatalogue, pickCatalogueImages } from "../docs-viewer-image-picker.js";
-import { collectCatalogueMediaTargetMatches, loadCatalogueMediaTargets } from "./catalogue-media-targets.js";
+import { collectCatalogueMediaTargetMatches, loadCatalogueMediaTargets, workCaption } from "./catalogue-media-targets.js";
 import { createCatalogueTargetPickerList } from "./catalogue-target-picker.js";
 import { filterDocumentLinkTargets } from "./document-link.js";
 import { subjects } from "./reference-draft.js";
@@ -51,7 +51,10 @@ export function createReferencePickers(root, adapter) {
       readCatalogue(), subject === "work" ? (thumbnails ??= adapter.readCatalogueThumbnailSettings().catch(() => null)) : null
     ]);
     const records = pictured ? choices[subject].filter(item => item.targetId !== pictured.targetId) : choices[subject];
-    const rows = { layout: "id-title", id: item => item.targetId, kind: item => item.targetType, title: item => item.title };
+    const rows = {
+      layout: "id-title", id: item => item.targetId, kind: item => item.targetType,
+      title: subject === "work" ? workCaption : item => item.title
+    };
     if (settings) rows.thumbnailSrc = item => catalogueWorkThumbnail(item.targetId, item.title, settings).src;
     return {
       matches: query => query.trim() ? collectCatalogueMediaTargetMatches(records, query) : records,

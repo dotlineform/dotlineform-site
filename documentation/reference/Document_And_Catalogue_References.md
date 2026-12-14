@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: Document links, Concept tiles, Catalogue references and images in Source and the reader.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -75,7 +75,7 @@ Use a five-digit Work ID. A Gallery ID has three digits or at least four digits 
 
 ## Catalogue Image
 
-Choose the pictured Work in section 2. It supplies the image and alt text. **Use Work title as caption** writes `use_work_title_caption=true`. Switch it off to enter a custom caption or leave the picture uncaptioned. **Title** introduces the commentary independently of the caption.
+Choose the pictured Work in section 2. It supplies the image and alt text. **Use Work title and year as caption** is selected by default. The read-only **Caption** shows the pictured Work’s title and display year, for example *kylie structure 1.1 · 2023*, even when the image opens another Work. Source saves `use_work_title_caption=true` and Build supplies the wording. Switch it off to enter a custom caption or leave the picture uncaptioned. Toggling the option preserves custom wording while the editor is open. **Title** introduces the commentary independently of the caption.
 
 Section 3 starts with **This Work in Media View** (`opens=work`). Choose **This Work’s Catalogue document** (`opens=entry`), **Another Work in Media View** (`opens=work:00520`) or **Document**. When the pictured Work is a detail, **Search Works…** reuses the picture search and omits the selected Work. An exact ID search starts the second picker with the pictured Work’s title. A destination matching the picture uses `opens=work`. For a Gallery, use a separate inline link or a Doc image showing the Gallery.
 
@@ -137,7 +137,7 @@ Place the caret strictly inside a supported token or select its exact range to r
 
 Choose **Work** or **Gallery** in the editor, then search by title or ID. When more than 100 targets match, the picker shows how many are visible. Use **Show more** to reveal up to 100 additional matches and move keyboard focus to the first new result. Changing the query starts again at the top of the ranked list.
 
-Manage's `/docs/catalogue-media-targets` returns exact Work IDs and titles from the Working Catalogue `manage-manifest.json` and Gallery titles and direct memberships from Studio’s `galleries/report-search.json`. The `docs_catalogue_media_targets_v2` response includes `targets` and `gallery_ids_by_work`. The browser searches those targets, ranks results for the chosen subject and uses the selected identity on Apply. Thumbnail previews use the shared rendition policy. The Source editor and Build parsers define the supported forms and exact ID syntax. [Lookup service](../../docs-viewer/services/docs_catalogue_media.py) · [Picker search](../../docs-viewer/runtime/js/management/source-editor/catalogue-media-targets.js) · [Source editor parser](../../docs-viewer/runtime/js/management/source-editor/source-token-parser.js)
+Manage's `/docs/catalogue-media-targets` returns exact Work IDs, titles and `year_display` from the Working Catalogue `manage-manifest.json` and Gallery titles and direct memberships from Studio’s `galleries/report-search.json`. The `docs_catalogue_media_targets_v2` response includes `targets` and `gallery_ids_by_work`. The browser uses the same Work data for search results and the caption preview. The year is display-only. Matching, ranking and automatic link labels still use the original title and identity. Thumbnail previews use the shared rendition policy. The Source editor and Build parsers define the supported forms and exact ID syntax. [Lookup service](../../docs-viewer/services/docs_catalogue_media.py) · [Picker search](../../docs-viewer/runtime/js/management/source-editor/catalogue-media-targets.js) · [Source editor parser](../../docs-viewer/runtime/js/management/source-editor/source-token-parser.js)
 
 ## Build and Runtime Resolution
 

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261213-120251-d4ad64
 title: Image Links to Documents
 added_date: "2026-12-13 12:02:51"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 summary: The unified Source editor, shared image fields, reader changes and completed Working migration. Desktop and physical iPad acceptance remain open.
 ui_status: active
 parent_id: d-20261118-235100-64ad2e
@@ -51,7 +51,7 @@ Show the questions together in one modal. Let the author revise any answer in pl
 
 **The Source editor and its pickers are desktop only.** Give the modal enough width to show related choices side by side with full labels and comfortable spacing. The iPad and mobile layout checks apply to the published reader.
 
-**Use visible option groups for fixed choices.** Show the available reference types, subjects, destinations, **Layout**, **Image width** and **Body text** as labelled radio groups. Keep **Fill available width** and **Use Work title as caption** as independent checkboxes.
+**Use visible option groups for fixed choices.** Show the available reference types, subjects, destinations, **Layout**, **Image width** and **Body text** as labelled radio groups. Keep **Fill available width** and **Use Work title and year as caption** as independent checkboxes.
 
 Reserve dropdowns for search results. Keep collection filters visible in the pickers. For example, choose **Work in Media View** from the destination group, then search for the Work if the subject hasn’t already identified it.
 
@@ -103,7 +103,7 @@ Keep **Change…** for the subject separate from **Change…** for the destinati
 
 When a detail already has its own Catalogue number, choose **Image → Work** and use that Work directly. For example, show [03058 · *kylie structure 1.1*](/docs/?collection=catalogue&doc=03058) in the passage and open [00520 · *kylie structure 1*](/docs/?collection=catalogue&doc=00520) when the reader taps it. This needs no extra copy in the Image Catalogue.
 
-1. In section 2, choose the pictured Work. It supplies the image, alt text and optional Work title caption.
+1. In section 2, choose the pictured Work. It supplies the image, alt text and optional title and year caption.
 2. In section 3, select **Another Work in Media View**. Show **Search Works…** beside that option. The first two Work choices use the pictured Work directly and need no search.
 3. Reuse the [Work picker](../../docs-viewer/runtime/js/management/source-editor/reference-picker.js), its loaded targets, thumbnails and [search ranking](../../docs-viewer/runtime/js/management/source-editor/catalogue-media-targets.js). Start with the search used to choose the picture. If it was an exact Work ID or there is no previous search, start with the pictured Work’s title. Focus and select the query so the author can shorten or replace it. Omit the pictured Work from the results and require an explicit choice.
 4. **Choose** returns the destination to section 3. Show its ID, title and **Change…** there. **Cancel** returns to the draft without changing either Work. Keep **Insert** or **Apply** unavailable until the required destination is selected. Show the result as **03058 · kylie structure 1.1 → 00520 · kylie structure 1 in Media View**.
@@ -125,7 +125,7 @@ For **Image**, keep **Title** and **Caption** together, followed by **Layout**, 
 | **Summary** | Optional accompanying text. Keep its existing formatting and allow it with any body text choice. |
 | **Body text** | Ordinary Markdown following the token. The author can write several paragraphs and include credits, links or Concept tiles. |
 
-Suggest the display name as a Doc image caption. For a Work, offer **Use Work title as caption**. With it off, the caption can be empty or custom. Reopen with the saved choice. The optional semibold **Title** remains independent.
+Suggest the display name as a Doc image caption. For a Work, select **Use Work title and year as caption** by default. Show the same *title · year* in the Work results and the read-only **Caption** field. With it off, the caption can be empty or custom. Reopen with the saved choice. The optional semibold **Title** remains independent.
 
 Keep alt text independent of all three visible fields. A real Markdown heading still ends a column and clears a wrap. No column tokens are required.
 
@@ -354,6 +354,7 @@ Existing captions now sit below their pictures. Review representative pages befo
 
 #### Stage 2 checks and review
 
+- **Work captions, 14 December.** The picker reuses the display year from the Working Catalogue manifest. Image preparation uses the pictured Work already loaded for its rendition. Both paths preserve the Catalogue’s year wording without a separate lookup, date parsing or a change to Source syntax. The browser check covered switching Works, an independent destination, restoring custom text and reopening the token. The reader, HTML export and package checks covered the prepared caption. Publish the regenerated documents alongside the reader change.
 - **Verification.** Checked 200 Source combinations across JavaScript writing, reopening, Python parsing and representative relationship updates. Isolated Chromium checked the two Work searches, selection and cancellation, route choices, keyboard and pointer activation, and both image families in 72 side, width and stacking cases. Isolated generation checked all ten destination choices, including Review output, static export and selected document link rewriting. Checked duplicated and removed references, renames, saved image use and separate Broken Links findings for unavailable targets.
 - **Redundancy and defensive behaviour.** The browser owns draft transitions, search and exact selections. Both Work pickers use one Catalogue read and shared thumbnail settings for the editor session. Each language has one image writer and one parser. A single canonical round trip rejects malformed or repeated fields. Removed the duplicate encoding check. The Source range and revision check protects the buffered edit. Generation uses the current relationship summaries for destination labels. The rendered anchor collector skips links already diagnosed from image tokens. Export uses the displayed primary where it is also the destination, loading a different primary only when needed. No compatibility grammar, background scan, publication change or extra validation of prepared files was added.
 - **Delivery checks.** Focused lint passed for ten JavaScript and eleven Python files. Checked the five projected files against their canonical copies. The projection check and site validation passed.

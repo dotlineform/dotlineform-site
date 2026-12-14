@@ -49,6 +49,11 @@ def entry_metadata_lines(work: dict[str, Any], work_id: str) -> list[str]:
     return lines
 
 
+def work_year_display(work: dict[str, Any]) -> str:
+    """The first adopted entry line is the Catalogue's year_display, including any range."""
+    return work["entry"]["metadata_lines"][0]
+
+
 def prepare_work_image(
     work_id: str, image: dict[str, Any], policy: dict[str, Any],
 ) -> tuple[dict[str, Any], str]:
@@ -137,6 +142,16 @@ class CatalogueDocumentProjection:
         image, full_image = prepare_work_image(work_id, work["image"], self.media_policy())
         return {**work, "image": image, "full_image": full_image}
 
+    def prepare_image_reference(self, reference: dict[str, Any]) -> None:
+        """Resolve the picture and its caption together, independently of the link destination."""
+        work_id = reference["work_id"]
+        work = self.work(work_id)
+        image = work["image"]
+        options = reference["options"]
+        if options["use_work_title_caption"]:
+            options["caption"] = f'{image["alt"]} · {work_year_display(work)}'
+        reference["render"] = self.reference_image(work_id, image, options["image_size"])
+
     def reference_image(self, work_id: str, image: dict[str, Any], image_size: str) -> dict[str, Any]:
         """Carry only the selected inline renditions, with the Work's title and version."""
         if image_size == "third":
@@ -187,9 +202,7 @@ class CatalogueDocumentProjection:
         if envelope is not None:
             for reference in envelope["references"]:
                 if reference["presentation"] == "image":
-                    work_id = reference["work_id"]
-                    image = self.work(work_id)["image"]
-                    reference["render"] = self.reference_image(work_id, image, reference["options"]["image_size"])
+                    self.prepare_image_reference(reference)
 
 
 def catalogue_preparation_inputs(repo_root: Path, workspace: DocsWorkspaceConfig) -> CatalogueDocumentProjection:

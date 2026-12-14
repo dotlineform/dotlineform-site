@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -76,9 +76,9 @@ Edit a document’s optional `summary` field in front matter and write its openi
 Choose **Insert image or link** on the desktop Source toolbar. With a caret, the editor starts with **Image → Doc image**. With prose selected, it starts with **Inline link → Document** and uses your words as the link text. Change either choice in place.
 
 1. **What do you want to create?** Choose **Image**, **Inline link**, **Related Links only** or **Hidden**. The last two leave the body clear. **Insert related links** separately places the generated section.
-2. **What does it describe?** Choose an existing Doc image from the Image Catalogue, a Work or Gallery from the Catalogue collection, or a document. Each search opens in place of the editor. Click a result and press **Choose**. In a document, Work or Gallery search, you can also use the arrow keys and Enter. Escape returns to the draft. Use **Change…** to replace a selection.
+2. **What does it describe?** Choose an existing Doc image from the Image Catalogue, a Work or Gallery from the Catalogue collection, or a document. Each search opens in place of the editor. Search Works by title or ID. The results show the title and display year together, for example *kylie structure 1 · 2023*. Click a result and press **Choose**. In a document, Work or Gallery search, you can also use the arrow keys and Enter. Escape returns to the draft. Use **Change…** to replace a selection.
 3. **What does it link to?** A Doc image defaults to [Image detail](Document_Image_Detail.md). Choose **No link** for a static picture, or search for a Work, Gallery or document. A Work image can open the pictured Work in Media View, its Catalogue document, another Work in Media View or a document. Inline and hidden Work references can also name one of the Work’s Galleries. [All source forms](Document_And_Catalogue_References.md#supported-source-forms)
-4. **What does it look like?** For an inline link, edit **Link text** and select **Small text** or **Show destination icon** independently. Leave both off for a plain prose link. For an image, **Title** introduces the commentary in semibold at body size. **Caption** sits below the picture in small italic type. Clear it to omit it. For a custom Work caption, switch off **Use Work title as caption**. Choose **Left** or **Right** for 50%, 33% or Thumbnail and the three [body text layouts](Document_And_Catalogue_References.md#body-text-beside-an-image). Expand **Alt text and summary** for a single Doc image, or **Summary** for a Work.
+4. **What does it look like?** For an inline link, edit **Link text** and select **Small text** or **Show destination icon** independently. Leave both off for a plain prose link. For an image, **Title** introduces the commentary in semibold at body size. **Caption** sits below the picture in small italic type. **Use Work title and year as caption** shows a read-only preview for the pictured Work. Untick it to edit or clear the caption. Choose **Left** or **Right** for 50%, 33% or Thumbnail and the three [body text layouts](Document_And_Catalogue_References.md#body-text-beside-an-image). Expand **Alt text and summary** for a single Doc image, or **Summary** for a Work.
 
 To show a catalogued detail and open the whole picture, choose **Image → Work** and find the detail, for example *kylie structure 1.1* (`03058`). Select **Another Work in Media View → Search Works…**. The picker starts with the previous search or, after an exact ID search, the detail’s title. Shorten the query if needed. Choose *kylie structure 1* (`00520`) and check the two IDs before applying. **Change…** in section 3 replaces the destination and keeps the picture in section 2. [Multiple Doc images](Media_And_Asset_Handling.md#add-a-new-image-or-download)
 

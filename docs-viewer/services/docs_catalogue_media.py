@@ -114,7 +114,7 @@ def read_catalogue_media_targets(repo_root: Path) -> dict[str, Any]:
     for work in manifest["docs"]:
         targets.append({
             "family": "catalogue", "target_type": "work", "target_id": work["doc_id"],
-            "title": work["title"],
+            "title": work["title"], "year_display": work["year_display"],
             "meta": [],
         })
     report = read_catalogue_gallery_report_search(repo_root, workspace=workspace.catalogue.working)

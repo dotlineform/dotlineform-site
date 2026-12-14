@@ -17,7 +17,11 @@ function normalizeIdentityToken(value) {
   return /^\d+$/.test(value) ? value.replace(/^0+(?=\d)/, "") : value;
 }
 
-function prepareCatalogueMediaTarget({ target_type: targetType, target_id: targetId, title }) {
+export function workCaption(work) {
+  return `${work.title} · ${work.yearDisplay}`;
+}
+
+function prepareCatalogueMediaTarget({ target_type: targetType, target_id: targetId, title, year_display: yearDisplay }) {
   var titleNorm = normalizeSearchText(title);
   var targetIdNorm = normalizeIdentityToken(normalizeSearchText(targetId));
   var targetTypeNorm = normalizeSearchText(targetType);
@@ -25,6 +29,7 @@ function prepareCatalogueMediaTarget({ target_type: targetType, target_id: targe
     targetType: targetType,
     targetId: targetId,
     title: title,
+    yearDisplay: yearDisplay,
     targetIdNorm: targetIdNorm,
     targetTypeNorm: targetTypeNorm,
     titleNorm: titleNorm,

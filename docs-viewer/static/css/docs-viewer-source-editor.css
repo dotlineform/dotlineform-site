@@ -353,6 +353,10 @@
   color: var(--docs-viewer-muted);
 }
 
+.docsViewerReference__line > input[readonly]{
+  background: var(--docs-viewer-panel-2);
+}
+
 .docsViewerReference summary{
   cursor: pointer;
   width: fit-content;
