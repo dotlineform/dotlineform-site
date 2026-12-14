@@ -4,7 +4,7 @@ import { openWorkDefinitionModal } from "./catalogue-work-definition-modal.js";
 import { openWorkGalleryModal, saveWorkGalleryDefinition } from "./catalogue-work-gallery-modal.js";
 import { openWorkSeriesTitleModal } from "./catalogue-work-series-modal.js";
 import { catalogueSaveCompletionError, catalogueSavedActionError } from "./catalogue-save-result.js";
-import { syncWorkRouteBusyState, workBulkEditingPaused } from "./catalogue-work-route-state.js";
+import { syncWorkRouteBusyState } from "./catalogue-work-route-state.js";
 
 function removeGalleryMembership(record, galleryId) {
   if (Array.isArray(record?.gallery_ids)) {
@@ -19,10 +19,14 @@ function applyGalleryResult(state, response, { deleteEmpty, attachToDraft }) {
     state.galleriesById.delete(id);
     // The completed Work Save already removed the last direct membership.
     if (deleteEmpty) return;
-    // Remove only this Gallery identity from saved baselines and unsaved drafts.
-    for (const record of [state.draft, state.baselineDraft, state.currentRecord, ...state.workSearchById.values(),
-      ...state.sourceWorkRecordsById.values(), ...state.bulkRecords.values()]) {
+    // A draft may include the Gallery even when there are no saved members.
+    for (const record of [state.draft, state.baselineDraft, state.currentRecord]) {
       removeGalleryMembership(record, id);
+    }
+    for (const workId of response.affected_work_ids) {
+      removeGalleryMembership(state.workSearchById.get(workId), id);
+      removeGalleryMembership(state.sourceWorkRecordsById.get(workId), id);
+      removeGalleryMembership(state.bulkRecords.get(workId), id);
     }
   } else {
     state.galleriesById.set(id, response.record);
@@ -59,7 +63,6 @@ export async function editWorkDefinition(state, {
   kind, id = "", restoreFocus, refresh, noteCatalogueSaved, deleteEmpty = false, createFromBrowser = false
 }) {
   if (state.isEditingDefinition || state.isSaving || state.isBuilding || state.isDeleting || !state.serverAvailable) return null;
-  if (kind === "Gallery" && !deleteEmpty && !createFromBrowser && workBulkEditingPaused(state)) return null;
   if (!deleteEmpty) state.messageController.clearActionMessages();
   state.isEditingDefinition = true;
   const panels = [...state.root.children].filter(node => node !== state.modalHost);
@@ -120,7 +123,7 @@ export async function editWorkDefinition(state, {
     state.messageController.setActionTextWithState(state.statusNode, message, "error");
   } else if (result?.confirmed) {
     if (deleteEmpty) state.messageController.clearActionMessages();
-    state.messageController.setActionTextWithState(state.statusNode, deleteEmpty ? "Deleted Gallery." : "Saved.", "success");
+    state.messageController.setActionTextWithState(state.statusNode, response.deleted ? `Deleted ${result.kind}.` : "Saved.", "success");
   }
   return result;
 }

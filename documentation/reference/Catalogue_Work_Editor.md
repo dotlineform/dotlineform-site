@@ -49,7 +49,9 @@ In a Gallery marked **Music**, select one member and enter its **Track ID** in t
 
 ## Gallery And Series Definitions
 
-**New Series or Gallery** opens a definition dialog from the left panel. The Work form also offers **New Gallery**. **OK** saves the shared definition immediately. A Gallery created from the Work form adds a draft pill, with membership saved by the subsequent Work Save. A draft discard therefore leaves the saved definition available. A pill's × edits draft membership. Delete in Gallery Edit removes the shared definition.
+Choose a Series or Gallery in the left panel. The pencil beside the search field opens **Edit Series** or **Edit Gallery** for that selection, even when it has no Works. You can also click a Gallery's name on a Work pill to edit that Gallery in either view. The pill's × removes it from the Work draft.
+
+**New Series or Gallery** opens a definition dialog from the left panel. The Work form also offers **New Gallery**. **OK** saves the shared definition immediately. A Gallery created from the Work form adds a draft pill, with membership saved by the subsequent Work Save. A draft discard therefore leaves the saved definition available.
 
 Gallery New/Edit accepts Title, an optional single-line Description and a Painting, Video, Book or Music marker. Music Galleries accept Works of any Medium. The same-type duplicate-title warning uses the loaded definitions and allows saving. Series and Gallery titles may coincide. The browser owns title completion and the exact loaded Series choice. In Series view **Relates to all works in this series** changes the explicit relevance pair. The Gallery's direct membership remains a separate choice. Gallery view preserves such pairs during title or presentation edits.
 
@@ -71,7 +73,11 @@ After moving originals, use **Choose source folder** beside either folder field.
 
 ## Delete
 
-Work Delete confirms the exact saved Work or selected batch. It removes canonical Works and direct memberships, carries exact media descriptors and updates the displayed list. To finish removal, follow Refresh, Regenerate and Publish. Saved Work removal and an **empty Gallery** are distinct decisions. After a successful Work Save, the editor offers Delete or Keep for a newly empty Gallery identified from its saved membership map. An already empty Gallery remains available. A confirmed Gallery Delete removes its memberships and explicit Series relevance. Series Delete is available once no saved Works belong to that Series. [Updates queue](Catalogue_Save_And_Refresh.md#updates-queue)
+To delete a Gallery, select it in the left panel, click the pencil and choose **Delete** in **Edit Gallery**. Check the Gallery title, ID and saved membership count, then confirm **Delete**. This removes the Gallery, its memberships, its Track IDs and its explicit Series relevance. The Works and their other Galleries are preserved. Deleting the displayed Gallery clears the left-hand selection.
+
+After a successful Work Save, the editor offers Delete or Keep for a newly empty Gallery. You can keep an empty Gallery and edit or delete it later. Series Delete is available once no saved Works belong to that Series.
+
+Work Delete confirms the exact saved Work or selected batch. It removes canonical Works and direct memberships, carries exact media descriptors and updates the displayed list. To finish removal, follow Refresh, Regenerate and Publish. [Updates queue](Catalogue_Save_And_Refresh.md#updates-queue)
 
 ## Media and runtime ownership
 

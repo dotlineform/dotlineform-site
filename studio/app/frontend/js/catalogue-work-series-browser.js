@@ -55,9 +55,15 @@ export function createWorkSeriesBrowser(state, elements, options) {
     return browseTarget?.kind === "series" ? browseTarget.id : "";
   }
 
+  function definitionKind() {
+    return browseTarget?.kind === "gallery" ? "Gallery" : "Series";
+  }
+
   function setBrowseTarget(target) {
     if (browseTarget?.kind === target?.kind && browseTarget?.id === target?.id) return;
     browseTarget = target;
+    edit.title = browseTarget ? `Edit ${definitionKind()}` : "Edit Series or Gallery";
+    edit.setAttribute("aria-label", edit.title);
     syncWorkSeriesUrl(getSelectedSeriesId());
     const kind = browseTarget?.kind ?? "series";
     if (state.browseKind !== kind) {
@@ -115,7 +121,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
     const position = trackGallery ? String(state.draft.track_ids[trackGallery] ?? "") : "";
     if (trackInput.value !== position) trackInput.value = position;
     search.disabled = unavailable;
-    edit.disabled = unavailable || !getSelectedSeriesId();
+    edit.disabled = unavailable || !browseTarget;
     newButton.disabled = unavailable;
     addWorksButton.hidden = !browsingGallery;
     addWorksButton.disabled = unavailable || !browsingGallery;
@@ -276,25 +282,25 @@ export function createWorkSeriesBrowser(state, elements, options) {
   }
 
   async function changeDefinition(create = false) {
-    const seriesId = getSelectedSeriesId();
-    if (busy() || (!create && !seriesId)) return;
+    if (busy() || (!create && !browseTarget)) return;
     definitionOpen = true;
     syncAvailability();
     try {
       const result = create
-        ? await options.onCreateDefinition(browseTarget?.kind === "gallery" ? "Gallery" : "Series", newButton)
-        : await options.onEditDefinition("Series", seriesId, edit);
+        ? await options.onCreateDefinition(definitionKind(), newButton)
+        : await options.onEditDefinition(definitionKind(), browseTarget.id, edit);
       if (!result?.confirmed) return;
+      status.textContent = "";
+      delete status.dataset.state;
+      // Existing definitions are refreshed by the shared edit and delete workflow.
       if (result.response.created) {
         setBrowseTarget(result.kind === "Gallery"
           ? { kind: "gallery", id: result.response.gallery_id }
           : { kind: "series", id: result.response.series_id });
-      } else if (result.response.deleted) setBrowseTarget(null);
-      status.textContent = "";
-      delete status.dataset.state;
-      restoreSearch();
-      renderMembers();
-      if (result.response.created) members.scrollTop = 0;
+        restoreSearch();
+        renderMembers();
+        members.scrollTop = 0;
+      }
     } catch (error) {
       status.textContent = error.message;
       status.dataset.state = "error";
@@ -395,6 +401,15 @@ export function createWorkSeriesBrowser(state, elements, options) {
     selectSeries: id => selectTarget("series", id),
     /** Return the displayed Series independently of the loaded Work or draft. */
     getSelectedSeriesId,
+    savedGalleryMemberCount(galleryId) {
+      if (browseTarget?.kind === "gallery" && browseTarget.id === galleryId) return visibleIds.size;
+      // A Work pill can open a different Gallery from the one on display.
+      let count = 0;
+      for (const work of state.workSearchById.values()) {
+        if (work.gallery_ids.includes(galleryId)) count += 1;
+      }
+      return count;
+    },
     refresh() {
       if (browseTarget && !browsedDefinition()) {
         setBrowseTarget(null);

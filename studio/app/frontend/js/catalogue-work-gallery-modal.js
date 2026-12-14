@@ -22,14 +22,6 @@ export function saveWorkGalleryDefinition(galleriesById, {
   return galleryId ? saveCatalogueGallery(payload) : createCatalogueGallery(payload);
 }
 
-function savedGalleryMemberCount(workSearchById, galleryId) {
-  let count = 0;
-  for (const work of workSearchById.values()) {
-    if (work.gallery_ids.includes(galleryId)) count += 1;
-  }
-  return count;
-}
-
 /** Edit a Gallery in the current browse context or confirm removal of an empty Gallery. */
 export async function openWorkGalleryModal(state, { galleryId = "", restoreFocus, onBusyChange, deleteEmpty = false } = {}) {
   const browsingGallery = state.browseKind === "gallery";
@@ -51,14 +43,16 @@ export async function openWorkGalleryModal(state, { galleryId = "", restoreFocus
     relatedToSeries = lookup.related_series_ids.includes(seriesId);
   }
   const { title = "" } = record;
-  const canDelete = Boolean(galleryId) && (deleteEmpty || !browsingGallery);
   let deleteMessage = "";
   if (deleteEmpty) {
     deleteMessage = `Your Work changes were saved. “${title}” (${galleryId}) now has no Works. Deleting it also removes any Series-wide relevance for this Gallery.`;
-  } else if (canDelete) {
+  } else if (galleryId) {
     deleteMessage = () => {
-      const count = savedGalleryMemberCount(state.workSearchById, galleryId);
-      return `Delete “${title}” (${galleryId})? This removes it from ${count} Works.`;
+      const count = state.seriesBrowser.savedGalleryMemberCount(galleryId);
+      const membership = count
+        ? `This removes the Gallery from ${count} ${count === 1 ? "Work" : "Works"}. All Works will be kept.`
+        : "This Gallery has no Works.";
+      return `Delete “${title}” (${galleryId})? ${membership} Any Series-wide relevance will also be removed.`;
     };
   }
   let deleteError = null;
@@ -76,7 +70,7 @@ export async function openWorkGalleryModal(state, { galleryId = "", restoreFocus
     save: ({ title: savedTitle, related, description, marker }) => saveWorkGalleryDefinition(state.galleriesById, {
       galleryId, title: savedTitle, seriesId, related, description, marker
     }),
-    remove: canDelete ? async () => {
+    remove: galleryId ? async () => {
       try {
         return await deleteCatalogueGallery({ gallery_id: galleryId });
       } catch (error) {
