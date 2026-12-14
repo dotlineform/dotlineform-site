@@ -49,7 +49,11 @@ export const SOURCE_ACTIONS = [
   ])
 ];
 
-export const SOURCE_TOOLBAR = [...documentButtons, ...SOURCE_ACTIONS];
+export const SOURCE_TOOLBAR = [
+  ...documentButtons,
+  ...SOURCE_ACTIONS,
+  { id: "source-help", groupLabel: "Help", label: "Source editor help", artwork: "info", href: "/docs/help/source/" }
+];
 
 /** Capture once on activation. Dialogs keep the original range until Apply. */
 export async function runSourceAction({ detail, sourceEditorServices, root, openSourceInVsCode }, button) {

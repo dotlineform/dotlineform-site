@@ -4,6 +4,8 @@ This guide explains how the Dotlineform site is edited, built and released. It i
 
 To use the public reader, start with [Find and read things](Find_And_Read_Things.md). To run the local apps or preview the repository snapshot, start with [How the site fits together](How_The_Site_Fits_Together.md#start-a-local-surface).
 
+For examples you can paste while writing, open [Source editor help](Source_Editor_Help.md) from the ⓘ at the end of the Source toolbar.
+
 ## Contents
 
 1. [How the site fits together](How_The_Site_Fits_Together.md) — the public website, the local apps and the source of each kind of data.

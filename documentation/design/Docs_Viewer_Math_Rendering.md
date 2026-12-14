@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261124-213832-f8d2c1
 title: Docs Viewer Math Rendering
 added_date: "2026-11-24 21:38:32"
-last_updated: "2026-11-24"
+last_updated: "2026-12-14"
 summary: Design for authoring TeX in Docs Viewer and generating native MathML for the reader.
 parent_id: d-20261118-151521-a0f9c3
 ---
@@ -29,7 +29,7 @@ The Docs document builder configures the shared Python Markdown renderer with th
 
 The callback takes the converter's MathML tree, decodes symbol references within text nodes and serialises the tree with XML escaping. Characters such as `<` and `&` stay text inside the generated HTML. The callback strips link, class and style attributes supplied by TeX commands so expressions emit presentation markup. Conversion errors identify the document and a short expression excerpt. [Converter implementation](https://github.com/roniemartinez/latex2mathml/blob/master/latex2mathml/converter.py) · [Document rendering](../../docs-viewer/build/docs_builder/payloads.py)
 
-The Python dependencies run during generation and the result is included in the document's `content_html`. A Docs-owned image summary installs the same math rules on the restricted summary formatter and uses its inline render path. Publication carries the generated HTML through the usual document artifact. Manage and Public display the equations with the browser's native MathML rendering. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Working generation and publication](../reference/Builder.md)
+Python runs the converter during generation. Doc images and Work images share the same inline maths rules in the restricted summary formatter. The document body and Doc image summaries carry the result in `content_html`. A Work image carries its prepared summary in the Catalogue reference’s `options.summary_html`. Publication transfers both through the usual document artifact. Manage and Public display the equations with the browser’s native MathML rendering. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Working generation and publication](../reference/Builder.md)
 
 ## First document
 

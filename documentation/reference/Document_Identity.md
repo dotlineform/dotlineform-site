@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260715-094411-2b6e65
 title: Document Identity
 added_date: "2026-07-15 09:44:11"
-last_updated: "2026-12-13"
+last_updated: "2026-12-14"
 parent_id: d-20260424-000000-50b63f
 summary: Immutable document codes, timestamp provenance, creation boundaries, and the distinction between identity and human navigation.
 ---
@@ -49,7 +49,7 @@ Ordinary organisation comes from `index-order.json`. Collection membership comes
 
 [Source loader](../../docs-viewer/build/docs_builder/source.py) · [Payload pipeline](../../docs-viewer/build/docs_builder/payloads.py) · [Shared renderer](../../studio/shared/python/markdown_renderer.py) · [Link rewriting](../../docs-viewer/build/docs_builder/rendering.py)
 
-The shared renderer uses CommonMark with its built-in table rule and no external plugins. It permits raw authored HTML and does not sanitize it; imported/untrusted HTML passes through the explicit import sanitizer. Summary renderers use the separate `zero` preset with emphasis/escape only; document Summary adds newline/break handling. They render inline without raw HTML, links, images, code or nested semantic directives. Image Summary retains its existing newline representation. [Summary implementation](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Import sanitization](HTML_Import_Mapping.md)
+The shared renderer uses CommonMark with its built-in table rule and permits raw authored HTML. Imported HTML passes through the explicit import sanitizer. Summary renderers start with the separate `zero` preset. Document summaries support emphasis, escapes and paragraph breaks. [Image summaries](Document_And_Catalogue_References.md#image-summary-formatting) also support inline code, maths and four paired typography tags. The formatter escapes other HTML and keeps links, images and nested directives literal. [Summary implementation](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Import sanitization](HTML_Import_Mapping.md)
 
 Put `[[links|Further reading]]` and `[[toc]]` on their own lines. `[[date]]` emits `date_display` or `date`. Directive-like examples in literal code and comments remain examples. Token-specific syntax and context rules belong to their parser. [Date authoring](Builder.md#document-date) · [Supported references](Document_And_Catalogue_References.md) · [Report source](Reports.md#source-contract)
 

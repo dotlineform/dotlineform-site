@@ -2075,6 +2075,15 @@ body.docs-viewer-service{
   font-weight: 600;
 }
 
+.docsViewer__content .docsViewerFigure__summary small{
+  font-size: smaller;
+}
+
+.docsViewer__content .docsViewerFigure__summary code{
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+
 .docsViewer__content :is(.docsViewerFigure--image-left, .docsViewerFigure--image-right, .docsViewerImageColumns){
   --picture-column: minmax(0, 1fr);
   --text-column: minmax(0, 1fr);

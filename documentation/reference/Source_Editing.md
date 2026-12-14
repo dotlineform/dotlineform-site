@@ -38,7 +38,7 @@ The button is disabled with no selection. After a change, Source focuses the edi
 
 ## Math
 
-In the document body or the **Summary** field of a Docs-owned image, write inline TeX between single dollar signs, such as `$x^2$`. For a display equation in the body, put `$$` on the line above and the line below the TeX. Keep the expression together without an intervening blank line. Escape a literal dollar as `\$`. In the body, use ordinary Markdown code spans or fences for examples that should show the TeX source.
+In the document body or the **Summary** field of a Doc image or Work image, write inline TeX between single dollar signs, such as `$x^2$`. For a display equation in the body, put `$$` on the line above and the line below the TeX. Keep the expression together without an intervening blank line. Escape a literal dollar as `\$`. Use backticks to show the TeX source as inline code.
 
 In a table cell, use `\lvert` or `\rvert` for vertical bars so the Markdown table can still separate its columns. Save or rebuild the document to generate native MathML for the reader. A conversion failure identifies the document and the expression to review. [Build design](../design/Docs_Viewer_Math_Rendering.md)
 
@@ -52,6 +52,9 @@ The Source toolbar groups buttons by task. Hover over a button to see its name. 
 - **Links** includes Insert Concept link and Insert related links.
 - **Structure** includes Table options and Page break.
 - **External editor** contains Open in VS Code, which opens the saved file.
+- **Help** opens [Source editor help](../guide/Source_Editor_Help.md) in a new tab. This link leaves the selection and unsaved text in place.
+
+The local Docs service renders the guide at `/docs/help/source/` when management is enabled. Edit the Markdown in the repository and reload the help tab to see changes. No Working document or rebuild is involved.
 
 The editor shows **Title** and **Page break** only where supported. A toolbar action captures the selection and buffer revision before opening a dialog. **Apply** updates the buffer and **Save** persists it.
 
@@ -79,6 +82,8 @@ Choose **Insert image or link** on the desktop Source toolbar. With a caret, the
 2. **What does it describe?** Choose an existing Doc image from the Image Catalogue, a Work or Gallery from the Catalogue collection, or a document. Each search opens in place of the editor. Search Works by title or ID. The results show the title and display year together, for example *kylie structure 1 · 2023*. Click a result and press **Choose**. In a document, Work or Gallery search, you can also use the arrow keys and Enter. Escape returns to the draft. Use **Change…** to replace a selection.
 3. **What does it link to?** A Doc image defaults to [Image detail](Document_Image_Detail.md). Choose **No link** for a static picture, or search for a Work, Gallery or document. A Work image can open the pictured Work in Media View, its Catalogue document, another Work in Media View or a document. Inline and hidden Work references can also name one of the Work’s Galleries. [All source forms](Document_And_Catalogue_References.md#supported-source-forms)
 4. **What does it look like?** For an inline link, edit **Link text** and select **Small text** or **Show destination icon** independently. Leave both off for a plain prose link. For an image, **Title** introduces the commentary in semibold at body size. **Caption** sits below the picture in small italic type. **Use Work title and year as caption** shows a read-only preview for the pictured Work. Untick it to edit or clear the caption. Choose **Left** or **Right** for 50%, 33% or Thumbnail and the three [body text layouts](Document_And_Catalogue_References.md#body-text-beside-an-image). Expand **Alt text and summary** for a single Doc image, or **Summary** for a Work.
+
+Type formatting directly in **Summary**. For example, `3<sup>rd</sup>` raises the letters and `H<sub>2</sub>O` lowers the number. Doc images and Work images share the same [image summary formatting](Document_And_Catalogue_References.md#image-summary-formatting).
 
 To show a catalogued detail and open the whole picture, choose **Image → Work** and find the detail, for example *kylie structure 1.1* (`03058`). Select **Another Work in Media View → Search Works…**. The picker starts with the previous search or, after an exact ID search, the detail’s title. Shorten the query if needed. Choose *kylie structure 1* (`00520`) and check the two IDs before applying. **Change…** in section 3 replaces the destination and keeps the picture in section 2. [Multiple Doc images](Media_And_Asset_Handling.md#add-a-new-image-or-download)
 

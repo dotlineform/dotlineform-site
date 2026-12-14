@@ -2,27 +2,33 @@ import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.
 import { renderDocsViewerEditMenu } from "./docs-viewer-management-edit-menu.js";
 import { SOURCE_TOOLBAR } from "./source-editor/source-toolbar.js";
 
-function renderDocumentActionButton(context, { domId, artwork, dialog }) {
+function renderDocumentControl(context, { domId, artwork, dialog, href }) {
   if (context.existingRoot) return context.existingRoot;
-  const button = context.document.createElement("button");
-  if (domId) button.id = domId;
-  button.type = "button";
-  button.className = "docsViewer__toolbarIconButton";
-  if (dialog) button.setAttribute("aria-haspopup", "dialog");
-  button.appendChild(createDocsViewerToolbarIcon(context.document, "docsViewer__icon--" + artwork));
-  return button;
+  const control = context.document.createElement(href ? "a" : "button");
+  if (href) {
+    control.href = href;
+    control.target = "_blank";
+    control.rel = "noopener";
+  } else {
+    control.type = "button";
+  }
+  if (domId) control.id = domId;
+  control.className = "docsViewer__toolbarIconButton";
+  if (dialog) control.setAttribute("aria-haspopup", "dialog");
+  control.appendChild(createDocsViewerToolbarIcon(context.document, "docsViewer__icon--" + artwork));
+  return control;
 }
 
 export function createDocsViewerManagementControlRenderers() {
   return {
-    "recent-exclusions-open": context => renderDocumentActionButton(context, {
+    "recent-exclusions-open": context => renderDocumentControl(context, {
       domId: "docsViewerRecentExclusionsOpenButton",
       artwork: "file-code-corner"
     }),
     "manage-edit": renderDocsViewerEditMenu,
-    "collection-open-source": context => renderDocumentActionButton(context, { artwork: "square-code" }),
+    "collection-open-source": context => renderDocumentControl(context, { artwork: "square-code" }),
     ...Object.fromEntries(SOURCE_TOOLBAR.map(button => [
-      button.id, context => renderDocumentActionButton(context, button)
+      button.id, context => renderDocumentControl(context, button)
     ]))
   };
 }

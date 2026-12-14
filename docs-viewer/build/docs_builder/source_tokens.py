@@ -9,7 +9,7 @@ from .links_model import DocumentTarget
 from .related_links import (
     GALLERY_ICON, INLINE_CONCEPT_PRESENTATIONS, document_href, document_icon, render_inline_document,
 )
-from .summary_formatting import render_summary_inline, render_summary_paragraphs
+from .summary_formatting import render_image_summary, render_summary_paragraphs
 from docs_image_renditions import THUMB, image_presentation, lookup_record
 from docs_document_identity import CATALOGUE_WORK_DOC_ID_PATTERN, is_document_id
 from docs_image_tokens import GALLERY_ID_PATTERN, ImageToken, figure_markup, parse_image_token
@@ -221,7 +221,7 @@ def catalogue_reference_slot(reference: dict[str, Any]) -> str:
 def image_text_only(image: ImageToken) -> str:
     """Review can omit a picture when it has no local representation."""
     text = "".join(f"<p>{html.escape(item)}</p>" for item in (image.caption, image.title) if item)
-    return text + render_summary_paragraphs(image.summary, math=True)
+    return text + render_summary_paragraphs(image.summary, image=True)
 
 
 def render_image_reference(
@@ -244,7 +244,7 @@ def render_image_reference(
             picture = f'<button type="button" {control} data-docs-media-open>{picture}</button>'
     return figure_markup(
         picture, placement=image.placement, fill_width=image.fill_width, image_size=image.image_size,
-        title=image.title, caption=image.caption, summary_html=render_summary_inline(image.summary, math=True), attributes=attrs,
+        title=image.title, caption=image.caption, summary_html=render_image_summary(image.summary), attributes=attrs,
     )
 
 
@@ -306,7 +306,7 @@ class SourceTokensMixin:
             "target": target, "work_id": image.work_id, "presentation": "image",
             "options": {
                 "use_work_title_caption": image.use_work_title_caption, "caption": image.caption, "title": image.title,
-                "summary_html": render_summary_inline(image.summary), "placement": image.placement,
+                "summary_html": render_image_summary(image.summary), "placement": image.placement,
                 "fill_width": image.fill_width, "image_size": image.image_size, "destination_label": label,
             },
         }

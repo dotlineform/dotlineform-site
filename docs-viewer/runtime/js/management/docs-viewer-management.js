@@ -348,6 +348,7 @@ export function initDocsViewerManagement(context) {
         },
         "return-to-doc": projectedReportControls.returnToDoc.state,
         "save-markdown-source": { hidden: actionsHidden, disabled: actionsDisabled },
+        "source-help": { hidden: sourceState.hidden },
         ...Object.fromEntries(SOURCE_ACTIONS.map(({ id }) => [id, sourceState]))
       });
     }

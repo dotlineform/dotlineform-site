@@ -1,0 +1,103 @@
+# Source editor help
+
+[Inline formatting](#inline-formatting) · [Columns](#columns) · [Lines and spaces](#lines-and-spaces) · [Body text](#body-text) · [Tables](#tables) · [Maths](#maths)
+
+## Inline formatting
+
+These work in the document body and in **Summary** for both Doc images and Work images. Image titles and captions use plain text.
+
+| Effect | What to type | Result |
+| --- | --- | --- |
+| Superscript | `3<sup>rd</sup>` | 3<sup>rd</sup> |
+| Subscript | `H<sub>2</sub>O` | H<sub>2</sub>O |
+| Small text | `<small>detail from forest</small>` | <small>detail from forest</small> |
+| Strikethrough | `<del>first draft</del>` | <del>first draft</del> |
+| Italic | `*forest*` | *forest* |
+| Bold | `**forest**` | **forest** |
+| Bold italic | `***forest***` | ***forest*** |
+| Inline code | `` `image_size` `` | `image_size` |
+| Inline maths | `$x^2$` | *x*<sup>2</sup> |
+
+Use backticks to show markup literally. For a single punctuation mark, put a backslash before it. For example, `\*forest\*` gives \*forest\*.
+
+## Columns
+
+### Two passages in a Concept
+
+Copy the whole block. Replace the two sentences and keep a blank line either side of each marker.
+
+```text
+[[concepts_titles]]
+
+Write the opening passage here.
+
+[[hexagram_reading]]
+
+Write the hexagram reading here.
+
+[[/concepts_titles]]
+```
+
+The Concept title and hexagram heading come from the document. Continue the essay after `[[/concepts_titles]]` for full-width body text.
+
+### Text beside an image
+
+Choose **Left** or **Right** and **In a column** in the image editor. Put the image token on its own line, leave a blank line and write your paragraphs. No column markers are needed.
+
+- **Keep the text beside the picture** by using ordinary paragraphs. A Markdown heading ends the column. Use the image’s **Title** field for a heading that stays beside the picture.
+- **Return to full width** with `---` on a line of its own, with a blank line above and below. This draws a horizontal rule. A new image, heading, table or list also ends the column.
+- **Let text flow under the picture** by choosing **Wrap around image** instead.
+
+## Lines and spaces
+
+| To do this | What to type |
+| --- | --- |
+| Start a new paragraph | Leave a blank line. |
+| Start a new line in body text | End the line with a backslash `\` and press Return. |
+| Start a new line in an image summary | Press Return. |
+| Keep two words together in body text | Use a non-breaking space, as in `3&nbsp;symbols`. On a Mac, you can also press Option + Space. |
+| Break a line inside a table cell | Use `<br>`, as in `birth<br>growth`. |
+
+## Body text
+
+Leave a blank line before and after a heading, list or quotation.
+
+| Effect | What to type |
+| --- | --- |
+| Section heading | `## 3 symbols` |
+| Subheading | `### symbols and states` |
+| Bullet list | `- first item` |
+| Numbered list | `1. first item` |
+| Quotation | `> A line of quoted text.` |
+| Website link | `[link text](https://example.org/)` |
+
+Use **Insert image or link** for links to other documents. Put links in the body, including a paragraph beside an image. Image summaries display link syntax literally.
+
+## Tables
+
+Copy this starter table into the body. Keep the separator row, even if the first row contains data.
+
+```text
+| R             | G      | B        |
+| ---           | ---    | ---      |
+| reincarnation | grieve | bridge   |
+| rwanda        | give   | blessing |
+```
+
+Place the caret in the table and open **Table options**. For three equal columns, enter `1 1 1` in **Relative widths**. For a narrow first column and two equal wider ones, use `1 2 2`. To make the first row ordinary data, untick **First row is a header**.
+
+To show a vertical bar inside a cell, type `\|`. In a maths expression inside a cell, use `\lvert` or `\rvert`.
+
+## Maths
+
+For inline maths, use single dollar signs with no space inside them, as in `$x^2 + y^2$`. Type `\$` for a literal dollar sign.
+
+For an equation on its own in the body, put double dollar signs on separate lines.
+
+```text
+$$
+x^2 + y^2 = r^2
+$$
+```
+
+[Back to top](#source-editor-help)

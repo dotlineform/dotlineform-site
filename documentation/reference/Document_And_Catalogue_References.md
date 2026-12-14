@@ -87,6 +87,12 @@ Use **50%** (default), **33%** (`image_size=third`) or **Thumbnail** (`image_siz
 
 The caption sits directly under the picture in small italic type at regular weight. Only the picture opens the destination. The optional title uses semibold body text before the summary. It leaves the document outline and paragraph grouping intact. An ordinary heading still ends a column.
 
+### Image summary formatting
+
+The **Summary** field accepts the same [inline formatting](../guide/Source_Editor_Help.md#inline-formatting) for a Doc image and a Catalogue Work. Type it directly into the field. Line breaks are preserved.
+
+Use `sup`, `sub`, `small` and `del` in matching lowercase pairs without attributes. Backticks keep examples literal. Links, images, document tokens, other HTML and block structures stay as text. Put links and longer passages in the body alongside the image. The title and caption remain plain text. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
+
 ### Body text beside an image
 
 For a document or Catalogue image, choose **Left** or **Right** and set **Body text**. Put each image token on its own line with a blank line before the first paragraph. The title and optional summary sit beside the picture and caption when space allows. The summary aligns right beside a right-hand picture and left when stacked below it. **Full** places the title and summary underneath and hides the side controls.
@@ -98,8 +104,6 @@ For a document or Catalogue image, choose **Left** or **Right** and set **Body t
 | **In a column** | The title, summary and following paragraphs stay together beside the picture and caption, even when the text extends below it. | `column-left`, `column-right` |
 
 With **In a column**, write as many paragraphs as you need, including source credits and Concept links. The next image, heading, horizontal rule, list, table or other non-paragraph block ends the column. A horizontal rule (`---` on its own line between blank lines) lets you resume full-width prose. Each image starts its own section without opening or closing column tokens. Below 36rem of available reading width, the image comes first and the text stacks underneath. Reading pages and paired Concept passages each keep their own boundaries. [Reader grouping](../../docs-viewer/runtime/js/shared/docs-viewer-image-rows.js)
-
-Both image families render optional summary emphasis and escapes with the restricted summary formatter. Docs-owned image summaries also render inline TeX. Links, HTML and other Markdown in image summaries are literal. [Summary formatter](../../docs-viewer/build/docs_builder/summary_formatting.py) · [Math syntax](Source_Editing.md#math)
 
 ### Wrap Body Text
 

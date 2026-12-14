@@ -62,6 +62,7 @@ MANAGE_PAGE_TEMPLATE = REPO_ROOT / "docs-viewer" / "shell" / "docs-viewer-manage
 REVIEW_PAGE_TEMPLATE = REPO_ROOT / "docs-viewer" / "shell" / "docs-viewer-review.html"
 MANAGE_ROUTE = "/docs/"
 REVIEW_ROUTE = "/docs-review/"
+SOURCE_HELP_ROUTE = "/docs/help/source/"
 STATIC_PREFIXES = (
     "/assets/data/",
     "/assets/docs/",
@@ -426,6 +427,12 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
 
         if path in {"/docs", MANAGE_ROUTE}:
             self.send_static_html(manage_page_path(self.repo_root))
+            return
+        if path == SOURCE_HELP_ROUTE and self.config.management_enabled:
+            self.send_static_html(
+                self.repo_root / "docs-viewer" / "shell" / "docs-viewer-source-help.html",
+                guide=self.repo_root / "documentation" / "guide" / "Source_Editor_Help.md",
+            )
             return
         if path in {"/docs-review", REVIEW_ROUTE}:
             self.send_static_html(review_page_path(self.repo_root))
@@ -871,17 +878,24 @@ class DocsViewerRequestHandler(IgnoreEarlyDisconnectMixin, QuietErrorLoggingMixi
         self.end_headers()
         self.wfile.write(body)
 
-    def send_static_html(self, path: Path, status: HTTPStatus = HTTPStatus.OK) -> None:
+    def send_static_html(self, path: Path, status: HTTPStatus = HTTPStatus.OK, *, guide: Path | None = None) -> None:
+        def read_page_file(file: Path) -> str:
+            resolved = file.resolve()
+            if not resolved.is_relative_to(self.repo_root) or not resolved.is_file():
+                raise FileNotFoundError(file)
+            return resolved.read_text(encoding="utf-8")
+
         try:
-            resolved_path = path.resolve()
-            resolved_path.relative_to(self.repo_root)
-        except ValueError:
+            shell = read_page_file(path)
+            if guide is not None:
+                from markdown_renderer import build_markdown_renderer
+                from mdit_py_plugins.anchors import anchors_plugin
+
+                renderer = build_markdown_renderer().use(anchors_plugin)
+                shell = shell.replace("__SOURCE_HELP__", renderer.render(read_page_file(guide)))
+        except FileNotFoundError:
             self.send_error(HTTPStatus.NOT_FOUND, "Not found")
             return
-        if not resolved_path.is_file():
-            self.send_error(HTTPStatus.NOT_FOUND, "Not found")
-            return
-        shell = resolved_path.read_text(encoding="utf-8")
         body = render_local_browser_icon_links(shell).encode("utf-8")
         if status == HTTPStatus.OK:
             if not self.begin_cached_response(http_cache.bytes_etag(body), http_cache.REVALIDATE):

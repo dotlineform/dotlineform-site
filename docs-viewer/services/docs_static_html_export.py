@@ -676,6 +676,10 @@ main img {
   white-space: pre-line;
 }
 
+.docsViewerFigure__summary code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
 .docsViewerFigure--thumbnail .docsViewerFigure__picture {
   width: min(100%, var(--docs-viewer-thumbnail-width, 96px));
 }
