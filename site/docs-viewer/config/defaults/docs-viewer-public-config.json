@@ -37,6 +37,14 @@
         "by_id_url_base": "/assets/data/docs/context/by-id"
       },
       {
+        "collection": "themes",
+        "title": "Themes",
+        "icon": "shapes",
+        "report_host_doc_id": "d-20261215-200610-d8dcea",
+        "manifest_url": "/assets/data/docs/themes/manifest.json",
+        "by_id_url_base": "/assets/data/docs/themes/by-id"
+      },
+      {
         "collection": "concepts",
         "title": "Concepts",
         "icon": "dlf-concept",

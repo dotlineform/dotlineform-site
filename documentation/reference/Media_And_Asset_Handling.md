@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -16,7 +16,7 @@ For example, save a photo on a draft, then paste its reference into a publishabl
 
 ## Workspace Configuration And Storage
 
-Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collections use `docs/collections/<collection>/<type>/<doc_id>/<file>`. The configured Working location is `working/assets/media/workspace/<type>/` or `working/assets/media/collections/<collection>/<type>/`. Body types are `img`, `svg`, `files` and `html`. The fixed thumbnail sits directly under the owner's `thumbs/` family as `<doc_id>-thumb.webp`. The owner and document ID distinguish same-named files. Current named document-media owners are Library, Book, Context (`context`), Concepts, Moments, Texts and Project Notes. [Workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json)
+Ordinary body media uses `docs/<type>/<doc_id>/<file>` in source. Named collections use `docs/collections/<collection>/<type>/<doc_id>/<file>`. The configured Working location is `working/assets/media/workspace/<type>/` or `working/assets/media/collections/<collection>/<type>/`. Body types are `img`, `svg`, `files` and `html`. The fixed thumbnail sits directly under the owner's `thumbs/` family as `<doc_id>-thumb.webp`. The owner and document ID distinguish same-named files. Current named document-media owners are Library, Book, Context (`context`), Themes (`themes`), Concepts, Moments, Texts and Project Notes. [Workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json)
 
 ## Image Catalogue Import
 
@@ -127,9 +127,13 @@ Confirmed document **Delete** selects all files, including unused files, in each
 
 ## Assigned Document Thumbnails
 
-Open **Document actions → Thumb** in a Library, Book, Context, Concepts, Moments or Texts document. **From this document** uses an image in the saved rendered document, including SVG and Catalogue images. For a prepared Docs raster, the picker samples the 800-target whole composition even when the passage displays a square. With **From file**, choose a local PNG, JPEG or WebP through the system file picker and review the square list preview. The browser scales either image proportionally to a 128 px short edge where the source allows, with an 800 px long-edge limit to bound the canvas and upload for very wide or tall images. The 128 px short edge supplies the pixels for a 64 px square list crop at 2× display density. **Catalogue Works** copies the selected Work's existing thumbnail. **Apply** replaces the document's independent copy. Reapply **Thumb** to regenerate a saved thumbnail from its image. **Delete thumbnail** removes it, saving the public removal first. Removing or replacing the originating body image leaves the thumbnail in place.
+Open **Document actions → Thumb** in a Library, Book, Context, Themes, Concepts, Moments or Texts document. **From this document** uses an image in the saved rendered document, including SVG and Catalogue images. For a prepared Docs raster, the picker samples the 800-target whole composition even when the passage displays a square. With **From file**, choose a local PNG, JPEG or WebP through the system file picker and review the square list preview. The browser scales either image proportionally to a 128 px short edge where the source allows, with an 800 px long-edge limit to bound the canvas and upload for very wide or tall images. The 128 px short edge supplies the pixels for a 64 px square list crop at 2× display density.
 
-The file's presence supplies `has_thumbnail` for by-ID, collection and Selected rows. Thumb updates those exact records and their publication selections while preserving queued body-media writes. There is no `thumbnail:` source field to maintain. The browser supplies canvas PNG pixels from the chosen image. For **From file**, the selected original stays with its owner and only the thumbnail is saved to Working. The service checks the submitted PNG dimensions at the encoding boundary and writes WebP at quality 85. Docs Media excludes these independent list thumbnails from its Working file/reference inventory. [Thumbnail service](../../docs-viewer/services/docs_document_thumbnails.py) · [Working and R2 reports](#docs-media-inventory-report)
+**Catalogue Works** shows the first 100 matches with a 48 px preview beside each Work ID and title. The count shows how many matches you can see and how many were found. Click **Show more** to append up to 100 more without losing your scroll position. Activating **Show more** from the keyboard moves focus to the first new result. Changing the search starts again at the top. Click a preview or its row, or use the arrow keys and Enter to choose a Work. The ID and title remain selectable if a preview is unavailable. **Apply** copies the Work’s existing thumbnail to the document. Reapply **Thumb** to regenerate a saved thumbnail from its image. **Delete thumbnail** removes it, saving the public removal first. Removing or replacing the originating body image leaves the thumbnail in place.
+
+When you apply a **Catalogue Works** choice, Manage saves its five-digit Work ID beside the independent image in `<doc_id>-thumb.json`. Reopening **Thumb** shows the ID and current Catalogue title beside **Current thumbnail**. If the Work is gone, its ID remains. Choosing a different Work updates the ID on Apply. Using **From file** or **From this document**, deleting the thumbnail or deleting the document removes the saved ID. Earlier copies without an ID keep their image alone until you apply a Work again. The ID stays in Working and creates no Related Link.
+
+The WebP file's presence supplies `has_thumbnail` for by-ID, collection and Selected rows. Thumb updates those exact records and their publication selections while preserving queued body-media writes. There is no `thumbnail:` source field to maintain. The browser supplies canvas PNG pixels from the chosen image. For **From file**, the selected original stays with its owner and only the thumbnail is saved to Working. The service checks the submitted PNG dimensions at the encoding boundary and writes WebP at quality 85. Docs Media excludes these independent list thumbnails from its Working file/reference inventory. [Thumbnail service](../../docs-viewer/services/docs_document_thumbnails.py) · [Working and R2 reports](#docs-media-inventory-report)
 
 ## Link Resolution And Delivery
 

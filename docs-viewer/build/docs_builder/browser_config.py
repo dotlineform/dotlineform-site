@@ -78,6 +78,8 @@ def browser_workspace_record(repo_root: Path, config: DocsStageConfig, *, public
         "search_index_url": browser_search_index_url(config, published=published),
         "collections": browser_collection_records(repo_root, config, published=published),
     }
+    if not published:
+        record["reports_doc_id"] = config.reports_doc_id
     return record
 
 

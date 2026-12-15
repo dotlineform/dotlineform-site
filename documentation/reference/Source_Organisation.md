@@ -9,7 +9,7 @@ parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer Source Organisation
 
-`docs-viewer/config/workspace/docs-workspace.json` is the storage authority, using `docs_workspace_v12`. The loader resolves the existing root selected by `DOTLINEFORM_DOCS_BASE_DIR` without inferred or fallback storage. Document and Work media resolve beneath configured Working and Preview asset roots.
+`docs-viewer/config/workspace/docs-workspace.json` is the storage authority, using `docs_workspace_v13`. The loader resolves the existing root selected by `DOTLINEFORM_DOCS_BASE_DIR` without inferred or fallback storage. Document and Work media resolve beneath configured Working and Preview asset roots.
 
 `DOTLINEFORM_DOCS_BASE_DIR` selects the Docs Viewer folder directly. It is independent of `DOTLINEFORM_PROJECTS_BASE_DIR`, which owns Catalogue, Processing, Data Sharing and other project workspaces. Both settings live in `.env.local`; neither is an alias or fallback for the other. To relocate Docs storage, stop services, move the complete Working and Preview trees to the explicitly selected root, change the setting, verify the resolved locations, and restart.
 
@@ -33,7 +33,6 @@ $DOTLINEFORM_DOCS_BASE_DIR/
       index-order.json
       recent-exclusions.json
       selected.json
-      unpublishable.json
       saved-searches/<name>.json
       documents/<doc_id>.md
       collections/<collection>/
@@ -69,9 +68,9 @@ $DOTLINEFORM_DOCS_BASE_DIR/
 | Public projection | Downstream repository/R2 output served by the website. |
 | Rendered view | Presentation of document payloads and media; it is not source. |
 
-Working registers document, collection and media owners once. Generation maintains one common by-ID document plus complete management and eligible public metadata under each existing generated owner, and records exact publication effects in `working/docs-publish-pending.json`. Ordinary `public-index-tree.json` sits beside `index-tree.json`; collection `manifest.json` sits beside `manage-manifest.json`. Index generation reads the single `working/source/unpublishable.json` policy once per operation, without storing a policy copy in generated indexes. Media references and authoring comparisons stay in memory; `publication-media.json` and the separate Working publication tree are retired. Preview receives selected finished bytes without a source/generated tree or browser route. Catalogue queues remain alongside the Docs queue under `working/`; [Builder](Builder.md#publish-preparation) and [Catalogue publication](Catalogue_Save_And_Refresh.md#per-work-publish) own handoffs.
+Working registers document, collection and media owners once. Generation maintains one common by-ID document plus complete management and eligible public metadata under each existing generated owner, and records exact publication effects in `working/docs-publish-pending.json`. Ordinary `public-index-tree.json` sits beside `index-tree.json`; collection `manifest.json` sits beside `manage-manifest.json`. Generation uses the configured Reports root and Manage-only collection hosts to exclude whole branches from public output. Media references and authoring comparisons stay in memory; `publication-media.json` and the separate Working publication tree are retired. Preview receives selected finished bytes without a source/generated tree or browser route. Catalogue queues remain alongside the Docs queue under `working/`; [Builder](Builder.md#publish-preparation) and [Catalogue publication](Catalogue_Save_And_Refresh.md#per-work-publish) own handoffs.
 
-Library, Book, Context, Concepts, Moments, Texts and Project Notes declare `document_media: true` and use the collection document-media paths above. Catalogue declares false, so it has documents and separate Work media but no `assets/media/collections/catalogue/` owner, source-media producer or document-media publication binding. Existing empty remnants of that former namespace are not read, maintained or recreated by these owners.
+Library, Book, Context, Themes, Concepts, Moments, Texts and Project Notes declare `document_media: true` and use the collection document-media paths above. Catalogue declares false, so it has documents and separate Work media but no `assets/media/collections/catalogue/` owner, source-media producer or document-media publication binding. Existing empty remnants of that former namespace are not read, maintained or recreated by these owners.
 
 Both private Catalogue queue schemas are version 5 and place their header first. Updates retain the last successful Refresh time, shared pending state and per-Work readiness. Publication retains the last completed nonempty Catalogue Work queue time and exact pending selections, without Preview progress flags. The Docs queue uses `docs_publish_pending_v1`. These files are private workflow state, independent of generated-output replacement and public projection; missing or malformed queues stop their owning operation. Catalogue media staging lives under `$DOTLINEFORM_PROJECTS_BASE_DIR/dotlineform-site/catalogue/media-staging/`. [Catalogue media configuration](Catalogue_Media_Pipeline_Config.md)
 
@@ -79,18 +78,17 @@ Repository maintenance docs live under `documentation/`, independently of extern
 
 ### Source Controls
 
-The four source-control JSON files live directly in `working/source/`; `documents/` contains ordinary Markdown bodies. They remain canonical editable state, with the same schemas and ownership, rather than replaceable generated indexes or private report caches.
+The three source-control JSON files live directly in `working/source/`. The `documents/` folder contains ordinary Markdown bodies.
 
 | File | Owns |
 | --- | --- |
 | `index-order.json` | Ordinary hierarchy and literal sibling order. |
 | `recent-exclusions.json` | Exact ordinary/collection targets excluded only from Recents. |
 | `selected.json` | Star membership across owners, with Build-maintained reader metadata. |
-| `unpublishable.json` | Ordinary roots excluded from publication with their descendants. |
 
-`source_control_path` resolves fixed owned filenames from the configured source container and rejects symlink traversal. It does not load configuration or inspect document contents. `index_order_path` supplies one exact path to `read_index_order`; create/position/delete operations carry that resolved path into persistence. Import plans carry the hierarchy path for ordinary creation and include it in their changed-file/rollback inventory instead of inferring it from the Markdown parent. Unpublishable resolves its policy and the Markdown directory independently from one loaded Working configuration. Authoring, inspection, package preparation and builders all use these owners, with no old-location alias, fallback or automatic migration.
+`source_control_path` resolves fixed owned filenames from the configured source container and rejects symlink traversal. It does not load configuration or inspect document contents. `index_order_path` supplies one exact path to `read_index_order`; create/position/delete operations carry that resolved path into persistence. Import plans carry the hierarchy path for ordinary creation and include it in their changed-file/rollback inventory instead of inferring it from the Markdown parent. Authoring, inspection, package preparation and builders all use these owners, with no old-location alias, fallback or automatic migration.
 
-The source controls stay in Working. Generation uses the hierarchy and exclusion policy to prepare public navigation. A queued Selected artifact uses the canonical `selected.json` bytes. [Selected Documents](#selected-documents)
+The source controls stay in Working. Generation uses the hierarchy, Draft and configured Manage-only roots to prepare public navigation. A queued Selected artifact uses the canonical `selected.json` bytes. [Selected Documents](#selected-documents)
 
 ## Document And Collection Identity
 
@@ -104,7 +102,7 @@ The [Index order owner](../../docs-viewer/services/docs_index_order.py) accepts 
 
 Each collection has an exact ordinary report host. Positioning that host retains its immutable association; it does not choose a different collection or turn collection rows into tree children. A delivery registers the owner once in Working and explicitly places its host in the ordinary tree. Preparation later includes its eligible output in Preview.
 
-Library, Book, Context, Concepts and Moments are authored document collections. They share ordinary source ownership and one independent Thumb action. Thumbnail presence comes from the stored document asset rather than front matter. Subject declarations/projections and their collection customisations are retired. Context associations in Projects derive from generated Work/Gallery token references. Catalogue retains its canonical Work identity, artwork and Regenerate owner.
+Library, Book, Context, Themes, Concepts, Moments and Texts are authored document collections. They share ordinary source ownership and one independent Thumb action. Thumbnail presence comes from the stored document asset rather than front matter. Subject declarations/projections and their collection customisations are retired. Context associations in Projects derive from generated Work/Gallery token references. Catalogue retains its canonical Work identity, artwork and Regenerate owner.
 
 ### Position Ordinary Documents
 
@@ -121,6 +119,7 @@ Each registered collection requires an extensionless `icon` filename stem in `do
 | Collection | Display title | `icon` |
 | --- | --- | --- |
 | `context` | Context | `dlf-context` |
+| `themes` | Themes | `shapes` |
 | `concepts` | Concepts | `dlf-concept` |
 | `moments` | Moments | `dlf-moment` |
 | `catalogue` | Catalogue | `dlf-catalogue` |
@@ -157,7 +156,7 @@ Source Save processes selected pending media. Exact document Rebuild uses ready 
 
 `working/source/recent-exclusions.json` controls every Recent-specific exclusion. It is an editable JSON array of exact targets: ordinary pages use `{ "doc_id": "d-20260426-164043-e14f49" }`; collection documents also name their owner, for example `{ "collection": "context", "doc_id": "d-20260801-212422-df11f3" }`. Use exact configured collection IDs, omit `collection` for ordinary pages, and use `[]` for no exclusions. Duplicate targets collapse into one exact exclusion. Extra fields, invalid identities, missing files and invalid JSON fail visibly. The list may retain valid targets for documents that no longer exist.
 
-Exclusions apply to named document targets in Recent. The current feed takes its document entries from Context, Concepts and Moments. Manage Recent exposes **Open Recent exclusions in VS Code** through `/docs/open-recent-exclusions` and opens the configured file, including malformed JSON for repair.
+Exclusions apply to named document targets in Recent. The current feed takes its document entries from Context, Themes, Concepts and Moments. Manage Recent exposes **Open Recent exclusions in VS Code** through `/docs/open-recent-exclusions` and opens the configured file, including malformed JSON for repair.
 
 Save the file, then choose Manage **Refresh Search and Recent** to apply the exclusions; full Working maintenance also updates Recent. Only changed content joins the queue. Publish transfers queued bytes without Recent generation. Ordinary document operations preserve saved Recent. [Generated Data Contracts](Generated_Data_Contracts.md#recent-contract) owns its row fields.
 
@@ -184,7 +183,7 @@ Star changes queue the shared Selected artifact. Publish copies the canonical fi
 | Publish | One awaited selected Preview/distribution operation | Unavailable |
 | Collection reports | Configured Working owner | Published read-only output |
 
-Working generation carries authored Draft, Index placement, collection hosts and `working/source/unpublishable.json` into eligibility. An intentionally empty policy file contains `[]`; a missing or invalid file fails at its owner. Publish applies the finished queue. Search and Recent have their own refresh action, and ordinary edits preserve the saved discovery files. [Eligibility and queue](Builder.md#publish-preparation) · [Transfer and deployment](Builder.md#preview-and-deployment-boundary)
+Working generation uses authored Draft, Index placement and configured hosts to determine eligibility. Reports and its descendants stay in Manage regardless of readiness. Moving an ordinary document out of Reports restores the rules of its new position. Publish applies the finished queue. Search and Recent have their own refresh action, and ordinary edits preserve the saved discovery files. [Eligibility and queue](Builder.md#publish-preparation) · [Transfer and deployment](Builder.md#preview-and-deployment-boundary)
 
 Local reads resolve the configured Working owner and open the exact generated by-ID file. Manage capability remains with local services. Preview is an applied publication artifact. [Reader payloads and roots](Generated_Data_Contracts.md#current-payload-roots)
 

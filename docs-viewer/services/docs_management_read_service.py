@@ -19,13 +19,13 @@ import docs_project_notes
 import docs_project_media_report
 import docs_uncataloged_files
 from docs_management_broken_links_service import read_broken_links
-import docs_unpublishable_report
 from docs_selected_documents import read_selected
 from docs_workspace_config import load_docs_working_config, load_docs_workspace_config
 from docs_management_capabilities_service import capabilities_payload
 from docs_management_document_target import managed_document_metadata
 from docs_management_source_service import read_source_document
 from docs_document_link_targets import read_document_link_targets
+from docs_document_thumbnails import read_thumbnail_work
 import docs_saved_searches
 from studio.shared.python.projects_directories import list_projects_directory
 
@@ -141,10 +141,6 @@ def docs_management_get_payload(repo_root: Path, path: str, params: dict[str, li
         if params:
             raise ValueError("Catalogue Works report reads do not accept parameters")
         return read_catalogue_works_report(repo_root)
-    if path == routes.UNPUBLISHABLE_REPORT_PATH:
-        return docs_unpublishable_report.build_unpublishable_report(
-            repo_root,
-        )
     if path in {
         routes.GENERATED_INDEX_TREE_PATH,
         routes.GENERATED_RECENT_PATH,
@@ -155,6 +151,11 @@ def docs_management_get_payload(repo_root: Path, path: str, params: dict[str, li
         return docs_generated_read_payload(repo_root, path, params)
     if path == routes.SOURCE_PATH:
         return read_source_document(repo_root, params)
+    if path == routes.THUMBNAIL_PATH:
+        return read_thumbnail_work(repo_root, {
+            "collection": docs_api_query_value(params, "collection"),
+            "doc_id": docs_api_query_value(params, "doc_id"),
+        })
     if path == routes.METADATA_PATH:
         target = {
             "doc_id": docs_api_query_value(params, "doc_id"),

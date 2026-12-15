@@ -8,14 +8,17 @@ from typing import Any
 
 from docs_catalogue_media import read_catalogue_media_config
 from docs_document_identity import is_document_id
-from docs_document_images import document_thumbnail_path, supports_document_thumbnail
+from docs_document_images import document_thumbnail_path, supports_document_thumbnail, thumbnail_work_path
 from docs_json_files import load_json_object
 from docs_management_document_target import committed_document_record, normalize_managed_document_target
-from docs_publication_paths import confined, shared_path
+from docs_publication_paths import confined, document_path, shared_path
 from docs_publication_preparation import write_json
 from docs_publication_queue import read_queue, save_queue, select_document, select_shared
 from docs_selected_documents import read_selected, selected_path
-from docs_workspace_config import load_docs_workspace_config, location_child, require_document_authoring, select_workspace_stage
+from docs_workspace_config import (
+    DocsCollectionConfig, DocsStageConfig, load_docs_workspace_config, location_child,
+    require_document_authoring, select_workspace_stage,
+)
 
 
 THUMBNAIL_MAX_SHORT_EDGE = 128
@@ -44,12 +47,37 @@ def _document_image_thumbnail(png: str) -> bytes:
         raise ValueError("Could not read or encode the selected document image") from error
 
 
+def _thumbnail_owner(working: DocsStageConfig, collection: str) -> DocsCollectionConfig:
+    for owner in working.collections:
+        if owner.collection == collection and supports_document_thumbnail(owner):
+            return owner
+    raise ValueError("Thumb is available for configured authored collections with thumbnail storage")
+
+
+def read_thumbnail_work(repo_root: Path, target: dict[str, str]) -> dict[str, Any]:
+    """Read the saved Work ID and its current title only when editing a thumbnail."""
+    target = normalize_managed_document_target(target)
+    workspace = load_docs_workspace_config(repo_root)
+    owner = _thumbnail_owner(select_workspace_stage(workspace, "working"), target["collection"])
+    path = thumbnail_work_path(owner, target["doc_id"])
+    try:
+        work_id = load_json_object(path, "Thumbnail source")["work_id"]
+    except FileNotFoundError:
+        return {"ok": True, "work_id": None}
+    try:
+        title = load_json_object(document_path(workspace, "catalogue", work_id), "Catalogue Work")["title"]
+    except FileNotFoundError:
+        # The independent image and its ID can outlive the Catalogue Work.
+        title = None
+    return {"ok": True, "work_id": work_id, "title": title}
+
+
 def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
     """Save submitted image pixels, copy a Work thumbnail, or delete with work_id=null.
 
     Source, dates, tokens and relationships are untouched. Saved generated
     metadata owns document/public membership; existing queued body-media writes
-    survive this thumbnail-only operation. No source image identity is persisted.
+    survive this thumbnail-only operation. Only a Catalogue choice retains its ID.
     """
     target_fields = {"collection", "doc_id"}
     if set(body) not in (target_fields | {"work_id"}, target_fields | {"image_png"}):
@@ -65,9 +93,7 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
     workspace = load_docs_workspace_config(repo_root)
     working = select_workspace_stage(workspace, "working")
     require_document_authoring(working)
-    owner = next((item for item in working.collections if item.collection == collection), None)
-    if not supports_document_thumbnail(owner):
-        raise ValueError("Thumb is available for configured authored collections with thumbnail storage")
+    owner = _thumbnail_owner(working, collection)
     root = owner.generated.documents.location.path
     by_id_path = confined(root, Path("by-id") / f"{doc_id}.json")
     payload = load_json_object(by_id_path, "Document")
@@ -80,6 +106,7 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
     selected = read_selected(working)
     pending = read_queue(workspace)
     thumbnail = document_thumbnail_path(owner, doc_id)
+    work_path = thumbnail_work_path(owner, doc_id)
     present = work_id is not None or image_png is not None
     phase = "thumbnail input"
     completed: list[str] = []
@@ -99,6 +126,11 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
             thumbnail.parent.mkdir(parents=True, exist_ok=True)
             thumbnail.write_bytes(data)
             completed.append("thumbnail saved")
+            phase = "thumbnail source"
+            if work_id is None:
+                work_path.unlink(missing_ok=True)
+            else:
+                write_json(work_path, {"work_id": work_id})
 
         def project(record: dict[str, Any]) -> None:
             if present:
@@ -141,6 +173,7 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
         if not present:
             phase = "thumbnail removal"
             thumbnail.unlink(missing_ok=True)
+            work_path.unlink(missing_ok=True)
     except (OSError, ValueError, RuntimeError) as error:
         effects = ", ".join(completed) or "none"
         raise RuntimeError(f"Thumb {collection}/{doc_id} failed during {phase}: {error}. Completed: {effects}.") from error

@@ -173,7 +173,7 @@ def generate_documents(
     if collection:
         started_at = monotonic_time()
         builder.related_documents = related_documents
-        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"context", "texts"} else None
+        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"context", "themes", "texts"} else None
         concept_hexagrams = manifest["hexagrams"] if collection == "concepts" else None
         item_payloads = {}
         for doc in selected_docs:
@@ -196,7 +196,7 @@ def generate_documents(
                             manifest=manifest, media_changes=prepared_media, media_writes=media_writes)
     recent = None
     if not collection and builder.config.stage == "working" and not builder.targeted_build and not builder.skip_recent:
-        recent = builder.recent_payload(navigation["docs"], ignored_ids=publication.ignored, output_path=builder.output_dir / "recent.json")
+        recent = builder.recent_payload(navigation["docs"], output_path=builder.output_dir / "recent.json")
 
     if collection:
         result = builder.run(

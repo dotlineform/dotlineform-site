@@ -5,7 +5,7 @@ from typing import Any
 from .standalone_directive import install_standalone_directive
 
 
-PAGE_BREAK_COLLECTIONS = frozenset({"texts", "context", "concepts", "moments", "library"})
+PAGE_BREAK_COLLECTIONS = frozenset({"texts", "context", "themes", "concepts", "moments", "library"})
 PAGE_BREAK_DIRECTIVE = "[[pagebreak]]"
 PAGE_BREAK_TOKEN = "docs_page_break"
 

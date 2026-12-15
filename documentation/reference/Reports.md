@@ -45,6 +45,10 @@ Catalogue Works illustrates the boundary. It reads private saved data, so its ex
 
 A public promotion starts with a public data contract. Add the explicitly promoted registry entry and executable loader, project the required modules and styles, and trace the loaded public graph to its data. A checked-in filename or a hidden button cannot establish that capability. Use the existing projection and deploy-root checks for the code change. [Projection contract](Projection_Contract.md#current-enforcement) · [Composition rationale](../design/Collections_Books_And_Reports.md)
 
+## Manage-only Reports
+
+Place local report hosts under **Reports** in the ordinary Index. The [configured parent](Configuration_And_Extension_Points.md#workspace-and-target-contracts) and all its descendants stay in Manage even when marked Ready. A new report inherits this placement without a Draft icon or another list of IDs. Moving an ordinary page out of Reports returns it to the eligibility rules of its new branch. Public report loaders and their data remain a separate decision.
+
 ## Current Reports
 
 The checked registry owns the list of report IDs. The table identifies the runtime data owner so changing a report starts in the right place.
@@ -54,7 +58,6 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | `docs_collection`, `selected_documents` | Shared public-safe manifest or saved Selected data. Manage contributes local actions where configured. [Reader lists](Reader_Discovery_And_Return.md#collection-list-preparation) · [Selected](Source_Organisation.md#selected-documents) |
 | `workspace_links` | Saved private Links aggregate. Its explicit Refresh aggregates the current per-document Links records. [Links service](../../docs-viewer/runtime/js/reports/workspace-links-report.js) · [Relationship maintenance](Builder.md#document-relationship-maintenance) |
 | `concept_context_links` | Concept and Context Links pairs the same saved Links aggregate with the complete Working management manifest for Concepts or Context. Refresh updates the shared aggregate and rereads the selected manifest. [Report](../../docs-viewer/runtime/js/reports/concept-context-links-report.js) |
-| `unpublishable` | Configured Working exclusion list, read on opening or Refresh. Generation applies the policy when computing eligibility. [Policy owner](../../docs-viewer/services/docs_publication_ignore.py) |
 | `docs_broken_links`, `docs_media` | Broken Links opens the saved audit and Docs Media opens the saved Working inventory. Each report's Refresh updates its own results. [Broken Links](Broken_Links.md#saved-local-report) · [Docs Media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
 | `docs_r2_media` | R2 Orphans opens the saved findings for document-owned media. Refresh checks R2 against Working, prepared and deployed Docs data, and queued removals. [R2 Orphans](Media_And_Asset_Handling.md#r2-orphan-report) |
 | `r2_storage_usage` | Saved private storage snapshot. Explicit Refresh lists the configured bucket and saves the completed aggregate. [Storage usage service](../../docs-viewer/services/docs_r2_storage_report.py) |

@@ -8,7 +8,7 @@ from typing import Any
 from docs_workspace_config import DocsCollectionConfig, DocsStageConfig, is_curated_book, location_child
 
 
-THUMBNAIL_COLLECTIONS = frozenset({"library", "context", "concepts", "moments", "texts"})
+THUMBNAIL_COLLECTIONS = frozenset({"library", "context", "themes", "concepts", "moments", "texts"})
 
 
 def supports_document_thumbnail(owner: DocsStageConfig | DocsCollectionConfig | None) -> bool:
@@ -28,6 +28,12 @@ def document_thumbnail_path(owner: Any, doc_id: str) -> Path:
     """Confine an exact document thumbnail to its configured media owner."""
     filename = document_thumbnail_filename(doc_id)
     return location_child(owner.media.types["thumbs"].asset_location, Path(filename)).path
+
+
+def thumbnail_work_path(owner: DocsCollectionConfig, doc_id: str) -> Path:
+    """Local Work attribution beside the copied WebP, outside publication selections."""
+    name = Path(document_thumbnail_filename(doc_id)).with_suffix(".json")
+    return location_child(owner.media.types["thumbs"].asset_location, name).path
 
 
 def has_document_thumbnail(owner: Any, doc_id: str) -> bool:

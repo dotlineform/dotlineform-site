@@ -62,7 +62,6 @@ from docs_discovery_selection import (  # noqa: E402
 from docs_document_identity import is_immutable_doc_id  # noqa: E402
 from docs_publication_paths import confined  # noqa: E402
 from docs_search_scopes import COLLECTION_SEARCH_SCOPES, PORTFOLIO_DOCUMENT_COLLECTIONS, PORTFOLIO_HOST_COLLECTIONS, search_artifact  # noqa: E402
-from docs_publication_ignore import working_ignored_doc_ids  # noqa: E402
 from docs_report_source import (  # noqa: E402
     ReportDescriptor,
     ReportSourceContractRequired,
@@ -507,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
         workspace = load_docs_workspace_config(repo_root)
         config = select_workspace_stage(workspace, args.stage)
         builder = DocsViewerSearchDataBuilder(repo_root=repo_root, workspace=workspace, config=config)
-        selection = read_discovery_selection(repo_root, config, working_ignored_doc_ids(repo_root, config))
+        selection = read_discovery_selection(repo_root, config)
         galleries = read_discovery_galleries(repo_root, workspace, config, selection.ordinary)
         if args.write:
             from docs_publication_queue import read_queue, select_shared, save_queue

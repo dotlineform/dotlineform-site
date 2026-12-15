@@ -735,6 +735,14 @@
 }
 
 .docsViewerThumb__current{
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--docs-viewer-space-3);
+  overflow-wrap: anywhere;
+}
+
+.docsViewerThumb__current img{
   object-fit: contain;
 }
 

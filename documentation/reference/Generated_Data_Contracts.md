@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -56,7 +56,7 @@ Reads preserve saved discovery and document state. Recover missing output throug
 
 ## Collection Manifest Ownership
 
-Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context and Texts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. A hidden occurrence contributes its IDs here without creating a visible by-ID reference. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
+Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context, Themes and Texts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. A hidden occurrence contributes its IDs here without creating a visible by-ID reference. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
 
 Concepts rows and committed Manage records carry two optional fields from source front matter. `concept_symbol` accepts any string, including `""`. Short symbols and their uniqueness are editorial choices. `hexagram_number` accepts an integer from 1 through 64, the Wilhelm–Baynes book number assigned to that essay. The original draw used each number once. Source Save and source generation check the individual document's field types and range. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
 
@@ -84,7 +84,7 @@ The reader loads the active scope. Manage uses `/docs/search` with `search-scope
 
 ## Recent Contract
 
-`docs_recent_v3` carries `schema`, `limit`, `generated_at` and `docs`. It selects up to 20 eligible additions from Context, Concepts, Moments and Catalogue Galleries with eligible hosts. It applies exact Recent exclusions to document targets. It sorts by addition day with title and identity breaking ties. The reader keeps the saved order. Document rows carry `doc_id`, `title`, `timestamp`, `collection`, `report_doc_id` and `collection_title`. Gallery rows carry `kind: catalogue-gallery`, `id`, `title` and `timestamp`. Both use the addition day as `timestamp`.
+`docs_recent_v3` carries `schema`, `limit`, `generated_at` and `docs`. It selects up to 20 eligible additions from Context, Themes, Concepts, Moments and Catalogue Galleries with eligible hosts. It applies exact Recent exclusions to document targets. It sorts by addition day with title and identity breaking ties. The reader keeps the saved order. Document rows carry `doc_id`, `title`, `timestamp`, `collection`, `report_doc_id` and `collection_title`. Gallery rows carry `kind: catalogue-gallery`, `id`, `title` and `timestamp`. Both use the addition day as `timestamp`.
 
 **Refresh Search and Recent** uses saved metadata and one Gallery read. Full Working Build supplies metadata it has just generated. An ordinary complete document Build can also generate Recent from saved portfolio collection and Gallery inputs. Targeted document operations preserve it. Changed Recent completion queues the exact file, and Publish copies those bytes. [Recent producer](../../docs-viewer/services/docs_recent_payload.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions) · [Working rebuild](Builder.md#working-rebuild)
 

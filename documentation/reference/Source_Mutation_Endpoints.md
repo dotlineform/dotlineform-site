@@ -26,11 +26,15 @@ Send the exact document target. Rebuild reads the saved Markdown once, checks id
 
 ## `POST /docs/set-draft`
 
-Send the exact target plus boolean `draft`. The service rewrites that field using the loaded source spans and preserves other text and dates. It completes exact generation even when readiness is unchanged. The response distinguishes saved source from generation and returns the committed record for the existing list/menu projection. The operation is separate from the publication exclusion policy. Catalogue uses its own readiness rules. [Draft owner](../../docs-viewer/services/docs_management_draft.py) · [Eligibility](Builder.md#publish-preparation)
+Send the exact target plus boolean `draft`. The service rewrites that field using the loaded source spans and preserves other text and dates. It completes exact generation even when readiness is unchanged. The response distinguishes saved source from generation and returns the committed record for the existing list/menu projection. A change to Draft leaves the Manage-only status of the Reports branch intact. Catalogue uses its own readiness rules. [Draft owner](../../docs-viewer/services/docs_management_draft.py) · [Eligibility](Builder.md#publish-preparation)
 
 ## `POST /docs/set-selected`
 
 Send the exact target plus boolean `selected`. Star reads the exact metadata for its row. Unstar removes the saved identity without reading source. Both carry the completed Selected change and its shared publication selection. Publish applies the selected artifact's saved bytes. [Selected owner](../../docs-viewer/services/docs_selected_documents.py) · [Selected Documents](Source_Organisation.md#selected-documents)
+
+## `GET /docs/thumbnail` and `POST /docs/thumbnail`
+
+For an existing thumbnail, Manage sends `collection` and `doc_id`. GET reads the local Work ID beside the image and resolves the current title from that Work’s generated document. An image with no saved ID returns `work_id: null`. POST takes the same target and either `work_id` for a Catalogue copy, `image_png` for new pixels or `work_id: null` to remove the thumbnail. Only the WebP belongs in public media selections. [Assigned thumbnails](Media_And_Asset_Handling.md#assigned-document-thumbnails) · [Service](../../docs-viewer/services/docs_document_thumbnails.py)
 
 ## `POST /docs/move` and `POST /docs/order-children`
 

@@ -1,9 +1,10 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
-import { readCatalogueMediaTargets, setManagedDocThumbnail } from "./docs-viewer-management-client.js";
+import { readCatalogueMediaTargets, readManagedThumbWork, setManagedDocThumbnail } from "./docs-viewer-management-client.js";
 import { createCatalogueTargetPickerList } from "./source-editor/catalogue-target-picker.js";
 import { collectCatalogueMediaTargetMatches, loadCatalogueMediaTargets } from "./source-editor/catalogue-media-targets.js";
 import { requestUrl } from "../shared/docs-viewer-asset-url.js";
+import { catalogueWorkThumbnail } from "../shared/docs-viewer-catalogue-media.js";
 
 const THUMBNAIL_MAX_SHORT_EDGE = 128;
 const THUMBNAIL_MAX_LONG_EDGE = 800;
@@ -75,6 +76,7 @@ async function thumbnailFilePixels(file, document) {
  * @param {{has_thumbnail?: boolean}} options.record Current committed metadata.
  * @param {HTMLElement} options.documentMount Current document's mounted body.
  * @param {string} options.mediaRoot Configured document-media URL owner.
+ * @param {function(): Promise<Object>} options.readCatalogueThumbnailSettings Work preview settings for this route.
  * @param {Object} options.clientOptions Local management transport.
  * @param {function(Object): Error[]} options.commitDocumentChange Retained-view projection.
  */
@@ -96,7 +98,9 @@ export function openDocumentThumbModal(options) {
   return openDocsViewerManagementModal({
     root: options.root, title: "Thumb", size: "document",
     bodyHtml: '<div class="docsViewer__field"><span class="docsViewer__fieldLabel">Current thumbnail</span>'
-      + (src ? '<img class="docsViewerThumb__current" src="' + escapeHtml(src) + '" alt="Current document thumbnail" width="96" height="96">'
+      + (src ? '<div class="docsViewerThumb__current">'
+        + '<img src="' + escapeHtml(src) + '" alt="Current document thumbnail" width="96" height="96">'
+        + '<span data-role="thumb-work"></span></div>'
         : '<p class="muted small">No thumbnail.</p>') + '</div>'
       + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Image source</span>'
       + '<select class="docsViewer__fieldInput" data-role="thumb-source">'
@@ -115,8 +119,10 @@ export function openDocumentThumbModal(options) {
       + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Search Catalogue Works</span>'
       + '<input class="docsViewer__fieldInput" data-role="thumb-search" type="search" role="combobox" aria-autocomplete="list"'
       + ' aria-controls="docsViewerThumbResults" aria-expanded="false" autocomplete="off" disabled></label>'
+      + '<p class="docsViewer__modalNote muted small" role="status" data-count hidden></p>'
       + '<div class="docsViewerCatalogueTargetPicker__results docsViewerCatalogueTokenModal__results" id="docsViewerThumbResults"'
       + ' role="listbox" aria-label="Catalogue Works" data-role="thumb-results" tabindex="0" hidden></div>'
+      + '<button type="button" class="docsViewer__actionButton docsViewer__actionButton--defaultWidth" data-more hidden>Show more</button>'
       + '<p class="muted small" data-role="thumb-selection" aria-live="polite">' + CATALOGUE_SELECTION_HINT + '</p></div>',
     focusSelector: '[data-role="thumb-source"]',
     actions: [
@@ -136,9 +142,20 @@ export function openDocumentThumbModal(options) {
       const catalogueChoices = api.host.querySelector('[data-role="thumb-catalogue"]');
       const search = api.host.querySelector('[data-role="thumb-search"]');
       const results = api.host.querySelector('[data-role="thumb-results"]');
+      const count = catalogueChoices.querySelector("[data-count]");
+      const more = catalogueChoices.querySelector("[data-more]");
       const primary = api.host.querySelector('[data-role="modal-primary"]');
       const selection = api.host.querySelector('[data-role="thumb-selection"]');
+      if (src) {
+        const currentWork = api.host.querySelector('[data-role="thumb-work"]');
+        readManagedThumbWork(target, options.clientOptions).then(({ work_id, title }) => {
+          if (!state.disposed && work_id) currentWork.textContent = title ? work_id + " · " + title : work_id;
+        }).catch(error => {
+          if (!state.disposed) currentWork.textContent = error.message;
+        });
+      }
       let catalogueRequested = false;
+      let catalogueHint = CATALOGUE_SELECTION_HINT;
       let fileRequest = 0;
       const { clearButton } = mountSearchField(search);
       function projectSelection() {
@@ -146,15 +163,6 @@ export function openDocumentThumbModal(options) {
         if (source.value === "document") primary.disabled = !documentChoices.querySelector('input:checked');
         else if (source.value === "file") primary.disabled = !state.filePixels;
         else primary.disabled = !state.work;
-      }
-      function loadCatalogue() {
-        if (catalogueRequested) return;
-        catalogueRequested = true;
-        loadCatalogueMediaTargets(() => readCatalogueMediaTargets(options.clientOptions)).then(({ targets }) => {
-          if (state.disposed) return;
-          state.works = targets.filter((work) => work.targetType === "work");
-          if (!form.dataset.busy) search.disabled = false;
-        }).catch((error) => { if (!state.disposed) selection.textContent = error.message; });
       }
       source.addEventListener("change", () => {
         documentChoices.hidden = source.value !== "document";
@@ -195,35 +203,55 @@ export function openDocumentThumbModal(options) {
           projectSelection();
         }
       });
-      function showResults(visible) {
-        results.hidden = !visible;
-        search.setAttribute("aria-expanded", String(visible));
+      function showResults(matches) {
+        state.list.setTargets(matches);
+        count.hidden = !matches.length;
       }
-      state.list = createCatalogueTargetPickerList(results, {
+      const workRows = {
+        search, more, count,
         layout: "id-title", kind: (work) => work.targetType,
         id: (work) => work.targetId, title: (work) => work.title,
-        onActiveChange(_work, optionId) {
-          if (optionId) search.setAttribute("aria-activedescendant", optionId);
-          else search.removeAttribute("aria-activedescendant");
-        },
         onSelect(work) {
           state.work = work;
           search.value = work.title;
           selection.textContent = work.targetId + " · " + work.title;
           projectSelection();
-          showResults(false);
+          showResults([]);
         }
-      });
+      };
+      async function loadCatalogue() {
+        if (catalogueRequested) return;
+        catalogueRequested = true;
+        try {
+          const [{ targets }, settings] = await Promise.all([
+            loadCatalogueMediaTargets(() => readCatalogueMediaTargets(options.clientOptions)),
+            options.readCatalogueThumbnailSettings().catch(() => null)
+          ]);
+          if (state.disposed) return;
+          if (settings) {
+            workRows.thumbnailSrc = work => catalogueWorkThumbnail(work.targetId, work.title, settings).src;
+          } else {
+            catalogueHint = "Work previews are unavailable. Choose a Work by title or ID.";
+            selection.textContent = catalogueHint;
+          }
+          state.list = createCatalogueTargetPickerList(results, workRows);
+          // Keep the scroll position on click. Keyboard users continue at the first new row.
+          more.addEventListener("click", event => state.list.showMore({ focusFirst: event.detail === 0 }));
+          [search, results].forEach((node) => node.addEventListener("keydown", (event) => state.list.handleKeydown(event)));
+          state.works = targets.filter((work) => work.targetType === "work");
+          if (!form.dataset.busy) search.disabled = false;
+        } catch (error) {
+          if (!state.disposed) selection.textContent = error.message;
+        }
+      }
       search.addEventListener("input", () => {
         if (!state.works) return;
         state.work = null;
         projectSelection();
-        const matches = collectCatalogueMediaTargetMatches(state.works, search.value, 20);
-        state.list.setTargets(matches);
-        showResults(matches.length > 0);
-        selection.textContent = matches.length ? CATALOGUE_SELECTION_HINT : "No matching Works.";
+        const matches = collectCatalogueMediaTargetMatches(state.works, search.value);
+        showResults(matches);
+        selection.textContent = matches.length ? catalogueHint : "No matching Works.";
       });
-      [search, results].forEach((node) => node.addEventListener("keydown", (event) => state.list.handleKeydown(event)));
       api.host.querySelector('[data-role="modal-delete"]').addEventListener("click", async () => {
         api.setBusy(true);
         api.setStatus("");

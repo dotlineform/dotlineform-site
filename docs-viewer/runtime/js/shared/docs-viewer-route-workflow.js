@@ -120,7 +120,16 @@ export function initDocsViewerRouteWorkflow(context) {
     context.renderDocLoadingState(target, destination.paneOrigin);
     var stop = context.statusCommands.startBusy();
     try {
-      var payload = await context.collectionProvider.readDocument(target);
+      var payload;
+      try {
+        payload = await context.collectionProvider.readDocument(target);
+      } catch (error) {
+        if (context.routeSession.appKind !== "public" || error.status !== 404) throw error;
+        const sequence = destination.collectionSequence;
+        const title = destination.linkedTitle || sequence?.rows[sequence.position]?.title || index.docsById.get(target.doc_id)?.title;
+        context.showUnavailableDocument(title, navigation.hasPreviousEntry());
+        return null;
+      }
       if (request !== selected.requestId) return null;
       if (!payload || payload.doc_id !== target.doc_id) throw new Error("Document payload did not match its exact target.");
       var policy = target.collection ? {} : index.docsById.get(target.doc_id) || {};
@@ -176,6 +185,7 @@ export function initDocsViewerRouteWorkflow(context) {
       })();
     }
     var promise = navigation.open({ target: target, hash: hash, catalogueSearch: catalogueSearch, page: page,
+      linkedTitle: options.linkedTitle,
       collectionSequence: options.collectionSequence, paneOrigin: options.paneOrigin,
       force: options.force === true,
       url: viewerUrl(target.doc_id, hash, search.searchQuery, target, catalogueSearch ?? (sameTarget ? displayedCatalogueSearch : ""), page)
@@ -299,7 +309,10 @@ export function initDocsViewerRouteWorkflow(context) {
       event.preventDefault();
       if (route.error) { setStatus(route.error, true); return; }
       var selectedFromIndex = anchor.classList.contains("docsViewer__navLink");
-      loadDoc(route.target, { hash: route.hash, catalogueSearch: route.catalogueSearch, page: route.page, ...linkNavigation })
+      // Related Links carry document titles. Prose link labels can be arbitrary text.
+      const linkedTitle = anchor.hasAttribute("data-docs-related-link")
+        ? anchor.getAttribute("aria-label") || anchor.textContent.trim() : undefined;
+      loadDoc(route.target, { hash: route.hash, catalogueSearch: route.catalogueSearch, page: route.page, linkedTitle, ...linkNavigation })
         .then(function (target) {
           if (!target) return;
           if (selectedFromIndex) {

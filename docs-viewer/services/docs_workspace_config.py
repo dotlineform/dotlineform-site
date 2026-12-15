@@ -8,6 +8,7 @@ There is no scope registry, process-global configuration, or alternate root.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from functools import cached_property
 import json
 import os
 from pathlib import Path
@@ -26,7 +27,7 @@ from docs_icon_assets import icon_asset_path
 
 
 CONFIG_REL_PATH = Path("docs-viewer/config/workspace/docs-workspace.json")
-SCHEMA_VERSION = "docs_workspace_v12"
+SCHEMA_VERSION = "docs_workspace_v13"
 DOTLINEFORM_DOCS_BASE_DIR_ENV = "DOTLINEFORM_DOCS_BASE_DIR"
 EXTERNAL_DATA_ROOT_MARKER = f"${DOTLINEFORM_DOCS_BASE_DIR_ENV}"
 STAGES = ("working", "preview")
@@ -131,9 +132,18 @@ class DocsStageConfig:
     preview: DocsPreviewConfig
     public_projection: DocsPublicProjectionConfig | None
     default_doc_id: str
+    reports_doc_id: str
     allow_unresolved_parent_ids: bool
     collections: tuple[DocsCollectionConfig, ...]
     search_fields: tuple[str, ...]
+
+    @cached_property
+    def manage_only_root_ids(self) -> frozenset[str]:
+        """Prune the Reports branch and the hosts of Manage-only collections."""
+        roots = {child.report_host_doc_id for child in self.collections if is_manage_only(child)}
+        if self.reports_doc_id:
+            roots.add(self.reports_doc_id)
+        return frozenset(roots)
 
     @property
     def media_collections(self) -> tuple[DocsCollectionConfig, ...]:
@@ -648,7 +658,7 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
     preview = _preview(location_child(workspace_root, Path("preview")))
     projection = _public_projection(payload["public_projection"])
     working = _object(settings["working"], field="stages.working", required={
-        "media", "collections", "allow_unresolved_parent_ids",
+        "media", "collections", "allow_unresolved_parent_ids", "reports_doc_id",
     })
     if not isinstance(working["collections"], list):
         raise ValueError("stages.working.collections must be an array")
@@ -688,6 +698,7 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
             workspace_root=workspace_root, stage=stage, source=DocsSourceConfig(source_root),
             generated=_generated(generated_root), media=media, preview=preview, public_projection=stage_projection,
             default_doc_id=default_doc_id,
+            reports_doc_id=_doc_id(working["reports_doc_id"], field="stages.working.reports_doc_id") if stage == "working" else "",
             allow_unresolved_parent_ids=_boolean(item["allow_unresolved_parent_ids"], field=f"{field}.allow_unresolved_parent_ids"),
             collections=_collections(item["collections"], repo_root=root, workspace_root=workspace_root, stage=stage,
                                    media_settings=item["media"], assets=stage_assets, projection=stage_projection), search_fields=fields,

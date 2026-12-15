@@ -7,8 +7,6 @@ import { createCatalogueTargetPickerList } from "./catalogue-target-picker.js";
 import { filterDocumentLinkTargets } from "./document-link.js";
 import { subjects } from "./reference-draft.js";
 
-const pageSize = 100;
-
 /** Selection data lives for one editor invocation. A picker never changes Source. */
 export function createReferencePickers(root, adapter) {
   let catalogue, documents, thumbnails, images;
@@ -137,36 +135,14 @@ function pickTarget(root, adapter, subject, query, load) {
       }
       list = createCatalogueTargetPickerList(results, {
         ...support.rows,
-        onSelect() { primary.disabled = false; },
-        onActiveChange(_item, optionId) {
-          for (const control of [search, results]) {
-            if (optionId) control.setAttribute("aria-activedescendant", optionId);
-            else control.removeAttribute("aria-activedescendant");
-          }
-        }
+        search, more, count, warning: support.warning,
+        onSelect() { primary.disabled = false; }
       });
-      let matches;
-      function updateCount() {
-        const shown = results.childElementCount;
-        more.hidden = shown === matches.length;
-        count.textContent = (shown ? `Showing ${shown} of ${matches.length}` : "No matches.") +
-          (support.warning ? " · " + support.warning : "");
-      }
       function refresh() {
         primary.disabled = true;
-        matches = support.matches(search.value, filters.querySelector(":checked")?.value);
-        list.setTargets(matches.slice(0, pageSize));
-        results.hidden = !matches.length;
-        search.setAttribute("aria-expanded", String(!results.hidden));
-        updateCount();
+        list.setTargets(support.matches(search.value, filters.querySelector(":checked")?.value));
       }
-      more.addEventListener("click", () => {
-        const start = results.childElementCount;
-        list.appendTargets(matches.slice(start, start + pageSize));
-        updateCount();
-        results.focus({ preventScroll: true });
-        list.setActiveIndex(start);
-      });
+      more.addEventListener("click", () => list.showMore({ focusFirst: true }));
       filters.addEventListener("change", refresh);
       search.addEventListener("input", refresh);
       for (const owner of [search, results]) {

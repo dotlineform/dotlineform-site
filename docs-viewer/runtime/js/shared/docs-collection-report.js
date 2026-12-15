@@ -23,7 +23,8 @@ import {
   createCollectionPager,
   loadCatalogueCollectionThumbnailSettings,
   savedCatalogueDiscovery,
-  shuffleCatalogueWorks
+  shuffleCatalogueWorks,
+  usesContextList
 } from "./docs-collection-browsing.js";
 import { catalogueDiscoveryMediaPresentation } from "./docs-viewer-catalogue-media.js";
 
@@ -95,15 +96,16 @@ function collectionTitle(record) {
 
 /** Select shared capabilities independently of the current page-display choice. */
 function collectionBrowsingFeatures(collection, managementContext, publicReader) {
-  var publicPaginationToggle = publicReader && ["library", "moments", "context"].includes(collection.collection);
-  var boundedBrowsing = publicPaginationToggle || ["catalogue", "context"].includes(collection.collection)
+  var contextList = usesContextList(collection.collection);
+  var publicPaginationToggle = publicReader && (contextList || ["library", "moments"].includes(collection.collection));
+  var boundedBrowsing = publicPaginationToggle || contextList || collection.collection === "catalogue"
     || collection.collectionType === "book-collection";
   var sortControl = managementContext || collection.collection !== "texts";
   return { pagination: boundedBrowsing, publicPaginationToggle, sortControl };
 }
 
 function collectionItemsLabel(collection) {
-  return collectionId(collection) === "context" ? "documents" : collectionTitle(collection);
+  return usesContextList(collectionId(collection)) ? "documents" : collectionTitle(collection);
 }
 
 function collectionTarget(collection) {
@@ -1036,7 +1038,7 @@ function renderRows(state, matches, thumbnailLoading, retainList) {
       } else {
         empty.textContent = state.browsingData.rows.length
           ? "No " + collectionItemsLabel(state.collection).toLowerCase() + " match the current filters."
-          : state.collectionId === "context" ? "No documents are available."
+          : usesContextList(state.collectionId) ? "No documents are available."
             : "No documents are available in " + collectionItemsLabel(state.collection) + ".";
       }
       state.rowsNode.appendChild(empty);
@@ -1420,7 +1422,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
   if (features.pagination) {
     if (state.filterInputNode) state.filterInputNode.disabled = true;
     state.pager = createCollectionPager(root.ownerDocument,
-      state.collectionId === "context" ? "document" : collectionItemsLabel(state.collection), function (pageIndex) {
+      usesContextList(state.collectionId) ? "document" : collectionItemsLabel(state.collection), function (pageIndex) {
       if (!state.mounted || state.selectionActive || state.searchTimer !== null || gallerySearchPending(state) || pageIndex < 0
         || pageIndex * COLLECTION_PAGE_SIZE >= state.matches.length) return;
       state.pageIndex = pageIndex;

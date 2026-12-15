@@ -20,12 +20,6 @@
       "loader_id": "concept_context_links"
     },
     {
-      "report_id": "unpublishable",
-      "title": "Unpublishable",
-      "description": "Reads ordinary document IDs from Working source/unpublishable.json.",
-      "loader_id": "unpublishable"
-    },
-    {
       "report_id": "docs_collection",
       "title": "Docs Collection",
       "description": "Displays a report-owned list over a configured Docs Viewer collection.",

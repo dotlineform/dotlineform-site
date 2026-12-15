@@ -142,6 +142,7 @@ export function createDocsViewerNavigation(options) {
   }
 
   return {
+    hasPreviousEntry: function () { return active.position > 0; },
     returnToCaller: async function () {
       if (busy || !active || !active.callerId) return false;
       releaseUnavailableCaller();

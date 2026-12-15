@@ -44,20 +44,12 @@ var TARGETS = DOCS_VIEWER_ACTION_TARGETS;
 var IDS = DOCS_VIEWER_ACTION_IDS;
 
 // Product availability belongs with the actions, independently of local services.
-// Explicit private-report identities leave future public reports unrestricted.
-var PRIVATE_REPORT_DOC_IDS = new Set([
-  "d-20260426-164043-e14f49", "d-20260810-222148-99daec", "d-20261020-200307-25af4e",
-  "d-20260812-212735-6d9cf3", "d-20261004-202223-1e2205", "d-20261005-153252-541ac3",
-  "d-20260910-214604-f9e841",
-  "d-20260807-175649-62020b", "d-20260909-140121-53c381", "d-20260807-163356-b376d7",
-  "d-20260909-160530-224efe", "d-20261204-210810-cf1ba3", "d-20261211-171548-3b2633"
-]);
 var CATALOGUE_ACTION_IDS = new Set([IDS.SET_SELECTED, IDS.COPY_LINK, IDS.EXPORT_DOCS]);
 var STRUCTURAL_DOCUMENT_ACTION_IDS = new Set([IDS.DELETE, IDS.SET_SELECTED, IDS.SET_DRAFT]);
 
 function documentActionRestriction(actionId, target, context) {
   if (!target) return "";
-  if (actionId === IDS.SET_SELECTED && context.collectionType === "manage-only") {
+  if (actionId === IDS.SET_SELECTED && (context.inReports || context.collectionType === "manage-only")) {
     return "Private documents cannot be added to the public Selected list.";
   }
   if (actionId === IDS.BOOK_EDITION && (!target.collection || context.collectionType !== "curated-book")) {
@@ -65,7 +57,7 @@ function documentActionRestriction(actionId, target, context) {
   }
   if (actionId === IDS.NEW && target.collection) return "Use Collection Actions to create a collection document.";
   if (actionId === IDS.THUMB && context.collectionType !== "curated-book"
-    && !["library", "context", "concepts", "moments", "texts"].includes(target.collection)) {
+    && !["library", "context", "themes", "concepts", "moments", "texts"].includes(target.collection)) {
     return "Thumb is available for authored collection documents.";
   }
   if (target.collection === "catalogue" && !CATALOGUE_ACTION_IDS.has(actionId)) {
@@ -73,11 +65,11 @@ function documentActionRestriction(actionId, target, context) {
   }
   if (!target.collection && STRUCTURAL_DOCUMENT_ACTION_IDS.has(actionId)) {
     if (context.collectionId && !(actionId === IDS.SET_DRAFT
-      && (context.collectionType === "curated-book" || context.collectionId === "texts"))) {
+      && (context.collectionType === "curated-book" || ["texts", "themes"].includes(context.collectionId)))) {
       return "Collection hosts are maintained parts of the site structure.";
     }
-    if (PRIVATE_REPORT_DOC_IDS.has(target.doc_id)) {
-      return "Private reports are maintained parts of the local site structure.";
+    if (context.structuralDocument) {
+      return "The home page and local reports are maintained parts of the site structure.";
     }
   }
   return "";
@@ -139,6 +131,8 @@ export function createDocsViewerActionContext(options = {}) {
   return {
     documentTarget: options.documentTarget || null,
     subtreeDocIds: normalizeIds(options.subtreeDocIds),
+    inReports: options.inReports,
+    structuralDocument: options.structuralDocument,
     collectionId: options.collectionId,
     collectionType: options.collectionType
   };

@@ -417,6 +417,7 @@ export function startDocsViewerRuntime(options) {
   });
   documentController = initDocsViewerDocumentController({
     appContext: appContext,
+    hasIndexDocument: function (docId) { return appSession.domains.documentIndex.docsById.has(docId); },
     checkGeneratedDataReadCapability: checkGeneratedDataReadCapability,
     content: content,
     readingNavigation: mainViewRefs.readingNavigation,
@@ -517,6 +518,7 @@ export function startDocsViewerRuntime(options) {
     },
     handleMissingDoc: handleMissingDoc,
     handlePayloadError: handlePayloadError,
+    showUnavailableDocument: documentController.showUnavailableDocument,
     hideContextMenu: hideContextMenu,
     hideDocPane: hideDocPane,
     collectionProvider: collectionProvider,
@@ -643,6 +645,7 @@ export function startDocsViewerRuntime(options) {
       mainViewControlHandlerContributions: settings.mainViewControlHandlerContributions || {},
       documentActionContext: documentActionContext,
       activeDocumentMount: documentController.activeMount,
+      readCatalogueThumbnailSettings: collectionProvider.readCatalogueThumbnailSettings,
       sourceEditorServices: sourceEditorServices,
       commitDocumentChange: collectionProvider.commitDocumentChange,
       commitBookToc: collectionProvider.commitBookToc,

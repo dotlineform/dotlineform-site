@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 summary: Document links, Concept tiles, Catalogue references and images in Source and the reader.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -149,7 +149,7 @@ Regenerate owns the identity-only Entry. Build permits one Entry in the matching
 
 ## Catalogue Identity and Document Associations
 
-Catalogue owns Work and Gallery identities. Work occurrences can link to exact Catalogue documents. Gallery occurrences can open Media View and contribute Gallery rows to Related Links. Work and Gallery references supply backlink target IDs in the Context and Texts manifests. Projects follows typed Catalogue references to explicit Series and project-folder associations. These uses keep media identity and document relationships distinct. [Related Links](Related_Links.md) · [Media View link sources](Catalogue_Media_View.md#what-links-appear) · [Projects inputs](../deliveries/Subject_Retirement.md#existing-reference-inputs-for-projects)
+Catalogue owns Work and Gallery identities. Work occurrences can link to exact Catalogue documents. Gallery occurrences can open Media View and contribute Gallery rows to Related Links. Work and Gallery references supply backlink target IDs in the Context, Themes and Texts manifests. Projects follows typed Catalogue references to explicit Series and project-folder associations. These uses keep media identity and document relationships distinct. [Related Links](Related_Links.md) · [Media View link sources](Catalogue_Media_View.md#what-links-appear) · [Projects inputs](../deliveries/Subject_Retirement.md#existing-reference-inputs-for-projects)
 
 ## Document Relationships and Audit
 

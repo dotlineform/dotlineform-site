@@ -6,7 +6,7 @@ from typing import Any
 
 from docs_book_tree import remove_book_placements
 from docs_document_identity import is_document_id
-from docs_document_images import document_thumbnail_filename, supports_document_thumbnail
+from docs_document_images import document_thumbnail_filename, supports_document_thumbnail, thumbnail_work_path
 from docs_index_order import exclude_nodes, index_order_path, index_order_text, read_index_order, tree_parent_ids
 from docs_management_context import log_event
 from docs_management_document_target import ManagedDocumentCollection, confined_document_path, normalize_managed_document_target, resolve_managed_document_collection
@@ -52,6 +52,9 @@ def collect_deleted_media(owner: ManagedDocumentCollection, doc_ids: list[str], 
                 if path.exists():
                     identities.append(identity)
                     publication.working_removals[(owner.collection, kind, identity)] = path
+                    attribution = thumbnail_work_path(owner.document_config, doc_id)
+                    if attribution.exists():
+                        publication.working_removals[(owner.collection, kind, attribution.name)] = attribution
             else:
                 directory = confined(root, doc_id)
                 if directory.exists():

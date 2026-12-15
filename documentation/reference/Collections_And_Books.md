@@ -29,9 +29,15 @@ In selection mode, **Save results** saves the checked documents in report order 
 
 ## Collection subtitles
 
-Library, Texts, Context and Moments show an optional subtitle within the title link in the collection list. The default label is `Title — Subtitle`. A document with `subtitle_list_style: inline-italic` uses a space followed by the subtitle in italics. `subtitle_list_style: no-subtitle` gives the document a title-only label in the collection list and Search. Use `[[title]]` in these collections to display the heading and optional small subtitle on the reading page. A–Z sorts by the main title, and Search can find words in the subtitle with any list style. Concepts uses the full title on each tile, its filter can find words in the subtitle, and the reading page uses paired headings. [Title authoring](Source_Editing.md#title) · [Concept paired readings](Source_Editing.md#concept-paired-readings)
+Library, Texts, Context, Themes and Moments show an optional subtitle within the title link in the collection list. The default label is `Title — Subtitle`. A document with `subtitle_list_style: inline-italic` uses a space followed by the subtitle in italics. `subtitle_list_style: no-subtitle` gives the document a title-only label in the collection list and Search. Use `[[title]]` in these collections to display the heading and optional small subtitle on the reading page. A–Z sorts by the main title, and Search can find words in the subtitle with any list style. Concepts uses the full title on each tile, its filter can find words in the subtitle, and the reading page uses paired headings. [Title authoring](Source_Editing.md#title) · [Concept paired readings](Source_Editing.md#concept-paired-readings)
 
 Living Memory chapters support the same `[[title]]` directive. Copy to Book carries the Library subtitle wording with the body. The Living Memory List, Tree and TOC use the main title alone.
+
+## Context and Themes
+
+**Context** (`context`) describes how particular works or related projects were conceived and made. **[Themes](/docs/?doc=d-20261215-200610-d8dcea)** (`themes`) follows recurring questions across the portfolio. Each essay is a Markdown document in the collection. The author chooses which Works, Galleries, Concepts and other writing to link. A shared title with a Concept creates no association.
+
+Themes follows Context in the Index and uses the same list, title sorting, thumbnails and document actions. Choose **Actions → New** above the collection list to start another draft. Use **Document actions → Mark ready** on each finished essay and separately on the Themes landing page. While the landing page is a draft, Manage lists all the essays and publication excludes them. [Search and Recent](Reader_Discovery_And_Return.md#scope-and-eligibility) · [Catalogue backlinks](Catalogue_Media_View.md#what-links-appear)
 
 ## Texts
 

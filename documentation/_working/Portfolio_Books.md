@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261117-195407-09ee00
 title: Portfolio Books
 added_date: "2026-11-17 19:54:07"
-last_updated: "2026-11-17"
+last_updated: "2026-12-15"
 summary: Curate downloadable books from the public portfolio collections, starting with Moments.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
@@ -21,7 +21,7 @@ Catalogue, Context, Concepts and Moments are all candidates for downloadable boo
 
 ## Author And Release Moments
 
-1. Register a new curated Book with its own ordinary Index host and Book Tree, using the same model as Living Memory. Put the authored `[[toc]]` in the host. Add the **new Book host’s ID** to Working’s `unpublishable.json` before marking the host ready. The existing exclusion covers the host and its Book collection, so the TOC and chapters can be ready in Manage while the public Moments host and collection continue to serve the originals. [Book source ownership](../reference/Source_Organisation.md#book-source-and-provenance) · [Publication eligibility](../reference/Source_Organisation.md#operations)
+1. Register a new curated Book with its own ordinary Index host and Book Tree, using the same model as Living Memory. Put the authored `[[toc]]` in the host. Keep the new Book host in Draft while preparing the chapters. The original Moments collection remains public. Before export, decide how to keep a ready TOC off the web now that the individual exclusion list has been retired. A draft parent can withhold a ready host and its collection. [Book source ownership](../reference/Source_Organisation.md#book-source-and-provenance) · [Publication eligibility](../reference/Source_Organisation.md#operations)
 2. Create independent Book drafts for the selected Moments pieces. Bring across the text and referenced media, arrange the chapters in the Tree, and add the cover, preface or back matter as needed. **Copy to Book** currently takes Library sources, so a small pilot can use individually created chapters. Consider a bulk copy only after deciding which pieces and source details the edition needs. [Book curation in Manage](../reference/Collections_And_Books.md#book-curation-in-manage)
 3. Use the proposed **Export Book** action to produce a local file from the ready export edition. Review the actual file with the intended reader apps before offering it on the existing public Moments page. Attach the approved PDF using **Add file**, then Save and Publish the public Moments page through its ordinary workflow. A direct EPUB attachment needs support for the `.epub` file type. [Export Book](Export_Book.md) · [Add a new image or download](../reference/Media_And_Asset_Handling.md#add-a-new-image-or-download)
 

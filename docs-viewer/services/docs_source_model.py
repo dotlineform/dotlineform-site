@@ -461,10 +461,10 @@ def validate_document_status_front_matter(
     if "viewable" in front_matter:
         raise ValueError(
             f"legacy viewable front matter is not supported in {source_name}; "
-            "use Working draft status and the publication ignore list"
+            "use Working draft status"
         )
     if "publishable" in front_matter:
-        raise ValueError(f"publishable front matter is retired; use the Working publication ignore list: {source_name}")
+        raise ValueError(f"publishable front matter is retired; use Working draft status: {source_name}")
 
 
 def document_markdown_paths(root: Path) -> list[Path]:

@@ -167,6 +167,7 @@ export function createDocsViewerManagementContextActions(options) {
       return openDocumentThumbModal({
         root: options.root, target: state.target, record: state.record,
         documentMount: options.activeDocumentMount(),
+        readCatalogueThumbnailSettings: options.readCatalogueThumbnailSettings,
         mediaRoot: options.mediaRoot(), clientOptions: options.clientOptions(),
         commitDocumentChange: options.commitDocumentChange
       });

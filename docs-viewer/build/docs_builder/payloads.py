@@ -173,10 +173,10 @@ class PayloadBuilderMixin:
         }
 
     def recent_payload(
-        self, tree: list[dict[str, Any]], *, ignored_ids: frozenset[str], output_path: Path,
+        self, tree: list[dict[str, Any]], *, output_path: Path,
     ) -> dict[str, Any]:
         """Build Recent from saved portfolio metadata during a standalone ordinary build."""
-        ordinary = select_ordinary_documents(tree, ignored_ids)
+        ordinary = select_ordinary_documents(tree, self.config.manage_only_root_ids)
         collections = select_collection_documents(self.repo_root, self.config, ordinary, RECENT_COLLECTIONS)
         galleries = read_discovery_galleries(self.repo_root, self.workspace, self.config, ordinary)
         payload = build_recent_payload(

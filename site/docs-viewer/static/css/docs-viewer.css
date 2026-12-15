@@ -1251,6 +1251,7 @@ body.docs-viewer-service{
   display: none;
 }
 
+.docsViewer__backLink,
 .docsViewer__mediaTextLink{
   appearance: none;
   display: inline;
@@ -1263,6 +1264,7 @@ body.docs-viewer-service{
   cursor: pointer;
 }
 
+.docsViewer__backLink:hover,
 .docsViewer__mediaTextLink:hover{
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1272,6 +1274,7 @@ body.docs-viewer-service{
   color: var(--docs-viewer-text);
 }
 
+.docsViewer__backLink:focus-visible,
 .docsViewer__mediaTextLink:focus-visible,
 .docsViewer__mediaImageLink:focus-visible{
   outline: 2px solid var(--docs-viewer-focus-ring);

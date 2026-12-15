@@ -3,13 +3,13 @@ draft: false
 doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
-last_updated: "2026-12-13"
+last_updated: "2026-12-15"
 summary: The Related Links directive, Concept symbol tiles, document and Gallery rows, and the relationship records used to build them.
 parent_id: d-20260419-000000-d2e47b
 ---
 # Related Links
 
-Related Links is a generated section inside a document. It lists incoming document relationships, explicit outgoing document links, Work entries selected for the section and authored Gallery openers. Media View gets its document backlinks from the Context and Texts manifests. [Media View link sources](Catalogue_Media_View.md#what-links-appear)
+Related Links is a generated section inside a document. It lists incoming document relationships, explicit outgoing document links, Work entries selected for the section and authored Gallery openers. Media View gets its document backlinks from the Context, Themes and Texts manifests. [Media View link sources](Catalogue_Media_View.md#what-links-appear)
 
 ## Authoring Decision
 
@@ -41,6 +41,6 @@ Ordinary authored document links and supported Work image, Entry and Media View 
 
 Source Save and **Edit doc → Rebuild** update the selected saved relationships before rendering. They carry exact affected direct neighbours through generation where needed. A complete Build finishes relationship maintenance before rendering, including Catalogue's `[[links|context]]` sections. The section filters outgoing rows by `explicit_doc_link` in the refreshed or saved per-document version-5 `links-by-id` records. It combines them with incoming rows and the Catalogue choices parsed from the current source. The local Links diagnostic report uses the relationship records. The reader uses the section already embedded in by-ID JSON. [Builder](Builder.md) · [Generation owner](../../docs-viewer/services/docs_generation.py)
 
-Publication eligibility determines which bodies reach Public. The prepared list can retain an authored destination whose body was excluded, giving the normal unavailable-document response when followed. Publish transfers completed queued bytes. Broken Links is the separate audit for unresolved targets. [Publish and deploy](../guide/Publish_And_Deploy.md) · [Broken Links](Broken_Links.md)
+An automatic backlink or an authored link can expose a title and relationship before the destination is published. For example, a Context draft that refers to a Catalogue Work can appear in that Work’s Related Links. Links to Manage-only collections stay out of ordinary public-facing documents. A missing public document opens the [unavailable document notice](Reader_Discovery_And_Return.md#unavailable-documents). Publish transfers completed queued bytes. [Broken Links](Broken_Links.md) audits unresolved targets.
 
 The standalone per-document Links view and Documents Linking Here report were retired. [Design](../design/Media_View_And_Document_Relationships.md) · [Delivery and outstanding review](../deliveries/Media_View_And_Document_Relationships_Review.md)

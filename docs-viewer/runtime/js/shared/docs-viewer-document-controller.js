@@ -96,7 +96,7 @@ export function initDocsViewerDocumentController(context) {
   async function restore(snapshot) {
     var record = snapshot && snapshot.record;
     if (record) selectedDocument.documentTarget = record.target;
-    if (record && record.error) renderDocumentStatus(record.error, true);
+    if (record?.status) renderDocumentStatus(record.status);
     else if (record && retained.get(documentTargetKey(record.target)) === record) {
       record.readingPages?.setPage(snapshot.readingPage);
       record.paneOrigin = snapshot.paneOrigin;
@@ -345,6 +345,7 @@ export function initDocsViewerDocumentController(context) {
         documentMountGeneration: mountGeneration,
         payload: payload,
         requestContentDetail: context.requestContentDetail,
+        hasIndexDocument: context.hasIndexDocument,
         viewerConfig: workspaceConfigState.activeConfig,
         window: content && content.ownerDocument ? content.ownerDocument.defaultView : null
       });
@@ -453,11 +454,10 @@ export function initDocsViewerDocumentController(context) {
     context.projectDocumentSidePane?.(target, paneOrigin);
   }
 
-  function renderDocumentStatus(message, isError, options) {
-    var settings = options || {};
+  function renderDocumentStatus(status) {
     var mountGeneration = nextDocumentMountGeneration();
     hideActiveDocument();
-    activeRecord = { target: selectedDocument.documentTarget, error: message, root: null };
+    activeRecord = { target: selectedDocument.documentTarget, status, root: null };
     clearDisplayedDocument();
     if (transientContent) transientContent.remove();
     content = document.createElement("div");
@@ -465,23 +465,33 @@ export function initDocsViewerDocumentController(context) {
     outerContent.appendChild(content);
     clearCollectionReportState("document-status", mountGeneration);
     showDocPane();
-    if (settings.hideMeta) {
-      projectDocumentShell({
-        toolbarHidden: true
-      });
-    }
-    if (!content) return;
-    releaseReportPresentation();
-    releaseMediaDetails();
-    releaseTableDetails();
-    releaseImageDetails();
-    content.textContent = "";
-    var status = document.createElement("p");
-    status.className = "docsViewer__panelStatus muted small";
-    status.classList.toggle("is-error", Boolean(isError));
-    status.textContent = String(message || "");
-    content.appendChild(status);
     activeRecord.root = content;
+    if (status.error) {
+      const error = document.createElement("p");
+      error.className = "docsViewer__panelStatus muted small is-error";
+      error.textContent = status.error;
+      content.append(error);
+      return;
+    }
+    content.className = "docsViewer__documentMount";
+    const heading = document.createElement("h1");
+    heading.textContent = status.title || "Document unavailable";
+    document.title = heading.textContent + " | dotlineform";
+    const message = document.createElement("p");
+    message.setAttribute("role", "status");
+    message.textContent = "This document is part of an ongoing project and may be published at a later date.";
+    const link = document.createElement(status.hasPreviousEntry ? "button" : "a");
+    if (status.hasPreviousEntry) {
+      link.type = "button";
+      link.className = "docsViewer__backLink";
+      link.textContent = "← Back to previous document";
+      link.addEventListener("click", () => window.history.back());
+    } else {
+      link.href = workspaceConfigState.activeConfig.viewerBaseUrl;
+      link.textContent = "Go to dotlineform home";
+    }
+    content.append(heading, message, link);
+    scrollToHash("");
   }
 
   async function renderPayload(doc, payload, hash, options = {}) {
@@ -584,7 +594,7 @@ export function initDocsViewerDocumentController(context) {
   }
 
   function handleMissingDoc() {
-    renderDocumentStatus("Document not found.", true);
+    renderDocumentStatus({ error: "Document not found." });
     context.renderManagementUi();
   }
 
@@ -603,7 +613,7 @@ export function initDocsViewerDocumentController(context) {
   }
 
   function handlePayloadError(error) {
-    renderDocumentStatus(error.message || "Failed to load document.", true);
+    renderDocumentStatus({ error: error.message || "Failed to load document." });
   }
 
   function mountDocumentContent(node, payload) {
@@ -669,7 +679,7 @@ export function initDocsViewerDocumentController(context) {
     restoreRetained: restoreRetained,
     retainDocuments: retainDocuments,
     projectActiveCollectionNavigation: function ({ collectionSequence, paneOrigin }) {
-      if (!activeRecord?.root || activeRecord.error) return;
+      if (!activeRecord?.root || activeRecord.status) return;
       projectCollectionNavigation(activeRecord, collectionSequence);
       // Two rows can open the same document without changing its URL.
       if (paneOrigin || activeRecord.paneOrigin) {
@@ -685,6 +695,7 @@ export function initDocsViewerDocumentController(context) {
     setReadingPage: function (page) { activeRecord?.readingPages?.setPage(page); },
     readingPageForUrl: function () { return activeRecord?.readingPages?.position() ?? undefined; },
     handleMissingDoc: handleMissingDoc,
+    showUnavailableDocument: function (title, hasPreviousEntry) { renderDocumentStatus({ title, hasPreviousEntry }); },
     handlePayloadError: handlePayloadError,
     hideDocPane: hideDocPane,
     renderDocLoadingState: renderDocLoadingState,

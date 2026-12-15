@@ -139,6 +139,7 @@ def synthetic_review_config(
         ),
         public_projection=None,
         default_doc_id=default_doc_id,
+        reports_doc_id="",
         allow_unresolved_parent_ids=False,
         collections=(),
         search_fields=(),

@@ -79,7 +79,7 @@ from docs_management_read_service import (  # noqa: E402
     docs_generated_read_payload,
     docs_management_get_payload as read_docs_management_get_payload,
 )
-from docs_management_source_service import detect_preferred_markdown_app, open_publication_ignore, open_recent_exclusions, open_source_doc, save_source_document  # noqa: E402
+from docs_management_source_service import detect_preferred_markdown_app, open_recent_exclusions, open_source_doc, save_source_document  # noqa: E402
 from docs_workspace_config import load_docs_working_config, load_docs_workspace_config, require_document_authoring, select_workspace_stage  # noqa: E402
 
 
@@ -154,8 +154,6 @@ def docs_management_post_response(
         return (HTTPStatus.OK if payload["ok"] else HTTPStatus.INTERNAL_SERVER_ERROR), payload
     if path == routes.OPEN_SOURCE_PATH:
         return HTTPStatus.OK, open_source_doc(repo_root, body, dry_run)
-    if path == routes.OPEN_PUBLICATION_IGNORE_PATH:
-        return HTTPStatus.OK, open_publication_ignore(repo_root, body, dry_run)
     if path == routes.OPEN_RECENT_EXCLUSIONS_PATH:
         return HTTPStatus.OK, open_recent_exclusions(repo_root, body, dry_run)
     if path == routes.OPEN_LOCAL_TARGET_PATH:

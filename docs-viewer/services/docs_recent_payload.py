@@ -5,7 +5,7 @@ from typing import Any
 from docs_workspace_config import DocsCollectionConfig
 
 DOCS_RECENT_SCHEMA_VERSION = "docs_recent_v3"
-RECENT_COLLECTIONS = frozenset({"context", "concepts", "moments"})
+RECENT_COLLECTIONS = frozenset({"context", "themes", "concepts", "moments"})
 
 
 def build_recent_payload(

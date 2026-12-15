@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261118-193200-c99c41
 title: Working Generation And Publication
 added_date: "2026-11-18 19:32:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-15"
 summary: Why exact generation, complete maintenance, selected publication and deployment have different responsibilities.
 parent_id: d-20261118-151521-a0f9c3
 ---
@@ -15,7 +15,7 @@ Source Save already has a validated candidate and the saved source it replaces. 
 
 ## Eligibility in Working
 
-The authoring workspace owns Draft, the exclusion list, hierarchy, book placement and report hosts. It has the inputs needed to project the eligible tree and compare against its previous public membership. Keeping this decision before transfer preserves authored data and allows an inherited withdrawal or restoration to carry its exact effects. Related Links can preserve the authored destination when its document body is withheld. The generated views remain useful as input to the next preparation operation. [Eligibility and queue](../reference/Builder.md#publish-preparation) · [Original exclusion decision](../deliveries/Publication_Ignore_List.md#original-delivery-direction)
+The authoring workspace owns Draft, the Index hierarchy, Book placement, report hosts and Manage-only roots. The Reports parent gives all local reports one stable home. Moving an ordinary document changes which branch rules it inherits. It has the inputs needed to project the eligible tree and compare against its previous public membership. Keeping this decision before transfer preserves authored data and allows an inherited withdrawal or restoration to carry its exact effects. Related Links can preserve the authored destination when its document body is withheld. The generated views remain useful as input to the next preparation operation. [Eligibility and queue](../reference/Builder.md#publish-preparation) · [Manage-only Reports](../deliveries/Manage_Only_Reports.md)
 
 ## Selected transfer and explicit release
 

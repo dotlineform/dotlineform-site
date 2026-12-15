@@ -10,7 +10,7 @@ from docs_book_toc import edition_rows
 from docs_concept_symbols import CONCEPT_SYMBOL_FIELDS
 from docs_publication_paths import confined, shared_path, working_owner
 from docs_subtitles import SUBTITLE_FIELDS
-from docs_workspace_config import generated_documents_path, is_curated_book, select_workspace_stage
+from docs_workspace_config import DocsStageConfig, generated_documents_path, is_curated_book
 
 
 def tree_ids(rows: list[dict[str, Any]]) -> set[str]:
@@ -36,9 +36,9 @@ class PublicMetadata:
     authoritative hierarchy, Draft and reader fields; no document/source reads.
     """
 
-    def __init__(self, workspace: Any, ignored: frozenset[str], *, navigation: dict[str, Any] | None, navigation_text: str | None) -> None:
+    def __init__(self, workspace: Any, working: DocsStageConfig, *, navigation: dict[str, Any] | None, navigation_text: str | None) -> None:
         self.workspace = workspace
-        self.ignored = ignored
+        self.working = working
         self.public: dict[str, dict[str, Any]] = {}
         self.public_members: dict[str, set[str]] = {}
         self.projected: dict[str, dict[str, Any]] = {}
@@ -85,7 +85,7 @@ class PublicMetadata:
         def project(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             result = []
             for row in rows:
-                if row["draft"] or row["doc_id"] in self.ignored:
+                if row["draft"] or row["doc_id"] in self.working.manage_only_root_ids:
                     continue
                 node = {key: value for key, value in row.items() if key not in {"draft", "children"}}
                 children = project(row.get("children", []))
@@ -102,7 +102,7 @@ class PublicMetadata:
         current = tree_ids(rows)
         self._complete("", payload, current)
         changed_hosts = before ^ current
-        for owner in select_workspace_stage(self.workspace, "working").collections:
+        for owner in self.working.collections:
             if owner.report_host_doc_id in changed_hosts:
                 self.collection(owner.collection, self.read_management(owner.collection))
 

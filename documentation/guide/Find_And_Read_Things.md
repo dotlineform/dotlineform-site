@@ -5,8 +5,8 @@ The public site opens the Docs Viewer at `/`. Local Manage uses the same reader 
 ## Start with Index, Search or Recent
 
 - **Index.** Expand branches to browse the authored tree. Selecting a row opens that document or a collection’s landing page. The tree highlights the ordinary document you are reading, or the collection’s landing page when you are reading one of its members. [Index behaviour](../reference/Reader_Discovery_And_Return.md#retained-index-views)
-- **Search.** Type into the Index search field. **Search portfolio** finds titles across the portfolio, including Catalogue Galleries. In Context, Concepts and Moments, collection Search reads full text. In Library and Living Memory it searches titles and summaries. The field names the current scope and the scope button names the destination you can switch to. Use **More** to reveal another batch. The URL carries the current Index query and scope for sharing or reloading. Use the Catalogue collection's own field to find individual Works. [Search scopes and result controls](../reference/Reader_Discovery_And_Return.md)
-- **Recent.** Select **Recent** to see up to 20 of the newest eligible additions across Context, Concepts, Moments and Catalogue Galleries. Toggling Recent off or clearing a Search query reveals the tree at the document you are reading. Manage reads the saved Working discovery files and the public reader uses the published snapshot. [Recent contract](../reference/Generated_Data_Contracts.md#recent-contract)
+- **Search.** Type into the Index search field. **Search portfolio** finds titles across the portfolio, including Catalogue Galleries. In Context, Themes, Concepts and Moments, collection Search reads full text. In Library and Living Memory it searches titles and summaries. The field names the current scope and the scope button names the destination you can switch to. Use **More** to reveal another batch. The URL carries the current Index query and scope for sharing or reloading. Use the Catalogue collection's own field to find individual Works. [Search scopes and result controls](../reference/Reader_Discovery_And_Return.md)
+- **Recent.** Select **Recent** to see up to 20 of the newest eligible additions across Context, Themes, Concepts, Moments and Catalogue Galleries. Toggling Recent off or clearing a Search query reveals the tree at the document you are reading. Manage reads the saved Working discovery files and the public reader uses the published snapshot. [Recent contract](../reference/Generated_Data_Contracts.md#recent-contract)
 
 Open a document from Search and use **Previous** or **Next** below it to review the other document matches in ranked order. The links reach matches beyond **More** and stay available when the Index is collapsed. Clearing Search keeps the document open at your reading position and removes its Search links. [Search navigation](../reference/Reader_Discovery_And_Return.md#search-previous-and-next)
 
@@ -20,7 +20,7 @@ Open the collection from the Index. When you open a document from the list, **Pr
 
 In Library, choose the **Selected Documents** star to see just the author's picks. Choose it again to return to your previous page and order, including a public **Shuffle**.
 
-On the public site, Concepts shows the full collection in one list. Library, Moments and Context show 20 documents per page. When one of those lists spans more than one page, use the pagination icon to switch between **Show all documents** and **Show pages**.
+On the public site, Concepts shows the full collection in one list. Library, Moments, Context and Themes show 20 documents per page. When one of those lists spans more than one page, use the pagination icon to switch between **Show all documents** and **Show pages**.
 
 ## Browse the Catalogue
 
@@ -38,7 +38,7 @@ A Work title or thumbnail opens its Catalogue document. **Previous** and **Next*
 
 ## Open and leave Media View
 
-Select a Gallery search result, follow a Media View link or linked Work image in a document, or use **Open selection in Media View** in the unfiltered Catalogue List or **Selected Works**. Media View opens in the main pane over the current page. A Gallery opens a paged thumbnail grid. Select a Work to see its larger image, catalogue number and Gallery links. Work and Gallery views show backlinks to Context and Texts documents with matching references. [Media View links](../reference/Catalogue_Media_View.md#what-links-appear) · [Catalogue discovery grid](../reference/Catalogue_Media_View.md#discovery-grid)
+Select a Gallery search result, follow a Media View link or linked Work image in a document, or use **Open selection in Media View** in the unfiltered Catalogue List or **Selected Works**. Media View opens in the main pane over the current page. A Gallery opens a paged thumbnail grid. Select a Work to see its larger image, catalogue number and Gallery links. Work and Gallery views show backlinks to Context, Themes and Texts documents with matching references. [Media View links](../reference/Catalogue_Media_View.md#what-links-appear) · [Catalogue discovery grid](../reference/Catalogue_Media_View.md#discovery-grid)
 
 For the Work's full Related Links list, select its **cat.** number to open the Catalogue document. If you expected a Context link in the image view, check how the referring document names the Work. [Which links appear](../reference/Catalogue_Media_View.md#what-links-appear)
 

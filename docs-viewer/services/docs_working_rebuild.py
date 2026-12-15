@@ -143,7 +143,7 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
 
         tree = results[""]["index_tree_payload"]["docs"]
         manifests = {name: result["manifest_payload"] for name, result in results.items() if name}
-        discovery = perform("discovery-selection", lambda: select_built_discovery_documents(config, tree, manifests, publication.ignored))
+        discovery = perform("discovery-selection", lambda: select_built_discovery_documents(config, tree, manifests))
         galleries = perform("discovery-galleries", lambda: read_discovery_galleries(repo_root, workspace, config, discovery.ordinary))
 
         payload["diagnostics"]["recent"] = perform("recent", lambda: write_recent(

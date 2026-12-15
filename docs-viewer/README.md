@@ -22,7 +22,7 @@ The configuration owners are explained in [Configuration And Extension Points](.
 
 ## Workspace and local surfaces
 
-[config/workspace/docs-workspace.json](config/workspace/docs-workspace.json), using `docs_workspace_v12`, is the storage authority. Set `DOTLINEFORM_DOCS_BASE_DIR` in `.env.local` to the existing Docs workspace root directly. `DOTLINEFORM_PROJECTS_BASE_DIR` independently selects project/media and document-package storage. Neither setting is an alias or fallback for the other.
+[config/workspace/docs-workspace.json](config/workspace/docs-workspace.json), using `docs_workspace_v13`, is the storage authority. Set `DOTLINEFORM_DOCS_BASE_DIR` in `.env.local` to the existing Docs workspace root directly. `DOTLINEFORM_PROJECTS_BASE_DIR` independently selects project/media and document-package storage. Neither setting is an alias or fallback for the other.
 
 The principal layout is:
 
@@ -33,7 +33,6 @@ $DOTLINEFORM_DOCS_BASE_DIR/
 │   │   ├── index-order.json
 │   │   ├── recent-exclusions.json
 │   │   ├── selected.json
-│   │   ├── unpublishable.json
 │   │   ├── documents/
 │   │   └── collections/<collection>/documents/
 │   ├── generated/
@@ -109,7 +108,7 @@ Catalogue authoring uses its own Save → Refresh → Regenerate → Publish own
 
 Manage exposes one awaited Publish action, backed by an empty-object `/docs/publish` request. Working operations prepare the finished files and removal selections upstream. Publish consumes those exact Docs and Catalogue queue units, transfers them through Preview to configured destinations, verifies selected transfers and removes successful units. [Generation and publication owners](../documentation/reference/Builder.md#publish-preparation)
 
-Ordinary and other collection documents require explicit boolean `draft`; Catalogue documents reject that field and have fixed eligibility. Draft and ordinary `working/source/documents/unpublishable.json` exclusions include descendants; excluding a collection host excludes its collection. All downstream document consumers receive the same prepared set.
+Ordinary documents and authored collection documents require an explicit boolean `draft`. Catalogue documents have fixed eligibility. Draft branches, the configured Reports branch and Manage-only collections stay local. Withholding a collection host withholds its collection. [Publication eligibility](../documentation/reference/Builder.md#publish-preparation)
 
 Publish copies the existing valid Working Search index byte-for-byte without rebuilding it or requiring freshness after an ordinary edit. Preparation failure prevents shared distribution; completed earlier Catalogue Work effects remain. Failure before Preview replacement preserves the previous snapshot; replacement failure leaves no valid receipt. Distribution failure retains completed Preview and reports incomplete publication. Fix the reported cause and rerun Publish; do not add automatic retries, backup trees, or separate distribution recovery actions.
 

@@ -302,6 +302,7 @@ export function createDocsViewerMediaDetailAdapter() {
       nextDynamicRecord: 0,
       mediaRequestGeneration: 0,
       collectionProvider: context.collectionProvider,
+      hasIndexDocument: context.hasIndexDocument,
       payload: context.payload,
       viewerConfig: context.viewerConfig,
       workReads: new Map(),
@@ -805,9 +806,12 @@ export function createDocsViewerMediaDetailAdapter() {
 
     async function appendDocumentBacklinks(information, selection) {
       if (!backlinkManifestReads) {
+        // A draft host is present only in Manage. Its public manifest may not exist yet.
         var configuredCollections = CATALOGUE_MEDIA_BACKLINK_COLLECTIONS.map(function (id) {
           return state.viewerConfig.collectionsById.get(id);
-        }).filter(Boolean);
+        }).filter(function (collection) {
+          return collection && state.hasIndexDocument(collection.reportHostDocId);
+        });
         backlinkManifestReads = Promise.all(configuredCollections.map(async function (collection) {
           var manifest = await state.collectionProvider.readCollectionManifest(collection).catch(function () { return null; });
           return { collection, manifest };

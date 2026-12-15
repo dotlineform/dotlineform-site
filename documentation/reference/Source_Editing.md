@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -67,7 +67,7 @@ The editor shows **Title** and **Page break** only where supported. A toolbar ac
 | **Table options** | Edit the selected table’s column widths and text styles, rules, header row, shading, text size and detail view. [Table options](#table-options) |
 | **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
-| **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |
+| **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Themes, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |
 
 [Toolbar groups and actions](../../docs-viewer/runtime/js/management/source-editor/source-toolbar.js) · [Directive insertion](../../docs-viewer/runtime/js/management/source-editor/directive-actions.js)
 
@@ -92,7 +92,7 @@ To show a catalogued detail and open the whole picture, choose **Image → Work*
 
 ### Title
 
-In Library, Texts, Context, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
+In Library, Texts, Context, Themes, Moments and Living Memory, choose **Title** beside **Add date** on the Source toolbar. **Title** starts with the current front-matter title. Enter an optional **Subtitle** and choose **Em dash**, **Inline italic** or **No subtitle** for the list label. **List title** previews the label as you edit. **Apply** updates the front matter and inserts a new `[[title]]` on the first line of the body, just below the front matter. If the body already contains a standalone `[[title]]`, **Apply** leaves it where it is. A new `subtitle:` goes immediately below `title:`. **Save** generates an H1 from `title:` with a small line beneath it when `subtitle:` is present. [Collection labels](Collections_And_Books.md#collection-subtitles)
 
 The **List title** preview in Living Memory shows the main title only, matching its flat list. Move the standalone `[[title]]` in Source if a piece opens with content before the heading. To convert an existing Markdown heading and subtitle in place, replace them with a standalone `[[title]]`. A handwritten Markdown heading remains available when the reading-page wording or formatting is authored independently.
 

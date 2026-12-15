@@ -44,15 +44,15 @@ def read_discovery_metadata(path: Path) -> dict[str, Any]:
 
 
 def select_ordinary_documents(
-    rows: list[dict[str, Any]], ignored_ids: frozenset[str],
+    rows: list[dict[str, Any]], manage_only_root_ids: frozenset[str],
 ) -> dict[str, dict[str, Any]]:
-    """Prune ordinary draft/unpublishable branches in one traversal."""
+    """Prune ordinary draft and Manage-only branches in one traversal."""
     selected: dict[str, dict[str, Any]] = {}
 
     def visit(nodes: list[dict[str, Any]], parent_id: str) -> None:
         for row in nodes:
             doc_id = row["doc_id"]
-            if row["draft"] or doc_id in ignored_ids:
+            if row["draft"] or doc_id in manage_only_root_ids:
                 continue
             selected[doc_id] = {**row, "parent_id": parent_id}
             visit(row.get("children", []), doc_id)
@@ -73,14 +73,14 @@ def _select_collection_rows(
 
 def select_built_discovery_documents(
     config: DocsStageConfig, tree: list[dict[str, Any]],
-    manifests: dict[str, dict[str, Any]], ignored_ids: frozenset[str],
+    manifests: dict[str, dict[str, Any]],
 ) -> DiscoverySelection:
     """Select completed in-memory builder metadata without saved-file audits.
 
     Source loading owns identity/readiness validation. Discovery preserves its
     configured coverage, inherited exclusions and eligible collection hosts.
     """
-    ordinary = select_ordinary_documents(tree, ignored_ids)
+    ordinary = select_ordinary_documents(tree, config.manage_only_root_ids)
     collections = [
         (collection, _select_collection_rows(manifests[collection.collection], collection))
         for collection in config.collections
@@ -104,8 +104,8 @@ def select_collection_documents(
     return selections
 
 
-def read_discovery_selection(repo_root: Path, config: DocsStageConfig, ignored_ids: frozenset[str]) -> DiscoverySelection:
+def read_discovery_selection(repo_root: Path, config: DocsStageConfig) -> DiscoverySelection:
     """Read completed metadata once for an explicit discovery refresh."""
     tree = read_discovery_metadata(resolve_workspace_path(repo_root, generated_documents_path(config)) / "index-tree.json")
-    ordinary = select_ordinary_documents(tree["docs"], ignored_ids)
+    ordinary = select_ordinary_documents(tree["docs"], config.manage_only_root_ids)
     return DiscoverySelection(ordinary, select_collection_documents(repo_root, config, ordinary, SEARCH_DOCUMENT_COLLECTIONS))

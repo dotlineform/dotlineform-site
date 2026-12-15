@@ -66,10 +66,20 @@ export function createDocsViewerManagementActionContext(options = {}) {
       for (var i = children.length - 1; i >= 0; i -= 1) pending.push(children[i].doc_id);
     }
   }
-  var collection = options.collectionFor?.(documentTarget);
+  const config = options.workspaceConfig?.activeConfig;
+  const collection = documentTarget?.collection ? config?.collectionsById.get(documentTarget.collection)
+    : config?.collectionsByReportHostId.get(documentTarget?.doc_id);
+  const ordinary = !documentTarget?.collection && documentIndex.docsById.get(documentTarget?.doc_id);
+  let ancestor = ordinary;
+  while (ancestor && ancestor.doc_id !== config?.reportsDocId) {
+    ancestor = ancestor.parent_id && documentIndex.docsById.get(ancestor.parent_id);
+  }
   var contextOptions = {
     documentTarget: documentTarget,
     subtreeDocIds: subtreeDocIds,
+    inReports: Boolean(ancestor),
+    structuralDocument: Boolean(ordinary && (ordinary.doc_id === config?.defaultDocId
+      || ancestor && (ordinary === ancestor || ordinary.report_id))),
     collectionId: collection?.collection,
     collectionType: collection?.collectionType
   };
@@ -85,7 +95,7 @@ export function createDocsViewerManagementActionResolver(options = {}) {
       documentIndex: options.documentIndex,
       includeSubtree: definition && definition.target === DOCS_VIEWER_ACTION_TARGETS.DOCUMENT_SUBTREE,
       selectedDocument: selectedDocument,
-      collectionFor: options.collectionFor
+      workspaceConfig: options.workspaceConfig
     };
     if (arguments.length > 1) {
       contextOptions.documentTarget = typeof target === "string" ? { doc_id: target } : target;
@@ -176,11 +186,7 @@ export function initDocsViewerManagement(context) {
   resolveAction = createDocsViewerManagementActionResolver({
     documentIndex: documentIndex,
     selectedDocument: selectedDocument,
-    collectionFor: target => {
-      const config = domains.workspaceConfig.activeConfig;
-      return target?.collection ? config?.collectionsById.get(target.collection)
-        : config?.collectionsByReportHostId.get(target?.doc_id);
-    }
+    workspaceConfig: domains.workspaceConfig
   });
 
   function openCollectionImport(destination, options = {}) {
@@ -670,6 +676,7 @@ export function initDocsViewerManagement(context) {
     root: root,
     mediaRoot: function () { return domains.workspaceConfig.activeConfig.mediaRoot; },
     activeDocumentMount: context.activeDocumentMount,
+    readCatalogueThumbnailSettings: context.readCatalogueThumbnailSettings,
     management: management,
     selectedDocument: selectedDocument,
     documentIndex: documentIndex,

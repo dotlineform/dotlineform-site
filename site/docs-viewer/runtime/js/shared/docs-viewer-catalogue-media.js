@@ -2,7 +2,7 @@ import { compareGalleryMembers } from "/shared/frontend/js/catalogue-gallery-ord
 import { docsViewerSafeMediaTarget, normalizeDocsViewerCatalogueGroupTarget } from "./docs-viewer-media-presentation.js";
 import { catalogueThumbnailSettings } from "./docs-viewer-catalogue-media-policy.js";
 
-export const CATALOGUE_MEDIA_BACKLINK_COLLECTIONS = Object.freeze(["context", "texts"]);
+export const CATALOGUE_MEDIA_BACKLINK_COLLECTIONS = Object.freeze(["context", "themes", "texts"]);
 
 /** Work image targets use only the exact five-digit Catalogue Work identity. */
 export function catalogueMediaTarget(workId) {

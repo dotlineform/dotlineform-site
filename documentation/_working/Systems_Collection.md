@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261214-235748-b4b445
 title: Systems Collection
 added_date: "2026-12-14 23:57:48"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 summary: Proposed Docs Viewer collection for writing about the site as a conceptual artwork, beginning with two published essays and the graph drafts and illustrations.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
@@ -30,9 +30,9 @@ Use one collection for published essays and ideas still taking shape. The author
 ## Decisions before implementation
 
 - **Identity and placement.** Propose display title **Systems** and collection ID `systems`. Choose an icon and position for its ordinary Index host. Moving the essays preserves their IDs but changes the `collection=context` part of their URLs. Existing external bookmarks would stop resolving. Confirm that consequence before moving them.
-- **Publication.** Use a normal public collection with document media enabled. Keep the graph documents in **Draft** until the graph is available and the author has decided how to describe it. The current Unpublishable list applies to ordinary pages. Excluding the host would withhold both published essays too. Check what public Related Links reveal about drafts.
+- **Publication.** Use a normal public collection with document media enabled. Keep the graph documents in **Draft** until the graph is available and the author has decided how to describe it. Keep the host ready so both essays remain public. Related Links may name a draft and lead to the [unavailable document notice](../reference/Reader_Discovery_And_Return.md#unavailable-documents).
 - **Discovery.** Propose retaining the essays' Portfolio Search and Recent eligibility. Decide whether Systems needs its own Search scope. Identify any consequences for Context-specific reports, including Projects, before extending their remit.
-- **Editorial scope.** Confirm the draft selection and treatment of the repository originals. Leave other graph proposals in place unless selected. An introduction on the site as artwork, the graph application and a new per-document exclusion control are separate possibilities.
+- **Editorial scope.** Confirm the draft selection and treatment of the repository originals. Leave other graph proposals in place unless selected. An introduction on the site as artwork and the graph application are separate possibilities.
 
 ## Delivery sequence
 

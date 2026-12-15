@@ -12,7 +12,6 @@ GENERATED_WORKSPACE_LINKS_PATH = "/docs/workspace-links"
 GENERATED_SEARCH_PATH = "/docs/search"
 SAVED_SEARCHES_PATH = "/docs/saved-searches"
 DELETE_SAVED_SEARCH_PATH = "/docs/saved-searches/delete"
-UNPUBLISHABLE_REPORT_PATH = "/docs/unpublishable-report"
 CATALOGUE_MEDIA_TARGETS_PATH = "/docs/catalogue-media-targets"
 CATALOGUE_MEDIA_CONFIG_PATH = "/docs/catalogue-media-config"
 CATALOGUE_GALLERY_PATH = "/docs/catalogue-gallery"
@@ -27,7 +26,6 @@ DOCUMENT_LINK_TARGETS_PATH = "/docs/document-link-targets"
 METADATA_PATH = "/docs/metadata"
 SOURCE_SAVE_PATH = "/docs/source/save"
 OPEN_SOURCE_PATH = "/docs/open-source"
-OPEN_PUBLICATION_IGNORE_PATH = "/docs/open-publication-ignore"
 OPEN_RECENT_EXCLUSIONS_PATH = "/docs/open-recent-exclusions"
 OPEN_LOCAL_TARGET_PATH = "/docs/open-local-target"
 BROKEN_LINKS_PATH = "/docs/broken-links"
@@ -79,11 +77,11 @@ GET_PATHS = (
     GENERATED_INDEX_TREE_PATH,
     GENERATED_RECENT_PATH,
     SELECTED_PATH,
+    THUMBNAIL_PATH,
     GENERATED_PAYLOAD_PATH,
     GENERATED_WORKSPACE_LINKS_PATH,
     GENERATED_SEARCH_PATH,
     SAVED_SEARCHES_PATH,
-    UNPUBLISHABLE_REPORT_PATH,
     CATALOGUE_MEDIA_TARGETS_PATH,
     CATALOGUE_MEDIA_CONFIG_PATH,
     CATALOGUE_GALLERY_PATH,
@@ -113,7 +111,6 @@ POST_PATHS = (
     CATALOGUE_REGENERATE_PATH,
     SOURCE_SAVE_PATH,
     OPEN_SOURCE_PATH,
-    OPEN_PUBLICATION_IGNORE_PATH,
     OPEN_RECENT_EXCLUSIONS_PATH,
     OPEN_LOCAL_TARGET_PATH,
     BROKEN_LINKS_PATH,

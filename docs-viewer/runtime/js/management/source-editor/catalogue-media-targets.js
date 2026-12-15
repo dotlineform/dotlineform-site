@@ -46,7 +46,7 @@ export async function loadCatalogueMediaTargets(readTargets) {
   return { targets: payload.targets.map(prepareCatalogueMediaTarget), galleryIdsByWork: payload.gallery_ids_by_work };
 }
 
-export function collectCatalogueMediaTargetMatches(targets, query, limit) {
+export function collectCatalogueMediaTargetMatches(targets, query) {
   var normalizedQuery = normalizeSearchText(query);
   var tokens = normalizedQuery.split(" ").filter(Boolean);
   if (!normalizedQuery || !tokens.length) return [];
@@ -103,8 +103,7 @@ export function collectCatalogueMediaTargetMatches(targets, query, limit) {
       numeric: true
     });
   });
-  const ranked = limit === undefined ? matches : matches.slice(0, limit);
-  return ranked.map(function (match) {
+  return matches.map(function (match) {
     return match.target;
   });
 }

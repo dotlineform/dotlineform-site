@@ -21,14 +21,20 @@ In document text, links display their authored labels. For an external website, 
 | **Index tree** | Working's complete `index-tree.json` or the eligible public tree, in authored sibling order. | Opens the exact ordinary document or ordinary collection host. The tree highlights an ordinary page by ID and a collection detail by its host. |
 | **Index Search** | One saved Search scope on demand. Manage uses `/docs/search` with `search-scope`. Public reads the corresponding deployed file. | A document row opens its exact route and passes the ranked document order. A Gallery row opens Media View over the current document. |
 | **Saved results** | Manage opens one named JSON file from Working source. | A document row opens its exact route and passes the file's document order. |
-| **Recent** | The saved `recent.json`. It contains up to 20 eligible additions across Context, Concepts, Moments and Catalogue Galleries. | A document row opens its exact route. A Gallery row opens Media View over the current document. |
+| **Recent** | The saved `recent.json`. It contains up to 20 eligible additions across Context, Themes, Concepts, Moments and Catalogue Galleries. | A document row opens its exact route. A Gallery row opens Media View over the current document. |
 | **Collection host** | The owner's `manage-manifest.json` in Manage or `manifest.json` in Public. Library and Catalogue read Selected when their star filter is active. Catalogue uses the prepared Gallery report/search data for Gallery matches. | A Work or other document link opens its by-ID payload. Collection links can carry the invoking document order. Gallery results use Media View. |
 
 The app retains the tree independently of the current results list. In the visible tree, it opens the current row's ancestors and moves the row into view when needed. While results cover the tree it tracks the current target without expanding or scrolling it. Clearing Search, closing a saved list or toggling Recent off reveals that target. Manage Index Actions and Position are disabled while results occupy the Index. Main-pane document controls follow their own capability rules. [Workspace provider](../../docs-viewer/runtime/js/shared/docs-viewer-workspace-provider.js) · [Recent payload](Generated_Data_Contracts.md#recent-contract) · [Runtime](Docs_Viewer_Runtime.md#document-action-policy)
 
 In side-by-side layouts, Public and Manage use the same 20rem Index width across collections, document views, Search and Recent. Both readers use a collapsible Index at viewport widths up to 820px, or up to 960px when the viewport height is below 35rem. It starts with its search row and an expand button. Search, shared search URLs and Recent open the retained list. Opening a document or collection from the list collapses it. Rotation preserves the open or closed state for the next time the compact layout is shown, and Back restores the previous disclosure state. The collection button sits above the displayed document when available. [Reader layout](../../docs-viewer/static/css/docs-viewer.css) · [Mobile layout implementation](../deliveries/Mobile_Layouts.md#how-css-and-javascript-work-together)
 
-In Manage, select **Reports** after *about* to open its page and expand the child reports in the Index. The Index stays open on compact screens until you select a report. Selecting **Reports** again leaves the branch open. Use the triangle to collapse or expand it independently. Opening a report by link reveals its row in the tree. The Reports parent and its descendants are excluded from public navigation. [Ordinary hierarchy](Source_Organisation.md#document-and-collection-identity)
+In Manage, select **Reports** after *about* to open its page and expand the child reports in the Index. The Index stays open on compact screens until you select a report. Selecting **Reports** again leaves the branch open. Use the triangle to collapse or expand it independently. Opening a report by link reveals its row in the tree. The [Reports branch](Reports.md#manage-only-reports) stays in Manage even when its pages are ready. [Ordinary hierarchy](Source_Organisation.md#document-and-collection-identity)
+
+## Unavailable Documents
+
+If an individual document request returns HTTP 404 in the public reader, the reading pane shows “This document is part of an ongoing project and may be published at a later date.” It uses the linked title when available and otherwise displays **Document unavailable**. The requested URL stays in place. Choose **← Back to previous document** to return to the preceding reader page, or **Go to dotlineform home** on a direct visit.
+
+The message applies to missing documents regardless of the reason. Manage and Review retain their diagnostics, as do other failures in the public reader. [Related Links](Related_Links.md#generated-data-and-freshness) · [Delivery and checks](../deliveries/Unpublished_Backlinks.md)
 
 ## Choosing A Scope
 
@@ -38,12 +44,12 @@ The field names the active scope, and the adjacent icon names the destination of
 
 | Scope | File | Fields and coverage |
 | --- | --- | --- |
-| Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, and Catalogue Galleries, and titles and subtitles of documents in Context, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
-| Context, Concepts, Moments | `context.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
+| Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, and Catalogue Galleries, and titles and subtitles of documents in Context, Themes, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
+| Context, Themes, Concepts, Moments | `context.json`, `themes.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
 | Library, Living Memory | `library.json`, `book.json` | Titles, subtitles and summaries. Living Memory uses its web edition. |
 | Project Notes (Manage) | `working/generated/collections/project-notes/search/index.json` | Title, heading, summary, body and code for every note, including drafts. |
 
-Shared discovery prunes Draft and publication-excluded branches. Its collection rows require an eligible host and the selected collection's readiness or edition rules. Gallery titles come from prepared Gallery search data when the Catalogue host is eligible. Individual Works are found with Catalogue's dedicated search. Recent uses its own coverage and exact exclusions. Selecting Project Notes opens the private Search scope in Manage. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
+Shared discovery prunes Draft and Manage-only branches. Its collection rows require an eligible host and the selected collection's readiness or edition rules. Gallery titles come from prepared Gallery search data when the Catalogue host is eligible. Individual Works are found with Catalogue's dedicated search. Recent uses its own coverage and exact exclusions. Selecting Project Notes opens the private Search scope in Manage. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
 
 ## Index Results And Navigation
 
@@ -83,13 +89,13 @@ Manage lists the `.json` filenames in `working/source/saved-searches/` beneath t
 
 ## Build And Publication
 
-**Refresh Search and Recent** updates the six shared Search scopes, the private Project Notes scope and Recent. Full Working Build supplies its loaded inputs to the same owners. The standalone Search command refreshes Search. Changed shared scopes and Recent queue independently. The private index stays in its collection's Working storage. Ordinary saves preserve the saved discovery files. Publish transfers queued bytes through Preview and the repository, and Deploy Public releases the new snapshot. [Working generation](Builder.md#working-rebuild) · [Discovery refresh owner](../../docs-viewer/services/docs_discovery_refresh.py)
+**Refresh Search and Recent** updates the shared Search scopes, the private Project Notes scope and Recent. Full Working Build supplies its loaded inputs to the same owners. The standalone Search command refreshes Search. Changed shared scopes and Recent queue independently. The private index stays in its collection's Working storage. Ordinary saves preserve the saved discovery files. Publish transfers queued bytes through Preview and the repository, and Deploy Public releases the new snapshot. [Working generation](Builder.md#working-rebuild) · [Discovery refresh owner](../../docs-viewer/services/docs_discovery_refresh.py)
 
 ## Collection List Preparation
 
 A collection report loads the exact configured manifest and sorts and filters the loaded rows. Opening a direct ordinary or collection document route uses its by-ID payload independently of the list. Manage applies committed document effects to its retained lists. Authored artwork uses the document's assigned thumbnail. Catalogue thumbnails use the Work ID and the configured rendition policy. Collection lists display thumbnails as centre-cropped squares using the saved images. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) · [Collection manifests](Generated_Data_Contracts.md#collection-manifest-ownership) · [Thumbnail assignment](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
-Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context leave the list order and page boundaries unchanged.
+Public Library, Moments, Context and Themes start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context and Themes leave the list order and page boundaries unchanged.
 
 ### Concepts Collection Browsing
 
@@ -149,7 +155,7 @@ Same-tab collection links capture their invoking order. Previous and Next use th
 
 ### Authored Page Breaks
 
-Documents in Context, Concepts, Moments, Library and Texts open in paged mode when they contain authored page breaks. The document toolbar has **Go to page 1** and a pagination toggle beside **Index**. The page footer has **Go to page 1**, **Previous page**, the current position in **1 / 12** format, and **Next page**. Page navigation starts at the top of the selected page and updates `page` in the current URL without adding browser history entries. A document link without `page` opens page 1. A saved page URL remains bookmarkable, and a heading link reveals the page containing its target.
+Documents in Context, Themes, Concepts, Moments, Library and Texts open in paged mode when they contain authored page breaks. The document toolbar has **Go to page 1** and a pagination toggle beside **Index**. The page footer has **Go to page 1**, **Previous page**, the current position in **1 / 12** format, and **Next page**. Page navigation starts at the top of the selected page and updates `page` in the current URL without adding browser history entries. A document link without `page` opens page 1. A saved page URL remains bookmarkable, and a heading link reveals the page containing its target.
 
 The pagination toggle's **Show all text** action shows the full document and scrolls to the start of the current authored page. **Show pages** checks the page visible at the top of the reading pane when selected and opens that page at its start. In continuous reading, **Go to page 1** scrolls to the start of the document and the URL omits `page`. Static HTML exports contain the full text in reading order. [Source page breaks](Source_Editing.md#directives) · [Reading page controller](../../docs-viewer/runtime/js/shared/docs-viewer-reading-pages.js)
 

@@ -2,6 +2,8 @@ import {
   escapeHtml
 } from "../../shared/docs-viewer-render.js";
 
+const pageSize = 100;
+
 function cleanString(value) {
   return String(value == null ? "" : value).trim();
 }
@@ -26,11 +28,6 @@ function renderMeta(presentation) {
   var meta = presentation.meta;
   if (!meta.length) return "";
   return '<span class="docsViewerCatalogueTargetPicker__rowMeta">' + meta.map(escapeHtml).join(" · ") + "</span>";
-}
-
-function targetKey(target, settings) {
-  var presentation = presentationFor(target, settings);
-  return presentation.kind + ":" + presentation.id;
 }
 
 function rowMarkup(target, index, activeIndex, settings) {
@@ -64,83 +61,79 @@ function rowMarkup(target, index, activeIndex, settings) {
   );
 }
 
-export function createCatalogueTargetPickerList(root, options = {}) {
-  var settings = options || {};
-  var records = [];
+/** Keep the ranked matches for this query and append only the requested rows. */
+export function createCatalogueTargetPickerList(root, settings) {
+  let matches = [];
   var activeIndex = -1;
   var selectedIndex = -1;
-  var onSelect = typeof settings.onSelect === "function" ? settings.onSelect : function () {};
-  var onActiveChange = typeof settings.onActiveChange === "function"
-    ? settings.onActiveChange
-    : function () {};
-
-  function activeOptionId() {
-    return activeIndex >= 0 ? "docsViewerCatalogueTargetOption-" + activeIndex : "";
-  }
 
   function notifyActiveChange() {
-    onActiveChange(records[activeIndex] || null, activeOptionId());
-  }
-
-  function revealActive() {
-    if (!root || activeIndex < 0) return;
-    var active = root.querySelector('[data-target-index="' + activeIndex + '"]');
-    if (active && typeof active.scrollIntoView === "function") {
-      active.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const active = root.children[activeIndex];
+    for (const control of [settings.search, root]) {
+      if (active) control.setAttribute("aria-activedescendant", active.id);
+      else control.removeAttribute("aria-activedescendant");
     }
   }
 
   function setActiveIndex(index) {
-    var nextIndex = records.length ? Math.max(0, Math.min(index, records.length - 1)) : -1;
+    const nextIndex = Math.max(0, Math.min(index, root.childElementCount - 1));
     if (nextIndex !== activeIndex) {
-      root?.children[activeIndex]?.classList.remove("is-active");
+      root.children[activeIndex]?.classList.remove("is-active");
       activeIndex = nextIndex;
-      root?.children[activeIndex]?.classList.add("is-active");
+      root.children[activeIndex].classList.add("is-active");
     }
     notifyActiveChange();
-    revealActive();
+    root.children[activeIndex].scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
-  function rowsMarkup(batch, startIndex) {
-    return batch.map(function (target, index) {
+  function appendPage() {
+    const startIndex = root.childElementCount;
+    const markup = matches.slice(startIndex, startIndex + pageSize).map(function (target, index) {
       return rowMarkup(target, startIndex + index, activeIndex, settings);
     }).join("");
+    root.insertAdjacentHTML("beforeend", markup);
+    const shown = root.childElementCount;
+    settings.more.hidden = shown === matches.length;
+    settings.count.textContent = (shown ? `Showing ${shown} of ${matches.length}` : "No matches.") +
+      (settings.warning ? " · " + settings.warning : "");
+    return startIndex;
   }
 
   function setTargets(nextRecords) {
-    records = Array.isArray(nextRecords) ? nextRecords.slice() : [];
-    activeIndex = records.length ? 0 : -1;
+    matches = nextRecords;
+    activeIndex = matches.length ? 0 : -1;
     selectedIndex = -1;
-    if (root) {
-      root.innerHTML = rowsMarkup(records, 0);
-      root.scrollTop = 0;
-    }
+    root.replaceChildren();
+    appendPage();
+    root.hidden = !matches.length;
+    settings.search.setAttribute("aria-expanded", String(!root.hidden));
+    root.scrollTop = 0;
     notifyActiveChange();
   }
 
-  function appendTargets(batch) {
-    const startIndex = records.length;
-    records.push(...batch);
-    root?.insertAdjacentHTML("beforeend", rowsMarkup(batch, startIndex));
+  function showMore({ focusFirst }) {
+    const startIndex = appendPage();
+    if (focusFirst) {
+      root.focus({ preventScroll: true });
+      setActiveIndex(startIndex);
+    }
   }
 
   function selectIndex(index) {
-    var record = records[index];
-    if (!record) return false;
-    var previous = root?.children[selectedIndex];
+    var previous = root.children[selectedIndex];
     previous?.classList.remove("is-selected");
     previous?.setAttribute("aria-selected", "false");
     selectedIndex = index;
-    var selected = root?.children[index];
-    selected?.classList.add("is-selected");
-    selected?.setAttribute("aria-selected", "true");
+    var selected = root.children[index];
+    selected.classList.add("is-selected");
+    selected.setAttribute("aria-selected", "true");
     setActiveIndex(index);
-    onSelect(record);
+    settings.onSelect(matches[index]);
     return true;
   }
 
   function handleKeydown(event) {
-    if (!records.length) return false;
+    if (!matches.length) return false;
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setActiveIndex(activeIndex + 1);
@@ -160,7 +153,7 @@ export function createCatalogueTargetPickerList(root, options = {}) {
 
   function handleClick(event) {
     var button = event.target && event.target.closest ? event.target.closest("[data-target-index]") : null;
-    if (!button || !root || !root.contains(button)) return;
+    if (!button || !root.contains(button)) return;
     selectIndex(Number(button.getAttribute("data-target-index")));
   }
 
@@ -170,35 +163,22 @@ export function createCatalogueTargetPickerList(root, options = {}) {
     }
   }
 
-  if (root) {
-    root.addEventListener("click", handleClick);
-    if (settings.thumbnailSrc) root.addEventListener("error", hideFailedThumbnail, true);
-  }
+  root.addEventListener("click", handleClick);
+  if (settings.thumbnailSrc) root.addEventListener("error", hideFailedThumbnail, true);
 
   return {
     destroy: function () {
-      if (root) {
-        root.removeEventListener("click", handleClick);
-        if (settings.thumbnailSrc) root.removeEventListener("error", hideFailedThumbnail, true);
-        root.replaceChildren();
-      }
-      records = [];
+      root.removeEventListener("click", handleClick);
+      if (settings.thumbnailSrc) root.removeEventListener("error", hideFailedThumbnail, true);
+      root.replaceChildren();
+      matches = [];
       activeIndex = -1;
       selectedIndex = -1;
       notifyActiveChange();
     },
-    activeOptionId: activeOptionId,
-    appendTargets: appendTargets,
+    showMore: showMore,
     handleKeydown: handleKeydown,
-    selectedTarget: function () { return records[selectedIndex] || null; },
-    setActiveIndex: setActiveIndex,
-    setTargets: setTargets,
-    selectTarget: function (target) {
-      var key = targetKey(target, settings);
-      return selectIndex(records.findIndex(function (record) {
-        return targetKey(record, settings) === key;
-      }));
-    },
-    targetKey: function (target) { return targetKey(target, settings); }
+    selectedTarget: function () { return matches[selectedIndex] || null; },
+    setTargets: setTargets
   };
 }

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-000000-c9f3ea
 title: Builder
 added_date: "2026-04-23 00:00:00"
-last_updated: "2026-12-13"
+last_updated: "2026-12-15"
 parent_id: d-20260424-000000-50b63f
 ---
 # Working generation and publication
@@ -54,9 +54,9 @@ Working resolves [managed document images](Media_And_Asset_Handling.md#using-a-c
 
 [Image Catalogue changes](Media_And_Asset_Handling.md#changing-a-shared-image) follow saved usage entries. Changes to paths or raster dimensions and detail settings rebuild the affected documents together by owner. A change to the prepared bytes alone uses saved public membership and queues changed media without rendering. Rename and format changes select the new paths and leave superseded public keys for post-deployment review. Working removes obsolete local copies after the handoff.
 
-Generation uses authored readiness, the configured tree and collection hosts, and one read of `working/source/unpublishable.json`. Ordinary `draft: true` and ignored ordinary IDs prune their branches without promoting descendants. A collection whose ordinary host is excluded has an empty eligible manifest. Authored collection drafts are withheld and Book projects its web edition from saved placement and readiness. Catalogue has intrinsic Work-document eligibility, subject to its host, with Catalogue media and canonical Work data owned separately. Management output retains authored membership. [Eligibility owner](../../docs-viewer/services/docs_publication_metadata.py) · [Book source and provenance](Source_Organisation.md#book-source-and-provenance)
+Working generation prunes ordinary drafts, the configured [Reports branch](Reports.md#manage-only-reports) and Manage-only collection hosts with all their descendants. Search and Recent use the same configured roots. A collection whose ordinary host is excluded has an empty eligible manifest. Authored collection drafts are withheld and Book projects its web edition from saved placement and readiness. Catalogue has intrinsic Work-document eligibility, subject to its host, with Catalogue media and canonical Work data owned separately. Management output retains authored membership. [Eligibility owner](../../docs-viewer/services/docs_publication_metadata.py) · [Book source and provenance](Source_Organisation.md#book-source-and-provenance)
 
-The saved public tree and manifests supply the prior membership. An eligible changed document becomes a current selection. Losing eligibility queues a withdrawal, including previously eligible descendants or collection documents as applicable. Restoring an eligible branch selects its required document bodies and current media. A Draft or policy withdrawal preserves the Working source and owned media. Explicit Delete and saved-reference removal can additionally select exact owned file removals. [Media ownership and removal](Media_And_Asset_Handling.md#saved-ownership-and-exact-removals)
+The saved public tree and manifests supply the prior membership. An eligible changed document becomes a current selection. Losing eligibility queues a withdrawal, including previously eligible descendants or collection documents as applicable. Restoring an eligible branch selects its required document bodies and current media. A withdrawal after a Draft or hierarchy change preserves the Working source and owned media. Explicit Delete and saved-reference removal can additionally select exact owned file removals. [Media ownership and removal](Media_And_Asset_Handling.md#saved-ownership-and-exact-removals)
 
 `working/docs-publish-pending.json` uses `docs_publish_pending_v1` and carries current/deleted document maps plus current/deleted shared outputs by owner. Document IDs are exact; collection and selected `media` or `removed_media` identify supplied effects. Shared keys select prepared navigation, manifests, Selected or changed discovery artifacts. Later completed effects merge with pending selections and cancel a superseded write or an exact removal restored with ready bytes. The operation saves the queue before applicable Working media unlinks. [Queue owner](../../docs-viewer/services/docs_publication_queue.py)
 

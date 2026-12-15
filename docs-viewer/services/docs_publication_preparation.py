@@ -8,7 +8,6 @@ from typing import Any
 
 from docs_document_media_ownership import DocumentMediaChange, owned_document_files
 from docs_document_images import document_thumbnail_filename
-from docs_publication_ignore import working_ignored_doc_ids
 from docs_publication_metadata import PublicMetadata
 from docs_publication_paths import confined, working_owner
 from docs_publication_queue import read_queue, save_queue, select_document, select_shared
@@ -48,8 +47,8 @@ def remove_working_media(removals: dict[tuple[str, str, str], Path], effects: li
 class PublicationPreparation:
     """Carry selected metadata, media and queue effects through generation.
 
-    References, authoring differences and the current exclusion policy live
-    only for this operation. Saved public lists supply prior membership.
+    References and authoring differences live only for this operation.
+    Saved public lists supply prior membership.
     """
 
     def __init__(self, repo_root: Path, workspace: Any, pending: dict[str, Any], metadata: PublicMetadata, *, changes_only: bool = False) -> None:
@@ -58,7 +57,6 @@ class PublicationPreparation:
         self.pending = pending
         self.media: dict[str, dict[str, list[str]]] = {}
         self.media_writes: dict[str, dict[str, list[str]]] = {}
-        self.ignored = metadata.ignored
         self.metadata = metadata
         self.catalogue_documents: set[str] = set()
         self.changes_only = changes_only
@@ -206,9 +204,8 @@ def load_preparation(
     navigation_text: str | None = None, changes_only: bool = False,
     allow_missing_management_tree: bool = False,
 ) -> PublicationPreparation:
-    """Read the queue, current policy and previous management tree for generation."""
+    """Read the queue and previous management tree for generation."""
     working = select_workspace_stage(workspace, "working")
-    ignored = working_ignored_doc_ids(repo_root, working)
     if navigation is None:
         path = confined(generated_documents_path(working), "index-tree.json")
         try:
@@ -218,5 +215,5 @@ def load_preparation(
                 raise
         else:
             navigation = json.loads(navigation_text)
-    metadata = PublicMetadata(workspace, ignored, navigation=navigation, navigation_text=navigation_text)
+    metadata = PublicMetadata(workspace, working, navigation=navigation, navigation_text=navigation_text)
     return PublicationPreparation(repo_root, workspace, read_queue(workspace), metadata, changes_only=changes_only)

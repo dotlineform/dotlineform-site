@@ -67,16 +67,6 @@ export function createDocsViewerReportService(options) {
         payload: {}
       }));
     },
-    readUnpublishable: function () {
-      return fetchReportJson("/docs/unpublishable-report", Object.assign({}, serviceOptions, { requireOkEnvelope: true }));
-    },
-    openPublicationIgnore: function () {
-      return fetchReportJson("/docs/open-publication-ignore", Object.assign({}, serviceOptions, {
-        method: "POST",
-        payload: {  },
-        requireOkEnvelope: true
-      }));
-    },
     readBrokenLinks: function () {
       return fetchReportJson("/docs/broken-links", Object.assign({}, serviceOptions, { requireOkEnvelope: true }));
     },

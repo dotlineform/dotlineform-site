@@ -55,6 +55,7 @@ export function initDocsViewerConfigController(context) {
       documentUrlTemplate: String(raw.document_url_template || ""),
       mediaRoot: String(raw.media_root || ""),
       defaultDocId: String(raw.default_doc_id || ""),
+      reportsDocId: raw.reports_doc_id,
       indexTreeUrl: String(raw.index_tree_url || ""),
       recentUrl: String(raw.recent_url || ""),
       selectedUrl: String(raw.selected_url || ""),
@@ -96,6 +97,7 @@ export function initDocsViewerConfigController(context) {
     root.dataset.recentUrl = config.recentUrl;
     root.dataset.searchIndexUrl = config.searchIndexUrl;
     root.dataset.defaultDocId = config.defaultDocId;
+    if (config.reportsDocId) root.dataset.reportsDocId = config.reportsDocId;
     root.dataset.viewerBaseUrl = projection.viewerBaseUrl;
   }
 

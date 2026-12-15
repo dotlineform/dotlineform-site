@@ -3,16 +3,16 @@ draft: false
 doc_id: d-20260913-191339-834d6a
 title: Publication Ignore List
 added_date: "2026-09-13 19:13:39"
-last_updated: "2026-10-16"
+last_updated: "2026-12-15"
 summary: Use Working source/unpublishable.json for ordinary-document ID exclusions alongside draft, retire per-report access, and let Unpublishable read and open that exact JSON file in VS Code.
 ui_status: done
 parent_id: d-20260908-171728-3c539a
 ---
 # Publication Ignore List
 
-Archived record. Preserves the retirement of the publishable field and the Unpublishable report’s implementation and verification evidence. For current operation, see [Source Organisation](../reference/Source_Organisation.md#operations) and [Reports](../reference/Reports.md#current-reports).
+Archived record. [Manage-only Reports](Manage_Only_Reports.md) retired the list and report on 15 December 2026. The behaviour below describes the earlier delivery. [Current publication rules](../reference/Builder.md#publish-preparation)
 
-## Current Generation Ownership
+## Former Generation Ownership
 
 `working/source/unpublishable.json` is the single exclusion-policy input. Working index generation reads it once per operation and carries the exact ID set in memory through ordinary/collection projection and required dependent generation. Exact Save/Rebuild/Position follow-through uses the current policy, as complete builds do. Editing the list therefore affects the next index generation; no saved policy copy or change record is kept in `index-tree.json` or another generated file.
 

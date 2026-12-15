@@ -29,7 +29,6 @@ from docs_management_document_target import (  # noqa: E402
 from docs_workspace_config import load_docs_stage, path_label, require_document_authoring  # noqa: E402
 from local_env import runtime_env  # noqa: E402
 from markdown_renderer import normalize_markdown_blank_lines  # noqa: E402
-from docs_publication_ignore import publication_ignore_path  # noqa: E402
 from docs_recent_exclusions import recent_exclusions_path  # noqa: E402
 from docs_document_rebuild import rebuild_prepared_document  # noqa: E402
 from docs_source_media_service import source_media_options, prepare_source_downloads, write_prepared_source_media  # noqa: E402
@@ -300,17 +299,6 @@ def save_source_document(
         payload["publication_handoff_complete"] = True
         payload["summary_text"] = "Source saved and document rebuilt."
     return payload
-
-
-def open_publication_ignore(repo_root: Path, body: Dict[str, Any], dry_run: bool) -> Dict[str, Any]:
-    """Open only the configured Working ignore file in VS Code, including invalid JSON for repair."""
-    if body:
-        raise ValueError("Opening the publication ignore file requires an empty request")
-    path = publication_ignore_path(repo_root)
-    if not path.is_file():
-        raise FileNotFoundError("Working unpublishable.json is unavailable")
-    open_source_path(repo_root, path, editor="vscode", dry_run=dry_run)
-    return {"ok": True, "editor": "vscode", "dry_run": dry_run}
 
 
 def open_recent_exclusions(repo_root: Path, body: Dict[str, Any], dry_run: bool) -> Dict[str, Any]:

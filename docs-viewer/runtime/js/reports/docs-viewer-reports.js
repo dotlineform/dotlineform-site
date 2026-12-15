@@ -22,13 +22,6 @@ const REPORT_LOADERS = {
       return import("./concept-context-links-report.js").then(module => module.mountConceptContextLinksReport);
     }
   },
-  unpublishable: {
-    load: function () {
-      return import("./unpublishable-report.js").then(function (module) {
-        return module.mountUnpublishableReport;
-      });
-    }
-  },
   docs_collection: {
     load: function () {
       return import("../shared/docs-collection-report.js").then(function (module) {

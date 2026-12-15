@@ -149,11 +149,15 @@ function shuffleCollectionRows(rows, seed) {
   }
 }
 
+/** Context and Themes share list labels, pagination and numeric title ordering. */
+export function usesContextList(collectionId) {
+  return collectionId === "context" || collectionId === "themes";
+}
+
 /**
  * Shared presentation over completed records: exact URLs, thumbnail choices,
  * search keys and cached ordering. Inventory and edit ownership stay with callers.
  * Catalogue matches Work IDs and prioritizes exact titles and title prefixes in A–Z search.
- * Context retains numeric-aware title collation.
  * @param {Object} options
  * @param {string} options.collectionId Exact configured collection.
  * @param {string} [options.mediaRoot] Configured authored-thumbnail media root.
@@ -161,8 +165,8 @@ function shuffleCollectionRows(rows, seed) {
  */
 export function createCollectionPresentation(options) {
   const catalogue = options.collectionId === "catalogue";
-  const isContext = options.collectionId === "context";
-  const titleCollator = isContext ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
+  const titleCollator = usesContextList(options.collectionId)
+    ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
   const mediaRoot = options.mediaRoot?.replace(/\/+$/, "");
   const orders = new Map();
   let projection = null;
