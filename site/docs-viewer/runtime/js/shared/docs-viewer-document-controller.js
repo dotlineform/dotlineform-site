@@ -32,6 +32,7 @@ export function initDocsViewerDocumentController(context) {
       record: activeRecord,
       readingPage: activeRecord?.readingPages?.position(),
       collectionSequence: activeRecord?.invokingSequence,
+      paneOrigin: activeRecord?.paneOrigin,
       owners: (activeRecord && activeRecord.viewOwners || []).map(function (owner) { return { id: owner.id, state: owner.capture() }; })
     };
   }
@@ -83,7 +84,7 @@ export function initDocsViewerDocumentController(context) {
     selectedDocument.displayedRecord = record.doc;
     selectedDocument.displayedPayload = record.payload;
     content.hidden = waitForLayout;
-    showDocPane(record.target);
+    showDocPane(record.target, record.paneOrigin);
     context.publishCollectionReportState(record.actionContext);
     document.title = (record.doc.title || record.target.doc_id) + " | dotlineform";
     context.renderManagementUi();
@@ -98,6 +99,7 @@ export function initDocsViewerDocumentController(context) {
     if (record && record.error) renderDocumentStatus(record.error, true);
     else if (record && retained.get(documentTargetKey(record.target)) === record) {
       record.readingPages?.setPage(snapshot.readingPage);
+      record.paneOrigin = snapshot.paneOrigin;
       projectCollectionNavigation(record, snapshot.collectionSequence);
       if (!await activate(record)) return;
       record.restorationStates = new Map((snapshot.owners || []).map(function (saved) { return [saved.id, saved.state]; }));
@@ -106,10 +108,11 @@ export function initDocsViewerDocumentController(context) {
       });
     } else handleMissingDoc();
   }
-  async function restoreRetained(target, hash, { catalogueSearch, collectionSequence, focusCatalogueSearch, page } = {}) {
+  async function restoreRetained(target, hash, { catalogueSearch, collectionSequence, paneOrigin, focusCatalogueSearch, page } = {}) {
     var record = retained.get(documentTargetKey(target));
     if (!record) return false;
     record.readingPages?.setPage(page);
+    record.paneOrigin = paneOrigin;
     projectCollectionNavigation(record, collectionSequence);
     if (!await activate(record)) return false;
     // A list owner may resume its last visible state independently of this entry.
@@ -441,13 +444,13 @@ export function initDocsViewerDocumentController(context) {
     });
   }
 
-  function showDocPane(target = activeRecord?.target) {
+  function showDocPane(target = activeRecord?.target, paneOrigin) {
     projectDocumentShell({
       toolbarHidden: false,
       contentHidden: false
     });
     context.projectDocumentLayout(activeRecord?.documentLayout);
-    context.projectDocumentSidePane?.(target);
+    context.projectDocumentSidePane?.(target, paneOrigin);
   }
 
   function renderDocumentStatus(message, isError, options) {
@@ -495,6 +498,7 @@ export function initDocsViewerDocumentController(context) {
     var previous = retained.get(key);
     var readingPage = options.preservePosition ? previous?.readingPages?.position() : options.page;
     var collectionSequence = options.preservePosition ? previous?.invokingSequence : options.collectionSequence;
+    var paneOrigin = options.preservePosition ? previous?.paneOrigin : options.paneOrigin;
     var committedRecord = previous && previous.committedRecord && JSON.stringify(payload) === JSON.stringify(previous.payload) ? previous.committedRecord : null;
     if (committedRecord) doc = Object.assign({}, doc, committedRecord, target);
     var mountGeneration = nextDocumentMountGeneration();
@@ -511,7 +515,7 @@ export function initDocsViewerDocumentController(context) {
     }
     content.hidden = waitForLayout;
     var record = Object.assign(previous || {}, { target: target, doc: doc, payload: payload, root: content, generation: mountGeneration, viewOwners: [], restorationStates: null, readingPages: null,
-      collectionSequence: undefined, collectionNavigation: null, documentLayout: undefined,
+      collectionSequence: undefined, collectionNavigation: null, paneOrigin: paneOrigin, documentLayout: undefined,
       lifetime: { active: true, unsubscribers: [] },
       committedRecord: committedRecord,
       actionContext: { state: target.collection ? "detail" : "document", documentTarget: target, documentRecord: doc,
@@ -530,7 +534,7 @@ export function initDocsViewerDocumentController(context) {
     selectedDocument.payloadCache.set(documentTargetKey(target), payload);
     context.renderManagementUi();
 
-    showDocPane(target);
+    showDocPane(target, paneOrigin);
     context.renderMeta(doc);
     releaseReportPresentation();
     releaseMediaDetails();
@@ -584,7 +588,7 @@ export function initDocsViewerDocumentController(context) {
     context.renderManagementUi();
   }
 
-  function renderDocLoadingState(target) {
+  function renderDocLoadingState(target, paneOrigin) {
     hideActiveDocument();
     activeRecord = null;
     clearDisplayedDocument();
@@ -594,7 +598,7 @@ export function initDocsViewerDocumentController(context) {
     if (transientContent) transientContent.remove();
     transientContent = content;
     outerContent.appendChild(content);
-    showDocPane(target);
+    showDocPane(target, paneOrigin);
     clearCollectionReportState("navigation-start", nextDocumentMountGeneration());
   }
 
@@ -664,8 +668,14 @@ export function initDocsViewerDocumentController(context) {
     restore: restore,
     restoreRetained: restoreRetained,
     retainDocuments: retainDocuments,
-    projectActiveCollectionSequence: function (sequence) {
-      if (activeRecord?.root && !activeRecord.error) projectCollectionNavigation(activeRecord, sequence);
+    projectActiveCollectionNavigation: function ({ collectionSequence, paneOrigin }) {
+      if (!activeRecord?.root || activeRecord.error) return;
+      projectCollectionNavigation(activeRecord, collectionSequence);
+      // Two rows can open the same document without changing its URL.
+      if (paneOrigin || activeRecord.paneOrigin) {
+        activeRecord.paneOrigin = paneOrigin;
+        context.projectDocumentSidePane?.(activeRecord.target, paneOrigin);
+      }
     },
     refreshActiveCollectionNavigation: function () {
       if (activeRecord?.invokingSequence) projectCollectionNavigation(activeRecord, activeRecord.invokingSequence);

@@ -50,9 +50,13 @@ The index starts in project name order. Select a heading to sort ascending (▲)
 | Series | Hover over the icon to see the Series name. Open it to edit the Series in a new Studio tab. An empty cell means no Series matched. |
 | Notes | Each file-and-pen icon opens one note. Hover to see its title. For projects with several notes, a border marks the open note. Select mode adds a checkbox beside each icon. A folder with a blank Notes cell has no note yet. |
 | Galleries | Each title opens [Media View](Catalogue_Media_View.md#gallery-presentations). The number in parentheses counts Works directly assigned to that Gallery, including zero. **Back to document** returns to the same note or empty folder. Sort by title to bring empty cells to the top. |
-| Context | Open a related Context document. Back returns to the selected note or empty folder. |
+| Context | Click a title to read or edit the Context document beside the Project Notes index. The clicked row and title are highlighted. Browser Back returns to the previous note or empty folder. |
+
+When a Context document appears against several projects, the Finder button follows the row you clicked. Click the same title in another row to move the highlight and Finder target. **Source** edits the original Context document. Click a note icon to return to a Project Note. Opening the link in a new tab or reloading its URL opens the standard Context view. At narrow screen widths the document opens on its own.
 
 The expanded index lists the Galleries for each Series in title order. Only explicit Series–Gallery associations in Studio place a Gallery beside a project. A Gallery without an association has its own row with the other cells blank, even when its name matches a folder or it contains Works from that Series. A Series without a matching folder also has its own row. These extra rows appear only when expanded. The Gallery total counts each visible Gallery once, even when it appears beside several folders.
+
+To associate a Gallery with a Series, use [Series view in Studio](Catalogue_Work_Editor.md#gallery-and-series-definitions). Choose the Series, edit the Gallery, check **Relates to all works in this series** and save. Run **Refresh Catalogue** in Studio, then **Refresh projects** in Project Notes.
 
 The thumbnail uses the Catalogue list image at half size (32 × 32 pixels). Changing a Work’s star in the same Manage tab updates the matching rows. After changing stars in Studio, use **Refresh projects** to pick up the latest selection.
 

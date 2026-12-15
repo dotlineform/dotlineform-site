@@ -16,7 +16,6 @@ from catalogue.catalogue_service_context import (
 )
 from catalogue.catalogue_source import CatalogueSourceRecords
 from catalogue.series_ids import normalize_series_id
-from catalogue.catalogue_report_inputs import SERIES_PATH
 from catalogue.catalogue_shared_changes import (
     empty_shared_changes, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT,
 )
@@ -33,7 +32,7 @@ def series_create_payload(
     mutation_plan = source_mutation.plan_series_create(series_map, series_id, series_update)
     shared = {
         **empty_shared_changes(), "current_series": [series_id],
-        "shared_outputs": sorted([RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, SERIES_PATH]),
+        "shared_outputs": sorted([RELATIONSHIP_INDEX, RELATIONSHIP_REPORT]),
     }
     target_payloads: dict[Path, dict[str, Any]] = {
         context.series_path.resolve(): mutation_plan.payload,
@@ -88,13 +87,9 @@ def series_save_payload(
     plan = source_mutation.plan_series_save(series_map, series_id, current_record, update)
     works_map = load_works_payload(context.works_path)["works"] if plan.changed else {}
     shared = empty_shared_changes()
-    if plan.changed_fields:
-        outputs = {RELATIONSHIP_REPORT}
-        if "title" in plan.changed_fields:
-            outputs.add(SERIES_PATH)
-        shared.update(current_series=[series_id], shared_outputs=sorted(outputs))
     payloads: dict[Path, Any] = {}
     if plan.changed_fields:
+        shared.update(current_series=[series_id], shared_outputs=[RELATIONSHIP_REPORT])
         payloads[context.series_path.resolve()] = plan.payload
     if any(path not in context.allowed_write_paths for path in payloads):
         raise ValueError("write target not allowlisted")

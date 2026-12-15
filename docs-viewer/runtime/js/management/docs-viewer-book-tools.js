@@ -1,7 +1,7 @@
 import { fetchManagementJson } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
 import { openDocsViewerPositionModal } from "./docs-viewer-position-modal.js";
-import { collectionSequenceForLink, registerCollectionNavigationLink } from "../shared/docs-viewer-collection-navigation.js";
+import { collectionNavigationForLink, registerCollectionNavigationLink } from "../shared/docs-viewer-collection-navigation.js";
 import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.js";
 import { bookHeadings, isBookMatter } from "./docs-viewer-book-manifest.js";
 
@@ -87,9 +87,7 @@ function createBookRowSelection(options, { projectPosition, clearHeading }) {
     if (target.doc_id !== options.collectionConfig.reportHostDocId) {
       target.collection = options.collectionConfig.collection;
     }
-    return action(target, {
-      collectionSequence: collectionSequenceForLink(row.link)
-    });
+    return action(target, collectionNavigationForLink(row.link));
   }
 
   return {

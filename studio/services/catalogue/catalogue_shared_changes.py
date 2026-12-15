@@ -9,7 +9,7 @@ from typing import Any, Iterable, Mapping
 from docs_catalogue_artifacts import load_catalogue_artifact_inventory
 from studio.services.catalogue.catalogue_galleries import validate_gallery_id
 from studio.services.catalogue.series_ids import normalize_series_id
-from studio.services.catalogue.catalogue_report_inputs import INPUT_SCHEMAS, changed_work_report_inputs
+from studio.services.catalogue.catalogue_report_inputs import WORK_REPORT_INPUTS, changed_work_report_inputs
 
 
 SHARED_FIELDS = ("current_galleries", "deleted_galleries", "current_series", "deleted_series", "shared_outputs")
@@ -39,7 +39,7 @@ def validate_shared_changes(repo_root: Path, changes: Any, *, publishing: bool) 
     fields = SHARED_FIELDS if publishing else REFRESH_FIELDS
     if not isinstance(changes, dict) or set(changes) != set(fields):
         raise ValueError("Catalogue shared selection requires Gallery/Series identities and shared_outputs")
-    allowed = public_shared_outputs(repo_root) | (set() if publishing else {RELATIONSHIP_REPORT, *INPUT_SCHEMAS})
+    allowed = public_shared_outputs(repo_root) | (set() if publishing else {RELATIONSHIP_REPORT, *WORK_REPORT_INPUTS})
     for field in fields:
         values = changes[field]
         if not isinstance(values, list) or any(not isinstance(value, str) for value in values):

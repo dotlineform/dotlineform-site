@@ -16,7 +16,7 @@ from studio.shared.python.studio_python_paths import ensure_studio_python_paths 
 ensure_studio_python_paths(__file__)
 
 from catalogue.catalogue_output_paths import catalogue_output_workspace  # noqa: E402
-from catalogue.catalogue_report_inputs import WORK_SOURCES_PATH, read_catalogue_report_input  # noqa: E402
+from catalogue.catalogue_report_inputs import read_work_sources  # noqa: E402
 from docs_work_source_inspection import WorkSourceInspection, collect_work_sources  # noqa: E402
 from pipeline_config import load_pipeline_config, work_media_source_config  # noqa: E402
 from studio.shared.python.projects_directories import configured_projects_base  # noqa: E402
@@ -32,7 +32,7 @@ def missing_source_files_report(repo_root: Path) -> dict[str, object]:
     emit a separate row for every Work whose declared leaf is absent/non-regular.
     Missing roots and unsafe or unreadable paths fail without repair or fallback.
     """
-    works = read_catalogue_report_input(catalogue_output_workspace(repo_root), WORK_SOURCES_PATH)
+    works = read_work_sources(catalogue_output_workspace(repo_root))
     source_config = work_media_source_config(load_pipeline_config(repo_root=repo_root))
     sources = collect_work_sources(works, source_config)
     rows = []

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260927-223812-8042fc
 title: Catalogue Save And Refresh
 added_date: "2026-09-27 22:38:12"
-last_updated: "2026-12-10"
+last_updated: "2026-12-15"
 summary: Current Catalogue Save, local Refresh, reader freshness and recovery boundaries.
 ui_status: stable
 parent_id: d-20260519-000000-a0da45
@@ -73,9 +73,9 @@ Use the focused command for an intentional schema/projection change or to restor
 
 | Command option for `python3 studio/services/catalogue/catalogue_json_build.py --write` | Output |
 | --- | --- |
-| `--private-report-inputs` | `private/work-sources.json`, `private/work-resources.json`, `private/series.json` |
+| `--private-report-inputs` | `private/work-sources.json` and `private/work-resources.json` from the saved Works |
 | `--compact-indexes` | Compact Work and Gallery ID/title indexes |
-| `--series-galleries` | Public relationship index and private Series–Gallery report |
+| `--series-galleries` | Public relationship index and private relationship rows for [Project Notes](Collections_And_Books.md#project-notes) |
 | `--gallery-records` | Exact Gallery records and selected Gallery deletions |
 
 [Maintenance command](../../studio/services/catalogue/catalogue_json_build.py) · [Read models](Catalogue_Indexes_And_Payloads.md)

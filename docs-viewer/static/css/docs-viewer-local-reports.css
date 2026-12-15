@@ -65,11 +65,6 @@
   grid-template-columns: minmax(0, 1fr) 7rem;
 }
 
-.docsViewerReport[data-report-id="series_galleries"] .docsViewerReport__head,
-.docsViewerReport[data-report-id="series_galleries"] .docsViewerReport__row{
-  grid-template-columns: repeat(2, minmax(0, 1fr)) 7rem;
-}
-
 .docsViewerReport[data-report-id="docs_media"] .docsViewerReport__head,
 .docsViewerReport[data-report-id="docs_media"] .docsViewerReport__row{
   grid-template-columns: minmax(7rem, 10rem) minmax(4rem, 6rem) minmax(12rem, 1fr) minmax(12rem, 18rem) minmax(12rem, 20rem);
@@ -157,9 +152,6 @@
 .docsViewerReport[data-report-id="work_links"] .docsViewerReport__headLabel,
 .docsViewerReport[data-report-id="work_links"] .docsViewerReport__cellLink,
 .docsViewerReport[data-report-id="work_links"] .docsViewerReport__sortButton,
-.docsViewerReport[data-report-id="series_galleries"] .docsViewerReport__headLabel,
-.docsViewerReport[data-report-id="series_galleries"] .docsViewerReport__cellLink,
-.docsViewerReport[data-report-id="series_galleries"] .docsViewerReport__sortButton,
 .docsViewerReport[data-report-id="catalogue_medium"] .docsViewerReport__headLabel,
 .docsViewerReport[data-report-id="catalogue_medium"] .docsViewerReport__sortButton{
   color: var(--docs-viewer-text);
@@ -167,25 +159,13 @@
 
 .docsViewerReport[data-report-id="work_downloads"] .docsViewerReport__sortButton,
 .docsViewerReport[data-report-id="work_links"] .docsViewerReport__sortButton,
-.docsViewerReport[data-report-id="series_galleries"] .docsViewerReport__sortButton,
 .docsViewerReport[data-report-id="catalogue_medium"] .docsViewerReport__sortButton{
   text-transform: none;
 }
 
-.docsViewerReport[data-report-id="series_galleries"][aria-busy="true"],
-.docsViewerReport[data-report-id="series_galleries"][aria-busy="true"] *,
 .docsViewerReport[data-report-id="catalogue_medium"][aria-busy="true"],
 .docsViewerReport[data-report-id="catalogue_medium"][aria-busy="true"] *{
   cursor: progress;
-}
-
-.docsViewerReport__seriesWorksViewport{
-  max-height: 24rem;
-  overflow: auto;
-}
-
-.docsViewerReport__seriesWorksViewport table{
-  width: 100%;
 }
 
 .docsViewerReport__workTitleLink{

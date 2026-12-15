@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 from typing import Any
 
-from catalogue.catalogue_source import DEFAULT_SOURCE_DIR, SOURCE_FILES, records_from_json_source, validate_source_records
+from catalogue.catalogue_source import DEFAULT_SOURCE_DIR, SOURCE_FILES, read_source_map, records_from_json_source, validate_source_records
 from catalogue.catalogue_compact_indexes import build_compact_index, merge_compact_index
 from catalogue.catalogue_works_metadata import update_catalogue_works_metadata
 from catalogue.catalogue_pending_updates import FILENAME as UPDATES_FILENAME, read_pending_updates, write_pending_updates
@@ -27,7 +27,7 @@ from catalogue.catalogue_source import payload_for_map
 from catalogue.catalogue_shared_changes import REFRESH_FIELDS, WORK_INDEX, GALLERY_INDEX, GALLERY_REPORT_SEARCH, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, empty_shared_changes, shared_changes
 from catalogue.catalogue_pending_publication import merge_completed_shared
 from catalogue.catalogue_playback_selections import playback_identities
-from catalogue.catalogue_report_inputs import INPUT_SCHEMAS, SERIES_PATH, catalogue_report_input_payloads, merge_catalogue_report_input
+from catalogue.catalogue_report_inputs import WORK_REPORT_INPUTS, catalogue_report_input_payloads, merge_catalogue_report_input
 from docs_artifact_locations import ArtifactLocation
 from pipeline_config import load_pipeline_config
 
@@ -50,28 +50,27 @@ def catalogue_refresh_status(repo_root: Path) -> dict[str, Any]:
 
 
 def refresh_private_report_inputs(repo_root: Path) -> dict[str, Any]:
-    """Explicit maintenance of the three private inputs, preserving unrelated work.
+    """Explicit maintenance of private Work inputs, preserving unrelated work.
 
-    Validate the updates queue and canonical inputs before projection. Complete
-    only these private output selections; retain Work readiness, other selections
-    and the last full Refresh timestamp. No media, documents or Publish handoff.
+    Read only the saved Works and complete their private output selections.
+    Retain Work readiness, other selections and the last full Refresh timestamp.
+    No media, documents or Publish handoff.
     Unrefreshed Works must complete normal Refresh first so staged references
     cannot precede their required metadata/media handoff.
     """
-    pending = read_pending_updates(repo_root)
+    workspace = catalogue_workspace_config(repo_root)
+    queue_path = pending_path(repo_root, UPDATES_FILENAME, workspace=workspace)
+    pending = load_pending_queue(queue_path)
     if any(not entry["refreshed"] for family in ("current_works", "deleted_works") for entry in pending[family].values()):
         raise ValueError("Complete queued Work Refresh before private report-input maintenance.")
-    records = records_from_json_source(repo_root / DEFAULT_SOURCE_DIR)
-    errors = validate_source_records(records)
-    if errors:
-        raise ValueError("Catalogue source validation failed: " + "; ".join(errors[:20]))
+    works = read_source_map(repo_root / DEFAULT_SOURCE_DIR, "works")
     payloads = catalogue_report_input_payloads(
-        records.works, records.series, timestamp=utc_timestamp(), selected=set(INPUT_SCHEMAS),
+        works, timestamp=utc_timestamp(), selected=set(WORK_REPORT_INPUTS),
     )
-    written = _write_shared_payloads(catalogue_workspace_config(repo_root).catalogue.working, payloads)
-    if set(pending["shared_outputs"]) & INPUT_SCHEMAS.keys():
-        pending["shared_outputs"] = [name for name in pending["shared_outputs"] if name not in INPUT_SCHEMAS]
-        write_pending_updates(repo_root, pending)
+    written = _write_shared_payloads(workspace.catalogue.working, payloads)
+    if set(pending["shared_outputs"]) & WORK_REPORT_INPUTS.keys():
+        pending["shared_outputs"] = [name for name in pending["shared_outputs"] if name not in WORK_REPORT_INPUTS]
+        persist_pending_queue(queue_path, pending, progress="refreshed")
     return {"ok": True, "output": {"status": "completed", "written": written, "deleted": []}}
 
 
@@ -279,7 +278,7 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
             work_ids=set(selected["current_works"]),
             gallery_ids=set(),
             shared_outputs=set(shared["shared_outputs"]) - {
-                WORK_INDEX, GALLERY_INDEX, GALLERY_REPORT_SEARCH, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, *INPUT_SCHEMAS,
+                WORK_INDEX, GALLERY_INDEX, GALLERY_REPORT_SEARCH, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, *WORK_REPORT_INPUTS,
             },
             pipeline=media_config,
         )
@@ -376,13 +375,10 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                 entry["refreshed"] = True
                 persist_pending_queue(queue_path, pending, progress="refreshed")
         work_id, phase = "", "private report input handoff"
-        for identity in sorted(set(shared["shared_outputs"]) & INPUT_SCHEMAS.keys()):
-            is_series = identity == SERIES_PATH
+        for identity in sorted(set(shared["shared_outputs"]) & WORK_REPORT_INPUTS.keys()):
             payload = merge_catalogue_report_input(
                 output_path(workspace.catalogue.working, identity), relative=identity,
-                sources=records.series if is_series else records.works,
-                current_ids=shared["current_series"] if is_series else metadata_work_ids,
-                deleted_ids=shared["deleted_series"] if is_series else pending["deleted_works"],
+                works=records.works, current_ids=metadata_work_ids, deleted_ids=pending["deleted_works"],
                 timestamp=timestamp,
             )
             if payload is not None:

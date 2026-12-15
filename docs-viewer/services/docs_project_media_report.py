@@ -5,8 +5,7 @@ from pathlib import Path
 import stat
 
 from catalogue.catalogue_media_files import AUDIO_EXTENSIONS
-from catalogue.catalogue_output_paths import output_path
-from catalogue.catalogue_report_inputs import WORK_SOURCES_PATH, read_work_resources
+from catalogue.catalogue_report_inputs import read_work_resources, read_work_sources
 from docs_json_files import load_json_object, render_json, write_text_atomic
 from docs_management_context import utc_now
 from docs_workspace_config import load_docs_workspace_config, project_media_report_path, resolve_external_data_root
@@ -56,9 +55,8 @@ def refresh_report(repo_root: Path, report_id: str) -> dict[str, object]:
     subfolder, source_field, extensions = REPORT_INPUTS[report_id]
     workspace = load_docs_workspace_config(repo_root)
     path = project_media_report_path(workspace.workspace_root.path, report_id)
-    sources_path = output_path(workspace.catalogue.working, WORK_SOURCES_PATH)
     try:
-        sources = load_json_object(sources_path, "Refreshed Catalogue Work sources")["works"]
+        sources = read_work_sources(workspace.catalogue.working)
         resources = read_work_resources(workspace.catalogue.working)
         projects = resolve_projects_directory("projects")
         folders = _project_files(projects.path, subfolder, extensions)

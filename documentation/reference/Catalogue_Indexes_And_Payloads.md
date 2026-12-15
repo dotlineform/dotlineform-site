@@ -23,8 +23,8 @@ Paths are relative to `working/generated/catalogue/` in the configured Docs work
 | `galleries/report-search.json` | Gallery titles, optional descriptions and markers, and direct Gallery memberships by Work. Used by Catalogue collection browsing and search. |
 | `series-galleries-index.json` | Exact Series-to-Gallery IDs and current titles including Series with no associations. Used in Work adoption and available in Public. |
 | `media-config.json` | Shared portable primary and thumbnail rendition rules. |
-| `private/work-sources.json`, `private/work-resources.json`, `private/series.json` | Private reusable report inputs. |
-| `reports/catalogue-works/metadata.json`, `reports/series-galleries/metadata.json` | Private report-specific read models. |
+| `private/work-sources.json`, `private/work-resources.json` | Private Work inputs for local reports and collections. |
+| `reports/catalogue-works/metadata.json`, `reports/series-galleries/metadata.json` | Private Catalogue Works and Project Notes inputs, respectively. |
 
 The public inventory contains Gallery records and named system files. Work by-ID handoff JSON and private report inputs remain in Working. Public Work metadata is part of the Catalogue document. [Inventory](../../docs-viewer/config/workspace/catalogue-artifacts.json) · [Catalogue target lookup](Document_And_Catalogue_References.md#catalogue-target-lookup) · [Public payload](Generated_Data_Contracts.md#catalogue-reference-and-presentation)
 
@@ -36,8 +36,7 @@ Catalogue Regenerate adopts an optional `work_marker` for the exact Medium value
 | --- | --- |
 | `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series and primary source declarations. Refresh joins `project_folder` to the saved `video_source` or `audio_source` to provide the full Projects-relative path for inventory matching. Used by Project Notes, Videos, Music, Uncataloged Images and Missing Source Files. |
 | `work-resources.json` / `catalogue_work_resources_v1` | `works` map with exact Work identity/title, authored-order links including any `hosts_file` declaration, and download filenames. Work Links and Work Downloads consume the relevant resources. Videos and Music select the links marked **Hosts file** for each Work with a corresponding source. |
-| `series.json` / `catalogue_series_definitions_v1` | `series` map with all definitions, including Series without Works. |
-| `reports/series-galleries/metadata.json` / `catalogue_series_galleries_report_v3` | [Project Notes](Collections_And_Books.md#project-notes) shares these saved rows with the **Series and Galleries** report. Each explicit pair carries both titles and the Gallery’s direct Work count. Empty Series and unassociated Galleries have rows with one side blank. |
+| `reports/series-galleries/metadata.json` / `catalogue_series_galleries_report_v3` | [Refresh projects](Collections_And_Books.md#project-notes) reads these rows for Series titles, Gallery links, direct Work counts and Context matching. Each explicit pair carries both IDs and titles. Series without Galleries and unassociated Galleries have rows with one side blank. [Relationship producer](../../studio/services/catalogue/catalogue_series_galleries_report.py) |
 
 The shared inputs preserve the saved declarations independently of filesystem existence. Their headers hold schema and generation time. Selected Refresh merges affected rows and keeps unchanged bytes and time. Missing required saved inputs call for explicit maintenance. `catalogue_works_report_metadata_v3` carries a schema header and Work map. The public Series–Gallery relationship index carries links without counts. [Report inputs](../../studio/services/catalogue/catalogue_report_inputs.py) · [Repair commands](Catalogue_Save_And_Refresh.md#private-report-input-maintenance) · [Reports](Reports.md)
 

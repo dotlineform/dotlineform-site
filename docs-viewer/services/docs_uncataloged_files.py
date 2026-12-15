@@ -16,7 +16,7 @@ from studio.shared.python.studio_python_paths import ensure_studio_python_paths 
 
 ensure_studio_python_paths(__file__)
 
-from catalogue.catalogue_report_inputs import WORK_SOURCES_PATH, read_catalogue_report_input  # noqa: E402
+from catalogue.catalogue_report_inputs import read_work_sources  # noqa: E402
 from catalogue.catalogue_media_files import IMAGE_EXTENSIONS  # noqa: E402
 from docs_json_files import load_json_object, render_json, write_text_atomic  # noqa: E402
 from docs_local_links import encode_relative_target  # noqa: E402
@@ -72,7 +72,7 @@ def refresh_uncataloged_files_report(repo_root: Path) -> dict[str, object]:
     No recursive inventory, media contents or canonical fallback is needed.
     """
     workspace = load_docs_workspace_config(repo_root)
-    works = read_catalogue_report_input(workspace.catalogue.working, WORK_SOURCES_PATH)
+    works = read_work_sources(workspace.catalogue.working)
     source_config = work_media_source_config(load_pipeline_config(repo_root=repo_root))
     sources = collect_work_sources(works, source_config)
     rows = []

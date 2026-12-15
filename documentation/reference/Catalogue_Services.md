@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-fb2894
 title: Catalogue Services
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 parent_id: d-20260423-000000-d015e6
 ---
 
@@ -31,7 +31,7 @@ Projects `dotlineform-site/catalogue/media-staging/` holds Save's prepared bytes
 
 ## Follow A Shared Definition Change
 
-Series title Save runs through `catalogue_series_service.py`. It reads Series once, reads Works for a changed title, persists the definition and supplies affected member IDs and private Series/report selections to completion. Series creation reads the Series map and creates an empty definition. Choosing it in the Work form supplies a later assignment.
+Series title Save runs through `catalogue_series_service.py`. It reads Series once, reads Works for a changed title, persists the definition and supplies affected Work IDs and the private relationship rows for [Project Notes](Collections_And_Books.md#project-notes) to Refresh. Creating or deleting a Series also selects the public relationship index. A new Series starts empty. Choosing it in the Work form supplies a later assignment.
 
 Gallery Save runs through `catalogue_gallery_service.py`. A title or relevance change uses direct memberships and old/new relevance endpoints to select affected Works. Description/marker changes select the Gallery/report presentation. Definitions, membership and relevance have separate source stores, and the mutation carries its exact shared effects through the same Save completion. [Series service](../../studio/services/catalogue/catalogue_series_service.py) · [Gallery service](../../studio/services/catalogue/catalogue_gallery_service.py) · [Known-effect selection](../../studio/services/catalogue/catalogue_shared_changes.py)
 

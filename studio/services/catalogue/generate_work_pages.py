@@ -15,10 +15,10 @@ from catalogue.catalogue_generation_common import compact_json_object
 from catalogue.catalogue_media_policy import catalogue_media_policy
 from catalogue.catalogue_series_galleries import CatalogueSeriesGalleries
 from catalogue.catalogue_series_galleries_index import series_gallery_links, series_galleries_index_payload
-from catalogue.catalogue_series_galleries_report import METADATA_PATH as SERIES_GALLERIES_REPORT_PATH, series_galleries_report_payload
+from catalogue.catalogue_series_galleries_report import series_galleries_report_payload
 from catalogue.catalogue_source import CatalogueSourceRecords
 from catalogue.catalogue_shared_changes import WORK_INDEX, GALLERY_INDEX, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT
-from catalogue.catalogue_report_inputs import INPUT_SCHEMAS, catalogue_report_input_payloads
+from catalogue.catalogue_report_inputs import WORK_REPORT_INPUTS, catalogue_report_input_payloads
 
 
 def catalogue_payloads(
@@ -32,7 +32,7 @@ def catalogue_payloads(
     Resource projections consume UI-authored labels unchanged, without label
     completeness checks, coercion or substitute display text.
     """
-    supported_shared = {"media-config.json", WORK_INDEX, GALLERY_INDEX, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, *INPUT_SCHEMAS}
+    supported_shared = {"media-config.json", WORK_INDEX, GALLERY_INDEX, RELATIONSHIP_INDEX, RELATIONSHIP_REPORT, *WORK_REPORT_INPUTS}
     shared = supported_shared if shared_outputs is None else shared_outputs
     if shared - supported_shared:
         raise ValueError("Catalogue generation selected an output without a builder")
@@ -96,11 +96,11 @@ def catalogue_payloads(
     if RELATIONSHIP_INDEX in shared:
         payloads[RELATIONSHIP_INDEX] = series_galleries_index_payload(series_galleries, timestamp=timestamp)
     if RELATIONSHIP_REPORT in shared:
-        payloads[SERIES_GALLERIES_REPORT_PATH] = series_galleries_report_payload(
+        payloads[RELATIONSHIP_REPORT] = series_galleries_report_payload(
             records.series, galleries.galleries, series_galleries, work_counts=report_work_counts, timestamp=timestamp,
         )
     payloads.update(catalogue_report_input_payloads(
-        records.works, records.series, timestamp=timestamp, selected=shared & INPUT_SCHEMAS.keys(),
+        records.works, timestamp=timestamp, selected=shared & WORK_REPORT_INPUTS.keys(),
     ))
     return payloads
 

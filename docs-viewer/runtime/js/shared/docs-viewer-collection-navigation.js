@@ -1,14 +1,23 @@
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
 
-// A sequence belongs to the invoking link and travels only through same-tab reader navigation.
+// Only same-tab reader navigation carries the invoking list or side pane.
+// Neither changes the document's collection or its shareable URL.
 const sequencesByLink = new WeakMap();
+const paneOriginsByLink = new WeakMap();
 
 export function registerCollectionNavigationLink(link, getSequence) {
   sequencesByLink.set(link, getSequence);
 }
 
-export function collectionSequenceForLink(link) {
-  return sequencesByLink.get(link)?.();
+export function registerCollectionPaneLink(link, paneOrigin) {
+  paneOriginsByLink.set(link, paneOrigin);
+}
+
+export function collectionNavigationForLink(link) {
+  const paneOrigin = paneOriginsByLink.get(link);
+  if (paneOrigin) return { paneOrigin };
+  const collectionSequence = sequencesByLink.get(link)?.();
+  return collectionSequence && { collectionSequence };
 }
 
 export function registerBookTocLinks(toc) {

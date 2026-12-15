@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -140,6 +140,7 @@ The ordinary Catalogue query uses `catalogue-search` on its host URL, independen
 | Open a Work from the Catalogue list or its search, then **browser Back** | The retained Catalogue report and its browsing state. The reader can reuse the mounted list and data. |
 | Open Work A, follow **Next** to Work B, then **browser Back** | Work A. The report is now outside the retained pair. The Work's **index** shortcut opens Catalogue and restores its last-visible controls from the tab snapshot. |
 | Open a Gallery result in **Media View**, then **Back to document** | The underlying document or report, scroll and invocation focus. Media View uses the current browser entry. If you follow its `cat.` or Context document link, later browser Back returns to the underlying caller. |
+| Open a Context title from [Project Notes](Collections_And_Books.md#project-notes) in Manage, then **browser Back** | The preceding note or empty folder and its index selection. The same-tab link keeps the Project Notes pane beside the Context document on desktop. The URL and Source editor still identify the Context document. |
 | Open a shared URL, reload, or use browser history beyond the retained pair | The exact URL opens in a new reader session. Catalogue and other collection reports in the same tab can restore saved controls when opened. Earlier document mounts and Index result paging belong to the old session. |
 
 ### Collection Previous And Next

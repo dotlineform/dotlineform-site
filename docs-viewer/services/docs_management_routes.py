@@ -18,7 +18,6 @@ CATALOGUE_MEDIA_CONFIG_PATH = "/docs/catalogue-media-config"
 CATALOGUE_GALLERY_PATH = "/docs/catalogue-gallery"
 CATALOGUE_GALLERY_REPORT_SEARCH_PATH = "/docs/catalogue-gallery-report-search"
 CATALOGUE_WORKS_REPORT_PATH = "/docs/catalogue-works-report"
-SERIES_GALLERIES_REPORT_PATH = "/docs/series-galleries-report"
 CATALOGUE_REGENERATE_PATH = "/docs/catalogue/regenerate"
 IMPORT_SOURCE_DIRECTORIES_PATH = "/docs/import-source-directories"
 IMPORT_SOURCE_FILES_PATH = "/docs/import-source-files"
@@ -90,7 +89,6 @@ GET_PATHS = (
     CATALOGUE_GALLERY_PATH,
     CATALOGUE_GALLERY_REPORT_SEARCH_PATH,
     CATALOGUE_WORKS_REPORT_PATH,
-    SERIES_GALLERIES_REPORT_PATH,
     IMAGE_CATALOGUE_PATH,
     IMAGE_PREVIEW_PATH,
     SOURCE_PATH,

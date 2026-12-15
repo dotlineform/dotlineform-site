@@ -479,7 +479,7 @@ export function startDocsViewerRuntime(options) {
     restoreRetainedDocument: documentController.restoreRetained,
     retainedDocumentAvailable: documentController.hasRetained,
     retainDocuments: documentController.retainDocuments,
-    projectActiveCollectionSequence: documentController.projectActiveCollectionSequence,
+    projectActiveCollectionNavigation: documentController.projectActiveCollectionNavigation,
     scrollToHash: documentController.scrollToHash,
     setReadingPage: documentController.setReadingPage,
     readingPageForUrl: documentController.readingPageForUrl,
@@ -521,7 +521,7 @@ export function startDocsViewerRuntime(options) {
     hideDocPane: hideDocPane,
     collectionProvider: collectionProvider,
     preserveQueryParams: function () { return preserveQueryParams; },
-    renderDocLoadingState: renderDocLoadingState,
+    renderDocLoadingState: documentController.renderDocLoadingState,
     renderManagementUi: renderManagementUi,
     renderPayload: renderPayload,
     renderSidebar: renderSidebar,
@@ -985,8 +985,6 @@ export function startDocsViewerRuntime(options) {
   }
 
   function handleMissingDoc() { return documentController.handleMissingDoc(); }
-
-  function renderDocLoadingState(doc) { return documentController.renderDocLoadingState(doc); }
 
   function handlePayloadError(error) { return documentController.handlePayloadError(error); }
 

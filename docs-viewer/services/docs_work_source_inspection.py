@@ -21,9 +21,9 @@ class WorkSource:
 def collect_work_sources(
     works: Mapping[str, Mapping[str, Any]], source_config: Mapping[str, Any],
 ) -> list[WorkSource]:
-    """Project saved declarations using one checked source map, without file reads.
+    """Project saved declarations using one source map, without file reads.
 
-    The Catalogue reader owns field validity. Preserve literal components and
+    Catalogue authoring owns field validity. Preserve literal components and
     incomplete/missing-file semantics; only absent source identity uses default.
     """
     sources = []

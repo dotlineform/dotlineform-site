@@ -2,7 +2,7 @@ import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { createStudioWorkEditorLinks } from "../reports/studio-work-editor-links.js";
 import { appendCollectionThumbnail } from "../shared/docs-collection-browsing.js";
 import { catalogueWorkThumbnail } from "../shared/docs-viewer-catalogue-media.js";
-import { registerCollectionNavigationLink } from "../shared/docs-viewer-collection-navigation.js";
+import { registerCollectionNavigationLink, registerCollectionPaneLink } from "../shared/docs-viewer-collection-navigation.js";
 import { fetchSelectedDocumentRows } from "../shared/docs-viewer-data.js";
 import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.js";
 import { readProjectNotesMetadata, refreshProjectNotesMetadata } from "./docs-viewer-management-client.js";
@@ -97,7 +97,7 @@ function indexControls(root, scrollBody, expand, noteIcon) {
   return { actions, refresh, search, field, status, body, finder, headings };
 }
 
-function appendAssociations(row, studio, seriesCell, galleryCell, contextCell) {
+function appendCatalogueLinks(row, studio, seriesCell, galleryCell) {
   if (row.series) {
     const link = element("a", "docsViewerReport__cellLink");
     link.href = studio.forSeries(row.series.seriesId);
@@ -114,11 +114,6 @@ function appendAssociations(row, studio, seriesCell, galleryCell, contextCell) {
     button.dataset.galleryId = gallery.gallery_id;
     button.append(element("span", "docsViewerReport__subtext", "\u00a0(" + gallery.work_count + ")"));
     galleryCell.append(button);
-  }
-  for (const doc of row.documents) {
-    const link = element("a", "docsViewerReport__cellLink", doc.title);
-    link.href = doc.href;
-    contextCell.append(link);
   }
 }
 
@@ -142,12 +137,14 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   let sortKey = "project";
   let sortDir = "asc";
   let currentId;
+  let currentContext;
   let selection;
   let sequence;
   let selected;
   let refreshed;
   const noteEntries = new Map();
   const emptyEntries = new Map();
+  const contextEntries = new Map();
   const [contribution, manifest, initial] = await Promise.all([
     loadManagedCollectionControls(settings, config, { selectedProjectFolder: () => selected?.row.folder?.label }),
     collectionProvider.readCollectionManifest(config),
@@ -165,11 +162,13 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     else delete finder.dataset.docsViewerLocalTarget;
   }
 
-  function selectDocument(id, reveal = true) {
+  function selectDocument(id, contextKey, reveal = true) {
     currentId = id;
+    currentContext = contextKey;
     const host = id === hostTarget.doc_id ? main.querySelector("[data-project-notes-host]") : null;
     selected?.control.removeAttribute("aria-current");
-    selected = noteEntries.get(id) || emptyEntries.get(host?.dataset.projectNotesHost);
+    selected = contextKey ? contextEntries.get(contextKey)
+      : noteEntries.get(id) || emptyEntries.get(host?.dataset.projectNotesHost);
     if (host?.dataset.projectNotesHost && !selected) showProjectNotesHost(host);
     if (selected) {
       const { control, row } = selected;
@@ -179,7 +178,10 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
         search.value = "";
         filterRows();
       }
-      if (reveal) control.scrollIntoView({ block: "nearest", container: "nearest" });
+      if (reveal) {
+        const visibleTarget = contextKey && !expanded ? row.node : control;
+        visibleTarget.scrollIntoView({ block: "nearest", container: "nearest" });
+      }
     }
     updateFinder();
   }
@@ -198,6 +200,19 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     registerCollectionNavigationLink(link, () => sequence.length > 1
       ? { rows: sequence, position: sequence.findIndex(item => item.docId === note.doc_id) } : undefined);
     return link;
+  }
+
+  function appendContextLinks(row, cell) {
+    // A Context document can be listed against several folders. Retain the
+    // clicked occurrence across sorting, Refresh and browser Back.
+    for (const doc of row.documents) {
+      const link = element("a", "docsViewerReport__cellLink", doc.title);
+      link.href = doc.href;
+      const key = doc.docId + (row.folder ? "/folder/" + row.folder.label : "/series/" + row.series.seriesId);
+      contextEntries.set(key, { control: link, row });
+      registerCollectionPaneLink(link, { collection: config.collection, selection: key });
+      cell.append(link);
+    }
   }
 
   function showThumbnail(row) {
@@ -254,7 +269,8 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     folderCell.className = "docsViewerProjects__project";
     const seriesCell = tr.insertCell();
     row.noteCell = tr.insertCell();
-    appendAssociations(row, studio, seriesCell, tr.insertCell(), tr.insertCell());
+    appendCatalogueLinks(row, studio, seriesCell, tr.insertCell());
+    appendContextLinks(row, tr.insertCell());
     row.compact = folderCell;
     row.navigation = [];
     if (!row.folder && !row.notes.length) {
@@ -281,7 +297,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
       row.name = element("button", "", row.folder.label);
       row.name.type = "button";
       row.name.addEventListener("click", () => {
-        if (selected?.row !== row) noteEntries.get(row.notes[0].doc_id).control.click();
+        if (currentContext || selected?.row !== row) noteEntries.get(row.notes[0].doc_id).control.click();
       });
       row.choice = element("details");
       row.summary = element("summary", "", row.folder.label + " (" + row.notes.length + ")");
@@ -388,10 +404,11 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     });
     noteEntries.clear();
     emptyEntries.clear();
+    contextEntries.clear();
     body.replaceChildren();
     for (const row of rows) row.node = renderRow(row);
     filterRows();
-    selectDocument(currentId, false);
+    selectDocument(currentId, currentContext, false);
   }
 
   // Keep Selected order within a Series so removing its first star reveals

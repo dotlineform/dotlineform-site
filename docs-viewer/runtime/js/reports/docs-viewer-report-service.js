@@ -58,9 +58,6 @@ export function createDocsViewerReportService(options) {
     readCatalogueWorks: function () {
       return fetchReportJson("/docs/catalogue-works-report", serviceOptions);
     },
-    readSeriesGalleries: function () {
-      return fetchReportJson("/docs/series-galleries-report", serviceOptions);
-    },
     readWorkspaceLinks: function () {
       return fetchReportJson("/docs/workspace-links", serviceOptions);
     },

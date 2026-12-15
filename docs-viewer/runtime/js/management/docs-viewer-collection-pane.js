@@ -15,6 +15,7 @@ export function createDocsViewerCollectionPane(options) {
   const panes = new Map();
   let collection = null;
   let target = null;
+  let selection;
   let shown = null;
 
   function createPane(config) {
@@ -67,7 +68,7 @@ export function createDocsViewerCollectionPane(options) {
     const settings = { ...options, content: pane, managementContext: true };
     function ready(selectDocument) {
       entry.selectDocument = selectDocument;
-      if (collection === config) selectDocument(target.doc_id);
+      if (collection === config) selectDocument(target.doc_id, selection);
     }
     if (projects) {
       import("./docs-viewer-project-notes.js").then(module => module.mountProjectNotesIndex({
@@ -121,17 +122,19 @@ export function createDocsViewerCollectionPane(options) {
     root.dataset.collectionPaneExpanded = String(Boolean(next?.expanded));
     if (next) {
       next.pane.hidden = false;
-      next.selectDocument?.(target.doc_id);
+      next.selectDocument?.(target.doc_id, selection);
     }
     shown = next;
   }
   desktop.addEventListener("change", render);
 
-  return function project(documentTarget) {
+  return function project(documentTarget, paneOrigin) {
     target = documentTarget;
+    selection = paneOrigin?.selection;
     const config = workspaceConfigState.activeConfig;
-    const owner = target && options.isActive() && (target.collection
-      ? config.collectionsById.get(target.collection)
+    const paneCollection = paneOrigin?.collection ?? target?.collection;
+    const owner = target && options.isActive() && (paneCollection
+      ? config.collectionsById.get(paneCollection)
       : config.collectionsByReportHostId.get(target.doc_id));
     collection = owner?.collectionType === "curated-book" || owner?.collection === "project-notes" ? owner : null;
     render();

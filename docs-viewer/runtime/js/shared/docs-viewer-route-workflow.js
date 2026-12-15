@@ -1,7 +1,7 @@
 import { buildViewerUrl, CATALOGUE_SEARCH_PARAM, routeFromAnchorHref, SEARCH_SCOPE_PARAM } from "./docs-viewer-router.js";
 import { documentTarget, documentTargetKey } from "./docs-viewer-document-target.js";
 import { createDocsViewerNavigation } from "./docs-viewer-navigation.js";
-import { collectionSequenceForLink } from "./docs-viewer-collection-navigation.js";
+import { collectionNavigationForLink } from "./docs-viewer-collection-navigation.js";
 
 function currentValue(value) { return typeof value === "function" ? value() : value; }
 
@@ -107,7 +107,8 @@ export function initDocsViewerRouteWorkflow(context) {
     var target = destination.target;
     var sameTarget = selected.documentTarget && documentTargetKey(selected.documentTarget) === documentTargetKey(target);
     displayedCatalogueSearch = destination.catalogueSearch ?? (sameTarget ? displayedCatalogueSearch : "");
-    var viewOptions = { catalogueSearch: destination.catalogueSearch, collectionSequence: destination.collectionSequence, page: destination.page,
+    var viewOptions = { catalogueSearch: destination.catalogueSearch, collectionSequence: destination.collectionSequence,
+      paneOrigin: destination.paneOrigin, page: destination.page,
       focusCatalogueSearch: !destination.force && !displayedHash && isCatalogueHost(target) };
     context.clearManagementMessageForDocChange(target);
     if (!destination.force && await context.restoreRetainedDocument(target, displayedHash, viewOptions)) {
@@ -116,7 +117,7 @@ export function initDocsViewerRouteWorkflow(context) {
     }
     selected.documentTarget = target;
     var request = ++selected.requestId;
-    context.renderDocLoadingState({ doc_id: target.doc_id, collection: target.collection || "" });
+    context.renderDocLoadingState(target, destination.paneOrigin);
     var stop = context.statusCommands.startBusy();
     try {
       var payload = await context.collectionProvider.readDocument(target);
@@ -165,7 +166,7 @@ export function initDocsViewerRouteWorkflow(context) {
             collectionSequence: options.collectionSequence,
             focusCatalogueSearch: !hash && isCatalogueHost(target) });
         } else {
-          if (options.collectionSequence) context.projectActiveCollectionSequence(options.collectionSequence);
+          if (options.collectionSequence || options.paneOrigin) context.projectActiveCollectionNavigation(options);
           if (page !== undefined || !hash) context.setReadingPage(page);
           context.scrollToHash(hash);
         }
@@ -175,7 +176,7 @@ export function initDocsViewerRouteWorkflow(context) {
       })();
     }
     var promise = navigation.open({ target: target, hash: hash, catalogueSearch: catalogueSearch, page: page,
-      collectionSequence: options.collectionSequence,
+      collectionSequence: options.collectionSequence, paneOrigin: options.paneOrigin,
       force: options.force === true,
       url: viewerUrl(target.doc_id, hash, search.searchQuery, target, catalogueSearch ?? (sameTarget ? displayedCatalogueSearch : ""), page)
     }, {
@@ -283,14 +284,14 @@ export function initDocsViewerRouteWorkflow(context) {
       if (event.altKey && !context.openSourceFromLink) return;
       var route = routeFromAnchor(anchor);
       if (!route) return;
+      var linkNavigation = collectionNavigationForLink(anchor);
       if (event.altKey) {
         if (route.error) return;
-        var sequence = collectionSequenceForLink(anchor);
-        if (context.openSourceFromLink(route.target, { collectionSequence: sequence })) {
+        if (context.openSourceFromLink(route.target, linkNavigation)) {
           event.preventDefault();
           // Source can open for the displayed document without going through loadDoc.
-          if (sequence && selected.displayedPayload && documentTargetKey(route.target) === documentTargetKey(selected.documentTarget)) {
-            context.projectActiveCollectionSequence(sequence);
+          if (linkNavigation && selected.displayedPayload && documentTargetKey(route.target) === documentTargetKey(selected.documentTarget)) {
+            context.projectActiveCollectionNavigation(linkNavigation);
           }
         }
         return;
@@ -298,8 +299,7 @@ export function initDocsViewerRouteWorkflow(context) {
       event.preventDefault();
       if (route.error) { setStatus(route.error, true); return; }
       var selectedFromIndex = anchor.classList.contains("docsViewer__navLink");
-      loadDoc(route.target, { hash: route.hash, catalogueSearch: route.catalogueSearch, page: route.page,
-        collectionSequence: collectionSequenceForLink(anchor) })
+      loadDoc(route.target, { hash: route.hash, catalogueSearch: route.catalogueSearch, page: route.page, ...linkNavigation })
         .then(function (target) {
           if (!target) return;
           if (selectedFromIndex) {

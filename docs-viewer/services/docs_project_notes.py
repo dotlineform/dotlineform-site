@@ -16,10 +16,10 @@ from studio.shared.python.studio_python_paths import ensure_studio_python_paths 
 
 ensure_studio_python_paths(__file__)
 
-from catalogue.catalogue_report_inputs import WORK_SOURCES_PATH, read_catalogue_report_input  # noqa: E402
+from catalogue.catalogue_report_inputs import read_work_sources  # noqa: E402
+from catalogue.catalogue_shared_changes import RELATIONSHIP_REPORT  # noqa: E402
 from docs_json_files import load_json_object, render_json  # noqa: E402
 from docs_local_links import encode_relative_target  # noqa: E402
-from docs_series_galleries_report import read_series_galleries_report  # noqa: E402
 from docs_workspace_config import load_docs_workspace_config, location_child, select_workspace_stage  # noqa: E402
 from studio.shared.python.projects_directories import list_projects_directory  # noqa: E402
 
@@ -59,8 +59,12 @@ def refresh_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
     for record in listing["directories"]:
         if not record["label"].startswith((".", "_")):
             folders.append({"label": record["label"], "local_target": encode_relative_target(record["source_directory"])})
-    works = read_catalogue_report_input(workspace.catalogue.working, WORK_SOURCES_PATH)
-    relationships = read_series_galleries_report(workspace.catalogue.working)
+    works = read_work_sources(workspace.catalogue.working)
+    relationship_path = location_child(workspace.catalogue.working, Path(RELATIONSHIP_REPORT)).path
+    try:
+        relationships = load_json_object(relationship_path, "Series–Gallery relationships")
+    except (OSError, UnicodeError, ValueError) as error:
+        raise ValueError("Series–Gallery data is unavailable or invalid. Run Catalogue relationship maintenance.") from error
     documents = []
     for record in manifest["docs"]:
         payload = load_json_object(

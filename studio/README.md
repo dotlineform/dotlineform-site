@@ -97,7 +97,7 @@ The normal queue-selected Refresh has a CLI equivalent:
 python3 studio/services/catalogue/catalogue_json_build.py --write
 ```
 
-This command writes to the configured Working workspace; it is not a dry-run or full reconciliation. Its mutually exclusive `--compact-indexes`, `--series-galleries`, `--gallery-records`, `--private-report-inputs` and `--work-document-coverage` flags select explicit family repair. Choose a family only when its baseline or design needs maintenance, and follow its owning prerequisites.
+This command writes the selected output to the configured Working workspace. Its mutually exclusive `--compact-indexes`, `--series-galleries`, `--gallery-records`, `--private-report-inputs` and `--gallery-report-search` flags select explicit maintenance. Use `--private-report-inputs` for Work sources and resources. Use `--series-galleries` for the public relationship index and the private rows consumed by Project Notes. [Maintenance prerequisites](../documentation/reference/Catalogue_Save_And_Refresh.md#private-report-input-maintenance)
 
 For the intentional read-only **Catalogue source audit**, run from the repository root:
 

@@ -1,4 +1,4 @@
-"""Own the private Series–Gallery report projection saved by Refresh."""
+"""Project explicit Series–Gallery relationships and Work counts for Project Notes."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from studio.services.catalogue.catalogue_series_galleries import CatalogueSeries
 from studio.services.catalogue.catalogue_series_galleries_index import definition_cell
 
 
-METADATA_PATH = "reports/series-galleries/metadata.json"
 REPORT_SCHEMA = "catalogue_series_galleries_report_v3"
 
 
