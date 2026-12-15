@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-12-13"
+last_updated: "2026-12-15"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -13,7 +13,7 @@ A configured collection owns its document and media storage. The ordinary Index 
 
 ## Collection Identity
 
-[Workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json) binds each exact `collection` to its `report_host_doc_id`, display title, icon and storage settings. The host is an ordinary document with its own source and place in `index-order.json`. A typical host declares `docs_collection` and the configured collection in its body. Living Memory uses the ordinary host as its TOC. The Manage curation pane resolves either that configured host or a book member to the same curated Book. [Book pane](../../docs-viewer/runtime/js/management/docs-viewer-book-pane.js) · [Report source](Reports.md#source-contract)
+[Workspace configuration](../../docs-viewer/config/workspace/docs-workspace.json) binds each exact `collection` to its `report_host_doc_id`, display title, icon and storage settings. The host is an ordinary document with its own source and place in `index-order.json`. A typical host declares `docs_collection` and the configured collection in its body. Living Memory uses the ordinary host as its TOC. In Manage, the host and members share a persistent side pane for Book curation or the Project Notes folder index. [Collection pane](../../docs-viewer/runtime/js/management/docs-viewer-collection-pane.js) · [Report source](Reports.md#source-contract)
 
 Ordinary document targets use `{doc_id}`. Collection targets use the exact `{collection, doc_id}`, also expressed in the reader URL. Selection carries the configured collection and explicit checked document IDs. The displayed document supplies document actions. The collection host supplies its own actions and is the destination of a member's **index** shortcut. [Source organisation](Source_Organisation.md#document-and-collection-identity) · [Runtime action policy](Docs_Viewer_Runtime.md#document-action-policy)
 
@@ -39,7 +39,34 @@ Living Memory chapters support the same `[[title]]` directive. Copy to Book carr
 
 ## Project Notes
 
-Open **Project Notes** in the Manage Index to review or edit project authoring notes. Each imported note has a **Project folder** link that opens its original project folder in Finder. Use **Source → Insert image or link → Inline link** to link a Work or Gallery. The Index searches the full collection, including draft bodies. Use **Refresh Search and Recent** when you want edits included in Search. [Search scopes](Reader_Discovery_And_Return.md#scope-and-eligibility)
+Open **Project Notes** in Manage. The compact index shows a thumbnail, **Project** and the **Series** icon beside the displayed note and its Source editor. **Expand Project Notes pane** adds **Notes**, **Galleries** and **Context** in that order. Both views keep the same selection, filter, sort order and reading position. At narrow screen widths the collection host shows the index and a note opens on its own. Use **Return to collection** to see the index again.
+
+The index starts in project name order. Select a heading to sort ascending (▲) and select it again to reverse the order (▼). The **Series** and **Notes** icons in the header sort by title, keeping each project together. To find folders that still need a note, sort by the file-and-pen icon in ascending order. Empty cells come first.
+
+| Column | Action |
+| --- | --- |
+| Thumbnail | Click the image to select the project just as you would by name. The unlabelled column shows the first starred Work in the Series, in saved Selected Documents order. It stays blank when the Series has no starred Work. |
+| Project | Click anywhere in the cell to read the note. For a project with several notes, such as *nerve (2)*, compact view offers a choice of titles. Expanded view opens the first note or keeps the current note if it belongs to that project. A muted name opens *no Project Note for this folder*. |
+| Series | Hover over the icon to see the Series name. Open it to edit the Series in a new Studio tab. An empty cell means no Series matched. |
+| Notes | Each file-and-pen icon opens one note. Hover to see its title. For projects with several notes, a border marks the open note. Select mode adds a checkbox beside each icon. A folder with a blank Notes cell has no note yet. |
+| Galleries | Each title opens [Media View](Catalogue_Media_View.md#gallery-presentations). The number in parentheses counts Works directly assigned to that Gallery, including zero. **Back to document** returns to the same note or empty folder. Sort by title to bring empty cells to the top. |
+| Context | Open a related Context document. Back returns to the selected note or empty folder. |
+
+The expanded index lists the Galleries for each Series in title order. Only explicit Series–Gallery associations in Studio place a Gallery beside a project. A Gallery without an association has its own row with the other cells blank, even when its name matches a folder or it contains Works from that Series. A Series without a matching folder also has its own row. These extra rows appear only when expanded. The Gallery total counts each visible Gallery once, even when it appears beside several folders.
+
+The thumbnail uses the Catalogue list image at half size (32 × 32 pixels). Changing a Work’s star in the same Manage tab updates the matching rows. After changing stars in Studio, use **Refresh projects** to pick up the latest selection.
+
+The folder icon beside the **Project** heading opens the highlighted row’s top-level folder in Finder. Hover to see the folder name. The button stays available for a selected folder without a note. It is disabled when no folder is selected, the note has no matching folder or the filter hides the row.
+
+To create a note, select a folder without a note or open an existing note for the same folder. **Actions → New doc…** requires a selected folder. The folder name supplies the initial title. Change the title if needed. The new draft opens in Source with its folder already assigned.
+
+To reassign a note, edit `project_folder` in its front matter and save. Use the top-level folder name alone, for example `project_folder: nerve` for both *drunken vultures* and *nerve (abattoir)*. The assignment is independent of the note title and any Finder links in its body. A missing or unmatched folder leaves the note accessible for correction. Compact view shows **No folder** and the note title. Expanded view shows the title with the other cells blank. New, Save and Delete update the mounted list from completed document changes.
+
+**Filter projects** matches the displayed rows by note, folder, Series, Gallery or Context title. Matching one Gallery keeps the project's other Galleries visible. The main Index searches the full collection, including draft bodies. Use **Refresh Search and Recent** when you want edits included in Search. Use **Source → Insert image or link → Inline link** to link a Work or Gallery. [Search scopes](Reader_Discovery_And_Return.md#scope-and-eligibility)
+
+**Refresh projects** updates the folder index after folder, Catalogue or Context changes. Opening Project Notes reads the collection’s saved snapshot through `GET /docs/project-notes`. If there is no snapshot, use Refresh projects. The empty-object `POST /docs/project-notes` scans top-level Projects folders except names beginning with `.` or `_`, reads the saved Catalogue relationships and generated Context references, then saves and returns `working/generated/collections/project-notes/metadata.json`. [Refresh service](../../docs-viewer/services/docs_project_notes.py) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs)
+
+The browser matches notes by `project_folder`. Work assignments identify the single Series for a folder. A Series can cover several folders. A Context document reaches that Series through a Work reference or an explicitly associated Gallery. Each matching folder lists the document once, even when several references lead to it. [Folder matching](../../docs-viewer/runtime/js/management/docs-viewer-project-folders.js) · [Project Notes pane](../../docs-viewer/runtime/js/management/docs-viewer-project-notes.js)
 
 Manage is the editing home. The original Markdown files are archived under `projects/_old notes/` with their project-relative paths. The `manage-only` collection type keeps the host, member pages and Search index in Working. It also excludes the notes from the public Selected list and from Related Links on shareable pages.
 

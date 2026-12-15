@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261003-111241-1a513e
 title: Document View And Return Navigation - Delivery
 added_date: "2026-10-03 11:12:41"
-last_updated: "2026-11-18"
+last_updated: "2026-12-15"
 summary: Completed exact document reader, independent Index, committed list updates and two retained views with one immediate caller return.
 ui_status: done
 parent_id: d-20260419-000000-d2e47b
@@ -46,7 +46,7 @@ The reader has a shared application shell, an Index panel and a main pane. Main-
 | Toolbar Back | Ordinary document links have no general caller-return control. Browser Back uses route history. | The shared toolbar delegates Back to the report's `returnToList` callback. It returns to that collection's list, regardless of where the document link was followed. |
 | Index tracking | Navigation updates the tree marker, expands the selected document's ancestors and scrolls the visible row when needed. | Navigation tracks the ordinary collection host, so a link followed from another document can select Context or another collection in the Index. |
 
-For the reported example, [Projects](/docs/?doc=d-20260805-155400-4c341f) contains the `project_state` report. Its document rows carry exact Works collection/document targets, but their hrefs are constructed through the configured [Context](/docs/?doc=d-20260801-073826-8865a8) host. A row therefore opens a route of this shape:
+The reported example used the former Projects report. Its document rows carried exact Works collection/document targets, but their hrefs were constructed through the configured [Context](/docs/?doc=d-20260801-073826-8865a8) host. At the time, a row opened a route like the one below.
 
 ```text
 /docs/?doc=d-20260801-073826-8865a8&subdoc=<linked-document-id>

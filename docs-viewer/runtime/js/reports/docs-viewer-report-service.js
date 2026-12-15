@@ -90,16 +90,6 @@ export function createDocsViewerReportService(options) {
         requireOkEnvelope: true
       }));
     },
-    readProjectState: function () {
-      return fetchReportJson("/docs/project-state", Object.assign({}, serviceOptions, { requireOkEnvelope: true }));
-    },
-    refreshProjectState: function () {
-      return fetchReportJson("/docs/project-state", Object.assign({}, serviceOptions, {
-        method: "POST",
-        payload: {},
-        requireOkEnvelope: true
-      }));
-    },
     readProjectMediaReport: function (reportId) {
       return fetchReportJson(`/docs/${reportId}-report`, serviceOptions);
     },

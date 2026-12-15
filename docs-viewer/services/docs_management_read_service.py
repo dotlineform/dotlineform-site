@@ -16,7 +16,7 @@ import docs_management_routes as routes
 import docs_media_metadata
 import docs_r2_media_report
 import docs_r2_storage_report
-import docs_project_state
+import docs_project_notes
 import docs_project_media_report
 import docs_uncataloged_files
 from docs_management_broken_links_service import read_broken_links
@@ -111,10 +111,10 @@ def docs_management_get_payload(repo_root: Path, path: str, params: dict[str, li
         if params:
             raise ValueError("Broken Links reads do not accept parameters")
         return read_broken_links(repo_root)
-    if path == routes.PROJECT_STATE_PATH:
+    if path == routes.PROJECT_NOTES_PATH:
         if params:
-            raise ValueError("Projects metadata reads do not accept parameters")
-        return docs_project_state.read_project_state_metadata(repo_root)
+            raise ValueError("Project Notes metadata reads do not accept parameters")
+        return docs_project_notes.read_project_notes_metadata(repo_root)
     if path in routes.PROJECT_MEDIA_REPORTS:
         report_id = routes.PROJECT_MEDIA_REPORTS[path]
         if params:
@@ -145,7 +145,7 @@ def docs_management_get_payload(repo_root: Path, path: str, params: dict[str, li
     if path == routes.SERIES_GALLERIES_REPORT_PATH:
         if params:
             raise ValueError("Series and Galleries report reads do not accept parameters")
-        return read_series_galleries_report(repo_root)
+        return read_series_galleries_report(load_docs_workspace_config(repo_root).catalogue.working)
     if path == routes.UNPUBLISHABLE_REPORT_PATH:
         return docs_unpublishable_report.build_unpublishable_report(
             repo_root,

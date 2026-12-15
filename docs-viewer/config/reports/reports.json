@@ -44,12 +44,6 @@
       "loader_id": "docs_broken_links"
     },
     {
-      "report_id": "project_state",
-      "title": "Project State",
-      "description": "Reconciles live immediate project folders with refreshed Catalogue Works and Series, and generated Context documents.",
-      "loader_id": "project_state"
-    },
-    {
       "report_id": "videos",
       "title": "Videos",
       "description": "Lists project video files, the Catalogue Works that reference them and each Work’s recorded hosting links.",

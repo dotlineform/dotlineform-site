@@ -117,9 +117,9 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
   var deleteWorkflowRequest = 0;
 
   function selectionResolution(actionId) {
-    return options.resolveAction(actionId, {
-      ...selectionOwner.collection(), doc_ids: selectionOwner.selectedDocIds()
-    });
+    const target = { ...selectionOwner.collection(), doc_ids: selectionOwner.selectedDocIds() };
+    if (actionId === DOCS_VIEWER_ACTION_IDS.NEW_COLLECTION_DOC) target.project_folder = options.selectedProjectFolder?.();
+    return options.resolveAction(actionId, target);
   }
 
   function eligibleDocIds() {
@@ -563,6 +563,10 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
       selectButton.focus();
     });
     return {
+      setVisibleDocIds: function (ids) {
+        currentDocIds = ids;
+        projectSelection();
+      },
       setReady: function (ready) {
         if (listToolbar.selectionReady === ready) return;
         listToolbar.selectionReady = ready;

@@ -50,13 +50,6 @@ const REPORT_LOADERS = {
       });
     }
   },
-  project_state: {
-    load: function () {
-      return import("./project-state-report.js").then(function (module) {
-        return module.mountProjectStateReport;
-      });
-    }
-  },
   project_media_files: {
     load: () => import("./project-media-files-report.js").then(module => module.mountProjectMediaFilesReport)
   },

@@ -1,9 +1,9 @@
 {
-  "schema_version": "docs_workspace_v11",
+  "schema_version": "docs_workspace_v12",
   "image_catalogue_directory": "image-catalogue",
   "media_report_metadata": "working/generated/reports/docs-media/metadata.json",
   "r2_media_report": "working/generated/reports/r2-media/report.json",
-  "projects_report_metadata": "working/generated/reports/projects/metadata.json",
+  "project_notes_metadata": "working/generated/collections/project-notes/metadata.json",
   "broken_links_report": "working/generated/reports/broken-links/report.json",
   "links_report": "working/generated/reports/links/report.json",
   "uncataloged_files_report": "working/generated/reports/uncataloged-files/report.json",

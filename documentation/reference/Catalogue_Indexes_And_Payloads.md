@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260519-202931-b05d27
 title: Catalogue Indexes And Payloads
 added_date: "2026-05-19 20:29:31"
-last_updated: "2026-12-08"
+last_updated: "2026-12-15"
 parent_id: d-20260519-000000-a0da45
 
 ---
@@ -34,11 +34,12 @@ Catalogue Regenerate adopts an optional `work_marker` for the exact Medium value
 
 | Input and schema | Rows and consumers |
 | --- | --- |
-| `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series and primary source declarations. Refresh joins `project_folder` to the saved `video_source` or `audio_source` to provide the full Projects-relative path for inventory matching. Used by Projects, Videos, Music, Uncataloged Images and Missing Source Files. |
+| `work-sources.json` / `catalogue_work_sources_v1` | `works` map with exact Work identity/title, optional Series and primary source declarations. Refresh joins `project_folder` to the saved `video_source` or `audio_source` to provide the full Projects-relative path for inventory matching. Used by Project Notes, Videos, Music, Uncataloged Images and Missing Source Files. |
 | `work-resources.json` / `catalogue_work_resources_v1` | `works` map with exact Work identity/title, authored-order links including any `hosts_file` declaration, and download filenames. Work Links and Work Downloads consume the relevant resources. Videos and Music select the links marked **Hosts file** for each Work with a corresponding source. |
-| `series.json` / `catalogue_series_definitions_v1` | `series` map with all definitions, including Series without Works. Projects. |
+| `series.json` / `catalogue_series_definitions_v1` | `series` map with all definitions, including Series without Works. |
+| `reports/series-galleries/metadata.json` / `catalogue_series_galleries_report_v3` | [Project Notes](Collections_And_Books.md#project-notes) shares these saved rows with the **Series and Galleries** report. Each explicit pair carries both titles and the Gallery’s direct Work count. Empty Series and unassociated Galleries have rows with one side blank. |
 
-The shared inputs preserve the saved declarations independently of filesystem existence. Their headers hold schema and generation time. Selected Refresh merges affected rows and keeps unchanged bytes and time. Missing required saved inputs call for explicit maintenance. `catalogue_works_report_metadata_v3` carries a schema header and Work map. The private `catalogue_series_galleries_report_v3` carries exact Series/Gallery rows with a Gallery direct-member count and placeholders for empty Series or unassociated Galleries. The public Series–Gallery relationship index carries links without counts. [Report inputs](../../studio/services/catalogue/catalogue_report_inputs.py) · [Repair commands](Catalogue_Save_And_Refresh.md#private-report-input-maintenance) · [Reports](Reports.md)
+The shared inputs preserve the saved declarations independently of filesystem existence. Their headers hold schema and generation time. Selected Refresh merges affected rows and keeps unchanged bytes and time. Missing required saved inputs call for explicit maintenance. `catalogue_works_report_metadata_v3` carries a schema header and Work map. The public Series–Gallery relationship index carries links without counts. [Report inputs](../../studio/services/catalogue/catalogue_report_inputs.py) · [Repair commands](Catalogue_Save_And_Refresh.md#private-report-input-maintenance) · [Reports](Reports.md)
 
 ## Work And Gallery Projections
 

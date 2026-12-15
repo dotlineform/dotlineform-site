@@ -26,7 +26,7 @@ from docs_icon_assets import icon_asset_path
 
 
 CONFIG_REL_PATH = Path("docs-viewer/config/workspace/docs-workspace.json")
-SCHEMA_VERSION = "docs_workspace_v11"
+SCHEMA_VERSION = "docs_workspace_v12"
 DOTLINEFORM_DOCS_BASE_DIR_ENV = "DOTLINEFORM_DOCS_BASE_DIR"
 EXTERNAL_DATA_ROOT_MARKER = f"${DOTLINEFORM_DOCS_BASE_DIR_ENV}"
 STAGES = ("working", "preview")
@@ -253,7 +253,7 @@ class DocsWorkspaceConfig:
     catalogue: DocsCatalogueConfig
     media_report_metadata: ArtifactLocation
     r2_media_report: ArtifactLocation
-    projects_report_metadata: ArtifactLocation
+    project_notes_metadata: ArtifactLocation
     broken_links_report: ArtifactLocation
     links_report: ArtifactLocation
     uncataloged_files_report: ArtifactLocation
@@ -600,7 +600,7 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
         raise ValueError(f"invalid Docs workspace JSON: {exc}") from exc
     payload = _object(raw, field="Docs workspace", required={
         "schema_version", "public_viewer_base_url", "default_doc_id", "public_projection", "search_fields", "recent_limit", "stages",
-        "assets", "catalogue", "media_report_metadata", "r2_media_report", "projects_report_metadata", "broken_links_report", "links_report",
+        "assets", "catalogue", "media_report_metadata", "r2_media_report", "project_notes_metadata", "broken_links_report", "links_report",
         "uncataloged_files_report", "image_catalogue_directory",
     })
     if payload["schema_version"] != SCHEMA_VERSION:
@@ -629,10 +629,10 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
     if not r2_media_report_path.is_relative_to(Path("working/generated/reports")) or r2_media_report_path.name != "report.json":
         raise ValueError("r2_media_report must name report.json within working/generated/reports")
     r2_media_report = location_child(workspace_root, r2_media_report_path)
-    projects_report_path = safe_relative_path(payload["projects_report_metadata"], field="projects_report_metadata")
-    if not projects_report_path.is_relative_to(Path("working/generated/reports")) or projects_report_path.name != "metadata.json":
-        raise ValueError("projects_report_metadata must name metadata.json within working/generated/reports")
-    projects_report_metadata = location_child(workspace_root, projects_report_path)
+    project_notes_path = safe_relative_path(payload["project_notes_metadata"], field="project_notes_metadata")
+    if not project_notes_path.is_relative_to(Path("working/generated/collections/project-notes")) or project_notes_path.name != "metadata.json":
+        raise ValueError("project_notes_metadata must name metadata.json within working/generated/collections/project-notes")
+    project_notes_metadata = location_child(workspace_root, project_notes_path)
     broken_links_path = safe_relative_path(payload["broken_links_report"], field="broken_links_report")
     if not broken_links_path.is_relative_to(Path("working/generated/reports")) or broken_links_path.name != "report.json":
         raise ValueError("broken_links_report must name report.json within working/generated/reports")
@@ -699,7 +699,7 @@ def load_docs_workspace_config(repo_root: Path | None = None, *, docs_base_dir: 
         _catalogue(payload["catalogue"], workspace_root=workspace_root),
         media_report_metadata,
         r2_media_report,
-        projects_report_metadata,
+        project_notes_metadata,
         broken_links_report,
         links_report,
         uncataloged_files_report,

@@ -332,12 +332,6 @@
   width: 100%;
 }
 
-.docsViewerReport__projectStateDocumentLink{
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-}
-
 .docsViewer__icon--search-check{
   mask-image: url("../icons/search-check.svg");
 }
@@ -413,6 +407,10 @@
   cursor: default;
 }
 
+.docsViewer{
+  --docs-viewer-collection-checkbox-size: 0.82rem;
+}
+
 .docsViewerReport__collectionSelectionGutter[hidden]{
   display: none;
 }
@@ -423,8 +421,8 @@
 
 .docsViewerReport__collectionSelectionCheckbox{
   box-sizing: border-box;
-  width: 0.82rem;
-  height: 0.82rem;
+  width: var(--docs-viewer-collection-checkbox-size);
+  height: var(--docs-viewer-collection-checkbox-size);
   margin: 0;
   accent-color: currentColor;
   cursor: pointer;

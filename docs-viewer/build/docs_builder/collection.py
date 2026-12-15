@@ -22,8 +22,9 @@ from .rendering_inputs import RenderingInputs
 from .source import DocRecord, DocumentIdentity
 from docs_concept_symbols import concept_symbol_fields, read_hexagrams
 from docs_document_identity import doc_updated_date
+from docs_source_model import private_collection_fields
 from docs_subtitles import subtitle_fields
-from docs_workspace_config import DocsWorkspaceConfig, is_curated_book
+from docs_workspace_config import DocsWorkspaceConfig
 
 
 class CollectionDocsBuilder(DocsDataBuilder):
@@ -102,10 +103,7 @@ class CollectionDocsBuilder(DocsDataBuilder):
             row = self.manifest_row(doc)
             if self.config.stage == "working" and self.collection_id != "catalogue":
                 row["draft"] = doc.front_matter["draft"]
-                if is_curated_book(self.collection_config):
-                    for field in ("copied_from_library", "library_sources", "book_edition"):
-                        if field in doc.front_matter:
-                            row[field] = doc.front_matter[field]
+                row.update(private_collection_fields(doc.front_matter, self.collection_config))
             rows.append(row)
         payload: dict[str, Any] = {"docs": rows}
         if self.collection_id == "concepts" and not self.targeted_build:

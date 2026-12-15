@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Own the Projects report's saved metadata and explicit Refresh operation."""
+"""Read and refresh the private Project Notes folder index inputs."""
 
 from __future__ import annotations
 
-import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,29 +16,30 @@ from studio.shared.python.studio_python_paths import ensure_studio_python_paths 
 
 ensure_studio_python_paths(__file__)
 
-from catalogue.catalogue_report_inputs import WORK_SOURCES_PATH, SERIES_PATH, read_catalogue_report_input  # noqa: E402
+from catalogue.catalogue_report_inputs import WORK_SOURCES_PATH, read_catalogue_report_input  # noqa: E402
 from docs_json_files import load_json_object, render_json  # noqa: E402
 from docs_local_links import encode_relative_target  # noqa: E402
+from docs_series_galleries_report import read_series_galleries_report  # noqa: E402
 from docs_workspace_config import load_docs_workspace_config, location_child, select_workspace_stage  # noqa: E402
 from studio.shared.python.projects_directories import list_projects_directory  # noqa: E402
 
 
-def read_project_state_metadata(repo_root: Path) -> dict[str, Any]:
+def read_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
     """Read only the saved snapshot; a first use requires explicit Refresh."""
-    path = load_docs_workspace_config(repo_root).projects_report_metadata.path
+    path = load_docs_workspace_config(repo_root).project_notes_metadata.path
     try:
-        metadata = load_json_object(path, "Projects metadata")
+        metadata = load_json_object(path, "Project Notes metadata")
     except FileNotFoundError:
         return {"ok": True, "metadata": None}
     except (OSError, UnicodeError, ValueError) as error:
-        raise ValueError("Projects metadata is unreadable or invalid. Use Run/Refresh to regenerate it.") from error
+        raise ValueError("Project Notes metadata is unreadable or invalid. Use Refresh projects to regenerate it.") from error
     return {"ok": True, "metadata": metadata}
 
 
-def refresh_project_state_metadata(repo_root: Path) -> dict[str, Any]:
+def refresh_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
     """Gather the current inputs once, then save and return the same snapshot.
 
-    The browser owns placement, counts, viewer links and presentation. This
+    The browser owns folder matching, viewer links and presentation. This
     snapshot contains only consumed facts, without absolute source paths.
     Catalogue's reader owns its saved representation; document authoring/build
     owns manifest records. Missing inputs fail without repair or live fallbacks.
@@ -49,33 +49,23 @@ def refresh_project_state_metadata(repo_root: Path) -> dict[str, Any]:
     collection = next((item for item in working.collections if item.collection == "context"), None)
     if collection is None:
         raise ValueError("Docs Viewer collection is not configured: context")
-    manifest_path = location_child(
-        collection.generated.documents.location, Path("manage-manifest.json")
-    ).path
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, ValueError) as error:
-        raise ValueError("Projects Manage manifest is unavailable or invalid") from error
-    if not isinstance(manifest, dict) or not isinstance(manifest.get("docs"), list):
-        raise ValueError("Projects Manage manifest must contain a document list")
+    context_documents = collection.generated.documents.location
+    manifest = load_json_object(
+        location_child(context_documents, Path("manage-manifest.json")).path, "Context Manage manifest"
+    )
 
     listing = list_projects_directory("projects")
     folders = []
     for record in listing["directories"]:
-        key = record["source_directory"]
         if not record["label"].startswith((".", "_")):
-            folders.append({"key": key, "local_target": encode_relative_target(key)})
+            folders.append({"label": record["label"], "local_target": encode_relative_target(record["source_directory"])})
     works = read_catalogue_report_input(workspace.catalogue.working, WORK_SOURCES_PATH)
-    series = read_catalogue_report_input(workspace.catalogue.working, SERIES_PATH)
-    relationships = load_json_object(
-        location_child(workspace.catalogue.working, Path("series-galleries-index.json")).path,
-        "Series–Gallery index",
-    )
+    relationships = read_series_galleries_report(workspace.catalogue.working)
     documents = []
     for record in manifest["docs"]:
-        payload = load_json_object(location_child(
-            collection.generated.documents.location, Path("by-id") / f"{record['doc_id']}.json",
-        ).path, "Context document")
+        payload = load_json_object(
+            location_child(context_documents, Path("by-id") / f"{record['doc_id']}.json").path, "Context document"
+        )
         targets = set()
         for reference in payload.get("catalogue", {}).get("references", []):
             target = reference["target"]
@@ -99,16 +89,12 @@ def refresh_project_state_metadata(repo_root: Path) -> dict[str, Any]:
             }}
             for work_id, record in works.items()
         ],
-        "series": [{"series_id": series_id, "title": record["title"]} for series_id, record in series.items()],
-        "series_galleries": {
-            series_id: [link["gallery_id"] for link in links]
-            for series_id, links in relationships["series_galleries"].items()
-        },
+        "series_galleries": relationships["rows"],
     }
-    path = workspace.projects_report_metadata.path
+    path = workspace.project_notes_metadata.path
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(render_json(metadata), encoding="utf-8")
     except OSError as error:
-        raise ValueError("Projects metadata could not be saved. Use Run/Refresh to retry.") from error
+        raise ValueError("Project Notes metadata could not be saved. Use Refresh projects to retry.") from error
     return {"ok": True, "metadata": metadata}

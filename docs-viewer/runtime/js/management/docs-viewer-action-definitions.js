@@ -49,7 +49,7 @@ var PRIVATE_REPORT_DOC_IDS = new Set([
   "d-20260426-164043-e14f49", "d-20260810-222148-99daec", "d-20261006-160017-e6589d",
   "d-20261020-200307-25af4e",
   "d-20260812-212735-6d9cf3", "d-20261004-202223-1e2205", "d-20261005-153252-541ac3",
-  "d-20260910-214604-f9e841", "d-20260805-155400-4c341f",
+  "d-20260910-214604-f9e841",
   "d-20260807-175649-62020b", "d-20260909-140121-53c381", "d-20260807-163356-b376d7",
   "d-20260909-160530-224efe", "d-20261204-210810-cf1ba3", "d-20261211-171548-3b2633"
 ]);
@@ -172,6 +172,9 @@ export function resolveDocsViewerAction(actionId, context = {}) {
     } else targetDocIds = subtreeDocIds;
   } else if (definition.target === TARGETS.COLLECTION) {
     if (!(documentTarget && documentTarget.collection)) disabledReason = "Open a collection.";
+    else if (actionId === IDS.NEW_COLLECTION_DOC && documentTarget.collection === "project-notes" && !documentTarget.project_folder) {
+      disabledReason = "Select a project folder first.";
+    }
   } else if (definition.target === TARGETS.COLLECTION_SELECTION) {
     if (documentTarget && documentTarget.collection) targetDocIds = normalizeIds(documentTarget.doc_ids);
     if (!targetDocIds.length) disabledReason = "Select one or more collection documents.";

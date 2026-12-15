@@ -298,7 +298,7 @@ export function createDocsViewerManagementActionController(options) {
       title: title,
       body: modalSettings.body,
       label: "title",
-      initialValue: "New Doc",
+      initialValue: modalSettings.initialValue ?? "New Doc",
       required: true,
       requiredMessage: "Enter a nonblank Title.",
       compactLabel: Boolean(modalSettings.compactLabel),
@@ -391,10 +391,15 @@ export function createDocsViewerManagementActionController(options) {
 
     var titleResult = await openCreateTitleModal(
       "New",
-      { compactLabel: true, restoreFocus: createSettings.restoreFocus }
+      {
+        compactLabel: true, restoreFocus: createSettings.restoreFocus,
+        initialValue: createSettings.projectFolder,
+        body: createSettings.projectFolder ? "Project folder · " + createSettings.projectFolder : undefined
+      }
     );
     if (!titleResult || !titleResult.confirmed) return null;
     var fields = { title: titleResult.value };
+    if (createSettings.projectFolder) fields.project_folder = createSettings.projectFolder;
     setManagementBusy(true);
     setManagementMessage("", false);
     return createDocumentAndOpenSource(

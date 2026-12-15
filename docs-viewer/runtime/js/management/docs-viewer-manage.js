@@ -1,7 +1,7 @@
 import {
   startDocsViewerManageApp
 } from "../shared/docs-viewer-app-boot.js";
-import { createDocsViewerBookPane } from "./docs-viewer-book-pane.js";
+import { createDocsViewerCollectionPane } from "./docs-viewer-collection-pane.js";
 import {
   docsViewerImageDetailAdapter
 } from "../shared/docs-viewer-image-detail.js";
@@ -102,7 +102,7 @@ startDocsViewerManageApp({
     { "saved-results-button": renderSavedResultsButton }
   ),
   createSourceAdapter: createDocsViewerManagementSourceAdapter,
-  createDocumentSidePane: createDocsViewerBookPane,
+  createDocumentSidePane: createDocsViewerCollectionPane,
   imageDetailAdapter: docsViewerImageDetailAdapter,
   mediaDetailAdapter: docsViewerMediaDetailAdapter,
   viewRegistryContributions: withDocsViewerManagedTableToolDefinitions(

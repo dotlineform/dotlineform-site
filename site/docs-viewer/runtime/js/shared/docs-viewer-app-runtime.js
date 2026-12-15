@@ -391,14 +391,26 @@ export function startDocsViewerRuntime(options) {
       });
     }
   };
+  async function openPanelGallery(id, button, panel) {
+    // The pane remains interactive while the selected note is loading.
+    // Bind Media View to the completed document, never its loading element.
+    var opening = routeWorkflow.pendingDocumentOpen();
+    if (opening && !await opening) return false;
+    return settings.mediaDetailAdapter.openPanelTarget({
+      mediaTarget: { kind: "catalogue-gallery", id: id }, invocationControl: button,
+      isCurrentDocument: function () { return panel.isConnected; }
+    }, panel, documentController.activeMount);
+  }
   var projectDocumentSidePane = settings.createDocumentSidePane?.({
     main: mainViewRefs.main,
+    studioBaseUrl: routeContext.studioBaseUrl,
     root: root,
     window: window,
     isActive: function () { return routeWorkflow?.managementUiEnabled(); },
     workspaceConfigState: appSession.domains.workspaceConfig,
     managementService: managementService,
     managementDocumentActions: managementDocumentActions,
+    openPanelGallery: openPanelGallery,
     collectionProvider: collectionProvider,
     viewerUrlForDocument: viewerUrlForDocument,
     setStatus: statusController.setStatus
@@ -538,12 +550,7 @@ export function startDocsViewerRuntime(options) {
     },
     collectionProvider: collectionProvider,
     hideContextMenu: hideContextMenu,
-    openGallery: function (id, button) {
-      return settings.mediaDetailAdapter.openPanelTarget({
-        mediaTarget: { kind: "catalogue-gallery", id: id }, invocationControl: button,
-        isCurrentDocument: function () { return results.isConnected; }
-      }, results, documentController.activeMount);
-    },
+    openGallery: function (id, button) { return openPanelGallery(id, button, results); },
     renderControls: renderIndexListControls,
     hasActiveQuery: hasActiveQuery,
     currentDocumentTarget: currentDocumentTarget,

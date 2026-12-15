@@ -197,6 +197,19 @@ def document_collection_front_matter(front_matter: Mapping[str, Any], collection
     return updated
 
 
+def private_collection_fields(
+    front_matter: Mapping[str, Any], config: DocsStageConfig | DocsCollectionConfig,
+) -> dict[str, Any]:
+    """Keep Working list rows and committed changes aligned without exposing private fields to public readers."""
+    if getattr(config, "collection", "") == "project-notes":
+        keys = ("project_folder",)
+    elif is_curated_book(config):
+        keys = ("copied_from_library", "library_sources", "book_edition")
+    else:
+        return {}
+    return {key: front_matter[key] for key in keys if key in front_matter}
+
+
 def rewrite_source_collection(source_text: str, collection: str) -> str:
     """Apply collection-owned fields while preserving the body and timestamps."""
     prefix, front_matter, body = split_source_text(source_text)
@@ -211,11 +224,13 @@ def rewrite_source_collection(source_text: str, collection: str) -> str:
 
 def new_document_source(
     path: Path, doc_id: str, title: str, body: str, *,
-    config: DocsStageConfig | DocsCollectionConfig, timestamp: str,
+    config: DocsStageConfig | DocsCollectionConfig, timestamp: str, project_folder: str | None = None,
 ) -> SourceDoc:
     """Construct source from resolved identity and fields, without planning a request."""
     metadata = {"doc_id": doc_id, "title": title, "added_date": timestamp}
     collection = getattr(config, "collection", "")
+    if project_folder is not None:
+        metadata["project_folder"] = project_folder
     if collection_supports_draft(config):
         metadata["draft"] = True
     if is_curated_book(config):
@@ -243,6 +258,7 @@ def format_source(front_matter: Dict[str, Any], body: str, *, collection: str | 
         "title",
         "subtitle",
         "collection",
+        "project_folder",
         "date",
         "date_display",
         "added_date",

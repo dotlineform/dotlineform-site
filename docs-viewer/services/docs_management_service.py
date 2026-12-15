@@ -40,7 +40,7 @@ import docs_book_copy  # noqa: E402
 import docs_book_tree  # noqa: E402
 import docs_management_routes as routes  # noqa: E402
 import docs_publish  # noqa: E402
-import docs_project_state  # noqa: E402
+import docs_project_notes  # noqa: E402
 import docs_project_media_report  # noqa: E402
 import docs_missing_source_files  # noqa: E402
 import docs_uncataloged_files  # noqa: E402
@@ -191,12 +191,12 @@ def docs_management_post_response(
             raise ValueError("Broken Links refresh does not support dry_run")
         payload = handle_broken_links(repo_root, body)
         return HTTPStatus.OK, payload
-    if path == routes.PROJECT_STATE_PATH:
+    if path == routes.PROJECT_NOTES_PATH:
         if body:
-            raise ValueError("Projects refresh requires an empty request object")
+            raise ValueError("Project Notes refresh requires an empty request object")
         if dry_run:
-            raise ValueError("Projects refresh does not support dry_run")
-        return HTTPStatus.OK, docs_project_state.refresh_project_state_metadata(repo_root)
+            raise ValueError("Project Notes refresh does not support dry_run")
+        return HTTPStatus.OK, docs_project_notes.refresh_project_notes_metadata(repo_root)
     if path in routes.PROJECT_MEDIA_REPORTS:
         report_id = routes.PROJECT_MEDIA_REPORTS[path]
         if body or dry_run:

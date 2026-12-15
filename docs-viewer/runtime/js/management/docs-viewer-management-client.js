@@ -115,6 +115,14 @@ export function readManagementCapabilities(options) {
   return fetchManagementJson("/capabilities", "GET", undefined, options);
 }
 
+export function readProjectNotesMetadata(options) {
+  return fetchManagementJson("/docs/project-notes", "GET", undefined, { ...options, cache: "no-cache" });
+}
+
+export function refreshProjectNotesMetadata(options) {
+  return fetchManagementJson("/docs/project-notes", "POST", {}, options);
+}
+
 export function readSelectedDocuments(options) {
   return fetchManagementJson("/docs/selected", "GET", undefined,
     Object.assign({}, options, { cache: "no-store" }));

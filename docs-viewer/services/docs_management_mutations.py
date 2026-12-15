@@ -84,6 +84,8 @@ def plan_create(
         title = body["title"]
     elif "work_id" in body:
         raise ValueError("work_id is only accepted when creating a Catalogue collection document")
+    if "project_folder" in body and (collection != "project-notes" or not isinstance(body["project_folder"], str)):
+        raise ValueError("project_folder requires a Project Note and a folder name")
     target_root = resolved_collection.source_root
     if "parent_id" in body:
         raise ValueError("Create uses target_doc_id and placement, not parent_id")
@@ -113,7 +115,7 @@ def plan_create(
     target_path = target_root / f"{doc_id}.md"
     document = source_model.new_document_source(
         target_path, doc_id, title, f"# {title}\n" if body_markdown is None else body_markdown,
-        config=resolved_collection.document_config, timestamp=timestamp,
+        config=resolved_collection.document_config, timestamp=timestamp, project_folder=body.get("project_folder"),
     )
     front_matter = document.front_matter
     source_text = document.source_text

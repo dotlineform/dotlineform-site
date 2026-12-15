@@ -19,7 +19,6 @@ from docs_workspace_config import (
     DocsWorkspaceConfig,
     COLLECTION_ID_PATTERN,
     document_source_path,
-    is_curated_book,
     load_docs_workspace_config,
     select_workspace_stage,
     resolve_workspace_path,
@@ -341,10 +340,7 @@ def committed_document_record(
         record["has_thumbnail"] = has_document_thumbnail(document_config, doc_id) if thumbnail is None else thumbnail
     if source_model.collection_supports_draft(document_config):
         record["draft"] = front_matter["draft"]
-    if is_curated_book(document_config):
-        for field in ("copied_from_library", "library_sources", "book_edition"):
-            if field in front_matter:
-                record[field] = front_matter[field]
+    record.update(source_model.private_collection_fields(front_matter, document_config))
     if not collection:
         record.update(ui_status=str(front_matter.get("ui_status") or ""), parent_id=parent_id)
     return record

@@ -92,6 +92,7 @@ function loadDocsViewerCollectionContribution(settings, collectionConfig, option
       catalogueSearchHostId: settings.managementContext && collection === "catalogue" ? collectionConfig.reportHostDocId : "",
       paginationToggle: collectionConfig.collectionType === "book-collection",
       resolveAction: settings.managementDocumentActions.resolveAction,
+      selectedProjectFolder: contributionOptions.selectedProjectFolder,
       startBusyOperation: settings.managementDocumentActions.startBusyOperation,
       commitDocumentChange: settings.collectionProvider.commitDocumentChange,
       commitBookToc: settings.collectionProvider.commitBookToc,
@@ -103,7 +104,8 @@ function loadDocsViewerCollectionContribution(settings, collectionConfig, option
       onNewDoc: settings.managementContext && clientOptions.baseUrl
         ? function (target, context) {
             return settings.managementDocumentActions.newDoc(target, {
-              ...context, bookHeadingId: bookTools?.newDocumentHeading?.()
+              ...context, bookHeadingId: bookTools?.newDocumentHeading?.(),
+              projectFolder: contributionOptions.selectedProjectFolder?.()
             });
           }
         : null,
@@ -144,15 +146,19 @@ function loadDocsViewerCollectionContribution(settings, collectionConfig, option
   });
 }
 
+/** Collection actions and checkbox selection also serve the folder-based Project Notes index. */
+export function loadManagedCollectionControls(settings, collectionConfig, options) {
+  return loadDocsViewerCollectionContribution(settings, collectionConfig, {
+    ...options,
+    onPreparePackage: settings.managementContext && managementClientOptions(settings).baseUrl
+      ? (request, actionContext) => openCollectionPreparePackage(settings, request, actionContext)
+      : null
+  });
+}
+
 export async function loadManagedCollectionReportContribution(settings, collectionConfig, options = {}) {
   const [contribution, list] = await Promise.all([
-    loadDocsViewerCollectionContribution(settings, collectionConfig, {
-      ...options,
-      bookList: true,
-      onPreparePackage: settings.managementContext && managementClientOptions(settings).baseUrl
-        ? (request, actionContext) => openCollectionPreparePackage(settings, request, actionContext)
-        : null
-    }),
+    loadManagedCollectionControls(settings, collectionConfig, { ...options, bookList: true }),
     import("./docs-viewer-management-collection-list.js")
   ]);
   contribution.createListManagement = list.createDocsViewerManagementCollectionList;
@@ -213,6 +219,18 @@ function mountCollectionDocumentActions(settings) {
   });
 }
 
+export function showProjectNotesHost(host, folder = "") {
+  host.dataset.projectNotesHost = folder;
+  host.textContent = "Select a folder to read its Project Note.";
+  if (folder) {
+    const heading = host.ownerDocument.createElement("h2");
+    heading.textContent = folder;
+    const message = host.ownerDocument.createElement("p");
+    message.textContent = "no Project Note for this folder";
+    host.replaceChildren(heading, message);
+  }
+}
+
 export function mountDocsViewerManageDocumentExtras(context) {
   var settings = context || {};
   var payload = settings.payload || {};
@@ -265,6 +283,19 @@ export function mountDocsViewerManageDocumentExtras(context) {
   }
 
   var collectionConfig = configuredCollection(settings, collection);
+  if (collection === "project-notes" && settings.doc.doc_id === collectionConfig.reportHostDocId) {
+    // The collection pane owns the list. Keep the host as the real navigation
+    // target when there is no note, including when returning from Source.
+    const host = settings.content.querySelector("[data-docs-viewer-report-host]");
+    host.setAttribute("role", "status");
+    showProjectNotesHost(host);
+    settings.onCollectionDocumentState({
+      state: "list", parentTarget: settings.documentTarget, collectionTarget: { collection },
+      collectionLabel: collectionConfig.title, documentTarget: settings.documentTarget,
+      documentRecord: settings.doc, refreshDocument: settings.openDocument
+    });
+    return true;
+  }
   var contribution = loadManagedCollectionReportContribution(settings, collectionConfig);
   return mountDocsViewerReport({
     appContext: settings.appContext,

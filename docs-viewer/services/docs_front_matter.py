@@ -180,7 +180,9 @@ def read_front_matter_fields(
                         json.loads(value_text)
                     except json.JSONDecodeError:
                         fail(index - 1, "has an invalid quoted value")
-            value = parse_front_matter_value(raw_value)
+            # Folder names are literal, including unquoted numeric names such as 10000.
+            value = (value_text if key == "project_folder" and not value_text.startswith(('"', "'"))
+                     else parse_front_matter_value(raw_value))
         fields.append(FrontMatterField(key, raw_value, value, start, offset))
     return fields
 

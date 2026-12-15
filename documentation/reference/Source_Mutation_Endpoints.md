@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-ce5515
 title: Source Mutation Endpoints
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-11-18"
+last_updated: "2026-12-15"
 parent_id: d-20260607-222033-647b52
 ---
 # Source mutation endpoints
@@ -17,6 +17,8 @@ Read the exact source's management `record`, target identity and `location_paren
 ## `POST /docs/create`
 
 New supplies its title and exact ordinary placement or configured collection. The service plans a new immutable identity and draft, writes the source create-only, and hands its prepared record and any tree change to exact generation. If generation fails after creation, use the committed identity to find the new source. Direct Catalogue New belongs to Regenerate. [Create planner](../../docs-viewer/services/docs_management_mutations.py) · [Write and rebuild](../../docs-viewer/services/docs_management_mutation_service.py) · [Import endpoints](Docs_Import.md#implementation-boundary)
+
+For [Project Notes](Collections_And_Books.md#project-notes) the browser may supply `project_folder` as a top-level folder name. The private management manifest and committed record carry that field from front matter. Numeric folder names such as `10000` remain strings. Only the Projects scan supplies Finder targets. Creating or saving a note does not inspect the filesystem for a matching project.
 
 ## `POST /docs/rebuild-document`
 

@@ -203,9 +203,11 @@ export function initDocsViewerManagement(context) {
   }
 
   function openCollectionNewDoc(destination, options = {}) {
-    if (management.managementBusy || !management.managementAvailable || resolveAction(DOCS_VIEWER_ACTION_IDS.NEW_COLLECTION_DOC, destination).disabled) return;
+    const actionTarget = { ...destination, project_folder: options.projectFolder };
+    if (management.managementBusy || !management.managementAvailable || resolveAction(DOCS_VIEWER_ACTION_IDS.NEW_COLLECTION_DOC, actionTarget).disabled) return;
     return actionController.handleCreateCollectionDocument(destination, {
       bookHeadingId: options.bookHeadingId,
+      projectFolder: options.projectFolder,
       refreshAndSelect: options.refreshDocument,
       restoreFocus: options.restoreFocus
     });
@@ -555,7 +557,8 @@ export function initDocsViewerManagement(context) {
       var report = context.documentActionContext();
       if (result && result.collection === true && report && report.state === "list"
         && (report.collectionTarget?.collection || "") === (result.target?.collection || "")) {
-        await report.refreshCollection(result.target);
+        // A folder index consumes the committed records above without a list reload.
+        await report.refreshCollection?.(result.target);
       }
     }
     if (projectionErrors.length) throw new Error("Documents imported, but a retained list could not be updated: " + projectionErrors.map(function (error) { return error.message; }).join("; "));

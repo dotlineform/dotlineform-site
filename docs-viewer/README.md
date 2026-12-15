@@ -22,7 +22,7 @@ The configuration owners are explained in [Configuration And Extension Points](.
 
 ## Workspace and local surfaces
 
-[config/workspace/docs-workspace.json](config/workspace/docs-workspace.json), using `docs_workspace_v11`, is the storage authority. Set `DOTLINEFORM_DOCS_BASE_DIR` in `.env.local` to the existing Docs workspace root directly. `DOTLINEFORM_PROJECTS_BASE_DIR` independently selects project/media and document-package storage. Neither setting is an alias or fallback for the other.
+[config/workspace/docs-workspace.json](config/workspace/docs-workspace.json), using `docs_workspace_v12`, is the storage authority. Set `DOTLINEFORM_DOCS_BASE_DIR` in `.env.local` to the existing Docs workspace root directly. `DOTLINEFORM_PROJECTS_BASE_DIR` independently selects project/media and document-package storage. Neither setting is an alias or fallback for the other.
 
 The principal layout is:
 
@@ -40,6 +40,7 @@ $DOTLINEFORM_DOCS_BASE_DIR/
 │   │   ├── documents/
 │   │   ├── search/index.json
 │   │   ├── collections/<collection>/documents/
+│   │   ├── collections/project-notes/metadata.json
 │   │   ├── catalogue/
 │   │   └── reports/
 │   ├── assets/

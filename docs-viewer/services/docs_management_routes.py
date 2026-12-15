@@ -32,7 +32,7 @@ OPEN_PUBLICATION_IGNORE_PATH = "/docs/open-publication-ignore"
 OPEN_RECENT_EXCLUSIONS_PATH = "/docs/open-recent-exclusions"
 OPEN_LOCAL_TARGET_PATH = "/docs/open-local-target"
 BROKEN_LINKS_PATH = "/docs/broken-links"
-PROJECT_STATE_PATH = "/docs/project-state"
+PROJECT_NOTES_PATH = "/docs/project-notes"
 PROJECT_MEDIA_REPORTS = {"/docs/videos-report": "videos", "/docs/music-report": "music"}
 MEDIA_METADATA_PATH = "/docs/media-metadata"
 MEDIA_REFRESH_PATH = "/docs/media-refresh"
@@ -102,7 +102,7 @@ GET_PATHS = (
     R2_MEDIA_REPORT_PATH,
     R2_STORAGE_REPORT_PATH,
     BROKEN_LINKS_PATH,
-    PROJECT_STATE_PATH,
+    PROJECT_NOTES_PATH,
     *PROJECT_MEDIA_REPORTS,
     UNCATALOGED_FILES_PATH,
     BOOK_COPIED_PATH,
@@ -119,7 +119,7 @@ POST_PATHS = (
     OPEN_RECENT_EXCLUSIONS_PATH,
     OPEN_LOCAL_TARGET_PATH,
     BROKEN_LINKS_PATH,
-    PROJECT_STATE_PATH,
+    PROJECT_NOTES_PATH,
     *PROJECT_MEDIA_REPORTS,
     OPEN_MEDIA_SOURCE_PATH,
     MEDIA_REFRESH_PATH,

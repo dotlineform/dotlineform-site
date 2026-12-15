@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-12-14"
+last_updated: "2026-12-15"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -58,9 +58,8 @@ The checked registry owns the list of report IDs. The table identifies the runti
 | `docs_broken_links`, `docs_media` | Broken Links opens the saved audit and Docs Media opens the saved Working inventory. Each report's Refresh updates its own results. [Broken Links](Broken_Links.md#saved-local-report) · [Docs Media](Media_And_Asset_Handling.md#docs-media-inventory-report) |
 | `docs_r2_media` | R2 Orphans opens the saved findings for document-owned media. Refresh checks R2 against Working, prepared and deployed Docs data, and queued removals. [R2 Orphans](Media_And_Asset_Handling.md#r2-orphan-report) |
 | `r2_storage_usage` | Saved private storage snapshot. Explicit Refresh lists the configured bucket and saves the completed aggregate. [Storage usage service](../../docs-viewer/services/docs_r2_storage_report.py) |
-| `project_state` | **Run/Refresh** scans the top level of Projects, skipping folders whose names start with `.` or `_`. The report joins those folders with refreshed private Catalogue inputs and saved Docs Catalogue references. [Projects scan](../../docs-viewer/services/docs_project_state.py) · [Projects report](../../docs-viewer/runtime/js/reports/project-state-report.js) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `music`, `videos` | Refresh lists files in the selected project subfolders. It reads Projects-relative source paths from the Working Catalogue’s private `work-sources.json` and checked hosting links from `work-resources.json`. Each report saves its own `working/generated/reports/<report-id>/manifest.json`. Opening a report reads its saved manifest. [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) · [Refresh operation](../../docs-viewer/services/docs_project_media_report.py) |
-| `catalogue_works`, `catalogue_medium`, `series_galleries` | Saved private Catalogue report projections. Medium groups the exact saved values from Catalogue Works. Series and Galleries displays explicit pairs and direct-member counts. [Generated reports](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
+| `catalogue_works`, `catalogue_medium`, `series_galleries` | Saved private Catalogue report projections. Medium groups the exact saved values from Catalogue Works. Series and Galleries displays explicit pairs and direct-member counts. **Refresh projects** reads the same saved rows for the expanded [Project Notes index](Collections_And_Books.md#project-notes). [Generated reports](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `work_downloads`, `work_links` | Refreshed Work resources. Downloads compares exact references with local ready files. Links lists authored labels and URLs. [Work resources](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs) |
 | `missing_source_files`, `uncataloged_files` | Refreshed Work-source registrations plus scoped Projects filesystem inspection. Missing Source Files checks expected leaves. Uncatalogued Images opens saved findings and explicitly refreshes represented folders for supported images. [Inspection owner](../../docs-viewer/services/docs_work_source_inspection.py) |
 
@@ -76,7 +75,7 @@ In Manage, **Reports → R2 Storage Usage** opens the last saved snapshot. **Ref
 
 Opening a saved report reads its configured snapshot; explicit Refresh owns any source/filesystem inspection and replacement. Carry the resolved workspace, parsed inputs and run-local inspections through that operation. The browser owns joins, search/sort preparation, counts and literal display where it already has the data. Saved-data readers trust their producer's domain validity; retain JSON parsing, configured confinement and actual action checks at their owners.
 
-Missing Source Files checks declared leaves without listing folders. Uncatalogued Images scans represented directories for supported image candidates and uses physical identity matching; both share source declarations and run-local path metadata rather than repeated root walks. Projects refresh inspects immediate physical project folders and supplies saved Context/Work/Series/relevance facts; its browser joins them and prepares counts/groups. Later Finder/file-opening actions retain exact target, type, existence and confinement checks independently.
+Missing Source Files checks declared leaves without listing folders. Uncatalogued Images scans represented directories for supported image candidates and uses physical identity matching. Both share source declarations and run-local path metadata. [Project Notes](Collections_And_Books.md#project-notes) owns the top-level folder index. Later Finder/file-opening actions retain exact target, type, existence and confinement checks independently.
 
 Work Downloads lists its confined ready-file directory and lets the browser match supplied references, including missing/shared/unassigned files. Medium groups exact saved values, counting explicit null as No medium. Links Refresh aggregates participating per-document records; document Build maintains those records without implicitly rebuilding the private report aggregate. Mount disposal releases prepared data/subscriptions and ignores late results. Private report metadata is never made public by adding a report host alone.
 

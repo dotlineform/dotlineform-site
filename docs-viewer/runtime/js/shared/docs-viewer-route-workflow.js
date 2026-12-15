@@ -341,6 +341,7 @@ export function initDocsViewerRouteWorkflow(context) {
     collectionIndexTarget: collectionIndexTarget, openCollectionIndex: openCollectionIndex,
     commitDeletedDocument: commitDeletedDocument, refreshDocument: refreshDocument };
   return { commands: commands, bindPopstate: navigation.bind, bindRouteLinks: bindRouteLinks,
+    pendingDocumentOpen: function () { return pendingDocumentOpen?.promise; },
     currentDocId: currentDocId, currentHash: currentHash, currentQuery: currentQuery,
     hasDisallowedModeInUrl: function () { return new URLSearchParams(window.location.search).has("mode"); },
     managementUiEnabled: managementUiEnabled, routeFromAnchor: routeFromAnchor,
