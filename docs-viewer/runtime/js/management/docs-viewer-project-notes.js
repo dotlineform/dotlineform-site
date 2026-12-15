@@ -11,7 +11,10 @@ import { buildProjectFolders } from "./docs-viewer-project-folders.js";
 import { mountLocalFolderLinkActivation } from "./source-editor/local-folder-links.js";
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
-const columns = { project: "Project", series: "Series", notes: "Notes", galleries: "Galleries", context: "Context" };
+const columns = {
+  project: "Project", series: "Series", notes: "Notes", galleries: "Galleries", context: "Context", concepts: "Concepts"
+};
+const conceptLimit = 3;
 
 // Compare equivalent Unicode spellings (e.g. decomposed Finder names). Only
 // the scanned folder supplies a Finder target, never a note's authored text.
@@ -22,7 +25,7 @@ function projectRows(projects, notes) {
   for (const note of notes.values()) {
     const row = byName.get(note.project_folder?.normalize());
     if (row) row.notes.push(note);
-    else rows.push({ notes: [note], documents: [], galleries: [] });
+    else rows.push({ notes: [note], documents: [], galleries: [], concepts: [] });
   }
   for (const row of rows) {
     row.notes.sort((a, b) => collator.compare(a.title, b.title));
@@ -31,7 +34,8 @@ function projectRows(projects, notes) {
       series: row.series?.title ?? "",
       notes: row.notes.map(note => note.title).join(" "),
       galleries: row.galleries.map(gallery => gallery.title).join(" "),
-      context: row.documents.map(doc => doc.title).join(" ")
+      context: row.documents.map(doc => doc.title).join(" "),
+      concepts: row.concepts.map(doc => doc.title).join(" ")
     };
     row.search = Object.values(row.text).join(" ").normalize().toLocaleLowerCase();
   }
@@ -68,15 +72,20 @@ function indexControls(root, scrollBody, expand, noteIcon) {
   thumbnail.scope = "col";
   thumbnail.setAttribute("aria-label", "Starred Work");
   header.append(thumbnail);
+  const icons = {
+    notes: noteIcon,
+    series: createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-series"),
+    concepts: createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-concept")
+  };
   const headings = Object.entries(columns).map(([key, label]) => {
     const column = element("th");
     column.scope = "col";
     const button = element("button", "docsViewerReport__sortButton");
     button.type = "button";
     button.dataset.reportSort = key;
-    if (key === "series" || key === "notes") {
-      button.append(key === "notes" ? noteIcon : createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-series"));
-      button.title = label;
+    if (icons[key]) {
+      button.append(icons[key]);
+      button.title = key === "concepts" ? "Concepts · sort by number of Concepts" : label;
     } else button.textContent = label;
     const indicator = element("span", "docsViewerReport__sortIndicator");
     indicator.setAttribute("aria-hidden", "true");
@@ -137,14 +146,14 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   let sortKey = "project";
   let sortDir = "asc";
   let currentId;
-  let currentContext;
+  let currentLink;
   let selection;
   let sequence;
   let selected;
   let refreshed;
   const noteEntries = new Map();
   const emptyEntries = new Map();
-  const contextEntries = new Map();
+  const paneLinks = new Map();
   const [contribution, manifest, initial] = await Promise.all([
     loadManagedCollectionControls(settings, config, { selectedProjectFolder: () => selected?.row.folder?.label }),
     collectionProvider.readCollectionManifest(config),
@@ -162,12 +171,12 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     else delete finder.dataset.docsViewerLocalTarget;
   }
 
-  function selectDocument(id, contextKey, reveal = true) {
+  function selectDocument(id, linkKey, reveal = true) {
     currentId = id;
-    currentContext = contextKey;
+    currentLink = linkKey;
     const host = id === hostTarget.doc_id ? main.querySelector("[data-project-notes-host]") : null;
     selected?.control.removeAttribute("aria-current");
-    selected = contextKey ? contextEntries.get(contextKey)
+    selected = linkKey ? paneLinks.get(linkKey)
       : noteEntries.get(id) || emptyEntries.get(host?.dataset.projectNotesHost);
     if (host?.dataset.projectNotesHost && !selected) showProjectNotesHost(host);
     if (selected) {
@@ -179,7 +188,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
         filterRows();
       }
       if (reveal) {
-        const visibleTarget = contextKey && !expanded ? row.node : control;
+        const visibleTarget = linkKey && !expanded ? row.node : control;
         visibleTarget.scrollIntoView({ block: "nearest", container: "nearest" });
       }
     }
@@ -202,16 +211,35 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     return link;
   }
 
-  function appendContextLinks(row, cell) {
-    // A Context document can be listed against several folders. Retain the
-    // clicked occurrence across sorting, Refresh and browser Back.
+  function paneLink(row, doc, collectionId) {
+    // The same Context or Concept can occur against several projects. Keep
+    // the clicked occurrence across sorting, Refresh and browser Back.
+    const link = element("a", "docsViewerReport__cellLink");
+    link.href = viewerUrlForDocument(doc.docId, { collection: collectionId });
+    const key = doc.docId + (row.folder ? "/folder/" + row.folder.label : "/series/" + row.series.seriesId);
+    paneLinks.set(key, { control: link, row });
+    registerCollectionPaneLink(link, { collection: config.collection, selection: key });
+    return link;
+  }
+
+  function appendDocumentLinks(row, contextCell, conceptCell) {
+    contextCell.className = "docsViewerProjects__context";
     for (const doc of row.documents) {
-      const link = element("a", "docsViewerReport__cellLink", doc.title);
-      link.href = doc.href;
-      const key = doc.docId + (row.folder ? "/folder/" + row.folder.label : "/series/" + row.series.seriesId);
-      contextEntries.set(key, { control: link, row });
-      registerCollectionPaneLink(link, { collection: config.collection, selection: key });
-      cell.append(link);
+      const link = paneLink(row, doc, "context");
+      link.textContent = doc.title;
+      contextCell.append(link);
+    }
+    for (const doc of row.concepts.slice(0, conceptLimit)) {
+      const link = paneLink(row, doc, "concepts");
+      link.title = doc.title || "Untitled Concept " + doc.docId;
+      link.setAttribute("aria-label", link.title);
+      link.append(doc.glyph || createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-concept"));
+      conceptCell.append(link);
+    }
+    if (row.concepts.length > conceptLimit) {
+      const more = element("span", "", "…");
+      more.title = row.concepts.length + " Concepts in total";
+      conceptCell.append(more);
     }
   }
 
@@ -270,7 +298,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     const seriesCell = tr.insertCell();
     row.noteCell = tr.insertCell();
     appendCatalogueLinks(row, studio, seriesCell, tr.insertCell());
-    appendContextLinks(row, tr.insertCell());
+    appendDocumentLinks(row, tr.insertCell(), tr.insertCell());
     row.compact = folderCell;
     row.navigation = [];
     if (!row.folder && !row.notes.length) {
@@ -297,7 +325,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
       row.name = element("button", "", row.folder.label);
       row.name.type = "button";
       row.name.addEventListener("click", () => {
-        if (currentContext || selected?.row !== row) noteEntries.get(row.notes[0].doc_id).control.click();
+        if (currentLink || selected?.row !== row) noteEntries.get(row.notes[0].doc_id).control.click();
       });
       row.choice = element("details");
       row.summary = element("summary", "", row.folder.label + " (" + row.notes.length + ")");
@@ -361,7 +389,9 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
 
   function sortRows() {
     const direction = sortDir === "asc" ? 1 : -1;
-    rows.sort((a, b) => direction * collator.compare(a.text[sortKey], b.text[sortKey])
+    rows.sort((a, b) => direction * (sortKey === "concepts"
+      ? a.concepts.length - b.concepts.length
+      : collator.compare(a.text[sortKey], b.text[sortKey]))
       || collator.compare(a.text.project, b.text.project)
       || collator.compare(a.text.notes, b.text.notes)
       || collator.compare(a.text.galleries, b.text.galleries)
@@ -371,7 +401,8 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   function updateHeadings() {
     for (const { key, label, column, button, indicator } of controls.headings) {
       const ascending = key === sortKey && sortDir === "asc";
-      button.setAttribute("aria-label", "Sort by " + label + (ascending ? " descending" : " ascending"));
+      const field = key === "concepts" ? "number of Concepts" : label;
+      button.setAttribute("aria-label", "Sort by " + field + (ascending ? " descending" : " ascending"));
       if (key === sortKey) {
         column.setAttribute("aria-sort", ascending ? "ascending" : "descending");
         button.dataset.state = "active";
@@ -404,11 +435,11 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     });
     noteEntries.clear();
     emptyEntries.clear();
-    contextEntries.clear();
+    paneLinks.clear();
     body.replaceChildren();
     for (const row of rows) row.node = renderRow(row);
     filterRows();
-    selectDocument(currentId, currentContext, false);
+    selectDocument(currentId, currentLink, false);
   }
 
   // Keep Selected order within a Series so removing its first star reveals
@@ -427,7 +458,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
 
   async function showSnapshot({ metadata, error }) {
     if (metadata) {
-      const snapshot = buildProjectFolders(metadata, id => viewerUrlForDocument(id, { collection: "context" }), collator);
+      const snapshot = buildProjectFolders(metadata, collator);
       projects = snapshot.rows;
       seriesIdByWork = snapshot.seriesIdByWork;
       starredWorks.clear();

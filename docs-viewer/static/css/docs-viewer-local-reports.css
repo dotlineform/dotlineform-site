@@ -490,7 +490,7 @@
     border-radius: 3px;
   }
 
-  & :is(th, td):is(:nth-child(3), :nth-child(4)) {
+  & :is(th, td):is(:nth-child(3), :nth-child(4), :last-child) {
     inline-size: 2.25rem;
     padding-inline: 0;
     text-align: center;
@@ -503,6 +503,23 @@
 
     & .docsViewerReport__sortIndicator:empty {
       display: none;
+    }
+  }
+
+  & :is(th, td):last-child {
+    inline-size: 5.25rem;
+    white-space: nowrap;
+
+    & a {
+      inline-size: 1.375rem;
+      justify-content: center;
+      font-size: 1.125rem;
+      line-height: 1;
+      border-radius: 2px;
+    }
+
+    & a[aria-current] {
+      box-shadow: 0 0 0 1px currentColor;
     }
   }
 
@@ -527,7 +544,7 @@
   }
 
   & [data-gallery-id],
-  & td:last-child a {
+  & .docsViewerProjects__context a {
     display: block;
     max-inline-size: 100%;
   }
@@ -601,7 +618,7 @@
 
   & .docsViewerProjects__note + .docsViewerProjects__note,
   & [data-gallery-id] + [data-gallery-id],
-  & td:last-child a + a {
+  & .docsViewerProjects__context a + a {
     margin-block-start: .35rem;
   }
 
@@ -625,7 +642,7 @@
 
 /* Keep the sortable headings legible when the main Index is also open. */
 .docsViewer[data-collection-pane-expanded="true"] .docsViewerProjects__index {
-  min-inline-size: 24rem;
+  min-inline-size: 29.25rem;
 }
 
 [data-report-collection-selection="active"] .docsViewerProjects__index :is(th, td):nth-child(4) {
@@ -827,6 +844,15 @@
 
   .docsViewer[data-collection-pane="project-notes"][data-collection-pane-expanded="true"] > [data-docs-viewer-main-view-mount] {
     --docs-viewer-collection-pane-width: min(62%, 52rem);
+  }
+
+  /* Keep Document actions in the same wrapping row as the open document's
+     Source and Delete controls as the Project Notes pane changes width. */
+  .docsViewer[data-collection-pane="project-notes"][data-document-display-mode="rendered-document"] .docsViewer__topRow [data-docs-viewer-control="edit"] {
+    position: relative;
+    right: auto;
+    order: 1;
+    margin-inline-start: auto;
   }
 
   .docsViewer[data-collection-pane]:not([data-viewer-layout="expanded-main"]):has(.docsViewer__sidebar:not([hidden])) > [data-docs-viewer-main-view-mount] {

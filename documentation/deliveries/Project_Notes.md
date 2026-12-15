@@ -7,6 +7,14 @@ last_updated: "2026-12-15"
 ---
 # Project Notes
 
+## Concept coverage through Context
+
+On 15 December 2026 the expanded [Project Notes index](../reference/Collections_And_Books.md#project-notes) gained a Concepts column. It shows up to three clickable hexagrams in title order. The ellipsis gives the total on hover. Sorting uses the distinct count and filtering includes every related title. Opening a Concept uses the same pane selection and navigation as Context. The document controls now share the wrapping toolbar in Project Notes after a browser check found Delete could obscure Document actions.
+
+The [redundancy and defensive behavior review](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review) replaced reads of rendered Context documents with their saved Links records. The existing Context manifest supplies Work and Gallery targets, including hidden openers. Links adds outgoing Work destinations and both directions of Concept links. One Concepts manifest read supplies titles and glyphs. Build may leave an isolated document without a Links record, so its manifest targets still count. Configured path confinement and JSON parsing remain at the read boundary. Refresh does no source parsing, graph rebuild or separate report refresh. The browser orders the linked Concepts once and combines them by Series without persisting any Series assignment.
+
+Refresh preserved 224 folders, 5,386 Works, 223 relationship rows and all 11 Context documents’ Series matches. It added the hidden *kylie structures* Gallery target. Three Context documents connected 45 distinct Concepts to 15 Series. The browser showed 43 hexagram links across 16 folder rows, including 13 ellipses. Checks covered sorting, filtering beyond the first three titles, the selected folder across pane widths, the same Concept in two rows, Back to Context and opening the original Concept in Source. No document was saved.
+
 ## Series and Galleries retirement
 
 On 15 December 2026 the expanded [Project Notes index](../reference/Collections_And_Books.md#project-notes) took over the standalone Series and Galleries report. The report registration, view, styles, GET route and separate numeric Works sort were removed. Gallery titles still show direct Work counts. The confirmed Delete removed the single report host and its Index entry. The exclusion was removed and Docs Media was refreshed. The deletion was queued for publication. No Publish or Search rebuild ran.

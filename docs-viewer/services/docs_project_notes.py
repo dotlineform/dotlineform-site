@@ -20,7 +20,7 @@ from catalogue.catalogue_report_inputs import read_work_sources  # noqa: E402
 from catalogue.catalogue_shared_changes import RELATIONSHIP_REPORT  # noqa: E402
 from docs_json_files import load_json_object, render_json  # noqa: E402
 from docs_local_links import encode_relative_target  # noqa: E402
-from docs_workspace_config import load_docs_workspace_config, location_child, select_workspace_stage  # noqa: E402
+from docs_workspace_config import ArtifactLocation, load_docs_workspace_config, location_child, select_workspace_stage  # noqa: E402
 from studio.shared.python.projects_directories import list_projects_directory  # noqa: E402
 
 
@@ -36,6 +36,35 @@ def read_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
     return {"ok": True, "metadata": metadata}
 
 
+def _context_document(record: dict[str, Any], links_directory: ArtifactLocation) -> dict[str, Any]:
+    """Combine authored Catalogue targets with this Context document's saved edges."""
+    doc_id = record["doc_id"]
+    catalogue = record.get("catalogue_targets", {})
+    work_ids = set(catalogue.get("work_ids", []))
+    concept_ids = set()
+    path = location_child(links_directory, Path(f"{doc_id}.json")).path
+    try:
+        links = load_json_object(path, f"Context links for {doc_id}")
+    except FileNotFoundError:
+        # Build creates an endpoint only once the document has a relationship.
+        pass
+    else:
+        for edge in links["outgoing"]:
+            if edge["collection"] == "catalogue":
+                work_ids.add(edge["doc_id"])
+            elif edge["collection"] == "concepts":
+                concept_ids.add(edge["doc_id"])
+        concept_ids.update(edge["doc_id"] for edge in links["incoming"] if edge["collection"] == "concepts")
+    return {
+        "doc_id": doc_id, "title": record["title"],
+        "targets": [
+            *({"kind": "catalogue-gallery", "id": key} for key in catalogue.get("gallery_ids", [])),
+            *({"kind": "catalogue-work", "id": key} for key in sorted(work_ids)),
+        ],
+        "concept_ids": sorted(concept_ids),
+    }
+
+
 def refresh_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
     """Gather the current inputs once, then save and return the same snapshot.
 
@@ -46,13 +75,19 @@ def refresh_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
     """
     workspace = load_docs_workspace_config(repo_root)
     working = select_workspace_stage(workspace, "working")
-    collection = next((item for item in working.collections if item.collection == "context"), None)
-    if collection is None:
-        raise ValueError("Docs Viewer collection is not configured: context")
-    context_documents = collection.generated.documents.location
-    manifest = load_json_object(
-        location_child(context_documents, Path("manage-manifest.json")).path, "Context Manage manifest"
-    )
+    owners = {item.collection: item.generated.documents.location for item in working.collections}
+
+    def manage_manifest(collection: str) -> dict[str, Any]:
+        if collection not in owners:
+            raise ValueError(f"Docs Viewer collection is not configured: {collection}")
+        path = location_child(owners[collection], Path("manage-manifest.json")).path
+        return load_json_object(path, f"{collection} Manage manifest")
+
+    context = manage_manifest("context")
+    concepts = manage_manifest("concepts")
+    links = location_child(working.generated.documents.location, Path("links-by-id"))
+    documents = [_context_document(record, links) for record in context["docs"]]
+    linked_ids = {key for doc in documents for key in doc["concept_ids"]}
 
     listing = list_projects_directory("projects")
     folders = []
@@ -65,28 +100,18 @@ def refresh_project_notes_metadata(repo_root: Path) -> dict[str, Any]:
         relationships = load_json_object(relationship_path, "Series–Gallery relationships")
     except (OSError, UnicodeError, ValueError) as error:
         raise ValueError("Series–Gallery data is unavailable or invalid. Run Catalogue relationship maintenance.") from error
-    documents = []
-    for record in manifest["docs"]:
-        payload = load_json_object(
-            location_child(context_documents, Path("by-id") / f"{record['doc_id']}.json").path, "Context document"
-        )
-        targets = set()
-        for reference in payload.get("catalogue", {}).get("references", []):
-            target = reference["target"]
-            if target["kind"] != "document":
-                targets.add((target["kind"], target["id"]))
-            elif target["collection"] == "catalogue":
-                targets.add(("catalogue-work", target["id"]))
-            if "work_id" in reference:
-                targets.add(("catalogue-work", reference["work_id"]))
-        documents.append({
-            "doc_id": record["doc_id"], "title": record["title"],
-            "targets": [{"kind": kind, "id": identity} for kind, identity in sorted(targets)],
-        })
     metadata = {
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "folders": folders,
         "documents": documents,
+        "concepts": {
+            record["doc_id"]: {
+                "title": record["title"],
+                "glyph": concepts["hexagrams"][str(record["hexagram_number"])]["glyph"]
+                if "hexagram_number" in record else None,
+            }
+            for record in concepts["docs"] if record["doc_id"] in linked_ids
+        },
         "works": [
             {"work_id": work_id, **{
                 key: record[key] for key in ("project_folder", "series_id") if key in record

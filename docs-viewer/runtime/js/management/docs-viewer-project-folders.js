@@ -9,15 +9,14 @@ function compareDocuments(left, right) {
 }
 
 /** Join the saved Project Notes snapshot once on open or Refresh. Each folder
- * has at most one Series. Folders sharing a Series share its Galleries and Context.
- * @param {Object} inputs Top-level folders, Catalogue relationships and Context targets.
- * @param {(docId: string) => string} documentHref Context viewer URL owner.
+ * has at most one Series. Folders sharing a Series share its Galleries, Context and Concepts.
+ * @param {Object} inputs Top-level folders, Catalogue relationships, Context targets and Concepts.
  * @param {Intl.Collator} collator Project index title order.
  */
-export function buildProjectFolders(inputs, documentHref, collator) {
+export function buildProjectFolders(inputs, collator) {
   const rows = inputs.folders.map(folder => ({
     folder: { label: folder.label, localTarget: folder.local_target },
-    documents: [], galleries: []
+    documents: [], galleries: [], concepts: []
   }));
   const foldersByName = new Map(rows.map(row => [row.folder.label, row]));
   const seriesById = new Map();
@@ -26,12 +25,12 @@ export function buildProjectFolders(inputs, documentHref, collator) {
   // membership in a Gallery never establishes a Series–Gallery relationship.
   for (const { series, gallery } of inputs.series_galleries) {
     if (!series) {
-      rows.push({ galleries: [gallery], documents: [] });
+      rows.push({ galleries: [gallery], documents: [], concepts: [] });
       continue;
     }
     const id = series.series_id;
     if (!seriesById.has(id)) {
-      seriesById.set(id, { series: { seriesId: id, title: series.title }, galleries: [], documents: [] });
+      seriesById.set(id, { series: { seriesId: id, title: series.title }, galleries: [], documents: [], concepts: [] });
     }
     if (gallery) {
       seriesById.get(id).galleries.push(gallery);
@@ -62,14 +61,23 @@ export function buildProjectFolders(inputs, documentHref, collator) {
       if (!group) continue;
       document ??= {
         docId: record.doc_id, title: record.title, sortTitle: record.title.toLowerCase(),
-        href: documentHref(record.doc_id)
+        conceptIds: record.concept_ids
       };
       group.documents.push(document);
     }
   }
+  // A single Context can bring the same Concepts to many Series. Prepare the
+  // linked Concepts in title order once and share those entries across rows.
+  const concepts = Object.entries(inputs.concepts)
+    .map(([docId, concept]) => ({ docId, ...concept }))
+    .sort((a, b) => collator.compare(a.title, b.title));
   for (const [id, group] of seriesById) {
     group.documents.sort(compareDocuments);
     group.galleries.sort((a, b) => collator.compare(a.title, b.title));
+    if (group.documents.length) {
+      const ids = new Set(group.documents.flatMap(doc => doc.conceptIds));
+      for (const concept of concepts) if (ids.has(concept.docId)) group.concepts.push(concept);
+    }
     if (!matched.has(id)) rows.push(group);
   }
   return { rows, seriesIdByWork };
