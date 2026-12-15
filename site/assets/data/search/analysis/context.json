@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-fda9942447597a954c33aa3b80875834",
-    "generated_at_utc": "2026-12-14T11:22:04Z",
+    "version": "blake2b-cb245bee834e652aa7d7c2c28d3cad5c",
+    "generated_at_utc": "2026-12-15T17:19:32Z",
     "count": 8
   },
   "fields": [
@@ -52,8 +52,8 @@
     {
       "id": "d-20260801-212422-df11f3",
       "title": "3 symbols",
-      "last_updated": "2026-12-13",
-      "display_meta": "2026-12-13 • Context",
+      "last_updated": "2026-12-14",
+      "display_meta": "2026-12-14 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -116,11 +116,6 @@
         5
       ]
     },
-    "3rd": {
-      "body": [
-        4
-      ]
-    },
     "64.bin": {
       "code": [
         5
@@ -148,11 +143,6 @@
       "body": [
         6,
         7
-      ]
-    },
-    "absolute": {
-      "body": [
-        4
       ]
     },
     "absorbs": {
@@ -191,6 +181,11 @@
         6
       ]
     },
+    "acquired": {
+      "body": [
+        4
+      ]
+    },
     "across": {
       "body": [
         3,
@@ -198,6 +193,11 @@
       ]
     },
     "act": {
+      "body": [
+        4
+      ]
+    },
+    "acting": {
       "body": [
         4
       ]
@@ -1145,11 +1145,6 @@
         6
       ]
     },
-    "checked": {
-      "body": [
-        4
-      ]
-    },
     "ching": {
       "summary": [
         3
@@ -1576,6 +1571,11 @@
         5
       ]
     },
+    "counted": {
+      "body": [
+        4
+      ]
+    },
     "create": {
       "body": [
         0,
@@ -1805,11 +1805,6 @@
         5
       ]
     },
-    "desktop": {
-      "body": [
-        4
-      ]
-    },
     "detailed": {
       "body": [
         0
@@ -2024,11 +2019,6 @@
     "down": {
       "body": [
         6
-      ]
-    },
-    "downloaded": {
-      "body": [
-        4
       ]
     },
     "draw": {
@@ -2386,6 +2376,11 @@
     "extant": {
       "body": [
         7
+      ]
+    },
+    "extended": {
+      "body": [
+        4
       ]
     },
     "eyes": {
@@ -2815,6 +2810,11 @@
         6
       ]
     },
+    "generated": {
+      "body": [
+        4
+      ]
+    },
     "generating": {
       "body": [
         5
@@ -2900,11 +2900,6 @@
     "good": {
       "body": [
         0
-      ]
-    },
-    "google": {
-      "body": [
-        4
       ]
     },
     "gr": {
@@ -3302,6 +3297,9 @@
       ]
     },
     "images": {
+      "heading": [
+        4
+      ],
       "body": [
         3,
         4
@@ -3463,6 +3461,11 @@
         0
       ]
     },
+    "internet": {
+      "body": [
+        4
+      ]
+    },
     "interprets": {
       "body": [
         6
@@ -3521,6 +3524,7 @@
     },
     "its": {
       "body": [
+        4,
         5,
         6,
         7
@@ -4475,18 +4479,12 @@
     },
     "non": {
       "body": [
-        4,
         7
       ]
     },
     "non-linear": {
       "body": [
         7
-      ]
-    },
-    "non-self": {
-      "body": [
-        4
       ]
     },
     "nonetheless": {
@@ -4520,7 +4518,6 @@
     },
     "number": {
       "body": [
-        4,
         5,
         6
       ]
@@ -5150,6 +5147,11 @@
         7
       ]
     },
+    "predominately": {
+      "body": [
+        4
+      ]
+    },
     "premonition": {
       "body": [
         0
@@ -5211,7 +5213,6 @@
     },
     "produce": {
       "body": [
-        4,
         5
       ]
     },
@@ -5978,8 +5979,7 @@
     },
     "self": {
       "body": [
-        3,
-        4
+        3
       ]
     },
     "sense": {
@@ -7125,11 +7125,6 @@
       "body": [
         5,
         6
-      ]
-    },
-    "typed": {
-      "body": [
-        4
       ]
     },
     "ultimately": {

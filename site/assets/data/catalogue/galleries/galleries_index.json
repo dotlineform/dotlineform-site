@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-12T19:57:50Z"
+    "generated_at_utc": "2026-12-14T21:58:10Z"
   },
   "galleries": {
     "001": {
@@ -564,10 +564,6 @@
       "gallery_id": "290",
       "title": "state of mind (source)"
     },
-    "307": {
-      "gallery_id": "307",
-      "title": "100 hands"
-    },
     "308": {
       "gallery_id": "308",
       "title": "moments"
@@ -863,6 +859,10 @@
     "385": {
       "gallery_id": "385",
       "title": "lipseyes"
+    },
+    "386": {
+      "gallery_id": "386",
+      "title": "a lovely residue"
     }
   }
 }

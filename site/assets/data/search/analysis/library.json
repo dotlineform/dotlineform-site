@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-21f87c4e9709aef174624230d7850bd9",
-    "generated_at_utc": "2026-11-29T12:21:25Z",
+    "version": "blake2b-49004f673198a15d20eb73579b96055f",
+    "generated_at_utc": "2026-12-15T17:19:32Z",
     "count": 434
   },
   "fields": [
@@ -3646,8 +3646,8 @@
     {
       "id": "d-20261124-173514-106db4",
       "title": "Tao as a symbol for nature and essence",
-      "last_updated": "2026-11-24",
-      "display_meta": "2026-11-24 • Library",
+      "last_updated": "2026-12-14",
+      "display_meta": "2026-12-14 • Library",
       "collection": "library",
       "report_doc_id": "d-20260809-130120-870cc2",
       "collection_title": "Library"

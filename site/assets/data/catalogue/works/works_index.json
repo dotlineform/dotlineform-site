@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-12T23:27:39Z"
+    "generated_at_utc": "2026-12-14T21:58:10Z"
   },
   "works": {
     "00001": {
@@ -21527,6 +21527,26 @@
     "05450": {
       "work_id": "05450",
       "title": "doll still life 1 (mesh)"
+    },
+    "05451": {
+      "work_id": "05451",
+      "title": "100 grasping hands"
+    },
+    "05452": {
+      "work_id": "05452",
+      "title": "a lovely residue"
+    },
+    "05453": {
+      "work_id": "05453",
+      "title": "a lovely residue (detail 1)"
+    },
+    "05454": {
+      "work_id": "05454",
+      "title": "a lovely residue (detail 2)"
+    },
+    "05455": {
+      "work_id": "05455",
+      "title": "a lovely residue (life form)"
     }
   }
 }

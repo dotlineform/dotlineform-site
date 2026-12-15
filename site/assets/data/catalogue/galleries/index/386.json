@@ -1,0 +1,29 @@
+{
+  "header": {
+    "schema": "gallery_record_v3",
+    "generated_at_utc": "2026-12-14T21:58:10Z",
+    "gallery_id": "386"
+  },
+  "gallery": {
+    "gallery_id": "386",
+    "title": "a lovely residue"
+  },
+  "member_works": [
+    {
+      "work_id": "05452",
+      "title": "a lovely residue"
+    },
+    {
+      "work_id": "05453",
+      "title": "a lovely residue (detail 1)"
+    },
+    {
+      "work_id": "05454",
+      "title": "a lovely residue (detail 2)"
+    },
+    {
+      "work_id": "05455",
+      "title": "a lovely residue (life form)"
+    }
+  ]
+}

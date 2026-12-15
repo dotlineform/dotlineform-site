@@ -1,0 +1,88 @@
+{
+  "doc_id": "05452",
+  "title": "a lovely residue",
+  "added_date": "2026-12-14 21:58:17",
+  "last_updated": "2026-12-14 21:58:17",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05452"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "004",
+      "entry": {
+        "metadata_lines": [
+          "2025",
+          "mixed media on paper",
+          "59.4 × 42 cm",
+          "",
+          "cat. 05452"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "a lovely residue",
+        "width_px": 2034,
+        "height_px": 2874,
+        "version": 1,
+        "default": "05452-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05452-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05452-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05452-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05452-primary-1600.webp",
+      "galleries": [
+        {
+          "id": "386",
+          "label": "a lovely residue",
+          "relation": "direct"
+        },
+        {
+          "id": "004",
+          "label": "body",
+          "relation": "series"
+        },
+        {
+          "id": "183",
+          "label": "body residue",
+          "relation": "series"
+        },
+        {
+          "id": "334",
+          "label": "body monoprint",
+          "relation": "series"
+        },
+        {
+          "id": "335",
+          "label": "2 bodies",
+          "relation": "series"
+        },
+        {
+          "id": "336",
+          "label": "body curves",
+          "relation": "series"
+        }
+      ]
+    }
+  }
+}

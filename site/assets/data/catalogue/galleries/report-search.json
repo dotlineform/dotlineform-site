@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_gallery_report_search_v1",
-    "generated_at_utc": "2026-12-12T23:27:39Z"
+    "generated_at_utc": "2026-12-14T21:58:10Z"
   },
   "galleries": {
     "001": "10,000",
@@ -144,7 +144,6 @@
     "253": "form space 1 (noise particles)",
     "282": "poa 1 (map 1-500) (selected source)",
     "290": "state of mind (source)",
-    "307": "100 hands",
     "308": "moments",
     "309": "nerve abattoir",
     "310": "particle signals",
@@ -218,7 +217,8 @@
     "382": "body form",
     "383": "bird nature",
     "384": "bird nature symbols",
-    "385": "lipseyes"
+    "385": "lipseyes",
+    "386": "a lovely residue"
   },
   "gallery_ids_by_work": {
     "00001": [
@@ -16450,6 +16450,18 @@
     ],
     "05450": [
       "037"
+    ],
+    "05452": [
+      "386"
+    ],
+    "05453": [
+      "386"
+    ],
+    "05454": [
+      "386"
+    ],
+    "05455": [
+      "386"
     ]
   },
   "presentation_by_gallery": {
@@ -16706,6 +16718,7 @@
     "382": "2026-12-10",
     "383": "2026-12-12",
     "384": "2026-12-12",
-    "385": "2026-12-12"
+    "385": "2026-12-12",
+    "386": "2026-12-14"
   }
 }

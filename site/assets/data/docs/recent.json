@@ -1,8 +1,14 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-13T15:21:00Z",
+  "generated_at": "2026-12-15T17:19:32Z",
   "docs": [
+    {
+      "kind": "catalogue-gallery",
+      "id": "386",
+      "title": "a lovely residue",
+      "timestamp": "2026-12-14"
+    },
     {
       "kind": "catalogue-gallery",
       "id": "383",
@@ -117,12 +123,6 @@
       "kind": "catalogue-gallery",
       "id": "370",
       "title": "natural kaleidoscope",
-      "timestamp": "2026-12-06"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "371",
-      "title": "rain",
       "timestamp": "2026-12-06"
     }
   ]

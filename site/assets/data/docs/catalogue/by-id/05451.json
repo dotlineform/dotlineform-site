@@ -1,0 +1,57 @@
+{
+  "doc_id": "05451",
+  "title": "100 grasping hands",
+  "added_date": "2026-12-14 21:26:48",
+  "last_updated": "2026-12-14 21:26:48",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "05451"
+        },
+        "presentation": "entry",
+        "options": {}
+      }
+    ],
+    "work": {
+      "series_id": "197",
+      "entry": {
+        "metadata_lines": [
+          "2023",
+          "pen on paper",
+          "59.4 × 42 cm",
+          "",
+          "cat. 05451"
+        ],
+        "resources": []
+      },
+      "image": {
+        "alt": "100 grasping hands",
+        "width_px": 2148,
+        "height_px": 2765,
+        "version": 1,
+        "default": "05451-primary-800.webp",
+        "candidates": [
+          {
+            "identity": "05451-primary-800.webp",
+            "width_px": 800
+          },
+          {
+            "identity": "05451-primary-1200.webp",
+            "width_px": 1200
+          },
+          {
+            "identity": "05451-primary-1600.webp",
+            "width_px": 1600
+          }
+        ]
+      },
+      "full_image": "05451-primary-1600.webp",
+      "galleries": []
+    }
+  }
+}
