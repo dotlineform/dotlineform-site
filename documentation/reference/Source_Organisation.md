@@ -119,14 +119,16 @@ Each registered collection requires an extensionless `icon` filename stem in `do
 | Collection | Display title | `icon` |
 | --- | --- | --- |
 | `context` | Context | `dlf-context` |
-| `themes` | Themes | `shapes` |
+| `themes` | Themes | `dlf-theme` |
 | `concepts` | Concepts | `dlf-concept` |
 | `moments` | Moments | `dlf-moment` |
 | `catalogue` | Catalogue | `dlf-catalogue` |
 
 The browser configuration projects `icon` and `report_host_doc_id` for every collection in both local and public readers. The Index panel matches the exact report host to its configured collection and renders that SVG using the existing list-icon mask, size and colour. It needs no document, collection-manifest or relationship read to select artwork. Report host IDs must be unique in the browser mapping; missing configuration fails visibly. Collection SVG icons and independent document thumbnail copies have separate owners.
 
-The builder's `write_browser_config` owner regenerates local/public reader settings from the checked workspace configuration. Icon/config changes require those settings to be regenerated and public artwork to be registered in `site-tools/config/site-code-update.json` and projected with `bin/site-code-update`. They do not require document or Search rebuilds. The proposed [Related Links](Related_Links.md) builder can later read the same collection `icon` and use the inline-icon renderer; ordinary related-link targets use the selected `dlf-doc` artwork. That directive is not implemented by this slice.
+When a collection's icon filename changes, regenerate both reader settings from the workspace configuration with `write_browser_config`. Register the public artwork in `site-tools/config/site-code-update.json` and project it with `bin/site-code-update`.
+
+[Related Links](Related_Links.md) and inline document links with icons embed the SVG in the generated document. When the filename or artwork changes, regenerate the affected documents so the next Publish carries the new icon. Search does not need rebuilding.
 
 ## Collection Deliveries
 
