@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="218" viewBox="0 0 760 218" role="img" aria-labelledby="title desc">
+  <title id="title">A layer fades as other stars come forward</title>
+  <desc id="desc">The same doll star at three different moments, drawn at full, half and quarter opacity. All four lines, the centre and its spokes fade together.</desc>
+  <style>
+    text { font: 17px Helvetica, Arial, sans-serif; fill: #202a2e }
+    .name { font-weight: bold }
+    .note { font-size: 14px; fill: #526164 }
+    .edge { stroke: #425156; stroke-width: 1.45; fill: none }
+    .spoke { stroke: #202a2e; stroke-width: 2; fill: #faf9f6 }
+    .centre { fill: #202a2e }
+    .accent { fill: #b33e1a }
+  </style>
+  <rect width="760" height="218" fill="#faf9f6"/>
+  <defs>
+    <g id="doll">
+      <path class="edge" d="M533 39L550 140 694 108 M458 231L550 140 639 225"/>
+      <circle class="spoke" cx="533" cy="39" r="7"/>
+      <circle class="spoke" cx="694" cy="108" r="7"/>
+      <circle class="spoke" cx="458" cy="231" r="7"/>
+      <circle class="spoke" cx="639" cy="225" r="11"/>
+      <circle class="spoke" cx="639" cy="225" r="6"/>
+      <circle class="centre" cx="550" cy="140" r="12"/>
+    </g>
+  </defs>
+  <g transform="translate(112 104) scale(.69) translate(-550 -140)">
+    <use href="#doll"/>
+    <use href="#doll" x="365" opacity=".5"/>
+    <use href="#doll" x="730" opacity=".25"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="128" y="194">Current · 100%</text>
+    <text x="380" y="194">One step back · 50%</text>
+    <text x="632" y="194">Two steps back · 25%</text>
+  </g>
+</svg>

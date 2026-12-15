@@ -63,7 +63,7 @@ def refresh_project_state_metadata(repo_root: Path) -> dict[str, Any]:
     folders = []
     for record in listing["directories"]:
         key = record["source_directory"]
-        if not record["label"].startswith("."):
+        if not record["label"].startswith((".", "_")):
             folders.append({"key": key, "local_target": encode_relative_target(key)})
     works = read_catalogue_report_input(workspace.catalogue.working, WORK_SOURCES_PATH)
     series = read_catalogue_report_input(workspace.catalogue.working, SERIES_PATH)

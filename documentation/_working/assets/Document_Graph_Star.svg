@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="248" viewBox="0 0 760 248" role="img" aria-labelledby="title desc">
+  <title id="title">Three stars at the same scale</title>
+  <desc id="desc">The Moment has one connection. The Context essay doll has four. Doll components has 66 document connections and three Gallery destinations. The doubled circles mark Galleries.</desc>
+  <style>
+    text { font: 17px Helvetica, Arial, sans-serif; fill: #202a2e }
+    .name { font-weight: bold }
+    .note { font-size: 14px; fill: #526164 }
+    .edge { stroke: #425156; stroke-width: 1.45; fill: none }
+    .spoke { stroke: #202a2e; stroke-width: 2; fill: #faf9f6 }
+    .centre { fill: #202a2e }
+    .accent { fill: #b33e1a }
+  </style>
+  <rect width="760" height="248" fill="#faf9f6"/>
+  <defs>
+    <g id="ray">
+      <path stroke="#425156" stroke-width=".85" d="M0 0V-75"/>
+      <circle cx="0" cy="-75" r="2.2" fill="#faf9f6" stroke="#202a2e" stroke-width="1.2"/>
+    </g>
+    <!-- One third of a circle contains 22 document spokes and one Gallery. -->
+    <g id="sector">
+      <use href="#ray"/>
+      <circle cx="0" cy="-75" r="4.3" fill="none" stroke="#202a2e" stroke-width="1"/>
+      <use href="#ray" transform="rotate(5.217)"/>
+      <use href="#ray" transform="rotate(10.435)"/>
+      <use href="#ray" transform="rotate(15.652)"/>
+      <use href="#ray" transform="rotate(20.870)"/>
+      <use href="#ray" transform="rotate(26.087)"/>
+      <use href="#ray" transform="rotate(31.304)"/>
+      <use href="#ray" transform="rotate(36.522)"/>
+      <use href="#ray" transform="rotate(41.739)"/>
+      <use href="#ray" transform="rotate(46.957)"/>
+      <use href="#ray" transform="rotate(52.174)"/>
+      <use href="#ray" transform="rotate(57.391)"/>
+      <use href="#ray" transform="rotate(62.609)"/>
+      <use href="#ray" transform="rotate(67.826)"/>
+      <use href="#ray" transform="rotate(73.043)"/>
+      <use href="#ray" transform="rotate(78.261)"/>
+      <use href="#ray" transform="rotate(83.478)"/>
+      <use href="#ray" transform="rotate(88.696)"/>
+      <use href="#ray" transform="rotate(93.913)"/>
+      <use href="#ray" transform="rotate(99.130)"/>
+      <use href="#ray" transform="rotate(104.348)"/>
+      <use href="#ray" transform="rotate(109.565)"/>
+      <use href="#ray" transform="rotate(114.783)"/>
+    </g>
+  </defs>
+  <g transform="translate(129 102)">
+    <path class="edge" d="M0 0L60 -45"/>
+    <circle class="spoke" cx="60" cy="-45" r="7"/>
+    <circle class="centre" r="11"/>
+  </g>
+  <g transform="translate(380 102)">
+    <path class="edge" d="M-60 -45L60 45M-45 60L45 -60"/>
+    <circle class="spoke" cx="-60" cy="-45" r="7"/>
+    <circle class="spoke" cx="45" cy="-60" r="7"/>
+    <circle class="spoke" cx="-45" cy="60" r="7"/>
+    <circle class="spoke" cx="60" cy="45" r="10"/>
+    <circle class="spoke" cx="60" cy="45" r="5"/>
+    <circle class="centre" r="11"/>
+  </g>
+  <g transform="translate(631 102)">
+    <use href="#sector"/>
+    <use href="#sector" transform="rotate(120)"/>
+    <use href="#sector" transform="rotate(240)"/>
+    <circle class="centre" r="11"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="name" x="129" y="203">the watch keeper</text>
+    <text class="note" x="129" y="226">1 Work</text>
+    <text class="name" x="380" y="203">doll</text>
+    <text class="note" x="380" y="226">3 documents · 1 Gallery</text>
+    <text class="name" x="631" y="203">doll components</text>
+    <text class="note" x="631" y="226">66 documents · 3 Galleries</text>
+  </g>
+</svg>

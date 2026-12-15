@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="439" viewBox="0 0 760 439" role="img" aria-labelledby="title desc">
+  <title id="title">One Concept in two planes</title>
+  <desc id="desc">The three stars of doll components, catalyst and doll lie on separate planes. An orange line joins the two occurrences of fragment, crossing the middle plane without touching a node there.</desc>
+  <style>
+    text { font: 17px Helvetica, Arial, sans-serif; fill: #202a2e }
+    .name { font-weight: bold }
+    .note { font-size: 14px; fill: #526164 }
+    .plane { stroke: #c3cccb; fill: #edf0ee }
+    .edge { fill: none; stroke: #425156; stroke-width: 1.5 }
+    .spoke { fill: #faf9f6; stroke: #202a2e; stroke-width: 1.8 }
+    .accent { fill: #b33e1a }
+  </style>
+  <rect width="760" height="439" fill="#faf9f6"/>
+  <g id="doll">
+    <text x="24" y="37" class="note">Layer 3</text>
+    <text x="24" y="60" class="name">doll</text>
+    <polygon points="214,22 708,60 624.3,141 130.3,103" class="plane"/>
+    <path class="edge" d="M528.1 91.5L548.4 60.4 M528.1 91.5L631.6 89.1 M528.1 91.5L440.1 114.2 M528.1 91.5L559.6 121.5"/>
+    <circle cx="528.1" cy="91.5" r="9" fill="#202a2e"/>
+    <circle cx="548.4" cy="60.4" r="5" class="spoke"/>
+    <circle cx="631.6" cy="89.1" r="5" class="spoke"/>
+    <circle cx="440.1" cy="114.2" r="5" class="spoke"/>
+    <circle cx="559.6" cy="121.5" r="8" class="spoke"/>
+    <circle cx="559.6" cy="121.5" r="4" class="spoke"/>
+  </g>
+  <g id="catalyst">
+    <text x="24" y="172" class="note">Layer 2</text>
+    <text x="24" y="195" class="name">catalyst</text>
+    <polygon points="214,157 708,195 624.3,276 130.3,238" class="plane"/>
+    <path class="edge" d="M436.2 200L361.4 179.3 M436.2 200L528.1 226.5"/>
+    <circle cx="436.2" cy="200" r="9" fill="#202a2e"/>
+    <circle cx="361.4" cy="179.3" r="5" class="spoke"/>
+    <circle cx="528.1" cy="226.5" r="5" class="spoke"/>
+  </g>
+  <g id="doll-components">
+    <text x="24" y="307" class="note">Layer 1</text>
+    <text x="24" y="330" class="name">doll components</text>
+    <polygon points="214,292 708,330 624.3,411 130.3,373" class="plane"/>
+    <path class="edge" d="M298 343.8L213.5 337.3 M298 343.8L246.1 313.9 M298 343.8L234.5 370.6 M298 343.8L353.2 374.6 M298 343.8L436.2 335"/>
+    <circle cx="298" cy="343.8" r="9" fill="#202a2e"/>
+    <circle cx="213.5" cy="337.3" r="5" class="spoke"/>
+    <circle cx="246.1" cy="313.9" r="5" class="spoke"/>
+    <circle cx="234.5" cy="370.6" r="5" class="spoke"/>
+    <circle cx="353.2" cy="374.6" r="5" class="spoke"/>
+    <circle cx="436.2" cy="335" r="5" class="spoke"/>
+  </g>
+  <g fill="none" stroke="#b33e1a">
+    <path d="M353.2 374.6L631.6 89.1" stroke-width="2.4"/>
+    <circle cx="353.2" cy="374.6" r="11" stroke-width="1.4"/>
+    <circle cx="631.6" cy="89.1" r="11" stroke-width="1.4"/>
+  </g>
+  <circle cx="353.2" cy="374.6" r="6" class="accent"/>
+  <circle cx="631.6" cy="89.1" r="6" class="accent"/>
+  <text x="646" y="40" class="accent name" text-anchor="middle">fragment</text>
+  <text x="373" y="383" class="accent name">fragment</text>
+</svg>
