@@ -17041,7 +17041,7 @@
       "series_id": "048",
       "project_folder": "entangled form",
       "project_filename": "entangled form.jpg",
-      "media_version": 1,
+      "media_version": 2,
       "image_staged": false,
       "title": "entangled form",
       "width_cm": 42,
@@ -17050,15 +17050,15 @@
       "year_display": "2023",
       "medium": "ink and paint on paper",
       "storage_location": "framed",
-      "width_px": 1855,
-      "height_px": 1855
+      "width_px": 4960,
+      "height_px": 7086
     },
     "01045": {
       "work_id": "01045",
       "series_id": "048",
       "project_folder": "entangled form",
       "project_filename": "entangled form'.jpg",
-      "media_version": 1,
+      "media_version": 2,
       "image_staged": false,
       "title": "entangled form'",
       "width_cm": 42,
@@ -17067,8 +17067,8 @@
       "year_display": "2023",
       "medium": "ink and paint on paper",
       "storage_location": "framed",
-      "width_px": 1787,
-      "height_px": 1787
+      "width_px": 4960,
+      "height_px": 7086
     },
     "01046": {
       "work_id": "01046",
