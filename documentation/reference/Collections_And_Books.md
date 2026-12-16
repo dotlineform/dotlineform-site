@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-12-15"
+last_updated: "2026-12-16"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -53,11 +53,13 @@ The index starts in project name order. Select a heading to sort ascending (▲)
 | --- | --- |
 | Thumbnail | Click the image to select the project just as you would by name. The unlabelled column shows the first starred Work in the Series, in saved Selected Documents order. It stays blank when the Series has no starred Work. |
 | Project | Click anywhere in the cell to read the note. For a project with several notes, such as *nerve (2)*, compact view offers a choice of titles. Expanded view opens the first note or keeps the current note if it belongs to that project. A muted name opens *no Project Note for this folder*. |
-| Series | Hover over the icon to see the Series name. Open it to edit the Series in a new Studio tab. An empty cell means no Series matched. |
+| Series | Hover over the icon to see the Series name. Click to browse its Works in Studio. An empty cell means no Series matched. |
 | Notes | Each file-and-pen icon opens one note. Hover to see its title. For projects with several notes, a border marks the open note. Select mode adds a checkbox beside each icon. A folder with a blank Notes cell has no note yet. |
 | Galleries | Each title opens [Media View](Catalogue_Media_View.md#gallery-presentations). The number in parentheses counts Works directly assigned to that Gallery, including zero. **Back to document** returns to the same note or empty folder. Sort by title to bring empty cells to the top. |
 | Context | Click a title to read or edit the Context document beside the Project Notes index. |
 | Concepts | Click a hexagram to open the Concept beside the index. Hover over a hexagram for its title or the ellipsis for the full count. The Concept heading sorts by the number of distinct Concepts, with gaps first in ascending order. |
+
+The first Series click opens a Studio tab. Further clicks reuse that tab and switch the Series list without reloading Studio. The open Work and any unsaved edits stay in place. Command-click opens a separate tab. If you close the remembered tab or reload Docs Viewer, the next ordinary click opens a new one. Project Notes leaves independently opened Studio tabs alone.
 
 When a Context document or Concept appears against several projects, the highlight and Finder button follow the row you clicked. **Source** edits the original document. Browser Back returns to the preceding document or empty folder and restores the selection. Click a note icon to return to a Project Note. Opening the link in a new tab or reloading its URL opens the document in its own collection. At narrow screen widths the document opens on its own.
 

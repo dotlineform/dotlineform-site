@@ -271,7 +271,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
   }
 
   function selectTarget(kind, id) {
-    if (busy()) return;
+    if (busy()) return false;
     setBrowseTarget({ kind, id });
     status.textContent = "";
     delete status.dataset.state;
@@ -279,6 +279,26 @@ export function createWorkSeriesBrowser(state, elements, options) {
     syncAvailability();
     renderMembers();
     members.scrollTop = 0;
+    return true;
+  }
+
+  /** Give only the local opening page a port for browsing saved Series.
+   * The port carries no Work selection, draft changes or Save commands. */
+  function connectProjectNotes() {
+    if (!window.opener || !document.referrer) return;
+    const source = new URL(document.referrer);
+    if (source.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(source.hostname)) return;
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = ({ data: id }) => {
+      if (id === getSelectedSeriesId()) return;
+      if (!state.seriesById.has(id)) {
+        status.textContent = "Series not found in Studio.";
+      } else if (!selectTarget("series", id)) {
+        status.textContent = "Studio is busy. Select the Series again when it finishes.";
+      } else return;
+      status.dataset.state = "error";
+    };
+    window.opener.postMessage("studio-series-browser", source.origin, [port2]);
   }
 
   async function changeDefinition(create = false) {
@@ -395,6 +415,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
   }
 
   sync();
+  connectProjectNotes();
   return {
     sync,
     /** Select a known Series for browsing without opening a Work or changing its draft. */

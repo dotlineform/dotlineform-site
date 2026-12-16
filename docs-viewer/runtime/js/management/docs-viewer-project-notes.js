@@ -106,11 +106,42 @@ function indexControls(root, scrollBody, expand, noteIcon) {
   return { actions, refresh, search, field, status, body, finder, headings };
 }
 
+/** Keep one editor for the lifetime of this pane. The first Series travels
+ * in the URL. During startup only the latest subsequent choice matters. */
+function bindStudioSeriesLinks(body, setStatus) {
+  let editor;
+  window.addEventListener("message", event => {
+    if (!editor || event.source !== editor.tab || event.origin !== editor.origin
+      || event.data !== "studio-series-browser" || !event.ports[0]) return;
+    editor.port = event.ports[0];
+    if (editor.pendingSeries) {
+      editor.port.postMessage(editor.pendingSeries);
+      editor.pendingSeries = null;
+    }
+  });
+  body.addEventListener("click", event => {
+    const link = event.target.closest("a[data-studio-series]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey
+      || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!editor || editor.tab.closed) {
+      const tab = window.open(link.href, "_blank");
+      if (tab) editor = { tab, origin: link.origin };
+      else setStatus("The Studio tab was blocked. Allow popups and retry.", true);
+      return;
+    }
+    if (editor.port) editor.port.postMessage(link.dataset.studioSeries);
+    else editor.pendingSeries = link.dataset.studioSeries;
+    editor.tab.focus();
+  });
+}
+
 function appendCatalogueLinks(row, studio, seriesCell, galleryCell) {
   if (row.series) {
     const link = element("a", "docsViewerReport__cellLink");
     link.href = studio.forSeries(row.series.seriesId);
-    link.title = "Open " + row.series.title + " in Studio (new tab)";
+    link.dataset.studioSeries = row.series.seriesId;
+    link.title = "Open " + row.series.title + " in Studio";
     link.setAttribute("aria-label", link.title);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -137,6 +168,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   noteIcon.style.maskImage = 'url("' + config.iconUrl + '")';
   const controls = indexControls(reportRoot, scrollBody, expand, noteIcon);
   const { body, search, refresh, status, finder } = controls;
+  bindStudioSeriesLinks(body, settings.setStatus);
   mountLocalFolderLinkActivation(settings);
   let projects = [];
   let seriesIdByWork;
