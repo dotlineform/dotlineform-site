@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-14"
+last_updated: "2026-12-16"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -22,6 +22,8 @@ Choose **Find works…** beside **find work id** to search saved Works by title,
 ## Star a Work
 
 Open one saved Work and use **Star Work** beside **Find works…**. The filled star means the Work belongs to [Selected Documents](Source_Organisation.md#selected-documents). Click it again to **Remove star**. Both actions take effect immediately and leave the current draft and Save state untouched.
+
+When you open Studio by clicking a Series in [Project Notes](Collections_And_Books.md#project-notes), that index updates its thumbnails after each successful star change. The thumbnail follows the first starred Work in each Series. You can switch back to Project Notes and choose another Series without refreshing either tab.
 
 The editor reads the star when you open the Work. If you change it in Docs Manage, reopen the Work in Studio to see that change. For a new Work, complete **Refresh** in Studio and **Regenerate** in Catalogue, then reopen the Work. The star needs its Catalogue document. New and multiple selections have no star action.
 

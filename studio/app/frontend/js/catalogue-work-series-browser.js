@@ -282,23 +282,15 @@ export function createWorkSeriesBrowser(state, elements, options) {
     return true;
   }
 
-  /** Give only the local opening page a port for browsing saved Series.
-   * The port carries no Work selection, draft changes or Save commands. */
-  function connectProjectNotes() {
-    if (!window.opener || !document.referrer) return;
-    const source = new URL(document.referrer);
-    if (source.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(source.hostname)) return;
-    const { port1, port2 } = new MessageChannel();
-    port1.onmessage = ({ data: id }) => {
-      if (id === getSelectedSeriesId()) return;
-      if (!state.seriesById.has(id)) {
-        status.textContent = "Series not found in Studio.";
-      } else if (!selectTarget("series", id)) {
-        status.textContent = "Studio is busy. Select the Series again when it finishes.";
-      } else return;
-      status.dataset.state = "error";
-    };
-    window.opener.postMessage("studio-series-browser", source.origin, [port2]);
+  /** A Series requested by Project Notes may be absent from this editor's loaded list. */
+  function browseRequestedSeries(id) {
+    if (id === getSelectedSeriesId()) return;
+    if (!state.seriesById.has(id)) {
+      status.textContent = "Series not found in Studio.";
+    } else if (!selectTarget("series", id)) {
+      status.textContent = "Studio is busy. Select the Series again when it finishes.";
+    } else return;
+    status.dataset.state = "error";
   }
 
   async function changeDefinition(create = false) {
@@ -415,9 +407,9 @@ export function createWorkSeriesBrowser(state, elements, options) {
   }
 
   sync();
-  connectProjectNotes();
   return {
     sync,
+    browseRequestedSeries,
     /** Select a known Series for browsing without opening a Work or changing its draft. */
     selectSeries: id => selectTarget("series", id),
     /** Return the displayed Series independently of the loaded Work or draft. */

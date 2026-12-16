@@ -69,7 +69,7 @@ The expanded index lists the Galleries for each Series in title order. Only expl
 
 To associate a Gallery with a Series, use [Series view in Studio](Catalogue_Work_Editor.md#gallery-and-series-definitions). Choose the Series, edit the Gallery, check **Relates to all works in this series** and save. Run **Refresh Catalogue** in Studio, then **Refresh projects** in Project Notes.
 
-The thumbnail uses the Catalogue list image at half size (32 × 32 pixels). Changing a Work’s star in the same Manage tab updates the matching rows. After changing stars in Studio, use **Refresh projects** to pick up the latest selection.
+The thumbnail uses the Catalogue list image at half size (32 × 32 pixels). Adding or removing a star in this Manage tab or its remembered Studio tab updates the matching rows as soon as the change is saved. The first starred Work stays visible until you remove its star. The next starred Work then appears, or the cell clears if none remain. Use **Refresh projects** to pick up changes from a separate Studio tab.
 
 The folder icon beside the **Project** heading opens the highlighted row’s top-level folder in Finder. Hover to see the folder name. The button stays available for a selected folder without a note. It is disabled when no folder is selected, the note has no matching folder or the filter hides the row.
 

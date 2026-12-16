@@ -107,13 +107,15 @@ function indexControls(root, scrollBody, expand, noteIcon) {
 }
 
 /** Keep one editor for the lifetime of this pane. The first Series travels
- * in the URL. During startup only the latest subsequent choice matters. */
-function bindStudioSeriesLinks(body, setStatus) {
+ * in the URL. During startup only the latest subsequent choice matters.
+ * Saved stars return on the same port as ordinary Docs star changes. */
+function bindStudioSeriesLinks(body, setStatus, commitDocumentStar) {
   let editor;
   window.addEventListener("message", event => {
     if (!editor || event.source !== editor.tab || event.origin !== editor.origin
       || event.data !== "studio-series-browser" || !event.ports[0]) return;
     editor.port = event.ports[0];
+    editor.port.onmessage = ({ data: change }) => commitDocumentStar(change);
     if (editor.pendingSeries) {
       editor.port.postMessage(editor.pendingSeries);
       editor.pendingSeries = null;
@@ -168,7 +170,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   noteIcon.style.maskImage = 'url("' + config.iconUrl + '")';
   const controls = indexControls(reportRoot, scrollBody, expand, noteIcon);
   const { body, search, refresh, status, finder } = controls;
-  bindStudioSeriesLinks(body, settings.setStatus);
+  bindStudioSeriesLinks(body, settings.setStatus, collectionProvider.commitDocumentStar);
   mountLocalFolderLinkActivation(settings);
   let projects = [];
   let seriesIdByWork;

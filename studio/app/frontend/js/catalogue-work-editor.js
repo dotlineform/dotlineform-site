@@ -363,6 +363,17 @@ function renderWorkStar(state) {
     || state.isSaving || state.isBuilding || state.isDeleting;
 }
 
+/** Project Notes sends Series IDs and receives only completed Work star changes. */
+function connectProjectNotes(browseSeries) {
+  if (!window.opener || !document.referrer) return;
+  const source = new URL(document.referrer);
+  if (source.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(source.hostname)) return;
+  const { port1, port2 } = new MessageChannel();
+  port1.onmessage = ({ data: id }) => browseSeries(id);
+  window.opener.postMessage("studio-series-browser", source.origin, [port2]);
+  return port1;
+}
+
 async function toggleWorkStar(state) {
   if (state.starButton.disabled) return;
   const { currentWorkId, workStar } = state;
@@ -371,6 +382,7 @@ async function toggleWorkStar(state) {
   try {
     const result = await setWorkSelected(currentWorkId, !workStar.selected);
     workStar.selected = result.selected;
+    return result;
   } catch (error) {
     if (state.workStar === workStar) {
       state.messageController.setActionTextWithState(state.statusNode, `Work ${currentWorkId} star failed. ${error.message}`, "error");
@@ -695,6 +707,7 @@ async function init() {
       openWorks: workIds => openSelectedWorks(state, workIds, workSelectionOptions(state)),
       clearWork: () => setEmptySearchMode(state, workRouteStateOptions(state))
     });
+    const projectNotes = connectProjectNotes(state.seriesBrowser.browseRequestedSeries);
     bindWorkEditorEvents(state, {
       bindSelectionControls: () => bindWorkSelectionControls(state, workSelectionOptions(state)),
       renderEditorMessage: () => renderEditorMessage(state),
@@ -705,7 +718,10 @@ async function init() {
       })),
       saveCurrentWork: () => saveCurrentWork(state, workActionOptions(state)),
       refreshCatalogue: () => runCatalogueRefresh(state),
-      toggleStar: () => toggleWorkStar(state),
+      toggleStar: async () => {
+        const change = await toggleWorkStar(state);
+        if (change) projectNotes?.postMessage(change);
+      },
       changePlayback: (control, remove) => runPlaybackAction(state, control, remove),
       deleteCurrentWork: () => deleteCurrentWork(state, workActionOptions(state))
     });
