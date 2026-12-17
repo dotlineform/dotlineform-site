@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_series_galleries_index_v2",
-    "generated_at_utc": "2026-12-14T21:26:43Z"
+    "generated_at_utc": "2026-12-17T21:17:04Z"
   },
   "series_galleries": {
     "001": [
@@ -639,6 +639,10 @@
       {
         "gallery_id": "309",
         "title": "nerve abattoir"
+      },
+      {
+        "gallery_id": "364",
+        "title": "nerve"
       }
     ],
     "106": [

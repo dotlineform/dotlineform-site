@@ -56,6 +56,11 @@
           "id": "309",
           "label": "nerve abattoir",
           "relation": "direct"
+        },
+        {
+          "id": "364",
+          "label": "nerve",
+          "relation": "series"
         }
       ]
     }
