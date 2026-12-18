@@ -254,7 +254,7 @@ def _regenerate(repo_root: Path, *, design_maintenance: bool) -> dict[str, Any]:
                     links_doc_ids=[work_id], build_doc_ids=[work_id], builder=builder,
                     documents=build_documents,
                     publication=document_publication, catalogue_pending=publication,
-                    adopted_works=adopted_works, expand_dependencies=False,
+                    adopted_works=adopted_works,
                 )
                 phase = "publication queue"
                 merge_completed_work_selections(publication, [completed])
@@ -270,7 +270,7 @@ def _regenerate(repo_root: Path, *, design_maintenance: bool) -> dict[str, Any]:
                 repo_root, "catalogue", maintenance_paths, lambda: None, complete_build=True, builder=builder,
                 documents=[build_record(document) for document in documents.values()],
                 publication=document_publication, catalogue_pending=publication,
-                adopted_works=maintenance_adoptions, expand_dependencies=False,
+                adopted_works=maintenance_adoptions,
             )
             phase = "publication queue"
             merge_completed_work_selections(publication, maintenance_completed)

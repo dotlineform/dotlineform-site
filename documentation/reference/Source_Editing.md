@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-15"
+last_updated: "2026-12-18"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -60,7 +60,7 @@ The editor shows **Title** and **Page break** only where supported. A toolbar ac
 
 | Control | Effect in source |
 | --- | --- |
-| **Insert image or link** / **Edit image or link** | Choose an image, an inline link, a Related Links-only reference or a hidden Catalogue association. Place the caret inside a supported token or select it exactly to edit that occurrence. [Using the editor](#insert-image-or-link) |
+| **Insert image or link** / **Edit image or link** | Choose an image, an inline link or a Related Links-only reference. Place the caret inside a supported token or select it exactly to edit that occurrence. [Using the editor](#insert-image-or-link) |
 | **Add file** | Insert or edit an exact download reference. The editor holds a new File until Save. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) |
 | **Insert Concept link** / **Edit Concept link** | Select a Concept and choose **Tile**, **Tile + text**, **Text link**, **Selected text** or **Related Links only**. Place the caret inside a tile, title or Related Links-only Concept reference or select it exactly to change its destination or display. [Concept links](#concept-links) |
 | **Insert panel** / **Edit panel** | Wrap selected Markdown or insert an empty panel. Edit the settings or remove the surrounding markers at the caret. [Panels](#panels) |
@@ -79,9 +79,9 @@ Edit a document’s optional `summary` field in front matter and write its openi
 
 Choose **Insert image or link** on the desktop Source toolbar. With a caret, the editor starts with **Image → Doc image**. With prose selected, it starts with **Inline link → Document** and uses your words as the link text. Change either choice in place.
 
-1. **What do you want to create?** Choose **Image**, **Inline link**, **Related Links only** or **Hidden**. The last two leave the body clear. **Insert related links** separately places the generated section.
+1. **What do you want to create?** Choose **Image**, **Inline link** or **Related Links only**. The last option adds a document, Work or Gallery to the generated list and leaves the body clear. **Insert related links** separately places the generated section.
 2. **What does it describe?** Choose an existing Doc image from the Image Catalogue, a Work or Gallery from the Catalogue collection, or a document. Each search opens in place of the editor. Search Works by title or ID. The results show the title and display year together, for example *kylie structure 1 · 2023*. Click a result and press **Choose**. In a document, Work or Gallery search, you can also use the arrow keys and Enter. Escape returns to the draft. Use **Change…** to replace a selection.
-3. **What does it link to?** A Doc image defaults to [Image detail](Document_Image_Detail.md). Choose **No link** for a static picture, or search for a Work, Gallery or document. A Work image can open the pictured Work in Media View, its Catalogue document, another Work in Media View or a document. Inline and hidden Work references can also name one of the Work’s Galleries. [All source forms](Document_And_Catalogue_References.md#supported-source-forms)
+3. **What does it link to?** A Doc image defaults to [Image detail](Document_Image_Detail.md). Choose **No link** for a static picture, or search for a Work, Gallery or document. A Work image can open the pictured Work in Media View, its Catalogue document, another Work in Media View or a document. An inline Work reference can also name one of the Work’s Galleries. A Related Links-only Work opens the Catalogue document. A Related Links-only Gallery opens Media View. Edit **Row label** for either. [All source forms](Document_And_Catalogue_References.md#supported-source-forms)
 4. **What does it look like?** For an inline link, edit **Link text** and select **Small text** or **Show destination icon** independently. Leave both off for a plain prose link. For an image, **Title** introduces the commentary in semibold at body size. **Caption** sits below the picture in small italic type. **Use Work title and year as caption** shows a read-only preview for the pictured Work. Untick it to edit or clear the caption. Choose **Left** or **Right** for 50%, 33% or Thumbnail and the three [body text layouts](Document_And_Catalogue_References.md#body-text-beside-an-image). Expand **Alt text and summary** for a single Doc image, or **Summary** for a Work.
 
 Type formatting directly in **Summary**. For example, `3<sup>rd</sup>` raises the letters and `H<sub>2</sub>O` lowers the number. Doc images and Work images share the same [image summary formatting](Document_And_Catalogue_References.md#image-summary-formatting).
@@ -99,6 +99,10 @@ The **List title** preview in Living Memory shows the main title only, matching 
 ### Concept links
 
 Choose **Insert Concept link** on the Source toolbar. The 8 × 8 grid reads A–Z down each column, with the symbol, title and Palace colour from the Concepts collection. Click a tile or use the arrow keys to select it. Choose an option beneath the grid, then **Insert link**. The [picker](../../docs-viewer/runtime/js/management/source-editor/concept-link-modal.js) reads the Working Concepts manifest once on first use in this Source session.
+
+Choose **Association** separately for each visible Concept link. **Automatic** uses all visible Works and Galleries in the passage, or the document when there are none. **Document** always creates a document association. **None** keeps the link clickable without recording an association. Edit a tile or title in the grid and an inline Concept in **Edit image or link**. Both restore the choice on reopening. Changing the display keeps the choice while the link remains visible.
+
+An H1, H2, horizontal rule or image Title begins a passage. H3, H4 and image captions leave it intact. To associate a Concept with a Work in the passage and also list it on the document, keep the visible occurrence on **Automatic** and add a second occurrence as **Related Links only**. [Passage rules and backlinks](Related_Links.md#concept-associations)
 
 **Tile** is the default. It inserts a small, neutral symbol in the line of text. **Tile + text** shows the tile followed by the Concept’s current title as one clickable link. **Text link** shows the title alone. These three choices replace selected prose. **Related Links only** preserves selected prose and adds the reference after it. It contributes to the relationship even on pages without a Related Links section.
 

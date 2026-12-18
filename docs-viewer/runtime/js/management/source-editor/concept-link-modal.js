@@ -1,6 +1,6 @@
 import { conceptPalaceTile } from "../../shared/docs-concept-palaces.js";
 import { openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
-import { documentTokenSource } from "./document-link.js";
+import { conceptAssociationChoices, documentTokenSource } from "./document-link.js";
 import { supportsSmallDocumentText } from "./source-token-parser.js";
 
 const displays = [
@@ -96,7 +96,9 @@ export function openConceptLinkModal({ root, adapter, action }) {
           <input class="docsViewer__checkboxInput" type="checkbox" name="smallText">
           <span class="docsViewer__fieldLabel">Small text</span>
         </label>
-      </fieldset>`,
+      </fieldset>
+      <div data-association><div class="docsViewerReference__line"><span>Association</span>
+        ${conceptAssociationChoices(token?.association ?? "automatic")}</div></div>`,
     actions: [
       { role: "modal-primary", label: token ? "Apply" : "Insert link", disabled: true },
       { role: "modal-cancel", label: "Cancel" }
@@ -105,7 +107,9 @@ export function openConceptLinkModal({ root, adapter, action }) {
       const grid = api.host.querySelector(".docsViewerConceptPicker");
       const fields = api.host.querySelector("fieldset");
       const small = fields.querySelector('[name="smallText"]');
+      const association = api.host.querySelector("[data-association]");
       function updateSize() {
+        association.hidden = display === "related";
         small.disabled = !supportsSmallDocumentText(display);
         small.checked = smallByDisplay.get(display) ?? false;
       }
@@ -139,6 +143,7 @@ export function openConceptLinkModal({ root, adapter, action }) {
     onSubmit(api) {
       const record = {
         target: selected.target, title: display === "inline" ? selectedText : selected.title,
+        association: api.host.querySelector('[name="association"]:checked').value,
         smallText: smallByDisplay.get(display)
       };
       const source = documentTokenSource(record, display, action);

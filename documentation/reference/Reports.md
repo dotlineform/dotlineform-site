@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260513-105343-6de36b
 title: Reports
 added_date: "2026-05-13 10:53:43"
-last_updated: "2026-12-15"
+last_updated: "2026-12-18"
 parent_id: d-20260424-000000-50b63f
 ---
 # Docs Viewer reports
@@ -72,7 +72,7 @@ In Manage, **Reports → Music** lists audio files directly inside each project�
 
 The **Work** column shows the matching Work and its ID opens Studio. A blank Work cell means the file is unassigned. If several Works reference the same file, the report lists each one so the author can correct the duplicate assignments. The **External link** column shows a clickable label for each link marked **Hosts file**, in the Work’s authored order. The cell stays blank when there are no checked links. A link with a blank label or a label identical to its URL displays as **External link**. After saving a source or hosting link in Studio, run **Refresh Catalogue**, then refresh the relevant report.
 
-In Manage, **Reports → Concept and Context Links** opens on Concepts. Select Context to see its documents. Every member has a row, including documents with no relationships. **Linked from** lists documents that link to the row document. **Links to** lists its outgoing document destinations. Each entry carries its collection icon, and each stack sorts by collection name and then document title. A dash marks an empty direction. Catalogue Work documents participate in these relationships. Gallery openers are separate Media View destinations. [Related Links generation](Related_Links.md#generated-data-and-freshness)
+In Manage, **Reports → Concept and Context Links** opens on Concepts. Select Context to see its documents. Every member has a row, including documents with no relationships. **Linked from** lists documents that link to the row document. **Links to** lists its outgoing document destinations. Each entry carries its collection icon, and each stack sorts by collection name and then document title. A dash marks an empty direction. Catalogue Work documents participate in these relationships. Gallery openers are separate Media View destinations. A passage assignment between a Concept and a Work or Gallery creates no document edge between the Concept and the essay. This report omits the passage assignments and display dependencies. [Related Links generation](Related_Links.md#generated-data-and-freshness)
 
 In Manage, **Reports → R2 Storage Usage** opens the last saved snapshot. **Refresh** lists the configured bucket and aggregates object sizes by configured Docs and Catalogue media prefixes. The **Unassigned** row includes all remaining keys. Images includes thumbnails and SVGs. Video includes streaming packages. Audio includes prepared Catalogue audio and files with a recognised audio type in mixed-use locations such as Work downloads. The service atomically replaces the configured Working report after the full listing succeeds. The browser uses the completed snapshot to calculate row and column totals before formatting decimal MB. Opening the report reads the local snapshot and makes no R2 request. The snapshot measures current object sizes. Cloudflare uses daily peak storage for monthly billing. [Catalogue destinations](../../docs-viewer/services/docs_publication_media.py) · [Report view](../../docs-viewer/runtime/js/reports/r2-storage-usage-report.js)
 

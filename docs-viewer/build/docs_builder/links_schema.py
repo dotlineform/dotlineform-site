@@ -1,50 +1,55 @@
-"""Version 5 Links records distinguish explicit links on each outgoing edge."""
+"""Private Working Links. Only document edges are projected to the Links report."""
 
 from collections.abc import Mapping
 from dataclasses import asdict
 from typing import Any
 
-from .links_model import DocumentLinks, DocumentSummary, DocumentTarget, OutgoingLink
+from .links_model import Assignment, Contributions, DocumentLinks, DocumentSummary, DocumentTarget
 
 
 def relationship_payload(record: DocumentLinks) -> dict[str, Any]:
-    """Serialize unique endpoint summaries in deterministic title/identity order."""
     def summary(document: DocumentSummary) -> dict[str, Any]:
         row = {**asdict(document.target), "title": document.title}
         if document.concept_symbol is not None:
             row["concept_symbol"] = document.concept_symbol
-        if isinstance(document, OutgoingLink):
-            row["explicit_doc_link"] = document.explicit_doc_link
         return row
 
     def entries(direction: Mapping[DocumentTarget, DocumentSummary]) -> list[dict[str, Any]]:
-        return [summary(direction[key]) for key in sorted(
-            direction, key=lambda key: (direction[key].title.casefold(), key),
+        return [summary(document) for document in sorted(
+            direction.values(), key=lambda item: (item.title.casefold(), item.target),
         )]
 
     return {
-        "schema_version": 5,
+        "schema_version": 6,
         "self": summary(record.document),
         "outgoing": entries(record.outgoing),
         "incoming": entries(record.incoming),
+        "galleries": sorted(record.galleries),
+        "displays": entries(record.displays),
+        "readers": [asdict(key) for key in sorted(record.readers)],
+        "assignments": [asdict(pair) for pair in sorted(record.assignments)],
+        "contributions": [
+            {"origin": asdict(key), "shared": group.shared, "peers": entries(group.peers)}
+            for key, group in sorted(record.contributions.items())
+        ],
     }
 
 
 def read_relationship_payload(payload: Any) -> DocumentLinks:
-    """Decode saved endpoint summaries without auditing generated relationships."""
     def summary(value: Any) -> DocumentSummary:
-        identity = {name: value[name] for name in ("collection", "doc_id")}
-        return DocumentSummary(DocumentTarget(**identity), value["title"], concept_symbol=value.get("concept_symbol"))
+        key = DocumentTarget(value["collection"], value["doc_id"])
+        return DocumentSummary(key, value["title"], concept_symbol=value.get("concept_symbol"))
 
-    def entries(value: Any) -> dict[DocumentTarget, DocumentSummary]:
-        result = {}
-        for row in value:
-            document = summary(row)
-            result[document.target] = document
-        return result
+    def entries(rows: list) -> dict[DocumentTarget, DocumentSummary]:
+        return {item.target: item for item in map(summary, rows)}
 
-    outgoing = {}
-    for row in payload["outgoing"]:
-        endpoint = summary(row)
-        outgoing[endpoint.target] = endpoint.outgoing(row["explicit_doc_link"])
-    return DocumentLinks(summary(payload["self"]), outgoing, entries(payload["incoming"]))
+    return DocumentLinks(
+        document=summary(payload["self"]), outgoing=entries(payload["outgoing"]), incoming=entries(payload["incoming"]),
+        galleries=set(payload["galleries"]), displays=entries(payload["displays"]),
+        readers={DocumentTarget(**key) for key in payload["readers"]},
+        assignments={Assignment(**pair) for pair in payload["assignments"]},
+        contributions={
+            DocumentTarget(**row["origin"]): Contributions(row["shared"], entries(row["peers"]))
+            for row in payload["contributions"]
+        },
+    )

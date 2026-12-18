@@ -1,5 +1,5 @@
 var CATALOGUE_TARGET_ID_PATTERNS = { work: /^[0-9]{5}$/, gallery: /^(?:[0-9]{3}|[1-9][0-9]{3,})$/ };
-const RELATED_ENTRY_MODIFIER = "related=entry";
+const relatedModifiers = { work: "related=entry", gallery: "related=media" };
 
 function cleanString(value) {
   return String(value == null ? "" : value).trim();
@@ -27,15 +27,17 @@ function takeInlineModifiers(parts, allowIcon) {
 }
 
 /** Inline links keep authored words. Other document labels are title snapshots. */
-export function serializeDocumentToken({ target, title, smallText, showIcon }, presentation) {
+export function serializeDocumentToken({ target, title, smallText, showIcon, association }, presentation) {
   const owner = target.collection ? target.collection + ":" : "";
   const label = title.replace(/[\r\n]+/g, " ").trim();
   if (presentation === "inline" && !label) return "";
+  const override = target.collection === "concepts" && presentation !== "related"
+    && (association === "document" || association === "none") ? ":association=" + association : "";
   const modifiers = inlineModifiers({
     smallText: supportsSmallDocumentText(presentation) && smallText,
     showIcon: presentation === "inline" && showIcon
   });
-  return `[[doc:${presentation}:${owner}${target.doc_id}${modifiers}${label ? "|" + escapedTitle(label) : ""}]]`;
+  return `[[doc:${presentation}:${owner}${target.doc_id}${override}${modifiers}${label ? "|" + escapedTitle(label) : ""}]]`;
 }
 
 function unescapeTitle(value) {
@@ -66,6 +68,11 @@ export function parseDocumentToken(raw, { start = 0 } = {}) {
   const [, presentation, identity, label] = match;
   const parts = identity.split(":");
   const appearance = supportsSmallDocumentText(presentation) ? takeInlineModifiers(parts, presentation === "inline") : {};
+  let association = "automatic";
+  if (parts[0] === "concepts" && presentation !== "related" && parts.length === 3
+      && ["association=none", "association=document"].includes(parts[2])) {
+    association = parts.pop().slice("association=".length);
+  }
   if (parts.length !== 1 && (parts.length !== 2 || !/^[a-z0-9][a-z0-9_-]*$/.test(parts[0]))) return null;
   const collection = parts.length === 2 ? parts[0] : "";
   const id = parts.at(-1);
@@ -73,7 +80,7 @@ export function parseDocumentToken(raw, { start = 0 } = {}) {
   const idPattern = collection === "catalogue" ? CATALOGUE_TARGET_ID_PATTERNS.work : /^d-\d{8}-\d{6}-[0-9a-f]{6}$/;
   const title = label === undefined ? "" : unescapeTitle(label);
   if (!idPattern.test(id) || title === null || (presentation === "inline" && !title)) return null;
-  return { raw, start, end: start + raw.length, family: "doc", presentation, title, target: { collection, doc_id: id }, ...appearance };
+  return { raw, start, end: start + raw.length, family: "doc", presentation, title, association, target: { collection, doc_id: id }, ...appearance };
 }
 
 function sourceTokenClosingIndex(text, start) {
@@ -97,11 +104,8 @@ export function serializeCatalogueMediaToken(options = {}) {
   if (!isCatalogueTargetId(targetType, targetId)) return "";
   var gallery = options.galleryId;
   if (gallery && (targetType !== "work" || !isCatalogueTargetId("gallery", gallery))) return "";
-  var modifier = options.visible === false ? ":visible=false" : inlineModifiers(options);
-  if (options.relatedEntry) {
-    if (targetType !== "work" || gallery) return "";
-    modifier = ":" + RELATED_ENTRY_MODIFIER;
-  }
+  if (options.related && gallery) return "";
+  const modifier = options.related ? ":" + relatedModifiers[targetType] : inlineModifiers(options);
   return "[[catalogue:media:" + targetType + ":" + targetId + (gallery ? ":gallery:" + gallery : "")
     + modifier + "|" + escapedTitle(title) + "]]";
 }
@@ -114,11 +118,9 @@ export function parseCatalogueToken(raw, options = {}) {
   if (separator < 0) return null;
   var identity = body.slice(0, separator).split(":");
   const appearance = takeInlineModifiers(identity, true);
-  var relatedEntry = identity[1] === "media" && identity[2] === "work"
-    && identity.length === 5 && identity[4] === RELATED_ENTRY_MODIFIER;
-  var visible = !relatedEntry && identity.at(-1) !== "visible=false";
-  if (!visible && (appearance.smallText || appearance.showIcon)) return null;
-  if (identity[1] === "media" && (!visible || (identity[2] === "gallery" && identity.at(-1) === "visible=true"))) identity.pop();
+  const related = identity.length === 5 && identity[4] === relatedModifiers[identity[2]];
+  if (related && (appearance.smallText || appearance.showIcon)) return null;
+  if (related) identity.pop();
   var paired = identity.length === 6 && identity[2] === "work" && identity[4] === "gallery" && isCatalogueTargetId("gallery", identity[5]);
   if (identity.length !== 4 && !paired) return null;
   var galleryId = paired ? identity[5] : "";
@@ -139,8 +141,7 @@ export function parseCatalogueToken(raw, options = {}) {
     end: start + source.length,
     presentation: "media",
     ...appearance,
-    visible: visible,
-    relatedEntry: relatedEntry,
+    related,
     galleryId: galleryId
   };
 }

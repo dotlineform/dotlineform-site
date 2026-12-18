@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-000000-c9f3ea
 title: Builder
 added_date: "2026-04-23 00:00:00"
-last_updated: "2026-12-15"
+last_updated: "2026-12-18"
 parent_id: d-20260424-000000-50b63f
 ---
 # Working generation and publication
@@ -40,13 +40,13 @@ Local by-ID and management output can complete before a failed public handoff. U
 
 ## Document Relationship Maintenance
 
-The Links owner updates the selected document's authored outgoing edges and known neighbours' incoming edges before rendering. Authored links, image destinations and supported Catalogue Work references contribute exact `{collection, doc_id}` destinations. Saved version-5 records live in `working/generated/documents/links-by-id/<doc_id>.json`. Each has `schema_version`, `self`, `incoming` and `outgoing`, with `collection`, `doc_id` and `title` on an endpoint. Outgoing rows also carry `explicit_doc_link`, true when an explicit document link reaches the destination, including a document selected for an image. Records appear when relationships need them. Repeated targets are one edge, and deletion removes the saved record and known edge contributions. The separate Links report refresh and Broken Links audit have their own actions.
+Before rendering, the [Links builder](../../docs-viewer/build/docs_builder/links_builder.py) resolves the selected source’s [passages](Related_Links.md#concept-associations) and exact destinations. It uses active token positions and authored anchors in the same Markdown pass. The pictured Work and any separate image destination both count. A Catalogue document link and a Media View link to the same Work share one identity. Related Links-only references supply document or Gallery associations without becoming passage targets.
 
-Concept endpoints also carry the authored `concept_symbol`. Every [Concept link presentation](Document_And_Catalogue_References.md#concept-links) contributes an explicit document link. A change to the symbol or title updates the summaries held by direct neighbours and regenerates their inline Concept links and Related Links sections. A page with inline Concept links or image destination labels uses the refreshed record even without a section. An [inline document token](Document_And_Catalogue_References.md#inline-links) targeting a Concept keeps its authored link text in the body and Search. Its destination uses the same explicit edge. Generation can render that link directly from the token.
+Private version-6 records live in `working/generated/documents/links-by-id/<doc_id>.json`. Each stores `self`, `incoming` and `outgoing` document summaries, direct `galleries`, source `assignments` and endpoint `contributions` grouped by originating document. Gallery IDs and labels need no synthetic document. The `displays` and inverse `readers` fields let a title or symbol change refresh a visible **None** reference. Selected prose keeps its own wording. The separate Links report contains only the document summaries and directions.
 
-An image contributes its pictured Work, if any, plus the selected document or Media View destination. Work associations remain implicit, including a Work image opening its own Catalogue entry. A Doc image explicitly opening a Catalogue document contributes a document link. An image showing one Work and opening another contributes both Work IDs once, with incoming backlinks from the referring page. The [shared token parser](../../docs-viewer/build/docs_builder/source_tokens.py) supplies the same identities for generation and Broken Links. Saved Doc image uses continue to follow the displayed file.
+Save, exact Build and Delete replace the affected origin’s contributions. Changed display inputs determine which other pages and manifest rows need generation. A remaining contributor can keep the same pair visible. Catalogue Regenerate carries Work title changes and deletions to dependent pages. Dependency-only Work renders reuse adopted data and select changed pages through the Docs queue. Regenerate owns Work adoption, media and Catalogue selections.
 
-Related Links renders the already refreshed records into by-ID output. Build can render exact direct neighbours, including a Catalogue document whose incoming links changed. Dependency-only Catalogue documents use the Docs queue. Work media and Work-queue selection stay with Catalogue Regenerate. Public eligibility decides which bodies go out, while authored relation destinations can still be listed. [Related Links](Related_Links.md#generated-data-and-freshness) · [Links builder](../../docs-viewer/build/docs_builder/links_builder.py)
+[Public metadata](../../docs-viewer/services/docs_publication_metadata.py) establishes eligible origins before shared bodies render. Full Working Build does this across collections first. Draft, branch, host and Book web membership changes also update affected contributions. Manage manifest targets include private contributions. Public Concept targets and embedded passage rows require at least one eligible source. Ordinary document backlinks keep their existing visibility rules. Publish transfers prepared output. [Related Links](Related_Links.md#generated-data-and-freshness) · [Passage collector](../../docs-viewer/build/docs_builder/passages.py)
 
 ## Publish Preparation
 

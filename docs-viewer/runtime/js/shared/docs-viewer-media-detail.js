@@ -796,7 +796,11 @@ export function createDocsViewerMediaDetailAdapter() {
         if (!manifest) return [];
         return manifest.docs.filter(function (doc) {
           var targets = doc.catalogue_targets;
-          return targets && ((gallery && targets.gallery_ids.includes(selection.target.id))
+          if (!targets) return false;
+          if (collection.collection === "concepts") {
+            return (gallery ? targets.gallery_ids : targets.work_ids).includes(selection.target.id);
+          }
+          return ((gallery && targets.gallery_ids.includes(selection.target.id))
             || targets.work_ids.some(function (id) { return workIds.has(id); }));
         }).map(function (doc) { return { collection, doc }; });
       });
@@ -831,13 +835,26 @@ export function createDocsViewerMediaDetailAdapter() {
       if (!matches.length) return;
       var links = documentRef.createElement("ul");
       links.className = "docsViewer__mediaDetailGalleryLinks";
+      var tiles = documentRef.createElement("div");
+      tiles.className = "docsViewer__relatedLinksWithTiles docsViewer__mediaConcepts";
       matches.forEach(function ({ collection, doc }) {
         var link = documentRef.createElement("a");
         link.href = state.collectionProvider.documentHref({ collection: collection.collection, doc_id: doc.doc_id });
-        link.textContent = doc.title;
-        appendLinkRow(links, link, collection.iconUrl);
+        if (collection.collection === "concepts" && doc.concept_symbol != null) {
+          link.className = "docsViewer__titleSymbol";
+          link.title = doc.title;
+          link.setAttribute("aria-label", doc.title || "Untitled Concept " + doc.doc_id);
+          link.textContent = doc.concept_symbol;
+          tiles.appendChild(link);
+        } else {
+          link.textContent = doc.title;
+          appendLinkRow(links, link, collection.iconUrl);
+        }
       });
-      information.appendChild(links);
+      if (tiles.childElementCount) {
+        information.insertBefore(tiles, information.querySelector(".docsViewer__mediaDetailGalleryLinks"));
+      }
+      if (links.childElementCount) information.appendChild(links);
     }
 
     function projectControls() {

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-15"
+last_updated: "2026-12-18"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -77,7 +77,7 @@ A multi-term query intersects the normalized matches. Text prefixes start at two
 
 ### Source Boundary
 
-Text scopes extract their configured fields from selected Markdown. Supported visible references contribute display text. **Tile**, **Tile + text** and **Text link** each contribute the Concept’s full title once. Search uses the current title from the Concepts selected for indexing. For a destination outside that selection, the saved label supplies the text. **Selected text** contributes the authored phrase, like any other inline document link. The producer removes registered media tokens, active Docs image tokens, hidden Catalogue references, Related Links only document references and authored page-break directives before ordinary text extraction. Code examples keep their code-field treatment. The renderer separates readable prose, headings and code. Link destinations, media paths and markup attributes do not become prose terms. Ordinary image alt text and visible HTML text can contribute. [Tokenizer](Docs_Search_Tokenizer.md) · [Reference grammar](Document_And_Catalogue_References.md#supported-source-forms)
+Text scopes extract their configured fields from selected Markdown. Supported visible references contribute display text. **Tile**, **Tile + text** and **Text link** each contribute the Concept’s full title once. Search uses the current title from the Concepts selected for indexing. For a destination outside that selection, the saved label supplies the text. **Selected text** contributes the authored phrase, like any other inline document link. The producer removes registered media tokens, active Docs image tokens, Related Links-only references to documents, Works and Galleries and authored page-break directives before ordinary text extraction. Code examples keep their code-field treatment. The renderer separates readable prose, headings and code. Link destinations, media paths and markup attributes do not become prose terms. Ordinary image alt text and visible HTML text can contribute. [Tokenizer](Docs_Search_Tokenizer.md) · [Reference grammar](Document_And_Catalogue_References.md#supported-source-forms)
 
 ## Saved Results In Manage
 

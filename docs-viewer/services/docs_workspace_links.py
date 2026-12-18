@@ -29,9 +29,9 @@ def write_workspace_links(config: DocsStageConfig, *, report_path: Path) -> dict
             raise ValueError("Workspace Links inputs must remain in their configured directory")
         record = load_json_object(path, f"Prepared Links record {path.name}")
         if record["incoming"] or record["outgoing"]:
-            documents.append(record)
+            documents.append({key: record[key] for key in ("self", "incoming", "outgoing")})
     payload = {
-        "schema_version": 5,
+        "schema_version": 6,
         "documents": documents,
     }
     text = render_json(payload)

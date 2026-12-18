@@ -8,6 +8,7 @@ from markdown_renderer import normalize_markdown_blank_lines
 
 from .math_rendering import build_docs_markdown_renderer
 from .panels import PANEL_OPEN, install_panel_rule
+from .title_directive import TITLE_DIRECTIVE, install_title_rule
 
 
 RELATED_LINKS_PREFIX = "[[links|"
@@ -41,9 +42,11 @@ def install_related_links_rule(renderer: Any, render_section: Callable[[str], st
     renderer.renderer.rules["docs_related_links"] = render
 
 
-def render_for_link_collection(markdown: str) -> str:
+def render_for_link_collection(markdown: str, *, title_heading: bool) -> str:
     """Render authored anchors while treating related-link headings and TeX as text."""
     renderer = build_docs_markdown_renderer(typeset_math=False)
+    if title_heading and TITLE_DIRECTIVE in markdown:
+        install_title_rule(renderer, lambda: "<h1></h1>")
     if PANEL_OPEN in markdown:
         install_panel_rule(renderer)
     if RELATED_LINKS_PREFIX in markdown:

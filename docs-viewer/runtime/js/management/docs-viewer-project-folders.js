@@ -51,33 +51,30 @@ export function buildProjectFolders(inputs, collator) {
     matched.add(work.series_id);
   }
 
-  for (const record of inputs.documents) {
-    // Multiple Work and Gallery references can lead to the same Series.
-    const relatedSeries = new Set(record.targets.flatMap(target => target.kind === "catalogue-work"
-      ? [seriesIdByWork.get(target.id)] : seriesByGallery.get(target.id) || []));
-    let document;
-    for (const seriesId of relatedSeries) {
-      const group = seriesById.get(seriesId);
-      if (!group) continue;
-      document ??= {
-        docId: record.doc_id, title: record.title, sortTitle: record.title.toLowerCase(),
-        conceptIds: record.concept_ids
-      };
-      group.documents.push(document);
+  function relatedSeries({ work_ids, gallery_ids }) {
+    const ids = new Set();
+    for (const work of work_ids) {
+      const id = seriesIdByWork.get(work);
+      if (id) ids.add(id);
     }
+    for (const gallery of gallery_ids) {
+      for (const id of seriesByGallery.get(gallery) || []) ids.add(id);
+    }
+    return ids;
   }
-  // A single Context can bring the same Concepts to many Series. Prepare the
-  // linked Concepts in title order once and share those entries across rows.
-  const concepts = Object.entries(inputs.concepts)
-    .map(([docId, concept]) => ({ docId, ...concept }))
-    .sort((a, b) => collator.compare(a.title, b.title));
+
+  for (const record of inputs.documents) {
+    const document = { docId: record.doc_id, title: record.title, sortTitle: record.title.toLowerCase() };
+    for (const id of relatedSeries(record.catalogue_targets)) seriesById.get(id).documents.push(document);
+  }
+  for (const [docId, { title, glyph, catalogue_targets: targets }] of Object.entries(inputs.concepts)) {
+    const concept = { docId, title, glyph };
+    for (const id of relatedSeries(targets)) seriesById.get(id).concepts.push(concept);
+  }
   for (const [id, group] of seriesById) {
     group.documents.sort(compareDocuments);
     group.galleries.sort((a, b) => collator.compare(a.title, b.title));
-    if (group.documents.length) {
-      const ids = new Set(group.documents.flatMap(doc => doc.conceptIds));
-      for (const concept of concepts) if (ids.has(concept.docId)) group.concepts.push(concept);
-    }
+    group.concepts.sort((a, b) => collator.compare(a.title, b.title));
     if (!matched.has(id)) rows.push(group);
   }
   return { rows, seriesIdByWork };

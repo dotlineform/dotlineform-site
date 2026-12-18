@@ -1,4 +1,5 @@
 import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
+import { conceptAssociationChoices } from "./document-link.js";
 import { workCaption } from "./catalogue-media-targets.js";
 import {
   changeReference, createReferenceDraft, destinationPicker, destinations, referenceLabel, references, referenceSource, selectImages, subjects
@@ -84,7 +85,7 @@ function editorFields(draft) {
   const forms = Object.entries(references).map(([key, item]) => [key, item.label]);
   const types = references[kind].subjects.map(key => [key, subjects[key]]);
   const targetOptions = destinations(draft);
-  const question = kind === "hidden" ? "What is it associated with?" : "What does it link to?";
+  const question = "What does it link to?";
   const picker = destinationPicker(draft);
   const target = draft.targets[picker];
   const targetName = selectionText(picker, target);
@@ -98,7 +99,7 @@ function editorFields(draft) {
   const choose = selection ? "Change…" : subject === "image" ? "Choose from Image Catalogue…" : `Choose ${subjects[subject]}…`;
   let appearance = "";
   if (kind === "image") appearance = imageFields(draft);
-  if (kind === "inline" || (kind === "related" && subject === "work")) {
+  if (kind === "inline" || (kind === "related" && subject !== "document")) {
     appearance = textField("label", kind === "inline" ? "Link text" : "Row label", referenceLabel(draft));
   }
   if (kind === "inline") {
@@ -115,6 +116,8 @@ function editorFields(draft) {
     + (targetOptions.length ? section(3, question, targetOptions.length === 1 ? escapeHtml(destinationText)
       : choices("destination", question, targetOptions, destination) + pick) : "")
     + (appearance ? section(4, "What does it look like?", appearance) : "")
+    + (kind === "inline" && selection?.target?.collection === "concepts"
+      ? section(5, "Association", conceptAssociationChoices(draft.association)) : "")
     + (selection ? `<output class="docsViewerReference__result">${escapeHtml(references[kind].label)} · ${escapeHtml(result)}</output>` : "");
 }
 
@@ -130,10 +133,9 @@ function editDraft(root, adapter, action, draft, returning) {
       const primary = api.host.querySelector('[data-role="modal-primary"]');
       function updateAction() {
         const selection = draft.selections[draft.subject];
-        const needsLabel = draft.kind === "inline" || (draft.kind === "related" && draft.subject === "work");
-        const needsDestination = !(draft.kind === "hidden" && draft.subject === "gallery");
+        const needsLabel = draft.kind === "inline" || (draft.kind === "related" && draft.subject !== "document");
         const picker = destinationPicker(draft);
-        primary.disabled = !selection || (picker && !draft.targets[picker]) || (needsDestination && !draft.destination) || (needsLabel && !referenceLabel(draft).trim());
+        primary.disabled = !selection || (picker && !draft.targets[picker]) || !draft.destination || (needsLabel && !referenceLabel(draft).trim());
         if (!token) primary.textContent = draft.subject === "image" && selection?.length > 1 ? `Insert ${selection.length} images` : "Insert";
       }
       function rememberExpansion() {

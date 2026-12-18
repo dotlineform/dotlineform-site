@@ -75,7 +75,7 @@ class PublicationPreparation:
             for name in names:
                 self.working_removals[(collection, kind, name)] = confined(root, name)
 
-    def prepare(self, builder: Any, docs: list[Any], navigation: dict[str, Any], *, manifest: dict[str, Any] | None, media_changes: dict[str, DocumentMediaChange] | None, media_writes: dict[str, dict[str, list[str]]] | None) -> None:
+    def prepare(self, builder: Any, docs: list[Any], *, media_changes: dict[str, DocumentMediaChange] | None, media_writes: dict[str, dict[str, list[str]]] | None) -> None:
         """Record selected references and their exact owned-file removals."""
         collection = getattr(builder, "collection_id", "")
         for change in (media_changes or {}).values():
@@ -83,12 +83,7 @@ class PublicationPreparation:
         if is_manage_only(builder.media_owner):
             return
         if collection:
-            self.metadata.management[collection] = manifest
-            if "" not in self.metadata.eligible:
-                self.metadata.ordinary(self.metadata.read_management(""))
-            self.metadata.collection(collection, manifest)
-        else:
-            self.metadata.ordinary(navigation)
+            self.metadata.project_collection(collection)
         self.restored_documents.update({doc.doc_id for doc in docs} & self.metadata.restored.keys())
         for doc in docs:
             change = (media_changes or {}).get(doc.doc_id)

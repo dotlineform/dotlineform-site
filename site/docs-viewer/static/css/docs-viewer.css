@@ -1743,6 +1743,11 @@ body.docs-viewer-service{
   text-underline-offset: 2px;
 }
 
+.docsViewer__mediaConcepts{
+  row-gap: calc(var(--docs-viewer-space-1) * 1.2);
+  margin-block-end: var(--docs-viewer-space-2);
+}
+
 .docsViewer__mediaDetailGalleryLinks{
   margin: 0;
   padding: 0;

@@ -1,6 +1,6 @@
 # Source editor help
 
-[Inline formatting](#inline-formatting) · [Columns](#columns) · [Panels](#panels) · [Lines and spaces](#lines-and-spaces) · [Body text](#body-text) · [Tables](#tables) · [Maths](#maths)
+[Inline formatting](#inline-formatting) · [Links and Concepts](#links-and-concepts) · [Columns](#columns) · [Panels](#panels) · [Lines and spaces](#lines-and-spaces) · [Body text](#body-text) · [Tables](#tables) · [Maths](#maths)
 
 ## Inline formatting
 
@@ -19,6 +19,14 @@ These work in the document body and in **Summary** for both Doc images and Work 
 | Inline maths | `$x^2$` | *x*<sup>2</sup> |
 
 Use backticks to show markup literally. For a single punctuation mark, put a backslash before it. For example, `\*forest\*` gives \*forest\*.
+
+## Links and Concepts
+
+Use **Insert image or link → Related Links only** to list a document, Work or Gallery without adding a link in the prose. Put `[[links|]]` on its own line where you want those choices and incoming links to appear. Give the list a heading with `[[links|Further reading]]` if you want one. An empty list disappears.
+
+In **Insert Concept link**, choose a tile or text link and set **Association**. **Automatic** connects that occurrence to all visible Works and Galleries in its passage, or to the document if there are none. An H1, H2, horizontal rule or image Title starts a passage. A caption or H3 keeps the passage together.
+
+Choose **Document** for an idea about the whole document. Choose **None** when readers should be able to follow the link without making an association. To keep a passage assignment and list the Concept on the document, add it again as **Related Links only**. [Concept links](../reference/Source_Editing.md#concept-links)
 
 ## Columns
 

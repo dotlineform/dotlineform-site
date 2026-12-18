@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import html
 import json
 from typing import TYPE_CHECKING
@@ -41,7 +42,8 @@ def prepare_related_links(
     for doc in docs:
         if builder.only_doc_ids is not None and doc.doc_id not in builder.only_doc_ids:
             continue
-        if not any(prefix in doc.body_markdown for prefix in _RELATIONSHIP_PREFIXES):
+        if (getattr(builder, "collection_id", "") not in {"concepts", "context", "themes", "texts"}
+                and not any(prefix in doc.body_markdown for prefix in _RELATIONSHIP_PREFIXES)):
             continue
         target = DocumentTarget(getattr(builder, "collection_id", ""), doc.doc_id)
         if target in current_records:
@@ -100,7 +102,7 @@ def render_inline_document(
         return f'<a data-docs-inline-link="true" href="{href}">{label}</a>'
     source = DocumentTarget(getattr(builder, "collection_id", ""), document_id)
     record = builder.related_documents.get(source)
-    edge = record.outgoing.get(target) if record else None
+    edge = record.displays.get(target) if record else None
     # Deleting a destination removes its edge. Keep the authored link for Broken Links.
     label = html.escape(edge.title if edge else token.title)
     if reader_symbols and edge and edge.concept_symbol:
@@ -122,9 +124,17 @@ def render_related_links(
     target = DocumentTarget(getattr(builder, "collection_id", ""), doc.doc_id)
     record = builder.related_documents.get(target)
     entries = {}
+    galleries = galleries.copy()
     if record is not None:
         entries.update(record.incoming)
-        entries.update((key, edge) for key, edge in record.outgoing.items() if edge.explicit_doc_link)
+        for key in builder.related_documents_only:
+            if key in record.outgoing:
+                entries[key] = record.outgoing[key]
+        for key, peer in record.passage_peers(shared=True).items():
+            if key.collection == "gallery":
+                galleries.setdefault(key.doc_id, peer.title)
+            else:
+                entries[key] = peer
     for work_id, label in catalogue_entries.items():
         destination = DocumentTarget("catalogue", work_id)
         entries[destination] = DocumentSummary(destination, label)
@@ -132,6 +142,14 @@ def render_related_links(
     owners = {owner.collection: owner for owner in builder.config.collections}
     tiles: dict[tuple[str, str], str] = {}
     rows: dict[tuple[str, str, str, str], str] = {}
+    titles = Counter(item.title.casefold() for item in entries.values())
+    titles.update(title.casefold() for title in galleries.values())
+
+    def accessible(title: str, kind: str) -> str:
+        if titles[title.casefold()] == 1:
+            return ""
+        return f' aria-label="{html.escape(title)} ({html.escape(kind)})"'
+
     for summary in entries.values():
         destination = summary.target
         if destination.collection:
@@ -150,22 +168,25 @@ def render_related_links(
             tile = _concept_tile(href, label, summary.concept_symbol, related=True)
             tiles[(summary.title.casefold(), destination.doc_id)] = f"<li>{tile}</li>"
             continue
+        kind = owners[destination.collection].title if destination.collection else "Document"
+        aria = accessible(summary.title, kind)
         key = (summary.title.casefold(), "document", destination.collection, destination.doc_id)
         rows[key] = (
             f'<li>{builder.inline_icons.render(icon, decorative=True)} '
-            f'<a data-docs-related-link="true" href="{href}">{label}</a></li>'
+            f'<a data-docs-related-link="true" href="{href}"{aria}>{label}</a></li>'
         )
     if galleries:
         icon = builder.inline_icons.render(GALLERY_ICON, decorative=True)
         for gallery_id, label in galleries.items():
             key = (label.casefold(), "gallery", "catalogue", gallery_id)
             item = html.escape(label)
+            aria = accessible(label, "Gallery")
             if builder.config.stage != "review":
                 item = (
                     '<span data-docs-content-detail="media" data-docs-media-kind="catalogue-gallery" '
                     f'data-docs-media-id="{html.escape(gallery_id, quote=True)}">'
                     '<button type="button" class="docsViewer__mediaTextLink" data-docs-media-open '
-                    f'data-docs-related-link="true">{item}</button></span>'
+                    f'data-docs-related-link="true"{aria}>{item}</button></span>'
                 )
             rows[key] = f"<li>{icon} {item}</li>"
     if not tiles and not rows:

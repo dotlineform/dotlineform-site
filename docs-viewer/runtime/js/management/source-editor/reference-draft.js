@@ -5,8 +5,7 @@ import { serializeCatalogueMediaToken } from "./source-token-parser.js";
 export const references = {
   image: { label: "Image", subjects: ["image", "work"] },
   inline: { label: "Inline link", subjects: ["document", "work", "gallery"] },
-  related: { label: "Related Links only", subjects: ["document", "work"] },
-  hidden: { label: "Hidden", subjects: ["work", "gallery"] }
+  related: { label: "Related Links only", subjects: ["document", "work", "gallery"] }
 };
 export const subjects = { image: "Doc image", work: "Work", gallery: "Gallery", document: "Document" };
 
@@ -18,6 +17,7 @@ export function createReferenceDraft({ token, capture }, catalogueTarget) {
     kind: prose ? "inline" : "image", subject: prose ? "document" : "image",
     selections: {}, previousDestinations: {}, label: prose || undefined, summary: "", side: "full", body: "", imageSize: "",
     title: "", targets: {}, fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false,
+    association: token?.association ?? "automatic",
     smallText: token?.smallText ?? false, showIcon: token?.showIcon ?? false
   };
   if (token?.presentation === "image") {
@@ -52,12 +52,12 @@ export function createReferenceDraft({ token, capture }, catalogueTarget) {
   } else if (token?.family === "catalogue") {
     draft.subject = token.targetType;
     draft.selections[draft.subject] = catalogueTarget;
-    draft.kind = token.relatedEntry ? "related" : token.visible ? "inline" : "hidden";
+    draft.kind = token.related ? "related" : "inline";
     draft.label = token.title;
     if (token.galleryId) {
       draft.savedPair = { work: token.targetId, id: token.galleryId, label: token.title };
       draft.destination = token.galleryId;
-    } else if (token.relatedEntry) draft.destination = "entry";
+    }
   }
   if (!draft.destination) draft.destination = destinations(draft)[0]?.[0];
   return draft;
@@ -81,10 +81,9 @@ export function destinations({ subject, kind, selections, savedPair }) {
     return choices;
   }
   if (subject === "document") return [["document", "Selected document"]];
-  if (subject === "gallery") return kind === "hidden" ? [] : [["gallery", "This Gallery in Media View"]];
+  if (subject === "gallery") return [["gallery", "This Gallery in Media View"]];
   if (kind === "related") return [["entry", "This Work’s Catalogue document"]];
-  const choices = [["work", kind === "hidden" ? "This Work" : "This Work in Media View"]];
-  if (kind !== "hidden") choices.push(["entry", "This Work’s Catalogue document"]);
+  const choices = [["work", "This Work in Media View"], ["entry", "This Work’s Catalogue document"]];
   const work = selections.work;
   if (!work) return choices;
   for (const gallery of work.galleries) choices.push([gallery.targetId, `Gallery ${gallery.targetId} · ${gallery.title}`]);
@@ -137,7 +136,7 @@ function isGalleryId(value) {
 }
 
 export function referenceLabel(draft) {
-  if (draft.label !== undefined && (draft.kind !== "hidden" || draft.label.trim())) return draft.label;
+  if (draft.label !== undefined) return draft.label;
   const selection = draft.selections[draft.subject];
   if (selection && draft.subject === "work" && isGalleryId(draft.destination)) {
     return selection.galleries.find(item => item.targetId === draft.destination)?.title ?? draft.savedPair.label;
@@ -199,9 +198,9 @@ export function referenceSource(draft, action) {
   const link = { title: referenceLabel(draft), smallText: draft.smallText, showIcon: draft.showIcon };
   if (kind === "inline" && (subject === "document" || destination === "entry")) {
     const target = subject === "document" ? selection.target : { collection: "catalogue", doc_id: selection.targetId };
-    return documentTokenSource({ target, ...link }, "inline", action);
+    return documentTokenSource({ target, ...link, association: draft.association }, "inline", action);
   }
   const { targetType, targetId } = selection;
   const galleryId = isGalleryId(destination) ? destination : "";
-  return serializeCatalogueMediaToken({ targetType, targetId, galleryId, ...link, visible: kind === "inline", relatedEntry: kind === "related" });
+  return serializeCatalogueMediaToken({ targetType, targetId, galleryId, ...link, related: kind === "related" });
 }

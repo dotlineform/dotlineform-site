@@ -84,13 +84,23 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
             documents[name] = perform(f"sources/{name or 'documents'}", load_sources)
             stale_ids[name] = builder.stale_doc_payload_ids([doc.doc_id for doc in documents[name]])
 
-        book_manifests = {
-            name: {
-                **builder.manage_manifest_payload(sorted(documents[name], key=builder.doc_sort_key)),
-                "book_order": read_book_order(book_order_path(builder.media_owner)),
-            }
-            for name, builder in builders.items() if is_curated_book(builder.media_owner)
-        }
+        # Membership for every contributing source must be known before the first page renders.
+        metadata = publication.metadata
+        navigation = ordinary.index_tree_payload(
+            {doc.doc_id: doc for doc in documents[""]}, previous_payload=metadata.management.get(""),
+        )
+        metadata.ordinary(navigation, rebuilding=set(builders))
+        manifests = {}
+        for name, builder in builders.items():
+            if not name:
+                continue
+            documents[name].sort(key=builder.doc_sort_key)
+            manifest = builder.manage_manifest_payload(documents[name])
+            if is_curated_book(builder.media_owner):
+                manifest["book_order"] = read_book_order(book_order_path(builder.media_owner))
+            manifests[name] = manifest
+            if not is_manage_only(builder.media_owner):
+                metadata.select_collection(name, manifest)
 
         media = {}
         prepared_media = {}
@@ -111,14 +121,16 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
         all_documents = {DocumentTarget(name, doc.doc_id): doc for name, docs in documents.items() for doc in docs}
         deleted = [DocumentTarget(name, doc_id) for name, ids in stale_ids.items() for doc_id in ids]
         payload["diagnostics"]["relationships"], related_records = perform("relationships", lambda: build_workspace_document_links(
-            ordinary, all_documents, deleted,
+            ordinary, all_documents, deleted, metadata.eligible,
         ))
+        metadata.membership_changes.clear()
         results = {}
         for name, builder in builders.items():
             results[name] = perform(f"documents/{name or 'ordinary'}", lambda: generate_documents(builder,
                 write=True, documents=documents[name], related_records=related_records,
                 stale_item_ids=stale_ids[name], update_selected=False, publication=publication, expand_dependencies=False,
-                book_manifests=book_manifests, media_changes=prepared_media.get(name), image_uses=image_uses,
+                workspace_manifests=manifests, workspace_navigation=navigation,
+                media_changes=prepared_media.get(name), image_uses=image_uses,
                 **({"parent_ids": parents} if not name else {}),
             ))
             if "image_use_changes" in results[name]:
@@ -128,7 +140,7 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
             payload["diagnostics"]["collections"][name or "documents"] = diagnostics
 
         def rebuild_dependencies() -> None:
-            changed = {Path(name).stem for name in payload["diagnostics"]["relationships"]["written"]}
+            changed = set(payload["diagnostics"]["relationships"]["affected"])
             supplied = {target.doc_id for target in all_documents} | {target.doc_id for target in deleted}
             prepare_dependencies(ordinary, {target: record for target, record in related_records.items() if target.doc_id in changed}, supplied, publication)
             prepare_restored(ordinary.config, related_records, publication, rendering_inputs=ordinary.rendering_inputs)
@@ -142,7 +154,6 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
             perform("Selected publication handoff", publication.save)
 
         tree = results[""]["index_tree_payload"]["docs"]
-        manifests = {name: result["manifest_payload"] for name, result in results.items() if name}
         discovery = perform("discovery-selection", lambda: select_built_discovery_documents(config, tree, manifests))
         galleries = perform("discovery-galleries", lambda: read_discovery_galleries(repo_root, workspace, config, discovery.ordinary))
 

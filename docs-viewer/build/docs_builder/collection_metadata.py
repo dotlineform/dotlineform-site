@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .links_model import DocumentLinks
+
 
 @dataclass(frozen=True)
 class CollectionDocumentSummary:
@@ -40,9 +42,14 @@ def merge_collection_manifest(
     }
 
 
-def project_catalogue_targets(
-    row: dict[str, Any], work_ids: set[str], galleries: dict[str, str],
-) -> None:
-    """Attach one rendered document's Catalogue target IDs to its new row."""
-    if work_ids or galleries:
-        row["catalogue_targets"] = {"work_ids": sorted(work_ids), "gallery_ids": sorted(galleries)}
+def project_catalogue_targets(row: dict[str, Any], record: DocumentLinks) -> None:
+    """Keep full Manage coverage. Public selection can only use shared contributions."""
+    works, galleries = record.catalogue_targets(shared=False)
+    if works or galleries:
+        row["catalogue_targets"] = {"work_ids": sorted(works), "gallery_ids": sorted(galleries)}
+        if record.document.target.collection == "concepts":
+            public_works, public_galleries = record.catalogue_targets(shared=True)
+            if (works, galleries) != (public_works, public_galleries):
+                row["public_catalogue_targets"] = {
+                    "work_ids": sorted(public_works), "gallery_ids": sorted(public_galleries),
+                }

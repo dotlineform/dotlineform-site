@@ -30,7 +30,8 @@ def generate_documents(
     image_uses: dict | None = None,
     media_writes: dict[str, dict[str, list[str]]] | None = None,
     book_order: dict[str, Any] | None = None,
-    book_manifests: dict[str, dict[str, Any]] | None = None,
+    workspace_manifests: dict[str, dict[str, Any]] | None = None,
+    workspace_navigation: dict[str, Any] | None = None,
     book_chapter_sources: tuple[str, list[dict[str, str]]] | None = None,
     book_toc: tuple[str, BookContents] | None = None,
     finalize_publication: bool = True,
@@ -76,8 +77,8 @@ def generate_documents(
     previous_tree_text = None
     book_refresh = None
     if collection:
-        ordered_docs = sorted(docs, key=builder.doc_sort_key)
-        supplied_manifest = (book_manifests or {}).get(collection)
+        supplied_manifest = (workspace_manifests or {}).get(collection)
+        ordered_docs = docs if supplied_manifest is not None else sorted(docs, key=builder.doc_sort_key)
         manifest = supplied_manifest if supplied_manifest is not None else (
             builder.manage_manifest_payload(ordered_docs)
             if builder.config.stage == "working" else builder.public_manifest_payload(ordered_docs)
@@ -134,7 +135,9 @@ def generate_documents(
         if not builder.targeted_build and publication is not None:
             previous_tree = publication.metadata.management.get("")
             previous_tree_text = publication.metadata.navigation_text
-        navigation = builder.index_tree_payload(identities, previous_payload=previous_tree)
+        navigation = workspace_navigation if workspace_navigation is not None else builder.index_tree_payload(
+            identities, previous_payload=previous_tree,
+        )
     if update_selected and selected_payload is None:
         selected_payload = builder.selected_documents() if collection else read_selected(builder.config)
     target_ids = [doc.doc_id for doc in selected_docs]
@@ -152,12 +155,22 @@ def generate_documents(
             media_snapshot = build_collection_media_snapshot(
                 builder.repo_root, builder.media_owner, write=write, documents=prepared_media,
             )
+    if publication is not None and workspace_manifests is None and not is_manage_only(builder.media_owner):
+        metadata = publication.metadata
+        if collection:
+            metadata.management[collection] = manifest
+            if "" not in metadata.eligible:
+                metadata.ordinary(metadata.read_management(""))
+            metadata.select_collection(collection, manifest)
+        else:
+            metadata.ordinary(navigation)
     links_build = None
     if related_records is None:
         links_plan = prepare_document_links(builder, docs, builder.only_doc_ids if not collection and builder.targeted_build else target_ids,
                                             stale_item_ids, document_identities=identities)
         related_records = {}
-        links_build = build_document_links(builder, links_plan, write=write, related_records=related_records)
+        links_build = build_document_links(builder, links_plan, write=write, related_records=related_records,
+                                           eligibility=publication.metadata if publication else None)
     related_documents = prepare_related_links(builder, selected_docs, related_records)
 
     project_item = None
@@ -173,15 +186,18 @@ def generate_documents(
     if collection:
         started_at = monotonic_time()
         builder.related_documents = related_documents
-        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {"context", "themes", "texts"} else None
+        from docs_builder.links_model import DocumentTarget
+        backlink_rows = {row["doc_id"]: row for row in selected_manifest_rows} if collection in {
+            "context", "themes", "texts", "concepts",
+        } else None
         concept_hexagrams = manifest["hexagrams"] if collection == "concepts" else None
         item_payloads = {}
         for doc in selected_docs:
             item_payloads[doc.doc_id] = builder.item_entry(doc, identities, concept_hexagrams=concept_hexagrams)
             if backlink_rows is not None:
-                project_catalogue_targets(
-                    backlink_rows[doc.doc_id], builder.related_works, builder.related_galleries,
-                )
+                record = related_documents.get(DocumentTarget(collection, doc.doc_id))
+                if record:
+                    project_catalogue_targets(backlink_rows[doc.doc_id], record)
         item_text_by_id, changed_item_ids = builder.plan_item_writes(item_payloads, project_item)
         if collection == "catalogue":
             for row in selected_manifest_rows:
@@ -192,8 +208,7 @@ def generate_documents(
                     row["work_marker"] = work["work_marker"]
 
     if publication is not None:
-        publication.prepare(builder, selected_docs, navigation,
-                            manifest=manifest, media_changes=prepared_media, media_writes=media_writes)
+        publication.prepare(builder, selected_docs, media_changes=prepared_media, media_writes=media_writes)
     recent = None
     if not collection and builder.config.stage == "working" and not builder.targeted_build and not builder.skip_recent:
         recent = builder.recent_payload(navigation["docs"], output_path=builder.output_dir / "recent.json")
@@ -207,7 +222,7 @@ def generate_documents(
         toc_renderers = {}
         if publication is not None:
             hosts = {owner.report_host_doc_id: owner for owner in builder.config.collections if is_curated_book(owner)}
-            supplied_books = book_manifests or {}
+            supplied_books = workspace_manifests or {}
 
             def render_saved_toc(collection: str, host: Chapter) -> str:
                 saved = supplied_books.get(collection)
@@ -270,7 +285,7 @@ def complete_generation(
     try:
         doc_ids = set(result["item_payloads"])
         changed_ids = set(result["write_plan"]["changed_item_ids"])
-        if automatic_book_host:
+        if automatic_book_host or not catalogue_work_selection:
             doc_ids &= changed_ids | publication.restored_documents
         publication.documents(builder.media_owner, doc_ids, deleted, changed_ids=changed_ids,
                               catalogue_work_selection=catalogue_work_selection)
@@ -285,17 +300,18 @@ def complete_generation(
             if host is not None:
                 result["book_toc"] = host
                 supplied.add(host["doc_id"])
-        publication.write_metadata()
         if selected_changed:
             publication.selected()
         if result["write_plan"].get("recent_write"):
             publication.shared("workspace", "recent")
         if expand_dependencies:
             links = result["links_build"]
-            changed = {Path(name).stem for name in links["written"]} if links is not None else set()
+            changed = set(links["affected"]) if links is not None else set()
             prepare_dependencies(builder, {target: record for target, record in related_records.items() if target.doc_id in changed},
-                                 supplied, publication)
-            prepare_restored(builder.config, related_records, publication, rendering_inputs=builder.rendering_inputs)
+                                 supplied, publication, finalize_publication=False)
+            prepare_restored(builder.config, related_records, publication, rendering_inputs=builder.rendering_inputs,
+                             finalize_publication=False)
+        publication.write_metadata()
         publication.save()
         if publication.catalogue_documents:
             complete_catalogue_handoff(publication, pending=catalogue_pending)
@@ -359,13 +375,17 @@ def complete_catalogue_handoff(publication: Any, *, pending: dict[str, Any] | No
     publication.catalogue_documents.clear()
 
 
-def prepare_dependencies(builder: Any, related_records: dict[Any, Any], supplied: set[str], operation: Any) -> None:
+def prepare_dependencies(
+    builder: Any, related_records: dict[Any, Any], supplied: set[str], operation: Any, *, finalize_publication: bool = True,
+) -> None:
     targets = [target for target, record in related_records.items() if target.doc_id not in supplied and record is not None]
     if targets and is_manage_only(builder.media_owner):
         # Only private pages render a backlink to this note.
         private_collections = {owner.collection for owner in builder.config.collections if is_manage_only(owner)}
-        targets = [target for target in targets if target.collection in private_collections]
-    render_targets(builder.config, targets, related_records, operation, rendering_inputs=builder.rendering_inputs)
+        # A private passage also changes the complete Concepts Manage manifest.
+        targets = [target for target in targets if target.collection in private_collections or target.collection == "concepts"]
+    render_targets(builder.config, targets, related_records, operation, rendering_inputs=builder.rendering_inputs,
+                   finalize_publication=finalize_publication)
 
 
 def prepare_restored(
@@ -373,15 +393,26 @@ def prepare_restored(
     rendering_inputs: Any = None, finalize_publication: bool = True,
 ) -> Any:
     """Prepare restored documents and carry their rendering inputs forward."""
-    if not operation.metadata.restored:
+    if not operation.metadata.restored and not operation.metadata.membership_changes:
         return rendering_inputs
     build_dir = str(operation.repo_root / "docs-viewer/build")
     if build_dir not in sys.path:
         sys.path.insert(0, build_dir)
     from docs_builder.links_model import DocumentTarget
 
-    targets = [DocumentTarget(collection, doc_id) for doc_id, collection in operation.metadata.restored.items()]
-    return render_targets(config, targets, related_records, operation,
+    targets = {DocumentTarget(collection, doc_id) for doc_id, collection in operation.metadata.restored.items()}
+    # Hierarchy and Book placement can withdraw a contribution without a body edit.
+    if operation.metadata.membership_changes:
+        from docs_builder.links_builder import build_document_links
+        from docs_builder.pipeline import DocsDataBuilder
+        owner = DocsDataBuilder(repo_root=operation.repo_root, config=config, workspace=operation.workspace,
+                                skip_media_builds=True, skip_recent=True, rendering_inputs=rendering_inputs)
+        changes = build_document_links(owner, {"documents": [], "document_identities": {}, "doc_ids": []},
+                                       write=True, eligibility=operation.metadata, related_records=related_records)
+        changed = set(changes["affected"])
+        targets.update(key for key in related_records if key.doc_id in changed)
+        rendering_inputs = owner.rendering_inputs
+    return render_targets(config, sorted(targets), related_records, operation,
                           rendering_inputs=rendering_inputs, finalize_publication=finalize_publication)
 
 
@@ -400,21 +431,25 @@ def render_targets(
         rendering_inputs = RenderingInputs.load(operation.repo_root)
     owners = {owner.collection: owner for owner in config.collections}
     parents = saved_navigation_parents(operation) if any(not target.collection for target in targets) else None
+    groups: dict[str, list[str]] = {}
     for target in targets:
+        groups.setdefault(target.collection, []).append(target.doc_id)
+    for collection, ids in groups.items():
         arguments = {"repo_root": operation.repo_root, "config": config, "workspace": operation.workspace,
-                     "rendering_inputs": rendering_inputs, "only_doc_ids": [target.doc_id], "links_doc_ids": [], "skip_media_builds": True}
-        neighbour = CollectionDocsBuilder(**arguments, collection=owners[target.collection]) if target.collection else DocsDataBuilder(**arguments, skip_recent=True)
-        if target.collection:
-            neighbour.collection_manifest = operation.metadata.management.get(target.collection)
-        hierarchy = {"parent_ids": parents} if not target.collection else {}
-        docs = neighbour.load_docs([target.doc_id], **hierarchy)
-        if not docs:
-            raise FileNotFoundError(f"Required publication document source is unavailable: {target.doc_id}")
+                     "rendering_inputs": rendering_inputs, "only_doc_ids": ids, "links_doc_ids": [], "skip_media_builds": True}
+        neighbour = CollectionDocsBuilder(**arguments, collection=owners[collection]) if collection else DocsDataBuilder(**arguments, skip_recent=True)
+        if collection:
+            neighbour.collection_manifest = operation.metadata.management.get(collection)
+        hierarchy = {"parent_ids": parents} if not collection else {}
+        docs = neighbour.load_docs(ids, **hierarchy)
+        if len(docs) != len(ids):
+            missing = set(ids) - {doc.doc_id for doc in docs}
+            raise FileNotFoundError(f"Required publication document source is unavailable: {sorted(missing)}")
         # A dependency render has no authored media writes. Preparation still
         # selects complete media for an actual eligibility restoration.
         generate_documents(neighbour, write=True, documents=docs, related_records=related_records,
                            publication=operation, expand_dependencies=False, update_selected=False,
-                           media_writes={target.doc_id: {}},
+                           media_writes={doc_id: {} for doc_id in ids},
                            catalogue_work_selection=False, finalize_publication=finalize_publication, **hierarchy)
     return rendering_inputs
 

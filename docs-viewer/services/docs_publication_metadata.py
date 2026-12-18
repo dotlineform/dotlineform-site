@@ -47,6 +47,7 @@ class PublicMetadata:
         self.eligible: dict[str, set[str]] = {}
         self.restored: dict[str, str] = {}
         self.withdrawn: dict[str, str] = {}
+        self.membership_changes: dict[str, str] = {}
 
     def read_public(self, collection: str) -> dict[str, Any]:
         if collection not in self.public:
@@ -66,8 +67,9 @@ class PublicMetadata:
             self.eligible[collection] = self.public_members[collection]
         return self.eligible[collection]
 
-    def _complete(self, collection: str, payload: dict[str, Any], eligible: set[str]) -> None:
+    def _complete(self, collection: str, eligible: set[str]) -> None:
         previous = self.membership(collection)
+        self.membership_changes.update(dict.fromkeys(previous ^ eligible, collection))
         for doc_id in previous - eligible:
             self.withdrawn[doc_id] = collection
             self.restored.pop(doc_id, None)
@@ -75,9 +77,8 @@ class PublicMetadata:
             self.restored[doc_id] = collection
             self.withdrawn.pop(doc_id, None)
         self.eligible[collection] = eligible
-        self.projected[collection] = payload
 
-    def ordinary(self, navigation: dict[str, Any]) -> None:
+    def ordinary(self, navigation: dict[str, Any], *, rebuilding: set[str] | None = None) -> None:
         """Select ordinary membership once and propagate actual host changes."""
         before = self.membership("")
         self.management[""] = navigation
@@ -100,37 +101,56 @@ class PublicMetadata:
         if old["docs"] == rows:
             payload["generated_at"] = old["generated_at"]
         current = tree_ids(rows)
-        self._complete("", payload, current)
+        self._complete("", current)
+        self.projected[""] = payload
         changed_hosts = before ^ current
         for owner in self.working.collections:
-            if owner.report_host_doc_id in changed_hosts:
+            if owner.report_host_doc_id in changed_hosts and not (rebuilding and owner.collection in rebuilding):
                 self.collection(owner.collection, self.read_management(owner.collection))
+
+    def select_collection(
+        self, collection: str, manifest: dict[str, Any], *, book_rows: dict[str, dict[str, Any]] | None = None,
+    ) -> None:
+        """Resolve membership before the Links pass. Project final reader fields after rendering."""
+        owner = working_owner(self.workspace, collection)
+        self.management[collection] = manifest
+        if owner.report_host_doc_id not in self.membership(""):
+            selected = set()
+        elif is_curated_book(owner):
+            selected = set(edition_rows(manifest, "web") if book_rows is None else book_rows)
+        else:
+            selected = {row["doc_id"] for row in manifest["docs"] if collection == "catalogue" or not row["draft"]}
+        self._complete(collection, selected)
+
+    def project_collection(self, collection: str) -> None:
+        manifest = self.management[collection]
+        owner = working_owner(self.workspace, collection)
+        selected = self.eligible[collection]
+        fields = ("doc_id", "title", "added_date", "last_updated", "has_thumbnail")
+        if not is_curated_book(owner):
+            fields += SUBTITLE_FIELDS
+        rows = []
+        payload = {"docs": rows}
+        if collection == "catalogue":
+            fields += ("work_marker",)
+        if collection == "concepts" and owner.report_host_doc_id in self.membership(""):
+            fields += CONCEPT_SYMBOL_FIELDS
+            payload["hexagrams"] = manifest["hexagrams"]
+        for row in manifest["docs"]:
+            if row["doc_id"] not in selected:
+                continue
+            item = {key: row[key] for key in fields if key in row}
+            targets = row.get("public_catalogue_targets", row.get("catalogue_targets"))
+            if targets and (targets["work_ids"] or targets["gallery_ids"]):
+                item["catalogue_targets"] = targets
+            rows.append(item)
+        self.projected[collection] = payload
 
     def collection(
         self, collection: str, manifest: dict[str, Any], *, book_rows: dict[str, dict[str, Any]] | None = None,
     ) -> None:
-        """Project the selected complete management manifest without source work."""
-        owner = working_owner(self.workspace, collection)
-        host_eligible = owner.report_host_doc_id in self.membership("")
-        self.management[collection] = manifest
-
-        rows = []
-        payload = {"docs": rows}
-        if host_eligible:
-            fields = ("doc_id", "title", "added_date", "last_updated", "has_thumbnail", "catalogue_targets")
-            if is_curated_book(owner):
-                eligible = (edition_rows(manifest, "web") if book_rows is None else book_rows).values()
-            else:
-                eligible = (row for row in manifest["docs"] if collection == "catalogue" or not row["draft"])
-                fields += SUBTITLE_FIELDS
-                if collection == "catalogue":
-                    fields += ("work_marker",)
-                if collection == "concepts":
-                    fields += CONCEPT_SYMBOL_FIELDS
-                    payload["hexagrams"] = manifest["hexagrams"]
-            for row in eligible:
-                rows.append({key: row[key] for key in fields if key in row})
-        self._complete(collection, payload, {row["doc_id"] for row in rows})
+        self.select_collection(collection, manifest, book_rows=book_rows)
+        self.project_collection(collection)
 
     def changes(self) -> list[tuple[str, Path, dict[str, Any]]]:
         """Return changed completed views; callers own their writes and queueing."""

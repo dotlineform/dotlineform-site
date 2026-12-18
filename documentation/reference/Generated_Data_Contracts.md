@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-12-15"
+last_updated: "2026-12-18"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -47,7 +47,7 @@ Ordinary Working reads use the [GET dispatcher](../../docs-viewer/services/docs_
 | `GET /docs/doc?doc_id=<id>` | Exact immutable-ID `by-id/<id>.json`; resolution does not consult the tree or follow its `content_url` |
 | `GET /docs/recent` | Saved `recent.json`, currently v3 |
 | `GET /docs/search?search-scope=<scope>` | The configured Search artifact for that discovery scope; default Portfolio |
-| `GET /docs/workspace-links` | Saved version-5 Links report. Its outgoing rows carry `explicit_doc_link` to distinguish ordinary authored links from Work-only associations. |
+| `GET /docs/workspace-links` | Saved version-6 Links report. Each document has `self`, `incoming` and `outgoing` summaries. The [private records](Builder.md#document-relationship-maintenance) retain passage and display data separately. |
 | `GET /docs/generated/external/<collection>/…` | Only `manage-manifest.json` or `by-id/<id>.json` beneath that configured collection output, with collection-specific identity validation |
 
 Ordinary generated requests reject retired workspace selectors and the collection selector; collection output uses its configured artifact route. Ordinary JSON helpers require an object and report missing/malformed files. The collection file route confines the selected existing JSON path and serves its bytes. Source metadata has its separate management read owner. [Local service map](Endpoint_Overview.md)
@@ -56,7 +56,7 @@ Reads preserve saved discovery and document state. Recover missing output throug
 
 ## Collection Manifest Ownership
 
-Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context, Themes and Texts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. A hidden occurrence contributes its IDs here without creating a visible by-ID reference. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
+Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context, Themes, Texts and Concepts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. Where eligibility changes the target set, a Manage Concept row also carries `public_catalogue_targets`. Public projection uses that set for `catalogue_targets` and omits empty sets and the private field. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
 
 Concepts rows and committed Manage records carry two optional fields from source front matter. `concept_symbol` accepts any string, including `""`. Short symbols and their uniqueness are editorial choices. `hexagram_number` accepts an integer from 1 through 64, the Wilhelm–Baynes book number assigned to that essay. The original draw used each number once. Source Save and source generation check the individual document's field types and range. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
 

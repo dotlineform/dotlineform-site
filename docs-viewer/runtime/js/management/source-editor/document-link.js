@@ -1,5 +1,15 @@
 import { serializeDocumentToken } from "./source-token-parser.js";
 
+/** A visible Concept can assign its passage, the document or neither. */
+export function conceptAssociationChoices(selected) {
+  return '<div class="docsViewerReference__choices" role="radiogroup" aria-label="Association">' +
+    ["Automatic", "Document", "None"].map(label => {
+      const value = label.toLowerCase();
+      return `<label><input type="radio" name="association" class="docsViewer__checkboxInput"
+        value="${value}"${value === selected ? " checked" : ""}>${label}</label>`;
+    }).join("") + "</div>";
+}
+
 /** Keep All (null), ordinary (empty string), and exact child filters distinct. */
 export function filterDocumentLinkTargets(documents, query, collection = null) {
   var search = String(query || "").trim().toLowerCase();

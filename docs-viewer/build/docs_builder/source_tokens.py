@@ -18,7 +18,7 @@ from docs_workspace_config import COLLECTION_ID_PATTERN
 
 
 CATALOGUE_TARGET_ID_PATTERNS = {"work": CATALOGUE_WORK_DOC_ID_PATTERN, "gallery": GALLERY_ID_PATTERN}
-RELATED_ENTRY_MODIFIER = "related=entry"
+RELATED_MODIFIERS = {"work": "related=entry", "gallery": "related=media"}
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,7 @@ class SourceTokenOccurrence:
     end: int
     presentation: str
     visible: bool = True
-    related_entry: bool = False
+    association: str = "automatic"
     gallery_id: str = ""
     image: ImageToken | None = None
     collection: str = ""
@@ -109,6 +109,10 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
         if small_text:
             parts.pop()
     if parts[0] == "doc":
+        association = "automatic"
+        if (len(parts) == 5 and parts[2] == "concepts" and parts[1] != "related"
+                and parts[-1] in ("association=none", "association=document")):
+            association = parts.pop().partition("=")[2]
         if len(parts) not in (3, 4):
             return None
         presentation = parts[1]
@@ -126,7 +130,7 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
         return SourceTokenOccurrence(
             raw=raw, family="doc", target_type="document", target_id=doc_id, collection=collection,
             title=title, start=0, end=len(raw), presentation=presentation, visible=presentation != "related",
-            small_text=small_text, show_icon=show_icon,
+            small_text=small_text, show_icon=show_icon, association=association,
         )
     if len(parts) < 4 or parts[0] != "catalogue":
         return None
@@ -138,11 +142,10 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
             raw=raw, family=family, target_type=target_type, target_id=target_id, title="",
             start=0, end=len(raw), presentation=presentation,
         )
-    related_entry = presentation == "media" and target_type == "work" and len(parts) == 5 and parts[4] == RELATED_ENTRY_MODIFIER
-    visible = not related_entry and parts[-1] != "visible=false"
-    if not visible and (small_text or show_icon):
-        return None
-    if presentation == "media" and (not visible or (target_type == "gallery" and parts[-1] == "visible=true")):
+    related = presentation == "media" and len(parts) == 5 and parts[4] == RELATED_MODIFIERS.get(target_type)
+    if related:
+        if small_text or show_icon:
+            return None
         parts.pop()
     gallery_id = ""
     if len(parts) == 6 and target_type == "work" and parts[4] == "gallery" and CATALOGUE_TARGET_ID_PATTERNS["gallery"].fullmatch(parts[5]):
@@ -166,7 +169,7 @@ def parse_source_token(raw: str) -> SourceTokenOccurrence | None:
         start=0,
         end=len(raw),
         presentation=presentation,
-        visible=visible, related_entry=related_entry,
+        visible=not related,
         gallery_id=gallery_id, small_text=small_text, show_icon=show_icon,
     )
 
@@ -328,7 +331,7 @@ class SourceTokensMixin:
         self._source_token_html: dict[str, str] = {}
         self.catalogue_references: list[dict[str, Any]] = []
         self.related_galleries: dict[str, str] = {}
-        self.related_works: set[str] = set()
+        self.related_documents_only: set[DocumentTarget] = set()
         self.related_catalogue_entries: dict[str, str] = {}
         entry_seen = False
 
@@ -336,18 +339,14 @@ class SourceTokensMixin:
             nonlocal entry_seen
             if token.family == "doc":
                 if not token.visible:
+                    self.related_documents_only.add(token.document_target)
                     return ""
                 fragment = render_inline_document(self, document_id, token, reader_symbols=reader_symbols)
             else:
-                if self.config.stage != "review":
-                    for kind, identity, label in token.catalogue_targets():
-                        if kind == "work":
-                            self.related_works.add(identity)
-                        else:
-                            self.related_galleries.setdefault(identity, label)
-                    if token.related_entry:
-                        self.related_catalogue_entries.setdefault(token.target_id, token.title)
                 if not token.visible:
+                    if self.config.stage != "review":
+                        choices = self.related_galleries if token.target_type == "gallery" else self.related_catalogue_entries
+                        choices.setdefault(token.target_id, token.title)
                     return ""
                 if token.image:
                     fragment = self.resolve_image(token, document_id)

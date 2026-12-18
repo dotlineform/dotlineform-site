@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-12-16"
+last_updated: "2026-12-18"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -63,7 +63,7 @@ The first Series click opens a Studio tab. Further clicks reuse that tab and swi
 
 When a Context document or Concept appears against several projects, the highlight and Finder button follow the row you clicked. **Source** edits the original document. Browser Back returns to the preceding document or empty folder and restores the selection. Click a note icon to return to a Project Note. Opening the link in a new tab or reloading its URL opens the document in its own collection. At narrow screen widths the document opens on its own.
 
-Concepts show coverage through Context. A Concept linked to or from a Context document appears against every Series that document reaches. Several references to the same Concept count once per Series. The index shows the first three in Concept title order, followed by an ellipsis if there are more. A Concept without a hexagram uses the Concept icon. A blank cell means there is no connection through Context. The association applies to the document as a whole and makes no claim about any individual Work.
+Concepts reach a Series through an associated Work or an explicitly related Gallery. The association can come from a [passage](Related_Links.md#concept-associations) or a reference in the Concept’s own document. A document-only Concept does not spread to the Series mentioned by an essay. A Series can have Concepts without a Context essay. The index counts each Concept once per Series, shows the first three in title order and adds an ellipsis for more. A Concept without a hexagram uses the Concept icon.
 
 The expanded index lists the Galleries for each Series in title order. Only explicit Series–Gallery associations in Studio place a Gallery beside a project. A Gallery without an association has its own row with the other cells blank, even when its name matches a folder or it contains Works from that Series. A Series without a matching folder also has its own row. These extra rows appear only when expanded. The Gallery total counts each visible Gallery once, even when it appears beside several folders.
 
@@ -79,11 +79,11 @@ To reassign a note, edit `project_folder` in its front matter and save. Use the 
 
 **Filter projects** matches the displayed rows by note, folder, Series, Gallery, Context or Concept title. It includes Concepts beyond the first three. Matching one Gallery keeps the project's other Galleries visible. The main Index searches the full collection, including draft bodies. Use **Refresh Search and Recent** when you want edits included in Search. Use **Source → Insert image or link → Inline link** to link a Work or Gallery. [Search scopes](Reader_Discovery_And_Return.md#scope-and-eligibility)
 
-**Refresh projects** updates the folder index after folder, Catalogue, Context or Concept changes. Opening Project Notes reads the saved snapshot through `GET /docs/project-notes`. If there is no snapshot, use Refresh projects. The empty-object `POST /docs/project-notes` scans top-level Projects folders except names beginning with `.` or `_` and reads the saved Catalogue relationships, Context and Concepts Manage manifests and individual Context Links records. It saves and returns `working/generated/collections/project-notes/metadata.json`. There is no separate Links report refresh to run. [Refresh service](../../docs-viewer/services/docs_project_notes.py) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs)
+**Refresh projects** updates the folder index after folder, Catalogue, Context or Concept changes. Opening Project Notes reads the saved snapshot through `GET /docs/project-notes`. If there is no snapshot, use Refresh projects. The empty-object `POST /docs/project-notes` scans top-level Projects folders except names beginning with `.` or `_` and reads the saved Catalogue relationships and the Context and Concepts Manage manifests. It saves and returns `working/generated/collections/project-notes/metadata.json`. There is no separate Links report refresh to run. [Refresh service](../../docs-viewer/services/docs_project_notes.py) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs)
 
-The Context manifest supplies pictured Works and Gallery targets, including hidden references. Each Context Links record contributes outgoing Catalogue Work links and Concept IDs in either direction. The Concepts manifest supplies titles and assigned glyphs. The snapshot keeps the complete `concept_ids` for each Context document and one `concepts` lookup for the linked IDs.
+Each manifest supplies its own `catalogue_targets`. The snapshot keeps Context documents and Concepts separately, with titles and assigned glyphs for Concepts. The browser joins each set to Series independently. For example, filtering for `grid` finds the *doll* folder through the print and *mesh*. The recording *balance machine 1* shares the *doll components* essay and has only *map* and *signal*.
 
-The browser matches notes by `project_folder`. Work assignments identify the single Series for a folder. A Series can cover several folders. A Context document reaches that Series through a Work reference or an explicitly associated Gallery. Each matching folder lists the document once, even when several references lead to it. [Folder matching](../../docs-viewer/runtime/js/management/docs-viewer-project-folders.js) · [Project Notes pane](../../docs-viewer/runtime/js/management/docs-viewer-project-notes.js)
+The browser matches notes by `project_folder`. Work assignments identify the single Series for a folder. A Series can cover several folders. Each matching folder lists a Context document or Concept once, even when several references lead to it. [Folder matching](../../docs-viewer/runtime/js/management/docs-viewer-project-folders.js) · [Project Notes pane](../../docs-viewer/runtime/js/management/docs-viewer-project-notes.js)
 
 Manage is the editing home. The original Markdown files are archived under `projects/_old notes/` with their project-relative paths. The `manage-only` collection type keeps the host, member pages and Search index in Working. It also excludes the notes from the public Selected list and from Related Links on shareable pages.
 
