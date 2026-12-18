@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261118-161600-68ddab
 title: Media View And Document Relationships
 added_date: "2026-11-18 16:16:00"
-last_updated: "2026-11-18"
+last_updated: "2026-12-18"
 summary: Decisions about media navigation, document relationships and reusable authored reference identities.
 parent_id: d-20261118-151521-a0f9c3
 ---
@@ -15,7 +15,15 @@ The Gallery study established that the invoking gallery supplies the browsing se
 
 The document model makes the Work's Catalogue page the exact document endpoint. Work media references can therefore contribute document edges even when there is no Context document for the Work. A Gallery has a media identity and no corresponding Gallery document. Its authored association can produce a Gallery opener and Context matches without manufacturing a document edge. Projects can reuse the same typed identities while deriving its own Series and folder associations. [Work relationship delivery](../deliveries/Catalogue_Token_Links_Delivery.md) · [Subject retirement](../deliveries/Subject_Retirement.md#existing-reference-inputs-for-projects) · [Related Links](../reference/Related_Links.md)
 
-Work Media View's caption is oriented around the selected image, its browsing sequence and Context that mentions the exact Work. The `cat.` link leads to the document and its broader relationship section. This describes the shipped division. The records reviewed contain no product decision permanently ruling out the full relationship list in Media View. [Current link sources](../reference/Catalogue_Media_View.md#what-links-appear) · [Delivery evidence](../deliveries/Media_View_And_Document_Relationships_Review.md)
+Media View shows direct Concept tiles and writing relevant to the open Work or Gallery. The `cat.` link leads to the Work document and its broader relationship section. [Current link sources](../reference/Catalogue_Media_View.md#what-links-appear) · [Delivery evidence](../deliveries/Media_View_And_Document_Relationships_Review.md)
+
+## Why the passage matters
+
+An essay can bring together dozens of Works and ideas. In *doll components*, assigning every Concept in the essay to every Work made *grid* appear beside a recording discussed in terms of *map* and *signal*. A passage lets the author bring several pictures and links together under one thought. A heading, image title or rule can mark the next thought while captions remain part of the one being read.
+
+The choice belongs to each occurrence. The author can offer a link to *absence* beside a bird photograph while associating the same Concept with a mannequin elsewhere. Keeping the display dependency separate lets both tiles follow a rename. Choosing the Catalogue page or Media View changes how a reader opens a Work and preserves its identity.
+
+A reference to the *water* Gallery can describe the selection as a whole. Extending its Concepts to every member would make a claim about each photograph that the author never made. The reverse would quietly change the Gallery’s meaning whenever its membership changed. This is why a Gallery can offer writing about a member while showing only its own Concept tiles. [Worked example and results](../deliveries/Concept_Associations.md#what-the-passages-contribute) · [Passage rules](../reference/Related_Links.md#concept-associations)
 
 ## A generated list and a pinned copy
 
