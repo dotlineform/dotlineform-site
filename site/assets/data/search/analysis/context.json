@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-4cb5924453260dc43ca0df281442121b",
-    "generated_at_utc": "2026-12-18T20:08:07Z",
-    "count": 8
+    "version": "blake2b-323d2ae0cde43ac551557f7f9fbbf1d7",
+    "generated_at_utc": "2026-12-18T20:47:05Z",
+    "count": 7
   },
   "fields": [
     "title",
@@ -18,15 +18,6 @@
       "title": "nerve",
       "last_updated": "2026-12-18",
       "display_meta": "2026-12-18 • Context",
-      "collection": "context",
-      "report_doc_id": "d-20260801-073826-8865a8",
-      "collection_title": "Context"
-    },
-    {
-      "id": "d-20260801-212422-186a69",
-      "title": "a theory of happiness",
-      "last_updated": "2026-10-08",
-      "display_meta": "2026-10-08 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -70,8 +61,8 @@
     {
       "id": "d-20261130-215408-c3ede8",
       "title": "concept hexagrams",
-      "last_updated": "2026-12-02",
-      "display_meta": "2026-12-02 • Context",
+      "last_updated": "2026-12-18",
+      "display_meta": "2026-12-18 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -89,60 +80,60 @@
   "terms": {
     "01.bin": {
       "heading": [
-        5
+        4
       ],
       "code": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "0x46985870": {
       "code": [
-        5
+        4
       ]
     },
     "10000": {
       "title": [
-        3
+        2
       ]
     },
     "3": {
       "title": [
-        4
+        3
       ]
     },
     "32-bit": {
       "body": [
-        5
+        4
       ]
     },
     "64.bin": {
       "code": [
-        5
+        4
       ]
     },
     "ab": {
       "body": [
-        6
+        5
       ]
     },
     "about": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "above": {
       "body": [
-        4
+        3
       ]
     },
     "absence": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "absorbs": {
@@ -152,172 +143,171 @@
     },
     "abstract": {
       "body": [
-        4
+        3
       ]
     },
     "abstracted": {
       "body": [
-        3
+        2
       ]
     },
     "abstraction": {
       "body": [
-        7
+        6
       ]
     },
     "abundance": {
       "body": [
-        6
+        5
       ]
     },
     "abysmal": {
       "body": [
-        6
+        5
       ]
     },
     "accepted": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "acquired": {
       "body": [
-        4
+        3
       ]
     },
     "across": {
       "body": [
-        3,
-        6
+        2,
+        5
       ]
     },
     "act": {
       "body": [
-        4
+        3
       ]
     },
     "acting": {
       "body": [
-        4
+        3
       ]
     },
     "acts": {
       "body": [
-        4
+        3
       ]
     },
     "actually": {
       "body": [
-        4
+        3
       ]
     },
     "add": {
       "body": [
-        4
+        3
       ]
     },
     "added": {
       "body": [
-        1,
-        4
+        3
       ]
     },
     "adding": {
       "body": [
-        4
+        3
       ]
     },
     "address": {
       "body": [
-        5
+        4
       ]
     },
     "addressed": {
       "body": [
-        3
+        2
       ]
     },
     "after": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "again": {
       "body": [
         0,
-        5
+        4
       ]
     },
     "alchemical": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "alive": {
       "body": [
-        4
+        3
       ]
     },
     "all": {
       "summary": [
-        3
+        2
       ],
       "body": [
+        2,
         3,
-        4,
-        6,
-        7
+        5,
+        6
       ]
     },
     "allowed": {
       "body": [
-        6
+        5
       ]
     },
     "allows": {
       "body": [
-        5
+        4
       ]
     },
     "almost": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "alone": {
       "body": [
         0,
-        3
+        2
       ]
     },
     "along": {
       "body": [
-        6
+        5
       ]
     },
     "already": {
       "body": [
-        3,
-        5,
-        7
+        2,
+        4,
+        6
       ]
     },
     "also": {
       "body": [
         0,
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "always": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "analysis": {
@@ -327,42 +317,42 @@
     },
     "anatomy": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "ancestors": {
       "body": [
-        3
+        2
       ]
     },
     "animal": {
       "body": [
-        4
+        3
       ]
     },
     "another": {
       "body": [
-        2,
-        4,
-        5
+        1,
+        3,
+        4
       ]
     },
     "answer": {
       "body": [
-        4
+        3
       ]
     },
     "answers": {
       "body": [
-        3
+        2
       ]
     },
     "any": {
       "body": [
-        4
+        3
       ]
     },
     "anymore": {
@@ -372,53 +362,53 @@
     },
     "apart": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "api": {
       "body": [
-        5
+        4
       ]
     },
     "appear": {
       "body": [
-        6
+        5
       ]
     },
     "appearances": {
       "body": [
-        6
+        5
       ]
     },
     "apply": {
       "body": [
-        4
+        3
       ]
     },
     "approach": {
       "body": [
-        6
+        5
       ]
     },
     "appropriated": {
       "body": [
-        4
+        3
       ]
     },
     "arbitrary": {
       "body": [
-        4
+        3
       ]
     },
     "archetype": {
       "body": [
-        3
+        2
       ]
     },
     "arcs": {
       "body": [
-        4
+        3
       ]
     },
     "arise": {
@@ -428,7 +418,7 @@
     },
     "arises": {
       "body": [
-        4
+        3
       ]
     },
     "arms": {
@@ -438,7 +428,7 @@
     },
     "army": {
       "body": [
-        6
+        5
       ]
     },
     "around": {
@@ -448,49 +438,49 @@
     },
     "arousing": {
       "body": [
-        6
+        5
       ]
     },
     "arrange": {
       "body": [
-        4
+        3
       ]
     },
     "arranged": {
       "body": [
-        4
+        3
       ]
     },
     "arrangement": {
       "body": [
-        6
+        5
       ]
     },
     "arrangements": {
       "body": [
-        3
+        2
       ]
     },
     "art": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "arthur": {
       "body": [
-        4
+        3
       ]
     },
     "artifact": {
       "body": [
-        3,
-        7
+        2,
+        6
       ]
     },
     "as-yet": {
       "body": [
-        7
+        6
       ]
     },
     "aspirations": {
@@ -500,33 +490,33 @@
     },
     "assertion": {
       "body": [
-        4
+        3
       ]
     },
     "associated": {
       "body": [
-        7
+        6
       ]
     },
     "attainment": {
       "body": [
-        3
+        2
       ]
     },
     "attempt": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "attraction": {
       "body": [
-        4
+        3
       ]
     },
     "attributed": {
       "body": [
-        6
+        5
       ]
     },
     "automatic": {
@@ -536,163 +526,163 @@
     },
     "away": {
       "body": [
-        3
+        2
       ]
     },
     "ba": {
       "body": [
-        6
+        5
       ]
     },
     "back": {
       "body": [
         0,
-        3
+        2
       ]
     },
     "background": {
       "body": [
-        6
+        5
       ]
     },
     "backward": {
       "body": [
-        5
+        4
       ]
     },
     "balance": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "balanced": {
       "body": [
-        4
+        3
       ]
     },
     "band": {
       "body": [
-        6
+        5
       ]
     },
     "bandage": {
       "body": [
-        4
+        3
       ]
     },
     "bandages": {
       "body": [
-        7
+        6
       ]
     },
     "bar": {
       "body": [
-        4
+        3
       ]
     },
     "barbie": {
       "body": [
-        2
+        1
       ]
     },
     "based": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "batch": {
       "body": [
-        5
+        4
       ]
     },
     "baynes": {
       "body": [
-        6
+        5
       ]
     },
     "bd": {
       "body": [
-        6
+        5
       ]
     },
     "beauty": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "became": {
       "body": [
-        7
+        6
       ]
     },
     "because": {
       "body": [
         0,
+        2,
         3,
-        4,
-        5
+        4
       ]
     },
     "become": {
       "heading": [
-        3
+        2
       ],
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "becomes": {
       "body": [
-        6
+        5
       ]
     },
     "been": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "before": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "beginning": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "behind": {
       "body": [
-        7
+        6
       ]
     },
     "being": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "beings": {
       "body": [
-        4
+        3
       ]
     },
     "belief": {
       "body": [
-        3
+        2
       ]
     },
     "believe": {
       "body": [
-        3
+        2
       ]
     },
     "bellmer": {
@@ -702,294 +692,294 @@
     },
     "belongs": {
       "body": [
-        6
+        5
       ]
     },
     "below": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "bent": {
       "body": [
-        6
+        5
       ]
     },
     "between": {
       "body": [
         0,
+        2,
         3,
-        4,
-        6
+        5
       ]
     },
     "bi": {
       "body": [
-        6
+        5
       ]
     },
     "bin": {
       "heading": [
-        5
+        4
       ],
       "code": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "biologists": {
       "body": [
-        7
+        6
       ]
     },
     "bird": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "birth": {
       "body": [
-        4
+        3
       ]
     },
     "bit": {
       "body": [
-        5
+        4
       ]
     },
     "biting": {
       "body": [
-        6
+        5
       ]
     },
     "bits": {
       "body": [
-        5
+        4
       ]
     },
     "black": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "blended": {
       "body": [
-        4
+        3
       ]
     },
     "blessing": {
       "body": [
-        4
+        3
       ]
     },
     "blindness": {
       "body": [
-        4
+        3
       ]
     },
     "blue": {
       "body": [
-        6
+        5
       ]
     },
     "blue-green": {
       "body": [
-        6
+        5
       ]
     },
     "blur": {
       "body": [
-        4
+        3
       ]
     },
     "blurs": {
       "body": [
-        4
+        3
       ]
     },
     "bo": {
       "body": [
-        6
+        5
       ]
     },
     "body": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "book": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "both": {
       "body": [
         0,
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "bottle": {
       "body": [
-        7
+        6
       ]
     },
     "bottom": {
       "body": [
-        6
+        5
       ]
     },
     "bound": {
       "body": [
-        7
+        6
       ]
     },
     "boundaries": {
       "body": [
-        4
+        3
       ]
     },
     "boundary": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "brain": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "break": {
       "body": [
-        6
+        5
       ]
     },
     "break-through": {
       "body": [
-        6
+        5
       ]
     },
     "breaking": {
       "body": [
-        4
+        3
       ]
     },
     "breathes": {
       "body": [
-        7
+        6
       ]
     },
     "bridge": {
       "body": [
-        4
+        3
       ]
     },
     "bridges": {
       "body": [
-        7
+        6
       ]
     },
     "bring": {
       "body": [
-        6
+        5
       ]
     },
     "broken": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "brought": {
       "body": [
-        7
+        6
       ]
     },
     "browser": {
       "body": [
-        5
+        4
       ]
     },
     "buddhism": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "built": {
       "body": [
-        4
+        3
       ]
     },
     "burma": {
       "body": [
-        4
+        3
       ]
     },
     "burn": {
       "body": [
-        4
+        3
       ]
     },
     "burning": {
       "body": [
-        7
+        6
       ]
     },
     "but": {
       "body": [
         0,
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "button": {
       "body": [
-        6
+        5
       ]
     },
     "byte": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "bytes": {
       "heading": [
-        5
+        4
       ],
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "ca": {
       "body": [
-        6
+        5
       ]
     },
     "caching": {
       "body": [
-        5
+        4
       ]
     },
     "caldron": {
       "body": [
-        6
+        5
       ]
     },
     "call": {
@@ -999,205 +989,205 @@
     },
     "came": {
       "body": [
-        2
+        1
       ]
     },
     "can": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "candidate": {
       "body": [
-        5
+        4
       ]
     },
     "cannot": {
       "body": [
         0,
-        3,
-        7
+        2,
+        6
       ]
     },
     "capacity": {
       "heading": [
-        5
+        4
       ]
     },
     "captured": {
       "body": [
-        7
+        6
       ]
     },
     "cards": {
       "heading": [
-        4
+        3
       ],
       "body": [
-        4
+        3
       ]
     },
     "catalogue": {
       "title": [
-        5
+        4
       ],
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "catalogues": {
       "body": [
-        4
+        3
       ]
     },
     "catalyst": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "cd": {
       "body": [
-        6
+        5
       ],
       "code": [
-        5
+        4
       ]
     },
     "ce": {
       "body": [
-        6
+        5
       ]
     },
     "ceasing": {
       "body": [
-        4
+        3
       ]
     },
     "cell": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "cellar": {
       "body": [
-        7
+        6
       ]
     },
     "cells": {
-      "body": [
-        4,
-        7
-      ]
-    },
-    "centre": {
-      "body": [
-        4
-      ]
-    },
-    "certainty": {
-      "body": [
-        6
-      ]
-    },
-    "ch": {
-      "body": [
-        6
-      ]
-    },
-    "chance": {
-      "body": [
-        6,
-        7
-      ]
-    },
-    "change": {
-      "body": [
-        5
-      ]
-    },
-    "changed": {
-      "body": [
-        7
-      ]
-    },
-    "changes": {
-      "body": [
-        6
-      ]
-    },
-    "chaotic": {
-      "body": [
-        7
-      ]
-    },
-    "charcoal": {
-      "body": [
-        6
-      ]
-    },
-    "ching": {
-      "summary": [
-        3
-      ],
       "body": [
         3,
         6
       ]
     },
-    "choices": {
+    "centre": {
+      "body": [
+        3
+      ]
+    },
+    "certainty": {
       "body": [
         5
       ]
     },
-    "choose": {
+    "ch": {
+      "body": [
+        5
+      ]
+    },
+    "chance": {
       "body": [
         5,
         6
       ]
     },
-    "chose": {
-      "body": [
-        6
-      ]
-    },
-    "chosen": {
-      "body": [
-        5
-      ]
-    },
-    "circling": {
-      "body": [
-        7
-      ]
-    },
-    "circumstance": {
+    "change": {
       "body": [
         4
       ]
     },
-    "cl": {
+    "changed": {
       "body": [
         6
+      ]
+    },
+    "changes": {
+      "body": [
+        5
+      ]
+    },
+    "chaotic": {
+      "body": [
+        6
+      ]
+    },
+    "charcoal": {
+      "body": [
+        5
+      ]
+    },
+    "ching": {
+      "summary": [
+        2
+      ],
+      "body": [
+        2,
+        5
+      ]
+    },
+    "choices": {
+      "body": [
+        4
+      ]
+    },
+    "choose": {
+      "body": [
+        4,
+        5
+      ]
+    },
+    "chose": {
+      "body": [
+        5
+      ]
+    },
+    "chosen": {
+      "body": [
+        4
+      ]
+    },
+    "circling": {
+      "body": [
+        6
+      ]
+    },
+    "circumstance": {
+      "body": [
+        3
+      ]
+    },
+    "cl": {
+      "body": [
+        5
       ]
     },
     "clan": {
       "body": [
-        6
+        5
       ]
     },
     "clarity": {
       "body": [
-        6
+        5
       ]
     },
     "clearly": {
@@ -1207,165 +1197,165 @@
     },
     "clicking": {
       "body": [
-        5
+        4
       ]
     },
     "clicks": {
       "body": [
-        4
+        3
       ]
     },
     "clinging": {
       "body": [
-        6
+        5
       ]
     },
     "clock": {
       "body": [
-        4
+        3
       ]
     },
     "close": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "closed": {
       "body": [
-        4
+        3
       ]
     },
     "closer": {
       "body": [
-        5
+        4
       ]
     },
     "cn": {
       "body": [
-        6
+        5
       ]
     },
     "co": {
       "body": [
-        6
+        5
       ]
     },
     "code": {
       "body": [
-        6
+        5
       ]
     },
     "cold": {
       "body": [
-        7
+        6
       ]
     },
     "collected": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "collecting": {
       "body": [
-        7
+        6
       ]
     },
     "collection": {
       "body": [
-        5
+        4
       ]
     },
     "collective": {
       "body": [
-        3
+        2
       ]
     },
     "colour": {
       "body": [
+        2,
         3,
-        4,
-        6
+        5
       ]
     },
     "colourless": {
       "body": [
-        4
+        3
       ]
     },
     "colours": {
+      "body": [
+        2,
+        5
+      ]
+    },
+    "column": {
+      "body": [
+        3
+      ]
+    },
+    "columns": {
+      "body": [
+        3
+      ]
+    },
+    "combinations": {
       "body": [
         3,
         6
       ]
     },
-    "column": {
-      "body": [
-        4
-      ]
-    },
-    "columns": {
-      "body": [
-        4
-      ]
-    },
-    "combinations": {
-      "body": [
-        4,
-        7
-      ]
-    },
     "combining": {
       "body": [
-        4
+        3
       ]
     },
     "come": {
       "body": [
-        3
+        2
       ]
     },
     "comes": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "coming": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "common": {
       "body": [
-        3
+        2
       ]
     },
     "community": {
       "body": [
-        3
+        2
       ]
     },
     "companion": {
       "body": [
-        6
+        5
       ]
     },
     "compare": {
       "body": [
-        4
+        3
       ]
     },
     "compared": {
       "body": [
-        4
+        3
       ]
     },
     "compassion": {
       "body": [
-        4
+        3
       ]
     },
     "compiled": {
@@ -1380,91 +1370,85 @@
     },
     "completely": {
       "body": [
-        4
+        3
       ]
     },
     "completeness": {
       "body": [
-        3
+        2
       ]
     },
     "completion": {
       "body": [
-        6
+        5
       ]
     },
     "components": {
       "title": [
-        7
+        6
       ],
       "body": [
-        7
+        6
       ]
     },
     "composed": {
       "body": [
-        3
+        2
       ]
     },
     "composite": {
       "body": [
-        1,
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "composited": {
       "body": [
-        4
-      ]
-    },
-    "composites": {
-      "body": [
-        1
+        3
       ]
     },
     "compressed": {
       "body": [
-        3
+        2
       ]
     },
     "concept": {
       "title": [
-        6
+        5
       ],
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "concepts": {
       "body": [
-        6
+        5
       ]
     },
     "conditions": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "conduct": {
       "body": [
-        6
+        5
       ]
     },
     "conflict": {
       "body": [
-        6
+        5
       ]
     },
     "connect": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "consciousness": {
@@ -1474,310 +1458,310 @@
     },
     "consecutive": {
       "body": [
-        5
+        4
       ]
     },
     "consequence": {
       "body": [
-        4
+        3
       ]
     },
     "consequently": {
       "body": [
-        7
+        6
       ]
     },
     "constant": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "constricted": {
       "body": [
-        7
+        6
       ]
     },
     "constructed": {
       "body": [
-        4
+        3
       ]
     },
     "consumer": {
       "body": [
-        5
+        4
       ]
     },
     "contact": {
       "body": [
-        7
+        6
       ]
     },
     "contained": {
       "body": [
-        4
+        3
       ]
     },
     "contains": {
       "body": [
-        5
+        4
       ]
     },
     "contemplation": {
       "body": [
-        6
+        5
       ]
     },
     "continue": {
       "body": [
-        3
+        2
       ]
     },
     "contributed": {
       "body": [
-        4
+        3
       ]
     },
     "converts": {
       "body": [
-        5
+        4
       ]
     },
     "cool": {
       "body": [
-        6
+        5
       ]
     },
     "core": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "corners": {
       "body": [
-        6
+        5
       ]
     },
     "cosmology": {
       "body": [
-        6
+        5
       ]
     },
     "could": {
       "body": [
+        2,
         3,
-        4,
-        5
+        4
       ]
     },
     "counted": {
       "body": [
-        4
+        3
       ]
     },
     "create": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "created": {
       "body": [
-        4
+        3
       ]
     },
     "creating": {
       "body": [
-        4
+        3
       ]
     },
     "creative": {
       "body": [
-        6
+        5
       ]
     },
     "creatures": {
       "body": [
-        7
+        6
       ]
     },
     "crispening": {
       "body": [
-        6
+        5
       ]
     },
     "ct": {
       "body": [
-        6
+        5
       ]
     },
     "cu": {
       "body": [
-        6
+        5
       ]
     },
     "cue": {
       "body": [
-        6
+        5
       ]
     },
     "cultured": {
       "body": [
-        7
+        6
       ]
     },
     "curve": {
       "body": [
-        6
+        5
       ]
     },
     "curves": {
       "body": [
-        7
+        6
       ]
     },
     "d4": {
       "code": [
-        5
+        4
       ]
     },
     "damp": {
       "body": [
-        7
+        6
       ]
     },
     "dark": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "darkening": {
       "body": [
-        6
+        5
       ]
     },
     "davies": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "day": {
       "body": [
-        3
+        2
       ]
     },
     "death": {
       "body": [
-        4
+        3
       ]
     },
     "decay": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "decaying": {
       "body": [
-        4
+        3
       ]
     },
     "decimal": {
       "body": [
-        5
+        4
       ]
     },
     "decisions": {
       "body": [
-        4
+        3
       ]
     },
     "decoded": {
       "body": [
-        5
+        4
       ]
     },
     "deconstructed": {
       "body": [
-        4
+        3
       ]
     },
     "decrease": {
       "body": [
-        6
+        5
       ]
     },
     "deep": {
       "body": [
-        6
+        5
       ]
     },
     "default": {
       "body": [
-        5
+        4
       ]
     },
     "definition": {
       "body": [
-        3
+        2
       ]
     },
     "degree": {
       "body": [
-        3
+        2
       ]
     },
     "deliverance": {
       "body": [
-        6
+        5
       ]
     },
     "dependent": {
       "body": [
-        4
+        3
       ]
     },
     "depressing": {
       "body": [
-        4
+        3
       ]
     },
     "depths": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "derived": {
       "body": [
-        4
+        3
       ]
     },
     "desaturated": {
       "body": [
-        4
+        3
       ]
     },
     "describe": {
       "body": [
-        4
+        3
       ]
     },
     "described": {
       "body": [
         0,
-        3,
-        6
+        2,
+        5
       ]
     },
     "describes": {
       "body": [
         0,
-        3,
-        4
+        2,
+        3
       ]
     },
     "describing": {
@@ -1797,12 +1781,12 @@
     },
     "designed": {
       "body": [
-        4
+        3
       ]
     },
     "desired": {
       "body": [
-        5
+        4
       ]
     },
     "detailed": {
@@ -1812,75 +1796,70 @@
     },
     "development": {
       "body": [
-        6
+        5
       ]
     },
     "di": {
       "body": [
-        6
+        5
       ]
     },
     "dice": {
       "body": [
-        5
+        4
       ]
     },
     "dices": {
       "body": [
-        5
+        4
       ]
     },
     "differences": {
       "body": [
-        6
+        5
       ]
     },
     "different": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "difficulty": {
       "body": [
-        6
-      ]
-    },
-    "digital": {
-      "body": [
-        1
+        5
       ]
     },
     "digits": {
       "body": [
-        5
+        4
       ]
     },
     "dim": {
       "body": [
-        7
+        6
       ]
     },
     "dimensions": {
       "body": [
-        4
+        3
       ]
     },
     "directly": {
       "body": [
+        3,
         4,
-        5,
-        7
+        6
       ]
     },
     "disappears": {
       "body": [
-        6
+        5
       ]
     },
     "discarding": {
       "body": [
-        6
+        5
       ]
     },
     "discovered": {
@@ -1895,93 +1874,93 @@
     },
     "disease": {
       "body": [
-        4
+        3
       ]
     },
     "dish": {
       "body": [
-        7
+        6
       ]
     },
     "dispersion": {
       "body": [
-        6
+        5
       ]
     },
     "displayed": {
       "body": [
-        5
+        4
       ]
     },
     "dissection": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "dissolution": {
       "body": [
-        6
+        5
       ]
     },
     "distinct": {
       "body": [
-        5
+        4
       ]
     },
     "divide": {
       "body": [
-        5
+        4
       ]
     },
     "divided": {
       "body": [
-        5
+        4
       ]
     },
     "division": {
       "body": [
-        4
+        3
       ]
     },
     "dm": {
       "body": [
-        6
+        5
       ]
     },
     "do": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "document": {
       "body": [
         0,
-        4,
-        6
+        3,
+        5
       ]
     },
     "does": {
       "body": [
-        5,
-        7
+        4,
+        6
       ]
     },
     "doesn": {
       "body": [
-        7
+        6
       ]
     },
     "doll": {
       "title": [
-        2,
-        7
+        1,
+        6
       ],
       "body": [
         0,
-        2,
-        7
+        1,
+        6
       ]
     },
     "dolls": {
@@ -1991,61 +1970,61 @@
     },
     "dominant": {
       "body": [
-        4
+        3
       ]
     },
     "done": {
       "body": [
-        3
+        2
       ]
     },
     "dot": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "dots": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "double": {
       "body": [
-        6
+        5
       ]
     },
     "down": {
       "body": [
-        6
+        5
       ]
     },
     "draw": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "drawings": {
       "body": [
-        4
+        3
       ]
     },
     "draws": {
       "heading": [
-        5
+        4
       ],
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "dream": {
       "body": [
         0,
-        6,
-        7
+        5,
+        6
       ]
     },
     "dream-like": {
@@ -2060,131 +2039,131 @@
     },
     "drew": {
       "body": [
-        6
+        5
       ]
     },
     "duration": {
       "body": [
-        6
+        5
       ]
     },
     "dust": {
       "body": [
-        7
+        6
       ]
     },
     "each": {
       "summary": [
-        3
+        2
       ],
       "body": [
+        2,
         3,
         4,
-        5,
-        6
+        5
       ]
     },
     "earth": {
       "body": [
-        6
+        5
       ]
     },
     "easier": {
       "body": [
-        6
+        5
       ]
     },
     "easiest": {
       "body": [
-        6
+        5
       ]
     },
     "eaten": {
       "body": [
-        4
+        3
       ]
     },
     "eating": {
       "body": [
-        4
+        3
       ]
     },
     "effect": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "eg": {
       "body": [
-        6
+        5
       ]
     },
     "eight": {
       "heading": [
-        6
+        5
       ],
+      "body": [
+        4,
+        5
+      ]
+    },
+    "either": {
+      "body": [
+        3
+      ]
+    },
+    "elegance": {
+      "body": [
+        2
+      ]
+    },
+    "element": {
+      "body": [
+        3,
+        5
+      ]
+    },
+    "elemental": {
+      "body": [
+        3
+      ]
+    },
+    "else": {
+      "body": [
+        3
+      ]
+    },
+    "em": {
+      "body": [
+        5
+      ]
+    },
+    "embedded": {
+      "body": [
+        2
+      ]
+    },
+    "emerged": {
+      "body": [
+        6
+      ]
+    },
+    "emergence": {
       "body": [
         5,
         6
       ]
     },
-    "either": {
-      "body": [
-        4
-      ]
-    },
-    "elegance": {
-      "body": [
-        3
-      ]
-    },
-    "element": {
-      "body": [
-        4,
-        6
-      ]
-    },
-    "elemental": {
-      "body": [
-        4
-      ]
-    },
-    "else": {
-      "body": [
-        4
-      ]
-    },
-    "em": {
-      "body": [
-        6
-      ]
-    },
-    "embedded": {
-      "body": [
-        3
-      ]
-    },
-    "emerged": {
-      "body": [
-        7
-      ]
-    },
-    "emergence": {
-      "body": [
-        6,
-        7
-      ]
-    },
     "en": {
       "body": [
-        6
+        5
       ]
     },
     "end": {
       "body": [
-        3,
-        5
+        2,
+        4
       ]
     },
     "ends": {
@@ -2194,38 +2173,38 @@
     },
     "engaged": {
       "body": [
-        4
+        3
       ]
     },
     "english": {
       "body": [
-        6
+        5
       ]
     },
     "enjoyment": {
       "body": [
-        4
+        3
       ]
     },
     "entangle": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "enthusiasm": {
       "body": [
-        6
+        5
       ]
     },
     "entice": {
       "body": [
-        7
+        6
       ]
     },
     "entry": {
       "body": [
-        5
+        4
       ]
     },
     "environment": {
@@ -2235,137 +2214,137 @@
     },
     "equally": {
       "body": [
-        4
+        3
       ]
     },
     "equations": {
       "body": [
-        7
+        6
       ]
     },
     "equivalence": {
       "body": [
-        4
+        3
       ]
     },
     "error": {
       "body": [
-        5
+        4
       ]
     },
     "essence": {
       "body": [
-        7
+        6
       ]
     },
     "estimated": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "even": {
+      "body": [
+        2,
+        3
+      ]
+    },
+    "evenly": {
+      "body": [
+        4
+      ]
+    },
+    "ever": {
       "body": [
         3,
         4
       ]
     },
-    "evenly": {
-      "body": [
-        5
-      ]
-    },
-    "ever": {
-      "body": [
-        4,
-        5
-      ]
-    },
     "every": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "everything": {
       "body": [
-        4
+        3
       ]
     },
     "example": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "exhaustion": {
       "body": [
-        6
+        5
       ]
     },
     "existing": {
       "body": [
-        4
+        3
       ]
     },
     "exists": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "experience": {
       "body": [
-        4
+        3
       ]
     },
     "experiment": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "experiments": {
       "body": [
-        6
+        5
       ]
     },
     "explained": {
       "body": [
-        7
+        6
       ]
     },
     "explaining": {
       "body": [
-        4
+        3
       ]
     },
     "explore": {
       "body": [
-        5
+        4
       ]
     },
     "explored": {
       "body": [
-        7
+        6
       ]
     },
     "exposed": {
       "body": [
-        3
+        2
       ]
     },
     "exposes": {
       "body": [
-        3,
-        5
+        2,
+        4
       ]
     },
     "express": {
       "body": [
-        3
+        2
       ]
     },
     "expressed": {
@@ -2375,68 +2354,68 @@
     },
     "extant": {
       "body": [
-        7
+        6
       ]
     },
     "extended": {
       "body": [
-        4
+        3
       ]
     },
     "eyes": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "fact": {
       "body": [
-        3
+        2
       ]
     },
     "factors": {
       "body": [
-        4
+        3
       ]
     },
     "false": {
       "body": [
-        7
+        6
       ]
     },
     "families": {
       "body": [
-        6
+        5
       ]
     },
     "family": {
       "body": [
-        6
+        5
       ]
     },
     "fang": {
       "body": [
-        6
+        5
       ]
     },
     "far": {
       "body": [
-        7
+        6
       ]
     },
     "favour": {
       "body": [
-        6
+        5
       ]
     },
     "fd": {
       "body": [
-        6
+        5
       ]
     },
     "fe": {
       "body": [
-        6
+        5
       ]
     },
     "fears": {
@@ -2446,19 +2425,19 @@
     },
     "feb": {
       "body": [
-        3
+        2
       ]
     },
     "feeling": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "feelings": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "feels": {
@@ -2468,37 +2447,37 @@
     },
     "fellowship": {
       "body": [
-        6
+        5
       ]
     },
     "fetched": {
       "body": [
-        5
+        4
       ]
     },
     "fetches": {
       "body": [
-        5
+        4
       ]
     },
     "few": {
       "body": [
-        4
+        3
       ]
     },
     "fg": {
       "body": [
-        6
+        5
       ]
     },
     "fi": {
       "body": [
-        6
+        5
       ]
     },
     "fibre": {
       "body": [
-        7
+        6
       ]
     },
     "fiction": {
@@ -2513,116 +2492,116 @@
     },
     "field": {
       "body": [
+        4,
         5,
-        6,
-        7
+        6
       ]
     },
     "figure": {
       "body": [
-        6
+        5
       ]
     },
     "file": {
       "body": [
-        5
+        4
       ]
     },
     "files": {
       "heading": [
-        5
+        4
       ],
-      "body": [
-        5
-      ]
-    },
-    "filled": {
       "body": [
         4
       ]
     },
+    "filled": {
+      "body": [
+        3
+      ]
+    },
     "final": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "find": {
       "body": [
         0,
-        3
+        2
       ]
     },
     "fire": {
       "body": [
-        6
+        5
       ]
     },
     "first": {
       "heading": [
-        5
+        4
       ],
       "body": [
-        2,
+        1,
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "fisher": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "fitted": {
       "body": [
-        4
+        3
       ]
     },
     "five": {
       "heading": [
-        6
+        5
       ],
       "body": [
-        6
+        5
       ]
     },
     "fixed": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "flat": {
       "body": [
-        3
+        2
       ]
     },
     "fleeting": {
       "body": [
-        7
+        6
       ]
     },
     "flickers": {
       "body": [
-        7
+        6
       ]
     },
     "fluid": {
       "body": [
-        4
+        3
       ]
     },
     "flux": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "fm": {
       "body": [
-        6
+        5
       ]
     },
     "fog": {
@@ -2632,17 +2611,17 @@
     },
     "fold": {
       "body": [
-        3
+        2
       ]
     },
     "folders": {
       "body": [
-        4
+        3
       ]
     },
     "follow": {
       "body": [
-        6
+        5
       ]
     },
     "followed": {
@@ -2652,249 +2631,249 @@
     },
     "following": {
       "body": [
-        6
+        5
       ]
     },
     "follows": {
       "body": [
-        6
+        5
       ]
     },
     "folly": {
       "body": [
-        6
+        5
       ]
     },
     "force": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "forces": {
       "body": [
-        4
+        3
       ]
     },
     "forest": {
       "body": [
-        7
+        6
       ]
     },
     "form": {
       "body": [
+        1,
         2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "formaldehyde": {
       "body": [
-        7
+        6
       ]
     },
     "format": {
       "code": [
-        5
+        4
       ]
     },
     "forming": {
       "body": [
-        4
+        3
       ]
     },
     "formless": {
       "body": [
-        4
+        3
       ]
     },
     "forms": {
       "body": [
-        2,
-        4,
-        7
+        1,
+        3,
+        6
       ]
     },
     "formulate": {
       "body": [
-        3
+        2
       ]
     },
     "formulating": {
       "body": [
-        4
+        3
       ]
     },
     "found": {
       "body": [
-        7
+        6
       ]
     },
     "four": {
+      "body": [
+        4,
+        5
+      ]
+    },
+    "fr": {
+      "body": [
+        5
+      ]
+    },
+    "fragment": {
       "body": [
         5,
         6
       ]
     },
-    "fr": {
-      "body": [
-        6
-      ]
-    },
-    "fragment": {
-      "body": [
-        6,
-        7
-      ]
-    },
     "fragmenting": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "fragments": {
       "body": [
         0,
-        4,
-        7
+        3,
+        6
       ]
     },
     "frame": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "freedom": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "fullness": {
       "body": [
-        6
+        5
       ]
     },
     "fundamental": {
       "body": [
-        4
+        3
       ]
     },
     "future": {
       "body": [
-        4
+        3
       ]
     },
     "gain": {
       "body": [
-        4
+        3
       ]
     },
     "gap": {
       "body": [
-        7
+        6
       ]
     },
     "gathering": {
       "body": [
-        6
+        5
       ]
     },
     "ge": {
       "body": [
-        6
+        5
       ]
     },
     "generated": {
       "body": [
-        4
+        3
       ]
     },
     "generating": {
       "body": [
-        5
+        4
       ]
     },
     "generation": {
       "body": [
-        5
+        4
       ]
     },
     "generator": {
       "body": [
-        5
+        4
       ]
     },
     "genocide": {
       "body": [
-        4
+        3
       ]
     },
     "gentle": {
       "body": [
-        6
+        5
       ]
     },
     "gesture": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "get": {
       "body": [
-        5,
-        7
+        4,
+        6
       ]
     },
     "gh": {
       "body": [
-        6
+        5
       ]
     },
     "ghost": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "ghostlike": {
       "body": [
-        4
+        3
       ]
     },
     "give": {
       "body": [
         0,
-        4,
-        5
+        3,
+        4
       ]
     },
     "gives": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "glass": {
       "body": [
-        7
+        6
       ]
     },
     "global": {
       "body": [
-        4
+        3
       ]
     },
     "golden": {
       "body": [
-        4
+        3
       ]
     },
     "good": {
@@ -2904,126 +2883,126 @@
     },
     "gr": {
       "body": [
-        6
+        5
       ]
     },
     "grace": {
       "body": [
-        6
+        5
       ]
     },
     "gradual": {
       "body": [
-        6
+        5
       ]
     },
     "graphical": {
       "body": [
-        4
+        3
       ]
     },
     "graphically": {
       "body": [
-        4
+        3
       ]
     },
     "grave": {
       "body": [
-        4
+        3
       ]
     },
     "gravity": {
       "body": [
-        7
+        6
       ]
     },
     "great": {
       "body": [
-        6
+        5
       ]
     },
     "green": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "grey": {
       "body": [
-        6
+        5
       ]
     },
     "grid": {
       "body": [
+        4,
         5,
-        6,
-        7
+        6
       ]
     },
     "grids": {
       "body": [
-        3
+        2
       ]
     },
     "grieve": {
       "body": [
-        4
+        3
       ]
     },
     "group": {
       "body": [
+        2,
         3,
-        4,
-        5
+        4
       ]
     },
     "grouping": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "groups": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "grow": {
       "body": [
-        4
+        3
       ]
     },
     "growing": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "grows": {
       "body": [
-        3
+        2
       ]
     },
     "growth": {
       "body": [
-        7
+        6
       ]
     },
     "guilt": {
       "body": [
-        4
+        3
       ]
     },
     "had": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "han": {
       "body": [
-        6
+        5
       ]
     },
     "hans": {
@@ -3033,174 +3012,169 @@
     },
     "happening": {
       "body": [
-        4
+        3
       ]
     },
     "happens": {
       "body": [
-        4
-      ]
-    },
-    "happiness": {
-      "title": [
-        1
+        3
       ]
     },
     "hardware": {
       "body": [
-        5
+        4
       ]
     },
     "harmony": {
       "body": [
-        6
+        5
       ]
     },
     "has": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "have": {
       "body": [
         0,
-        3,
+        2,
+        4,
         5,
-        6,
-        7
+        6
       ]
     },
     "healing": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "heat": {
       "body": [
-        7
+        6
       ]
     },
     "heaven": {
       "body": [
-        6
+        5
       ]
     },
     "help": {
       "body": [
-        4
+        3
       ]
     },
     "hence": {
       "body": [
-        4
+        3
       ]
     },
     "her": {
       "body": [
         0,
-        2,
-        7
+        1,
+        6
       ]
     },
     "here": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "herself": {
       "body": [
-        7
+        6
       ]
     },
     "hex": {
       "body": [
-        5
+        4
       ],
       "code": [
-        5
+        4
       ]
     },
     "hexadecimal": {
       "body": [
-        5
+        4
       ]
     },
     "hexagram": {
       "body": [
-        6
+        5
       ]
     },
     "hexagrams": {
       "title": [
-        6
+        5
       ],
-      "body": [
-        6
-      ]
-    },
-    "hidden": {
-      "heading": [
-        4
-      ],
-      "body": [
-        0,
-        4
-      ]
-    },
-    "hide": {
-      "body": [
-        7
-      ]
-    },
-    "highest": {
       "body": [
         5
       ]
     },
-    "history": {
+    "hidden": {
+      "heading": [
+        3
+      ],
       "body": [
-        2
+        0,
+        3
       ]
     },
-    "hm": {
-      "body": [
-        6
-      ]
-    },
-    "hold": {
-      "body": [
-        7
-      ]
-    },
-    "holding": {
+    "hide": {
       "body": [
         6
       ]
     },
-    "holiday": {
+    "highest": {
       "body": [
         4
       ]
     },
+    "history": {
+      "body": [
+        1
+      ]
+    },
+    "hm": {
+      "body": [
+        5
+      ]
+    },
+    "hold": {
+      "body": [
+        6
+      ]
+    },
+    "holding": {
+      "body": [
+        5
+      ]
+    },
+    "holiday": {
+      "body": [
+        3
+      ]
+    },
     "hollow": {
       "body": [
-        7
+        6
       ]
     },
     "hope": {
       "body": [
         0,
-        4,
-        7
+        3,
+        6
       ]
     },
     "hopes": {
@@ -3215,94 +3189,94 @@
     },
     "horror": {
       "body": [
-        4
+        3
       ]
     },
     "how": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "http": {
       "body": [
-        5
+        4
       ]
     },
     "human": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "humanity": {
       "body": [
-        4
+        3
       ]
     },
     "hundreds": {
       "body": [
-        4
+        3
       ]
     },
     "icon": {
       "body": [
-        5
+        4
       ]
     },
     "icons": {
       "body": [
-        4
+        3
       ]
     },
     "id": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "idea": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "identifiable": {
       "body": [
-        4
+        3
       ]
     },
     "identified": {
       "body": [
-        4
+        3
       ]
     },
     "ie": {
       "body": [
-        5
+        4
       ]
     },
     "if": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "image": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "images": {
       "heading": [
-        4
+        3
       ],
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "imagined": {
@@ -3312,108 +3286,108 @@
     },
     "imperfection": {
       "body": [
-        3
+        2
       ]
     },
     "imperfectly": {
       "body": [
-        3
+        2
       ]
     },
     "impermanence": {
       "body": [
-        4
+        3
       ]
     },
     "impermanent": {
       "body": [
-        4
+        3
       ]
     },
     "implied": {
       "body": [
-        4
+        3
       ]
     },
     "impossibility": {
       "body": [
-        3
+        2
       ]
     },
     "impossible": {
       "body": [
-        4
+        3
       ]
     },
     "impotent": {
       "body": [
-        4
+        3
       ]
     },
     "including": {
       "body": [
-        5
+        4
       ]
     },
     "increase": {
       "body": [
-        6
+        5
       ]
     },
     "index": {
       "body": [
-        5
+        4
       ]
     },
     "indirectly": {
       "body": [
-        3
+        2
       ]
     },
     "individual": {
       "body": [
-        4
+        3
       ]
     },
     "individuals": {
       "body": [
-        3
+        2
       ]
     },
     "inevitable": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "influence": {
       "body": [
-        6
+        5
       ]
     },
     "ink": {
       "body": [
-        6
+        5
       ]
     },
     "inner": {
       "body": [
-        6
+        5
       ]
     },
     "innocence": {
       "body": [
-        6
+        5
       ]
     },
     "input": {
       "body": [
-        5
+        4
       ]
     },
     "inseparable": {
       "body": [
-        7
+        6
       ]
     },
     "inspired": {
@@ -3423,12 +3397,12 @@
     },
     "intangible": {
       "body": [
-        4
+        3
       ]
     },
     "integer": {
       "body": [
-        5
+        4
       ]
     },
     "intent": {
@@ -3438,22 +3412,22 @@
     },
     "intention": {
       "body": [
-        4
+        3
       ]
     },
     "interaction": {
       "body": [
-        4
+        3
       ]
     },
     "interacts": {
       "body": [
-        4
+        3
       ]
     },
     "intermediate": {
       "body": [
-        4
+        3
       ]
     },
     "internal": {
@@ -3463,82 +3437,82 @@
     },
     "internet": {
       "body": [
-        4
+        3
       ]
     },
     "interprets": {
       "body": [
-        6
+        5
       ]
     },
     "into": {
       "body": [
         0,
+        1,
         2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "intrinsic": {
       "body": [
-        3
+        2
       ]
     },
     "introduces": {
       "body": [
-        4
+        3
       ]
     },
     "intuition": {
       "body": [
-        6
+        5
       ]
     },
     "intuitively": {
       "body": [
-        4
+        3
       ]
     },
     "invisible": {
       "body": [
-        4
+        3
       ]
     },
     "irreducible": {
       "body": [
-        3
+        2
       ]
     },
     "isn": {
       "body": [
-        7
+        6
       ]
     },
     "isolate": {
       "body": [
-        3
+        2
       ]
     },
     "its": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "itself": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "ivory": {
       "body": [
-        6
+        5
       ]
     },
     "january": {
@@ -3548,12 +3522,12 @@
     },
     "java": {
       "body": [
-        5
+        4
       ]
     },
     "javascript": {
       "body": [
-        5
+        4
       ]
     },
     "jewel": {
@@ -3563,12 +3537,12 @@
     },
     "jing": {
       "body": [
-        6
+        5
       ]
     },
     "joining": {
       "body": [
-        4
+        3
       ]
     },
     "journey": {
@@ -3578,12 +3552,12 @@
     },
     "joyous": {
       "body": [
-        6
+        5
       ]
     },
     "json": {
       "body": [
-        5
+        4
       ]
     },
     "july": {
@@ -3593,43 +3567,43 @@
     },
     "just": {
       "body": [
-        4
+        3
       ]
     },
     "keeping": {
       "body": [
-        6
+        5
       ]
     },
     "keeps": {
       "body": [
         0,
-        6
+        5
       ]
     },
     "ki": {
       "body": [
-        5
+        4
       ]
     },
     "kib": {
       "body": [
-        5
+        4
       ]
     },
     "kindness": {
       "body": [
-        4
+        3
       ]
     },
     "king": {
       "body": [
-        6
+        5
       ]
     },
     "kinship": {
       "body": [
-        6
+        5
       ]
     },
     "knowledge": {
@@ -3639,98 +3613,98 @@
     },
     "known": {
       "body": [
-        6
+        5
       ]
     },
     "laboratory": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "lake": {
       "body": [
-        6
+        5
       ]
     },
     "lao": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "laptop": {
       "body": [
-        4
+        3
       ]
     },
     "last": {
       "body": [
-        5
+        4
       ]
     },
     "later": {
       "body": [
-        5
+        4
       ]
     },
     "layer": {
       "body": [
-        4
+        3
       ]
     },
     "layered": {
       "body": [
-        4
+        3
       ]
     },
     "layers": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "lead": {
       "body": [
-        3
+        2
       ]
     },
     "leads": {
       "body": [
-        3
+        2
       ]
     },
     "leaves": {
       "body": [
-        5
+        4
       ]
     },
     "left": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "length": {
       "body": [
-        5
+        4
       ]
     },
     "lens": {
       "body": [
-        3
+        2
       ]
     },
     "less": {
       "body": [
-        4
+        3
       ]
     },
     "letters": {
       "body": [
-        4
+        3
       ]
     },
     "level": {
@@ -3740,207 +3714,208 @@
     },
     "lf": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "lfd": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "li": {
       "body": [
-        6
+        5
       ]
     },
     "liberated": {
       "body": [
-        4
+        3
       ]
     },
     "lidded": {
       "body": [
-        7
+        6
       ]
     },
     "lie": {
       "body": [
-        4
+        3
       ]
     },
     "life": {
       "body": [
-        4
+        3
       ]
     },
     "life-saving": {
       "body": [
-        4
+        3
       ]
     },
     "light": {
       "body": [
         0,
-        6,
-        7
+        5,
+        6
       ]
     },
     "like": {
       "body": [
         0,
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "limitation": {
       "body": [
-        6
+        5
       ]
     },
     "line": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "linear": {
       "body": [
-        7
+        6
       ]
     },
     "lines": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "link": {
       "body": [
-        4
+        3
       ]
     },
     "links": {
       "body": [
         0,
+        1,
         2,
         3,
         4,
         5,
-        7
+        6
       ]
     },
     "lips": {
       "body": [
-        7
+        6
       ]
     },
     "list": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "little": {
       "body": [
-        7
+        6
       ]
     },
     "live": {
       "body": [
-        7
+        6
       ]
     },
     "lives": {
       "body": [
-        4
+        3
       ]
     },
     "living": {
       "body": [
-        7
+        6
       ]
     },
     "ln": {
       "body": [
-        6
+        5
       ]
     },
     "loaded": {
       "body": [
-        4
+        3
       ]
     },
     "logic": {
       "body": [
-        4
+        3
       ]
     },
     "long": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "look": {
       "body": [
         0,
-        6
+        5
       ]
     },
     "loops": {
       "body": [
-        4
+        3
       ]
     },
     "loose": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "lost": {
       "body": [
-        4
+        3
       ]
     },
     "luminance": {
       "body": [
-        6
+        5
       ]
     },
     "machine": {
       "body": [
-        7
+        6
       ]
     },
     "made": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "magazines": {
       "body": [
-        4
+        3
       ]
     },
     "magnetic": {
       "body": [
-        4
+        3
       ]
     },
     "maiden": {
       "body": [
-        6
+        5
       ]
     },
     "make": {
       "body": [
-        5
+        4
       ]
     },
     "making": {
@@ -3950,75 +3925,75 @@
     },
     "mannequin": {
       "body": [
-        7
+        6
       ]
     },
     "many": {
       "body": [
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "map": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "marrying": {
       "body": [
-        6
+        5
       ]
     },
     "massing": {
       "body": [
-        6
+        5
       ]
     },
     "math": {
       "code": [
-        5
+        4
       ]
     },
     "math.random": {
       "code": [
-        5
+        4
       ]
     },
     "mathematical": {
       "body": [
-        7
+        6
       ]
     },
     "matter": {
       "body": [
-        4
+        3
       ]
     },
     "may": {
       "body": [
-        4
+        3
       ]
     },
     "me": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "mean": {
       "body": [
-        4
+        3
       ]
     },
     "meaning": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "meaningful": {
@@ -4028,123 +4003,123 @@
     },
     "meanings": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "means": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "measure": {
       "body": [
-        3,
-        6
+        2,
+        5
       ]
     },
     "measurements": {
       "heading": [
-        5
+        4
       ],
-      "body": [
-        5
-      ]
-    },
-    "mechanical": {
       "body": [
         4
       ]
     },
+    "mechanical": {
+      "body": [
+        3
+      ]
+    },
     "medium": {
       "body": [
-        7
+        6
       ]
     },
     "meet": {
       "body": [
         0,
-        6
+        5
       ]
     },
     "members": {
       "body": [
-        6
+        5
       ]
     },
     "memories": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "memory": {
       "body": [
         0,
-        6,
-        7
+        5,
+        6
       ]
     },
     "men": {
       "body": [
-        6
+        5
       ]
     },
     "merge": {
       "body": [
-        4
+        3
       ]
     },
     "merged": {
       "body": [
-        4
+        3
       ]
     },
     "merging": {
       "body": [
-        3
+        2
       ]
     },
     "meta": {
       "body": [
-        4
+        3
       ]
     },
     "meta-symbols": {
       "body": [
-        4
+        3
       ]
     },
     "metal": {
       "body": [
-        6
+        5
       ]
     },
     "method": {
       "body": [
-        5
+        4
       ]
     },
     "methodology": {
       "body": [
-        4
+        3
       ]
     },
     "mi": {
       "body": [
-        5
+        4
       ]
     },
     "mib": {
       "body": [
-        5
+        4
       ]
     },
     "michael": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "micro": {
@@ -4160,266 +4135,266 @@
     "might": {
       "body": [
         0,
-        3,
-        4
+        2,
+        3
       ]
     },
     "mirror": {
       "body": [
-        4
+        3
       ]
     },
     "misfortune": {
       "body": [
-        7
+        6
       ]
     },
     "mist": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "mistaken": {
       "body": [
-        3
+        2
       ]
     },
     "mixed": {
       "body": [
-        7
+        6
       ]
     },
     "mm": {
       "body": [
-        6
+        5
       ]
     },
     "mo": {
       "body": [
-        6
+        5
       ]
     },
     "mockup": {
       "body": [
-        6
+        5
       ]
     },
     "model": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "modesty": {
       "body": [
-        6
+        5
       ]
     },
     "modulo": {
       "body": [
-        5
+        4
       ]
     },
     "molting": {
       "body": [
-        6
+        5
       ]
     },
     "moment": {
       "body": [
-        6
+        5
       ]
     },
     "momentary": {
       "body": [
-        4
+        3
       ]
     },
     "moments": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "monotone": {
       "body": [
-        4
+        3
       ]
     },
     "moon": {
       "body": [
-        6
+        5
       ]
     },
     "more": {
       "body": [
+        2,
         3,
-        4,
-        5
+        4
       ]
     },
     "most": {
       "body": [
-        5,
-        6
-      ]
-    },
-    "mountain": {
-      "body": [
-        6
-      ]
-    },
-    "mouse": {
-      "body": [
-        7
-      ]
-    },
-    "mouth": {
-      "body": [
-        6
-      ]
-    },
-    "move": {
-      "body": [
-        3,
-        5,
-        7
-      ]
-    },
-    "moved": {
-      "body": [
         4,
         5
       ]
     },
+    "mountain": {
+      "body": [
+        5
+      ]
+    },
+    "mouse": {
+      "body": [
+        6
+      ]
+    },
+    "mouth": {
+      "body": [
+        5
+      ]
+    },
+    "move": {
+      "body": [
+        2,
+        4,
+        6
+      ]
+    },
+    "moved": {
+      "body": [
+        3,
+        4
+      ]
+    },
     "movie": {
       "body": [
-        7
+        6
       ]
     },
     "movie-like": {
       "body": [
-        7
+        6
       ]
     },
     "moving": {
       "body": [
-        7
+        6
       ]
     },
     "mp": {
       "body": [
-        6
+        5
       ]
     },
     "mt": {
       "body": [
-        6
+        5
       ]
     },
     "murder": {
       "body": [
-        4
+        3
       ]
     },
     "muse": {
       "body": [
-        7
+        6
       ]
     },
     "my": {
       "body": [
         0,
-        2,
-        4
+        1,
+        3
       ]
     },
     "mystery": {
       "body": [
-        7
+        6
       ]
     },
     "na": {
       "body": [
-        6
+        5
       ]
     },
     "name": {
       "body": [
-        6
+        5
       ]
     },
     "names": {
       "body": [
-        6
+        5
       ]
     },
     "narrower": {
       "body": [
-        6
+        5
       ]
     },
     "natural": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "naturally": {
       "body": [
-        4
+        3
       ]
     },
     "nature": {
       "heading": [
-        3
+        2
       ],
       "body": [
+        2,
         3,
-        4,
-        6
+        5
       ]
     },
     "ne": {
       "body": [
-        6
+        5
       ]
     },
     "near": {
       "body": [
-        6
+        5
       ]
     },
     "near-black": {
       "body": [
-        6
+        5
       ]
     },
     "necessarily": {
       "body": [
-        7
+        6
       ]
     },
     "need": {
       "body": [
-        3
+        2
       ]
     },
     "needed": {
       "body": [
-        5
+        4
       ]
     },
     "needs": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "negative": {
       "body": [
-        4
+        3
       ]
     },
     "nerve": {
@@ -4428,21 +4403,21 @@
       ],
       "body": [
         0,
-        6,
-        7
+        5,
+        6
       ]
     },
     "nest": {
       "body": [
-        7
+        6
       ]
     },
     "neuron": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "never": {
@@ -4452,65 +4427,65 @@
     },
     "new": {
       "body": [
-        4
+        3
       ]
     },
     "next": {
       "body": [
-        6
+        5
       ]
     },
     "nielsen": {
       "body": [
-        6
+        5
       ]
     },
     "no": {
       "body": [
         0,
+        2,
         3,
-        4,
-        6,
-        7
+        5,
+        6
       ]
     },
     "noise": {
       "body": [
-        6
+        5
       ]
     },
     "non": {
       "body": [
-        7
+        6
       ]
     },
     "non-linear": {
       "body": [
-        7
+        6
       ]
     },
     "nonetheless": {
       "body": [
-        4
+        3
       ]
     },
     "not": {
       "body": [
         0,
+        2,
         3,
         4,
-        5,
-        7
+        6
       ]
     },
     "nourishment": {
       "body": [
-        6
+        5
       ]
     },
     "november": {
       "body": [
-        6
+        5
       ]
     },
     "now": {
@@ -4520,25 +4495,25 @@
     },
     "number": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "numbers": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "numerology": {
       "body": [
-        6
+        5
       ]
     },
     "object": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "objectifies": {
@@ -4553,176 +4528,175 @@
     },
     "obstruction": {
       "body": [
-        6
+        5
       ]
     },
     "obvious": {
       "body": [
-        4
+        3
       ]
     },
     "obviously": {
       "body": [
-        4
+        3
       ]
     },
     "occasions": {
       "body": [
-        7
+        6
       ]
     },
     "occupy": {
       "body": [
-        4
+        3
       ]
     },
     "ochre": {
       "body": [
-        6
+        5
       ]
     },
     "often": {
       "body": [
-        3
+        2
       ]
     },
     "one": {
       "body": [
+        2,
         3,
         4,
-        5,
-        6
+        5
       ]
     },
     "ones": {
       "body": [
-        4
+        3
       ]
     },
     "only": {
       "body": [
-        3,
-        7
+        2,
+        6
       ]
     },
     "onto": {
       "body": [
-        4
+        3
       ]
     },
     "open": {
       "body": [
-        4
+        3
       ]
     },
     "opening": {
       "body": [
-        4
+        3
       ]
     },
     "opens": {
       "body": [
-        6
+        5
       ]
     },
     "opposition": {
       "body": [
-        6
+        5
       ]
     },
     "oppression": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "option": {
       "body": [
-        5
+        4
       ]
     },
     "order": {
       "body": [
         0,
-        3,
-        5,
-        6
+        2,
+        4,
+        5
       ]
     },
     "ordinary": {
       "body": [
-        5
+        4
       ]
     },
     "origin": {
       "body": [
+        4,
         5,
-        6,
-        7
+        6
       ]
     },
     "original": {
       "body": [
-        1,
-        5
+        4
       ]
     },
     "origination": {
       "body": [
-        4
+        3
       ]
     },
     "other": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "others": {
       "summary": [
-        3
+        2
       ],
       "body": [
+        2,
         3,
-        4,
-        6
+        5
       ]
     },
     "our": {
       "body": [
         0,
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "out": {
       "body": [
         0,
-        3,
-        5,
-        6
+        2,
+        4,
+        5
       ]
     },
     "output": {
       "body": [
-        5
+        4
       ]
     },
     "outside": {
       "body": [
-        3
+        2
       ]
     },
     "outweighs": {
       "body": [
-        4
+        3
       ]
     },
     "over": {
       "body": [
         0,
-        6
+        5
       ]
     },
     "overall": {
@@ -4732,96 +4706,96 @@
     },
     "own": {
       "body": [
-        3,
-        5
+        2,
+        4
       ]
     },
     "pa": {
       "body": [
-        6
+        5
       ]
     },
     "page": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "pain": {
       "body": [
-        4
+        3
       ]
     },
     "painted": {
       "body": [
-        4
+        3
       ]
     },
     "painting": {
       "body": [
-        4
+        3
       ]
     },
     "paired": {
       "body": [
-        6
+        5
       ]
     },
     "palace": {
       "body": [
-        6
+        5
       ]
     },
     "palaces": {
       "heading": [
-        6
+        5
       ],
       "body": [
-        6
+        5
       ]
     },
     "pale": {
       "body": [
-        6
+        5
       ]
     },
     "palettes": {
       "body": [
-        6
+        5
       ]
     },
     "paradoxically": {
       "body": [
-        3
+        2
       ]
     },
     "part": {
       "body": [
-        3
+        2
       ]
     },
     "partial": {
       "body": [
-        3
+        2
       ]
     },
     "participant": {
       "body": [
-        7
+        6
       ]
     },
     "particle": {
       "body": [
-        3,
-        6
+        2,
+        5
       ]
     },
     "particles": {
       "heading": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "passage": {
@@ -4841,29 +4815,29 @@
     },
     "patterns": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "paul": {
       "body": [
-        6
+        5
       ]
     },
     "pc": {
       "body": [
-        5
+        4
       ]
     },
     "pcie": {
       "body": [
-        5
+        4
       ]
     },
     "peace": {
       "body": [
-        3,
-        6
+        2,
+        5
       ]
     },
     "peeled": {
@@ -4873,53 +4847,53 @@
     },
     "penetrating": {
       "body": [
-        6
+        5
       ]
     },
     "people": {
       "body": [
-        4
+        3
       ]
     },
     "peoples": {
       "body": [
-        4
+        3
       ]
     },
     "perceive": {
       "body": [
-        4
+        3
       ]
     },
     "perceived": {
       "body": [
-        3
+        2
       ]
     },
     "perception": {
       "body": [
-        4
+        3
       ]
     },
     "perfect": {
       "body": [
-        3
+        2
       ]
     },
     "perfection": {
       "body": [
-        3
+        2
       ]
     },
     "perfectly": {
       "body": [
-        3
+        2
       ]
     },
     "perhaps": {
       "body": [
-        3,
-        7
+        2,
+        6
       ]
     },
     "period": {
@@ -4929,103 +4903,103 @@
     },
     "permutations": {
       "body": [
-        5
+        4
       ]
     },
     "person": {
       "body": [
-        4
+        3
       ]
     },
     "personal": {
       "body": [
-        4
+        3
       ]
     },
     "petri": {
       "body": [
-        7
+        6
       ]
     },
     "phase": {
       "body": [
-        6
+        5
       ]
     },
     "phases": {
       "heading": [
-        6
+        5
       ],
-      "body": [
-        6
-      ]
-    },
-    "phenomena": {
-      "body": [
-        4
-      ]
-    },
-    "phenomenal": {
-      "summary": [
-        3
-      ],
-      "body": [
-        3
-      ]
-    },
-    "philosophy": {
-      "summary": [
-        3
-      ],
-      "body": [
-        3
-      ]
-    },
-    "photo": {
-      "body": [
-        7
-      ]
-    },
-    "photographic": {
-      "body": [
-        4
-      ]
-    },
-    "photographs": {
-      "body": [
-        7
-      ]
-    },
-    "photos": {
-      "body": [
-        4
-      ]
-    },
-    "physical": {
-      "body": [
-        7
-      ]
-    },
-    "pick": {
-      "body": [
-        5,
-        6
-      ]
-    },
-    "picked": {
       "body": [
         5
       ]
     },
+    "phenomena": {
+      "body": [
+        3
+      ]
+    },
+    "phenomenal": {
+      "summary": [
+        2
+      ],
+      "body": [
+        2
+      ]
+    },
+    "philosophy": {
+      "summary": [
+        2
+      ],
+      "body": [
+        2
+      ]
+    },
+    "photo": {
+      "body": [
+        6
+      ]
+    },
+    "photographic": {
+      "body": [
+        3
+      ]
+    },
+    "photographs": {
+      "body": [
+        6
+      ]
+    },
+    "photos": {
+      "body": [
+        3
+      ]
+    },
+    "physical": {
+      "body": [
+        6
+      ]
+    },
+    "pick": {
+      "body": [
+        4,
+        5
+      ]
+    },
+    "picked": {
+      "body": [
+        4
+      ]
+    },
     "picture": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "pictures": {
       "body": [
-        3
+        2
       ]
     },
     "pivotal": {
@@ -5035,123 +5009,123 @@
     },
     "pixels": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "pl": {
       "body": [
-        6
+        5
       ]
     },
     "place": {
       "body": [
         0,
+        4,
         5,
-        6,
-        7
+        6
       ]
     },
     "placement": {
       "body": [
-        4
+        3
       ]
     },
     "places": {
       "body": [
-        7
+        6
       ]
     },
     "plants": {
       "body": [
-        7
+        6
       ]
     },
     "point": {
       "body": [
         0,
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "polarised": {
       "body": [
-        4
+        3
       ]
     },
     "poles": {
       "body": [
-        4
+        3
       ]
     },
     "political": {
       "body": [
-        4
+        3
       ]
     },
     "portray": {
       "body": [
-        4
+        3
       ]
     },
     "positions": {
       "body": [
-        6
+        5
       ]
     },
     "positive": {
       "body": [
-        4
+        3
       ]
     },
     "possesses": {
       "body": [
-        4
+        3
       ]
     },
     "possession": {
       "body": [
-        2,
-        6
+        1,
+        5
       ]
     },
     "possible": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "potential": {
       "body": [
-        3
+        2
       ]
     },
     "power": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "powers": {
       "body": [
-        4
+        3
       ]
     },
     "pratītyasamutpāda": {
       "body": [
-        4
+        3
       ]
     },
     "prayer": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "predominately": {
       "body": [
-        4
+        3
       ]
     },
     "premonition": {
@@ -5161,184 +5135,184 @@
     },
     "preponderance": {
       "body": [
-        6
+        5
       ]
     },
     "preserved": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "prevent": {
       "body": [
-        4
+        3
       ]
     },
     "previous": {
       "body": [
-        2
+        1
       ]
     },
     "primary": {
       "body": [
-        4
+        3
       ]
     },
     "principle": {
       "body": [
-        3
+        2
       ]
     },
     "problem": {
       "body": [
-        3
+        2
       ]
     },
     "problems": {
       "body": [
-        4
+        3
       ]
     },
     "process": {
       "body": [
+        2,
         3,
         4,
-        5,
-        7
+        6
       ]
     },
     "processes": {
       "body": [
-        4
+        3
       ]
     },
     "produce": {
       "body": [
-        5
+        4
       ]
     },
     "products": {
       "body": [
-        4
+        3
       ]
     },
     "progress": {
       "body": [
-        6
+        5
       ]
     },
     "properties": {
       "body": [
-        4
+        3
       ]
     },
     "provides": {
       "body": [
-        5
+        4
       ]
     },
     "providing": {
       "body": [
-        6
+        5
       ]
     },
     "pu": {
       "body": [
-        6
+        5
       ]
     },
     "public": {
       "body": [
-        5
+        4
       ]
     },
     "pure": {
       "body": [
-        3
+        2
       ]
     },
     "purification": {
       "body": [
-        7
+        6
       ]
     },
     "purify": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "purpose": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "pushing": {
       "body": [
-        6
+        5
       ]
     },
     "qrbg": {
       "body": [
-        5
+        4
       ]
     },
     "qrn": {
       "code": [
-        5
+        4
       ]
     },
     "qrng": {
       "body": [
-        5
+        4
       ]
     },
     "qrnt": {
       "body": [
-        5
+        4
       ]
     },
     "qu": {
       "body": [
-        6
+        5
       ]
     },
     "quality": {
       "body": [
-        7
+        6
       ]
     },
     "quantique": {
       "body": [
-        5
+        4
       ]
     },
     "quantis": {
       "body": [
-        5
+        4
       ]
     },
     "quantum": {
       "heading": [
-        5
+        4
       ],
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "question": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "quick": {
       "body": [
-        4
+        3
       ]
     },
     "quickly": {
@@ -5348,165 +5322,165 @@
     },
     "quite": {
       "body": [
-        4
+        3
       ]
     },
     "qīng": {
       "body": [
-        6
+        5
       ]
     },
     "r-g-b": {
       "body": [
-        4
+        3
       ]
     },
     "radiating": {
       "body": [
-        4
+        3
       ]
     },
     "radius": {
       "body": [
-        4
+        3
       ]
     },
     "ran": {
       "body": [
-        5
+        4
       ]
     },
     "random": {
       "body": [
+        3,
         4,
-        5,
-        6
+        5
       ],
       "code": [
-        5
+        4
       ]
     },
     "randomly": {
       "body": [
-        4
+        3
       ]
     },
     "randomness": {
       "title": [
-        5
+        4
       ],
       "body": [
-        3,
-        6
+        2,
+        5
       ]
     },
     "range": {
       "body": [
-        5
+        4
       ]
     },
     "rarefied": {
       "body": [
-        4
+        3
       ]
     },
     "rate": {
       "body": [
-        4
+        3
       ]
     },
     "rd": {
       "body": [
-        6
+        5
       ]
     },
     "re": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "re-arrange": {
       "body": [
-        4
+        3
       ]
     },
     "re-arranged": {
       "body": [
-        4
+        3
       ]
     },
     "reach": {
       "body": [
-        3
+        2
       ]
     },
     "reached": {
       "body": [
-        5
+        4
       ]
     },
     "read": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "reads": {
       "body": [
-        5
+        4
       ]
     },
     "real": {
       "body": [
         0,
-        4,
-        7
+        3,
+        6
       ]
     },
     "realise": {
       "body": [
-        4
+        3
       ]
     },
     "realising": {
       "body": [
-        3
+        2
       ]
     },
     "realism": {
       "body": [
-        4
+        3
       ]
     },
     "reality": {
       "summary": [
-        3
+        2
       ],
       "body": [
         0,
-        3,
-        4
+        2,
+        3
       ]
     },
     "really": {
       "body": [
-        3
+        2
       ]
     },
     "receptive": {
       "body": [
-        6
+        5
       ]
     },
     "reconcile": {
       "body": [
-        4
+        3
       ]
     },
     "reconciled": {
       "body": [
-        3
+        2
       ]
     },
     "record": {
@@ -5516,231 +5490,231 @@
     },
     "recording": {
       "body": [
-        7
+        6
       ]
     },
     "recreate": {
       "body": [
-        5
+        4
       ]
     },
     "rectangle": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "rectangular": {
       "body": [
-        4
+        3
       ]
     },
     "recurring": {
       "body": [
         0,
-        3
+        2
       ]
     },
     "red": {
       "body": [
-        6
+        5
       ]
     },
     "rediscovers": {
       "body": [
-        3
+        2
       ]
     },
     "reds": {
       "body": [
-        6
+        5
       ]
     },
     "reduced": {
       "body": [
-        7
+        6
       ]
     },
     "reducing": {
       "body": [
-        7
+        6
       ]
     },
     "reduction": {
       "body": [
-        7
+        6
       ]
     },
     "referenced": {
       "body": [
-        7
+        6
       ]
     },
     "reflect": {
       "body": [
-        6
+        5
       ]
     },
     "reflection": {
       "body": [
-        3
+        2
       ]
     },
     "refresh": {
       "body": [
-        5
+        4
       ]
     },
     "reincarnation": {
       "body": [
-        4
+        3
       ]
     },
     "reinvents": {
       "body": [
-        3
+        2
       ]
     },
     "rejections": {
       "body": [
-        5
+        4
       ]
     },
     "related": {
       "body": [
-        4
+        3
       ]
     },
     "released": {
       "body": [
-        4
+        3
       ]
     },
     "relieve": {
       "body": [
-        4
+        3
       ]
     },
     "remain": {
       "body": [
-        7
+        6
       ]
     },
     "remainder": {
       "body": [
-        5
+        4
       ]
     },
     "remaining": {
-      "body": [
-        5,
-        6
-      ]
-    },
-    "repeatability": {
-      "heading": [
-        5
-      ]
-    },
-    "repeating": {
-      "body": [
-        4
-      ]
-    },
-    "repetition": {
-      "body": [
-        6,
-        7
-      ]
-    },
-    "replenish": {
-      "body": [
-        4
-      ]
-    },
-    "repository": {
-      "body": [
-        5
-      ]
-    },
-    "represent": {
-      "body": [
-        0,
-        4
-      ]
-    },
-    "represented": {
-      "body": [
-        4
-      ]
-    },
-    "representing": {
-      "body": [
-        4
-      ]
-    },
-    "represents": {
-      "body": [
-        5,
-        7
-      ]
-    },
-    "reproduce": {
-      "body": [
-        5
-      ]
-    },
-    "reproductions": {
-      "body": [
-        4
-      ]
-    },
-    "request": {
-      "body": [
-        5
-      ]
-    },
-    "residue": {
-      "body": [
-        6,
-        7
-      ]
-    },
-    "residues": {
-      "body": [
-        7
-      ]
-    },
-    "resoluteness": {
-      "body": [
-        6
-      ]
-    },
-    "response": {
-      "body": [
-        5
-      ]
-    },
-    "restrict": {
-      "body": [
-        4
-      ]
-    },
-    "result": {
-      "body": [
-        0,
-        5
-      ]
-    },
-    "resulting": {
       "body": [
         4,
         5
       ]
     },
-    "retreat": {
+    "repeatability": {
+      "heading": [
+        4
+      ]
+    },
+    "repeating": {
+      "body": [
+        3
+      ]
+    },
+    "repetition": {
+      "body": [
+        5,
+        6
+      ]
+    },
+    "replenish": {
+      "body": [
+        3
+      ]
+    },
+    "repository": {
+      "body": [
+        4
+      ]
+    },
+    "represent": {
+      "body": [
+        0,
+        3
+      ]
+    },
+    "represented": {
+      "body": [
+        3
+      ]
+    },
+    "representing": {
+      "body": [
+        3
+      ]
+    },
+    "represents": {
+      "body": [
+        4,
+        6
+      ]
+    },
+    "reproduce": {
+      "body": [
+        4
+      ]
+    },
+    "reproductions": {
+      "body": [
+        3
+      ]
+    },
+    "request": {
+      "body": [
+        4
+      ]
+    },
+    "residue": {
+      "body": [
+        5,
+        6
+      ]
+    },
+    "residues": {
       "body": [
         6
+      ]
+    },
+    "resoluteness": {
+      "body": [
+        5
+      ]
+    },
+    "response": {
+      "body": [
+        4
+      ]
+    },
+    "restrict": {
+      "body": [
+        3
+      ]
+    },
+    "result": {
+      "body": [
+        0,
+        4
+      ]
+    },
+    "resulting": {
+      "body": [
+        3,
+        4
+      ]
+    },
+    "retreat": {
+      "body": [
+        5
       ]
     },
     "retrospective": {
@@ -5750,23 +5724,23 @@
     },
     "return": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "returns": {
       "body": [
-        5
+        4
       ]
     },
     "reveal": {
       "body": [
-        7
+        6
       ]
     },
     "reversed": {
       "body": [
-        4
+        3
       ]
     },
     "revisiting": {
@@ -5776,176 +5750,176 @@
     },
     "revolution": {
       "body": [
-        6
+        5
       ]
     },
     "right": {
       "body": [
-        6
+        5
       ]
     },
     "row": {
       "heading": [
-        5
+        4
       ],
       "body": [
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "rows": {
       "body": [
-        4
+        3
       ]
     },
     "rp": {
       "body": [
-        6
+        5
       ]
     },
     "ru": {
       "body": [
-        6
+        5
       ]
     },
     "ruin": {
       "body": [
-        4
+        3
       ]
     },
     "rule": {
       "body": [
-        6,
-        7
-      ]
-    },
-    "run": {
-      "body": [
-        5
-      ]
-    },
-    "rwanda": {
-      "body": [
-        4
-      ]
-    },
-    "sacrifice": {
-      "body": [
-        7
-      ]
-    },
-    "same": {
-      "body": [
-        4,
         5,
         6
       ]
     },
-    "sameness": {
+    "run": {
       "body": [
         4
+      ]
+    },
+    "rwanda": {
+      "body": [
+        3
+      ]
+    },
+    "sacrifice": {
+      "body": [
+        6
+      ]
+    },
+    "same": {
+      "body": [
+        3,
+        4,
+        5
+      ]
+    },
+    "sameness": {
+      "body": [
+        3
       ]
     },
     "sampled": {
       "body": [
-        7
+        6
       ]
     },
     "saves": {
       "body": [
-        5
+        4
       ]
     },
     "saving": {
       "body": [
-        4
+        3
       ]
     },
     "sc": {
       "body": [
-        6
+        5
       ]
     },
     "scale": {
       "body": [
-        4
+        3
       ]
     },
     "scenes": {
       "body": [
-        4
+        3
       ]
     },
     "scholar": {
       "body": [
-        6
+        5
       ]
     },
     "schopenhauer": {
       "body": [
-        4
+        3
       ]
     },
     "science": {
       "body": [
-        4
+        3
       ]
     },
     "screen": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "script": {
       "body": [
-        5
+        4
       ]
     },
     "search": {
       "body": [
-        4
+        3
       ]
     },
     "second": {
       "body": [
-        5
+        4
       ]
     },
     "secondary": {
       "body": [
-        4
+        3
       ]
     },
     "see": {
       "body": [
         0,
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "seed": {
       "body": [
-        4
+        3
       ]
     },
     "seeded": {
       "body": [
-        5
+        4
       ]
     },
     "seem": {
       "body": [
-        3
+        2
       ]
     },
     "seems": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "seen": {
@@ -5955,209 +5929,209 @@
     },
     "sees": {
       "body": [
-        7
+        6
       ]
     },
     "select": {
       "body": [
-        5
+        4
       ]
     },
     "selected": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "selection": {
       "body": [
-        4
+        3
       ]
     },
     "selects": {
       "body": [
-        5
+        4
       ]
     },
     "self": {
       "body": [
-        3
+        2
       ]
     },
     "sense": {
       "body": [
-        7
+        6
       ]
     },
     "sentient": {
       "body": [
-        4
+        3
       ]
     },
     "separate": {
-      "body": [
-        4,
-        7
-      ]
-    },
-    "sequence": {
-      "body": [
-        4,
-        6
-      ]
-    },
-    "series": {
-      "body": [
-        4,
-        7
-      ]
-    },
-    "session": {
-      "body": [
-        5
-      ]
-    },
-    "sessions": {
-      "body": [
-        7
-      ]
-    },
-    "set": {
-      "body": [
-        4
-      ]
-    },
-    "seven": {
-      "body": [
-        6
-      ]
-    },
-    "several": {
-      "body": [
-        7
-      ]
-    },
-    "shade": {
-      "body": [
-        6
-      ]
-    },
-    "shades": {
-      "body": [
-        6
-      ]
-    },
-    "shallow": {
-      "body": [
-        7
-      ]
-    },
-    "share": {
       "body": [
         3,
         6
       ]
     },
-    "shared": {
+    "sequence": {
+      "body": [
+        3,
+        5
+      ]
+    },
+    "series": {
+      "body": [
+        3,
+        6
+      ]
+    },
+    "session": {
+      "body": [
+        4
+      ]
+    },
+    "sessions": {
+      "body": [
+        6
+      ]
+    },
+    "set": {
       "body": [
         3
+      ]
+    },
+    "seven": {
+      "body": [
+        5
+      ]
+    },
+    "several": {
+      "body": [
+        6
+      ]
+    },
+    "shade": {
+      "body": [
+        5
+      ]
+    },
+    "shades": {
+      "body": [
+        5
+      ]
+    },
+    "shallow": {
+      "body": [
+        6
+      ]
+    },
+    "share": {
+      "body": [
+        2,
+        5
+      ]
+    },
+    "shared": {
+      "body": [
+        2
       ]
     },
     "she": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "shelf": {
       "body": [
-        7
+        6
       ]
     },
     "shifting": {
       "body": [
-        4
+        3
       ]
     },
     "shock": {
       "body": [
-        6
+        5
       ]
     },
     "should": {
       "body": [
-        5
+        4
       ]
     },
     "show": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "shows": {
       "body": [
-        5
+        4
       ]
     },
     "shuffle": {
       "heading": [
-        5
+        4
       ],
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "shuffled": {
       "body": [
-        6
+        5
       ]
     },
     "si": {
       "body": [
-        6
+        5
       ]
     },
     "signal": {
-      "body": [
-        6,
-        7
-      ]
-    },
-    "significant": {
       "body": [
         5,
         6
       ]
     },
+    "significant": {
+      "body": [
+        4,
+        5
+      ]
+    },
     "signifies": {
       "body": [
-        7
+        6
       ]
     },
     "signs": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "silence": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "silver": {
       "body": [
-        6
+        5
       ]
     },
     "simple": {
       "body": [
+        3,
         4,
-        5,
-        7
+        6
       ]
     },
     "simply": {
@@ -6167,164 +6141,164 @@
     },
     "since": {
       "body": [
-        4
+        3
       ]
     },
     "sindy": {
       "body": [
-        2
+        1
       ]
     },
     "single": {
       "body": [
         0,
-        4,
-        6
+        3,
+        5
       ]
     },
     "site": {
       "body": [
-        5
+        4
       ]
     },
     "six": {
       "body": [
-        5
+        4
       ]
     },
     "size": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "skeletal": {
       "body": [
-        7
+        6
       ]
     },
     "skips": {
       "body": [
-        5
+        4
       ]
     },
     "sl": {
       "body": [
-        6
+        5
       ]
     },
     "sleep": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "slept": {
       "body": [
-        7
+        6
       ]
     },
     "slot": {
       "body": [
-        5
+        4
       ]
     },
     "slots": {
       "body": [
-        5
+        4
       ]
     },
     "slowly": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "small": {
       "body": [
         0,
-        5,
-        6
+        4,
+        5
       ]
     },
     "smaller": {
       "body": [
-        3
+        2
       ]
     },
     "smile": {
       "body": [
-        7
+        6
       ]
     },
     "snapshot": {
       "body": [
         0,
-        5
+        4
       ]
     },
     "so": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "solidifies": {
       "body": [
-        4
+        3
       ]
     },
     "solve": {
       "body": [
-        3
+        2
       ]
     },
     "solving": {
       "body": [
-        4
+        3
       ]
     },
     "some": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "something": {
       "body": [
+        2,
         3,
-        4,
-        5
+        4
       ]
     },
     "somewhere": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "sort": {
       "body": [
-        6
+        5
       ]
     },
     "sorted": {
       "body": [
-        6
+        5
       ]
     },
     "souls": {
       "body": [
-        3
+        2
       ]
     },
     "sound": {
       "body": [
-        4
+        3
       ]
     },
     "sounding": {
@@ -6334,41 +6308,41 @@
     },
     "source": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "sp": {
       "body": [
-        6
+        5
       ]
     },
     "space": {
       "body": [
+        2,
         3,
-        4,
-        6
+        5
       ]
     },
     "spaces": {
       "body": [
-        4
+        3
       ]
     },
     "spare": {
       "body": [
-        5
+        4
       ]
     },
     "spirit": {
       "body": [
-        5,
-        7
+        4,
+        6
       ]
     },
     "spirit-world": {
       "body": [
-        7
+        6
       ]
     },
     "spliced": {
@@ -6378,17 +6352,17 @@
     },
     "split": {
       "body": [
-        5
+        4
       ]
     },
     "splitting": {
       "body": [
-        6
+        5
       ]
     },
     "spoiled": {
       "body": [
-        6
+        5
       ]
     },
     "spontaneous": {
@@ -6398,55 +6372,55 @@
     },
     "st": {
       "body": [
-        6
+        5
       ]
     },
     "stacked": {
       "body": [
-        4
+        3
       ]
     },
     "stagnation": {
       "body": [
-        6
+        5
       ]
     },
     "stands": {
       "body": [
-        4
+        3
       ]
     },
     "standstill": {
       "body": [
-        6
+        5
       ]
     },
     "start": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "started": {
       "body": [
-        4
+        3
       ]
     },
     "starting": {
       "body": [
         0,
-        5,
-        6
+        4,
+        5
       ]
     },
     "starts": {
       "body": [
-        5
+        4
       ]
     },
     "state": {
       "body": [
-        3
+        2
       ]
     },
     "statement": {
@@ -6456,72 +6430,72 @@
     },
     "states": {
       "heading": [
-        4
+        3
       ],
       "body": [
-        4
+        3
       ]
     },
     "static": {
       "body": [
-        4
+        3
       ]
     },
     "stay": {
       "body": [
-        6
+        5
       ]
     },
     "step": {
       "body": [
-        3,
-        5
+        2,
+        4
       ]
     },
     "steps": {
       "body": [
-        6
+        5
       ]
     },
     "still": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "stitches": {
       "body": [
-        7
+        6
       ]
     },
     "stock": {
       "body": [
-        5
+        4
       ]
     },
     "stored": {
       "body": [
-        7
+        6
       ]
     },
     "story": {
       "body": [
-        7
+        6
       ]
     },
     "stream": {
       "body": [
         0,
-        5
+        4
       ]
     },
     "street": {
       "body": [
-        7
+        6
       ]
     },
     "stretched": {
@@ -6531,177 +6505,177 @@
     },
     "strong": {
       "body": [
-        4
+        3
       ]
     },
     "structure": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "su": {
       "body": [
-        6
+        5
       ]
     },
     "subject": {
       "body": [
-        4
+        3
       ]
     },
     "substance": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "suffering": {
       "body": [
         0,
-        4,
-        7
+        3,
+        6
       ]
     },
     "suggest": {
       "body": [
-        7
+        6
       ]
     },
     "summed": {
       "body": [
-        4
+        3
       ]
     },
     "sun": {
       "body": [
-        6
+        5
       ]
     },
     "supplies": {
       "body": [
-        5
+        4
       ]
     },
     "supports": {
       "body": [
-        7
+        6
       ]
     },
     "surface": {
       "body": [
-        4,
-        6,
-        7
-      ]
-    },
-    "surfaced": {
-      "body": [
-        7
-      ]
-    },
-    "swap": {
-      "body": [
-        5
-      ]
-    },
-    "swaps": {
-      "body": [
-        5
-      ]
-    },
-    "switching": {
-      "body": [
-        6
-      ]
-    },
-    "sy": {
-      "body": [
-        6
-      ]
-    },
-    "symbol": {
-      "body": [
-        4,
-        6,
-        7
-      ]
-    },
-    "symbolise": {
-      "body": [
-        4
-      ]
-    },
-    "symbolism": {
-      "body": [
-        4
-      ]
-    },
-    "symbols": {
-      "title": [
-        4
-      ],
-      "heading": [
-        4
-      ],
-      "body": [
         3,
-        4,
-        7
-      ]
-    },
-    "system": {
-      "body": [
-        4
-      ]
-    },
-    "systematic": {
-      "body": [
-        4
-      ]
-    },
-    "tab": {
-      "body": [
-        5
-      ]
-    },
-    "table": {
-      "body": [
-        6
-      ]
-    },
-    "take": {
-      "body": [
-        4,
-        6
-      ]
-    },
-    "takes": {
-      "body": [
         5,
         6
       ]
     },
-    "taming": {
+    "surfaced": {
       "body": [
         6
       ]
     },
-    "tao": {
-      "summary": [
-        3
-      ],
+    "swap": {
+      "body": [
+        4
+      ]
+    },
+    "swaps": {
+      "body": [
+        4
+      ]
+    },
+    "switching": {
+      "body": [
+        5
+      ]
+    },
+    "sy": {
+      "body": [
+        5
+      ]
+    },
+    "symbol": {
+      "body": [
+        3,
+        5,
+        6
+      ]
+    },
+    "symbolise": {
       "body": [
         3
       ]
     },
-    "te": {
-      "summary": [
+    "symbolism": {
+      "body": [
+        3
+      ]
+    },
+    "symbols": {
+      "title": [
+        3
+      ],
+      "heading": [
         3
       ],
       "body": [
+        2,
+        3,
+        6
+      ]
+    },
+    "system": {
+      "body": [
         3
+      ]
+    },
+    "systematic": {
+      "body": [
+        3
+      ]
+    },
+    "tab": {
+      "body": [
+        4
+      ]
+    },
+    "table": {
+      "body": [
+        5
+      ]
+    },
+    "take": {
+      "body": [
+        3,
+        5
+      ]
+    },
+    "takes": {
+      "body": [
+        4,
+        5
+      ]
+    },
+    "taming": {
+      "body": [
+        5
+      ]
+    },
+    "tao": {
+      "summary": [
+        2
+      ],
+      "body": [
+        2
+      ]
+    },
+    "te": {
+      "summary": [
+        2
+      ],
+      "body": [
+        2
       ]
     },
     "technique": {
@@ -6711,29 +6685,29 @@
     },
     "ten": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3,
-        5
+        2,
+        4
       ]
     },
     "term": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "terms": {
       "body": [
-        4
+        3
       ]
     },
     "test": {
       "body": [
-        4
+        3
       ]
     },
     "text": {
@@ -6743,320 +6717,317 @@
     },
     "tf": {
       "body": [
-        6
+        5
       ]
     },
     "than": {
       "body": [
-        4
+        3
       ]
     },
     "their": {
       "body": [
+        2,
         3,
-        4,
-        6
+        5
       ]
     },
     "them": {
       "body": [
         0,
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "theme": {
       "body": [
         0,
-        3
+        2
       ]
     },
     "themselves": {
       "body": [
-        3,
-        7
+        2,
+        6
       ]
     },
     "then": {
       "body": [
         0,
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "theories": {
       "body": [
-        3
+        2
       ]
     },
     "theory": {
-      "title": [
-        1
-      ],
       "body": [
-        3
+        2
       ]
     },
     "there": {
       "body": [
         0,
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "therefore": {
       "body": [
-        4
+        3
       ]
     },
     "these": {
       "body": [
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "they": {
       "body": [
         0,
+        2,
         3,
         4,
-        5,
-        7
+        6
       ]
     },
     "things": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "think": {
       "body": [
-        4
+        3
       ]
     },
     "thinking": {
       "body": [
-        3
+        2
       ]
     },
     "third": {
       "body": [
-        5
+        4
       ]
     },
     "this": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "those": {
       "body": [
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "though": {
       "body": [
         0,
-        3
+        2
       ]
     },
     "thought": {
       "body": [
-        4
+        3
       ]
     },
     "thoughts": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "thousand": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "threads": {
       "body": [
-        7
+        6
       ]
     },
     "three": {
       "body": [
-        6
+        5
       ]
     },
     "three-line": {
       "body": [
-        6
+        5
       ]
     },
     "through": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "thunder": {
       "body": [
-        6
+        5
       ]
     },
     "ti": {
       "body": [
-        6
+        5
       ]
     },
     "tibetan": {
       "body": [
-        4
+        3
       ]
     },
     "tile": {
       "body": [
-        6
+        5
       ]
     },
     "time": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "tint": {
       "body": [
-        6
+        5
       ]
     },
     "tip": {
       "body": [
-        4
+        3
       ]
     },
     "title": {
       "body": [
-        6
+        5
       ]
     },
     "today": {
       "body": [
-        4
+        3
       ]
     },
     "together": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "too": {
       "body": [
-        5
+        4
       ]
     },
     "top": {
       "body": [
-        6
+        5
       ]
     },
     "torture": {
       "body": [
-        4
+        3
       ]
     },
     "touched": {
       "body": [
-        4
+        3
       ]
     },
     "touching": {
       "body": [
-        4
+        3
       ]
     },
     "towards": {
       "body": [
-        4
+        3
       ]
     },
     "tr": {
       "body": [
-        6
+        5
       ]
     },
     "trace": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "traditional": {
       "body": [
-        6
+        5
       ]
     },
     "transform": {
       "body": [
         0,
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "transformation": {
       "body": [
-        7
+        6
       ]
     },
     "transformations": {
       "heading": [
-        4
+        3
       ],
       "body": [
-        4
+        3
       ]
     },
     "transformed": {
       "body": [
-        7
+        6
       ]
     },
     "transforms": {
       "body": [
-        4
+        3
       ]
     },
     "transient": {
       "body": [
-        4
+        3
       ]
     },
     "transitory": {
       "body": [
-        4
+        3
       ]
     },
     "translated": {
@@ -7066,103 +7037,103 @@
     },
     "translation": {
       "body": [
-        6
+        5
       ]
     },
     "transparent": {
       "body": [
-        7
+        6
       ]
     },
     "travel": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "treading": {
       "body": [
-        6
+        5
       ]
     },
     "trigram": {
       "body": [
-        6
+        5
       ]
     },
     "true": {
       "body": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "truth": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "try": {
       "body": [
-        6
+        5
       ]
     },
     "trying": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "turning": {
       "body": [
-        6
+        5
       ]
     },
     "twice": {
       "body": [
-        6
+        5
       ]
     },
     "two": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "ultimately": {
       "body": [
-        3
+        2
       ]
     },
     "unbroken": {
       "body": [
-        6
+        5
       ]
     },
     "uncertainty": {
       "body": [
-        3
+        2
       ]
     },
     "unclear": {
       "body": [
-        7
+        6
       ]
     },
     "uncovering": {
       "body": [
-        4
+        3
       ]
     },
     "undefined": {
       "body": [
-        7
+        6
       ]
     },
     "understand": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "understanding": {
@@ -7172,189 +7143,189 @@
     },
     "understood": {
       "body": [
-        4
+        3
       ]
     },
     "unending": {
       "body": [
-        4
+        3
       ]
     },
     "unexpected": {
       "body": [
-        6
+        5
       ]
     },
     "unformed": {
       "body": [
-        4
+        3
       ]
     },
     "union": {
       "body": [
-        6
+        5
       ]
     },
     "universal": {
       "body": [
-        4
+        3
       ]
     },
     "unknowable": {
       "body": [
-        3
+        2
       ]
     },
     "unknown": {
       "body": [
-        2,
-        6,
-        7
+        1,
+        5,
+        6
       ]
     },
     "unopened": {
       "body": [
-        7
+        6
       ]
     },
     "unraveled": {
       "body": [
-        7
+        6
       ]
     },
     "unreal": {
       "body": [
-        4
+        3
       ]
     },
     "unseen": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "unsigned": {
       "body": [
-        5
+        4
       ]
     },
     "unsolvable": {
       "body": [
-        7
+        6
       ]
     },
     "up": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "upward": {
       "body": [
-        6
+        5
       ]
     },
     "us": {
       "body": [
         0,
-        3,
-        6
+        2,
+        5
       ]
     },
     "use": {
       "body": [
+        3,
         4,
-        5,
-        7
+        6
       ]
     },
     "used": {
       "body": [
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "uses": {
       "body": [
-        5
+        4
       ]
     },
     "using": {
       "body": [
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "utc": {
       "body": [
-        6
+        5
       ]
     },
     "value": {
       "body": [
-        5
+        4
       ]
     },
     "values": {
+      "body": [
+        4,
+        5
+      ]
+    },
+    "vapours": {
+      "body": [
+        6
+      ]
+    },
+    "ve": {
+      "body": [
+        5
+      ]
+    },
+    "vertical": {
+      "body": [
+        3
+      ]
+    },
+    "vessel": {
       "body": [
         5,
         6
       ]
     },
-    "vapours": {
-      "body": [
-        7
-      ]
-    },
-    "ve": {
-      "body": [
-        6
-      ]
-    },
-    "vertical": {
-      "body": [
-        4
-      ]
-    },
-    "vessel": {
-      "body": [
-        6,
-        7
-      ]
-    },
     "victim": {
-      "body": [
-        4
-      ]
-    },
-    "victimiser": {
-      "body": [
-        4
-      ]
-    },
-    "victims": {
-      "heading": [
-        4
-      ],
-      "body": [
-        4
-      ]
-    },
-    "view": {
-      "body": [
-        6
-      ]
-    },
-    "viewed": {
       "body": [
         3
       ]
     },
+    "victimiser": {
+      "body": [
+        3
+      ]
+    },
+    "victims": {
+      "heading": [
+        3
+      ],
+      "body": [
+        3
+      ]
+    },
+    "view": {
+      "body": [
+        5
+      ]
+    },
+    "viewed": {
+      "body": [
+        2
+      ]
+    },
     "violence": {
       "body": [
-        4
+        3
       ]
     },
     "vision": {
@@ -7369,181 +7340,181 @@
     },
     "wa": {
       "body": [
-        6
+        5
       ]
     },
     "waiting": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "wanderer": {
       "body": [
-        6
+        5
       ]
     },
     "war": {
       "body": [
-        4
+        3
       ]
     },
     "warm": {
       "body": [
         0,
-        6
+        5
       ]
     },
     "was": {
       "body": [
+        2,
         3,
-        4,
-        6,
-        7
+        5,
+        6
       ]
     },
     "water": {
       "body": [
-        6,
-        7
+        5,
+        6
       ]
     },
     "waveform": {
       "body": [
-        7
+        6
       ]
     },
     "way": {
       "body": [
         0,
-        4,
-        5
+        3,
+        4
       ]
     },
     "we": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "well": {
       "body": [
-        6
+        5
       ]
     },
     "wen": {
       "body": [
-        6
+        5
       ]
     },
     "were": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "what": {
       "heading": [
-        3
+        2
       ],
       "body": [
         0,
+        2,
         3,
-        4,
-        6,
-        7
+        5,
+        6
       ]
     },
     "when": {
       "body": [
         0,
+        2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "where": {
       "body": [
         0,
-        4,
-        6,
-        7
+        3,
+        5,
+        6
       ]
     },
     "which": {
       "body": [
         0,
-        4,
-        7
+        3,
+        6
       ]
     },
     "while": {
       "body": [
-        5
+        4
       ]
     },
     "whilst": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "white": {
       "body": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "whittle": {
       "body": [
-        6
+        5
       ]
     },
     "who": {
       "body": [
-        4
+        3
       ]
     },
     "whose": {
       "body": [
-        4,
-        5
+        3,
+        4
       ]
     },
     "why": {
       "body": [
-        7
+        6
       ]
     },
     "wilhelm": {
       "body": [
-        6
+        5
       ]
     },
     "will": {
       "heading": [
-        3
+        2
       ],
       "body": [
-        5
+        4
       ]
     },
     "wind": {
       "body": [
-        6
+        5
       ]
     },
     "wing": {
       "body": [
-        7
+        6
       ]
     },
     "winter": {
@@ -7553,85 +7524,85 @@
     },
     "wireframe": {
       "body": [
-        7
+        6
       ]
     },
     "within": {
       "body": [
+        2,
         3,
-        4,
-        7
+        6
       ]
     },
     "without": {
       "body": [
-        7
+        6
       ]
     },
     "witness": {
       "body": [
-        7
+        6
       ]
     },
     "wood": {
       "body": [
-        6
+        5
       ]
     },
     "wooing": {
       "body": [
-        6
+        5
       ]
     },
     "word": {
       "body": [
-        4
+        3
       ]
     },
     "words": {
       "body": [
         0,
-        4
+        3
       ]
     },
     "work": {
       "body": [
+        3,
         4,
-        5,
-        6
+        5
       ]
     },
     "works": {
       "body": [
-        5,
-        7
+        4,
+        6
       ]
     },
     "world": {
       "body": [
-        4,
-        7
+        3,
+        6
       ]
     },
     "would": {
       "body": [
+        3,
         4,
         5,
-        6,
-        7
+        6
       ]
     },
     "wraps": {
       "body": [
-        6
+        5
       ]
     },
     "writes": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "writing": {
@@ -7642,18 +7613,18 @@
     "written": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "wuxing": {
       "body": [
-        6
+        5
       ]
     },
     "yates": {
       "body": [
-        5,
-        6
+        4,
+        5
       ]
     },
     "year": {
@@ -7663,51 +7634,51 @@
     },
     "years": {
       "body": [
-        7
+        6
       ]
     },
     "yellow": {
       "body": [
-        6
+        5
       ]
     },
     "yet": {
       "body": [
         0,
-        7
+        6
       ]
     },
     "yi": {
       "body": [
-        6
+        5
       ]
     },
     "you": {
       "body": [
+        4,
         5,
-        6,
-        7
+        6
       ]
     },
     "youthful": {
       "body": [
-        6
+        5
       ]
     },
     "zen": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     },
     "zi": {
       "summary": [
-        3
+        2
       ],
       "body": [
-        3
+        2
       ]
     }
   }
