@@ -143,7 +143,7 @@
   margin: 0;
 }
 
-.docsViewerReport[data-report-collection] .docsViewerReport__row:has(> .docsViewerReport__collectionButton:focus){
+.docsViewerReport[data-report-collection]:not([data-report-collection="themes"]) .docsViewerReport__row:has(> .docsViewerReport__collectionButton:focus){
   margin-inline-start: -6px;
   padding-inline-start: 6px;
   border-radius: 6px;
@@ -245,6 +245,90 @@
 
 .docsViewerReport__collectionButton--thumbnail .docsViewerReport__title{
   min-width: 0;
+}
+
+.docsViewerReport[data-report-collection="themes"]{
+  max-width: 100%;
+
+  & .docsViewerReport__table{
+    container: docs-themes / inline-size;
+  }
+
+  & .docsViewerReport__rows{
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 1.625rem;
+  }
+
+  & .docsViewerReport__empty{
+    grid-column: 1 / -1;
+  }
+
+  & .docsViewerReport__row{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+  }
+
+  & .docsViewerReport__collectionButton{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+  }
+
+  & .docsViewerReport__collectionButton:focus-visible,
+  & .docsViewerReport__themeWorks button:focus-visible{
+    outline: 2px solid var(--docs-viewer-focus-ring);
+    outline-offset: 2px;
+  }
+
+  & .docsViewerReport__documentThumbnail{
+    flex: none;
+    width: min(96px, 100% - 12px);
+    height: auto;
+    border-radius: 50%;
+  }
+
+  & .docsViewerReport__themeWorks{
+    display: grid;
+
+    & button{
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    & img{
+      border-radius: 3px;
+    }
+
+    & button:hover img{
+      outline: 1px solid var(--docs-viewer-muted);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@container docs-themes (width < 27rem){
+  .docsViewerReport[data-report-collection="themes"] .docsViewerReport__rows{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container docs-themes (27rem <= width < 34rem) or (width < 19rem){
+  .docsViewerReport[data-report-collection="themes"] .docsViewerReport__rows{
+    font-size: var(--docs-viewer-font-caption);
+  }
 }
 
 .docsViewer[data-document-layout="concepts-grid"]:not([data-document-display-mode="markdown-source"]){

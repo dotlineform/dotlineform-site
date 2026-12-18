@@ -22,8 +22,8 @@ export function createManagedCollectionBrowsingData(options) {
 
   function prepareThumbnail(row) {
     pendingThumbnails.delete(row);
-    if (!row.thumbnailWorkId) return;
-    if (thumbnailSettings) row.workThumbnail = presentation.workThumbnail(row, thumbnailSettings);
+    if (!presentation.needsWorkThumbnails(row)) return;
+    if (thumbnailSettings) presentation.prepareWorkThumbnails(row, thumbnailSettings);
     else pendingThumbnails.add(row);
   }
 
@@ -100,8 +100,12 @@ export function createDocsViewerManagementCollectionList(options) {
   }
 
   function renderCommittedChange() {
-    if (!options.isReady() || !options.render("document-committed")) return;
-    if (!data.needsThumbnailSettings || thumbnailUpdate) return;
+    if (!options.isReady()) return;
+    if (!data.needsThumbnailSettings) {
+      options.render("document-committed");
+      return;
+    }
+    if (thumbnailUpdate) return;
     thumbnailUpdate = options.resolveThumbnails().then(changed => {
       if (changed && options.isMounted()) options.render("document-committed");
     }).catch(error => {

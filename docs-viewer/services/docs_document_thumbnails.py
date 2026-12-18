@@ -177,6 +177,9 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
     except (OSError, ValueError, RuntimeError) as error:
         effects = ", ".join(completed) or "none"
         raise RuntimeError(f"Thumb {collection}/{doc_id} failed during {phase}: {error}. Completed: {effects}.") from error
-    return {"ok": True, "target": target, "record": committed_document_record(
+    committed = committed_document_record(
         {**row, **payload}, doc_id, owner, collection=collection, thumbnail=present,
-    )}
+    )
+    if collection == "themes" and "catalogue_targets" in row:
+        committed["catalogue_targets"] = row["catalogue_targets"]
+    return {"ok": True, "target": target, "record": committed}

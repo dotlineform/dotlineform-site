@@ -22,7 +22,9 @@ def relationship_payload(record: DocumentLinks) -> dict[str, Any]:
     return {
         "schema_version": 6,
         "self": summary(record.document),
-        "outgoing": entries(record.outgoing),
+        # Dependent renders must retain the Theme author's sequence.
+        "outgoing": ([summary(document) for document in record.outgoing.values()]
+                     if record.document.target.collection == "themes" else entries(record.outgoing)),
         "incoming": entries(record.incoming),
         "galleries": sorted(record.galleries),
         "displays": entries(record.displays),

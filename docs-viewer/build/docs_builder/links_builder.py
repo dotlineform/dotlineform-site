@@ -270,7 +270,8 @@ class _DocumentRefresh:
             for key in list(record.incoming):
                 other = self.read(key)
                 if other and previous.target in other.outgoing:
-                    del other.outgoing[previous.target]
+                    if previous.target != target:
+                        del other.outgoing[previous.target]
                     other.outgoing[target] = summary
         record.document = summary
         outgoing = {}

@@ -37,7 +37,11 @@ Living Memory chapters support the same `[[title]]` directive. Copy to Book carr
 
 **Context** (`context`) describes how particular works or related projects were conceived and made. **[Themes](/docs/?doc=d-20261215-200610-d8dcea)** (`themes`) follows recurring questions across the portfolio. Each essay is a Markdown document in the collection. The author chooses which Works, Galleries, Concepts and other writing to link. A shared title with a Concept creates no association.
 
-Themes follows Context in the Index and uses the same list, title sorting, thumbnails and document actions. Choose **Actions → New** above the collection list to start another draft. Use **Document actions → Mark ready** on each finished essay and separately on the Themes landing page. While the landing page is a draft, Manage lists all the essays and publication excludes them. [Search and Recent](Reader_Discovery_And_Return.md#scope-and-eligibility) · [Catalogue backlinks](Catalogue_Media_View.md#what-links-appear)
+Themes follows Context in the Index. Open an essay by selecting its circular thumbnail or the title beneath it. Each column shows the Works referenced in that essay. Select a small thumbnail to open the Work in Media View.
+
+To change the stack, add, remove or move Work references in the essay and **Save**. The first appearance of each Work determines its position, including references added through **Related Links only**. A Gallery link leaves its member Works out of the stack unless the essay also references them individually. The report updates automatically.
+
+In Manage, choose **Actions → New** above the report to start another draft. Use **Document actions → Mark ready** on each finished essay and separately on the Themes landing page. While the landing page is a draft, Manage lists all the essays and publication excludes them. [Search and Recent](Reader_Discovery_And_Return.md#scope-and-eligibility) · [Catalogue backlinks](Catalogue_Media_View.md#what-links-appear)
 
 ## Texts
 

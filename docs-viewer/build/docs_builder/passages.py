@@ -27,8 +27,7 @@ class _Locations(AnchorCollector):
         super().__init__()
         self.slots = slots
         self.passage = 0
-        self.positions: dict[int, int] = {}
-        self.anchor_positions: list[int] = []
+        self.occurrences: list[tuple[int, SourceTokenOccurrence | dict[str, str]]] = []
 
     def handle_starttag(self, tag, attrs):
         if not self._code_depth:
@@ -37,14 +36,14 @@ class _Locations(AnchorCollector):
             elif tag == "span" and (token := self.slots.get(dict(attrs).get("data-occurrence"))):
                 if token.image and token.image.title:
                     self.passage += 1
-                self.positions[token.start] = self.passage
+                self.occurrences.append((self.passage, token))
         super().handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
         before = len(self.anchors)
         super().handle_endtag(tag)
         if len(self.anchors) != before:
-            self.anchor_positions.append(self.passage)
+            self.occurrences.append((self.passage, self.anchors[-1]))
 
 
 def references_in(
@@ -73,8 +72,21 @@ def references_in(
                 targets[passage].setdefault(key, label)
         refs.documents.setdefault(key, label)
 
-    for token in slots.values():
-        passage = locations.positions.get(token.start, 0)
+    # Keep ordinary Markdown links interleaved with authored tokens. A pictured
+    # Work comes before an independent destination on the same image.
+    for passage, token in locations.occurrences:
+        if isinstance(token, dict):
+            href = token["href"]
+            if href and not href.startswith("#") and (key := resolve(href)):
+                document(key, token["text"], passage, True)
+            continue
+        for kind, identity, label in token.catalogue_targets():
+            if kind == "work":
+                document(DocumentTarget("catalogue", identity), label, passage, token.visible)
+            else:
+                refs.galleries.add(identity)
+                if token.visible:
+                    targets[passage].setdefault(DocumentTarget("gallery", identity), label)
         key = token.document_target
         if key and key.collection == "concepts" and token.family == "doc" and token.visible:
             if token.presentation != "inline":
@@ -85,18 +97,6 @@ def references_in(
                 document(key, token.title, passage, True)
         elif key:
             document(key, token.title, passage, token.visible)
-        for kind, identity, label in token.catalogue_targets():
-            if kind == "work":
-                document(DocumentTarget("catalogue", identity), label, passage, token.visible)
-            else:
-                refs.galleries.add(identity)
-                if token.visible:
-                    targets[passage].setdefault(DocumentTarget("gallery", identity), label)
-
-    for anchor, passage in zip(locations.anchors, locations.anchor_positions, strict=True):
-        href = anchor["href"]
-        if href and not href.startswith("#") and (key := resolve(href)):
-            document(key, anchor["text"], passage, True)
     for passage, concept, label in automatic:
         if not targets[passage]:
             refs.documents.setdefault(concept, label)

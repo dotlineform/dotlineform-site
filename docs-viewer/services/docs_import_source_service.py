@@ -443,7 +443,7 @@ def import_ordinary_source(
     apply_result = apply_import_document(repo_root, plan, media_context=media_context)
     try:
         rebuild = dependencies.rebuild_prepared_document(
-            repo_root, destination, plan.prepared_document,
+            repo_root, destination, plan.prepared_document, committed_record=plan.committed_record,
             parent_ids=apply_result.parent_ids, media_change=apply_result.media_change, image_uses=media_preparation.image_uses,
             **({"book_order": apply_result.book_order} if apply_result.book_order is not None else {}),
         )

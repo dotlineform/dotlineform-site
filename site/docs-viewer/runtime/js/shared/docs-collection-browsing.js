@@ -149,7 +149,7 @@ function shuffleCollectionRows(rows, seed) {
   }
 }
 
-/** Context and Themes share list labels, pagination and numeric title ordering. */
+/** Context and Themes share document labels and numeric title ordering. */
 export function usesContextList(collectionId) {
   return collectionId === "context" || collectionId === "themes";
 }
@@ -165,6 +165,7 @@ export function usesContextList(collectionId) {
  */
 export function createCollectionPresentation(options) {
   const catalogue = options.collectionId === "catalogue";
+  const themes = options.collectionId === "themes";
   const titleCollator = usesContextList(options.collectionId)
     ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
   const mediaRoot = options.mediaRoot?.replace(/\/+$/, "");
@@ -175,16 +176,15 @@ export function createCollectionPresentation(options) {
     const searchTitle = normalizeDocsCollectionFilterValue(record.subtitle ? `${record.title} ${record.subtitle}` : record.title);
     const authoredThumbnail = !catalogue && record.has_thumbnail === true;
     const workId = catalogue ? record.doc_id : "";
-    const thumbnailWorkId = workId;
     const row = {
       docId: record.doc_id, title: record.title, record,
       href: href === undefined ? options.documentHref(record.doc_id) : href,
       searchTitle, workId, added: record.added_date || "",
       sortTitle: catalogue ? searchTitle : record.title.trim().normalize("NFKC").toLowerCase(),
       rawTitle: catalogue ? record.title : record.title.trim(),
-      authoredThumbnail, thumbnailWorkId,
-      hasThumbnail: authoredThumbnail || Boolean(thumbnailWorkId), thumbnailSrc: "", workThumbnail: null
+      authoredThumbnail, hasThumbnail: authoredThumbnail || Boolean(workId), thumbnailSrc: "", workThumbnail: null
     };
+    if (themes) row.themeWorks = [];
     if (options.collectionId === "concepts") row.palaceTile = conceptPalaceTile(record.hexagram_number);
     if (row.authoredThumbnail) {
       if (!mediaRoot) throw new Error("Document thumbnail media is not configured.");
@@ -202,8 +202,17 @@ export function createCollectionPresentation(options) {
 
   return {
     prepareRecord,
-    workThumbnail(row, settings) {
-      return catalogueWorkThumbnail(row.thumbnailWorkId, row.title, settings);
+    needsWorkThumbnails(row) {
+      return Boolean(row.workId || (themes && row.record.catalogue_targets?.work_ids.length));
+    },
+    prepareWorkThumbnails(row, settings) {
+      if (themes) {
+        row.themeWorks = row.record.catalogue_targets.work_ids.map(id => ({
+          id, thumbnail: catalogueWorkThumbnail(id, "Work " + id, settings)
+        }));
+      } else {
+        row.workThumbnail = catalogueWorkThumbnail(row.workId, row.title, settings);
+      }
     },
     clearOrders(sortMode) {
       if (!sortMode || projection?.ordered === orders.get(sortMode)) projection = null;
@@ -260,14 +269,14 @@ export function createCollectionBrowsingData(options) {
       pendingThumbnails = []; hasThumbnails = false;
       rows = records.map(record => {
         const row = presentation.prepareRecord(record);
-        if (row.thumbnailWorkId) pendingThumbnails.push(row);
+        if (presentation.needsWorkThumbnails(row)) pendingThumbnails.push(row);
         hasThumbnails ||= row.hasThumbnail;
         return row;
       });
     },
     setThumbnailSettings(settings) {
       const changed = pendingThumbnails.length > 0;
-      pendingThumbnails.forEach(row => { row.workThumbnail = presentation.workThumbnail(row, settings); });
+      pendingThumbnails.forEach(row => presentation.prepareWorkThumbnails(row, settings));
       pendingThumbnails = [];
       return changed;
     },

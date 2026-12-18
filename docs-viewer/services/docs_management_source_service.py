@@ -277,7 +277,7 @@ def save_source_document(
                     media_writes.setdefault(effect["media_type"], set()).add(effect["identity"])
             media_change = replace(media_change, ready=ready_media, catalogue_stems=stems, image_sources=image_sources)
             payload["rebuild"] = rebuild_prepared_document(
-                repo_root, resolved, prepared, media_change=media_change,
+                repo_root, resolved, prepared, committed_record=committed["record"], media_change=media_change,
                 media_writes={kind: sorted(names) for kind, names in media_writes.items()},
             )["rebuild"]
             if "image_use_changes" in payload["rebuild"]:

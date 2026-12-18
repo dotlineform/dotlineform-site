@@ -50,7 +50,7 @@ def set_draft(repo_root: Path, body: dict[str, Any], *, dry_run: bool = False) -
         payload["source_saved"] = True
         payload["generation_complete"] = False
         try:
-            payload["rebuild"] = rebuild_prepared_document(repo_root, resolved, prepared)["rebuild"]
+            payload["rebuild"] = rebuild_prepared_document(repo_root, resolved, prepared, committed_record=record)["rebuild"]
         except Exception as error:
             payload.update(ok=False, error=f"Draft readiness saved, but document generation failed: {error}")
             return payload

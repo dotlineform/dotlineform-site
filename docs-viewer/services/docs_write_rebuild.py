@@ -251,13 +251,13 @@ def perform_source_write_and_rebuild_atomic(
 
 def rebuild_prepared_document_outputs(
     repo_root: Path, owner: ManagedDocumentCollection | ManagedDocumentTarget, document: SourceDoc,
-    *, parent_ids: dict[str, str] | None = None,
+    *, committed_record: dict[str, Any], parent_ids: dict[str, str] | None = None,
     media_change: DocumentMediaChange | None = None,
     image_uses: dict | None = None,
     media_writes: dict[str, list[str]] | None = None,
     book_order: dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
-    """Carry one prepared source through the existing exact document/Links builder."""
+    """Build one prepared source and carry its generated Theme targets into the caller's list record."""
     build_dir = Path(__file__).resolve().parents[1] / "build"
     if str(build_dir) not in sys.path:
         sys.path.insert(0, str(build_dir))
@@ -280,6 +280,10 @@ def rebuild_prepared_document_outputs(
                          media_writes={document.doc_id: media_writes} if media_writes is not None else None,
                          book_order=book_order, image_uses=image_uses,
                          **({"parent_ids": parent_ids} if not owner.collection else {}))
+    if owner.collection == "themes":
+        row = next(row for row in result["manifest_payload"]["docs"] if row["doc_id"] == document.doc_id)
+        if "catalogue_targets" in row:
+            committed_record["catalogue_targets"] = row["catalogue_targets"]
     return {
         "ok": True, "steps": [], "search": {"mode": "none", "doc_ids": []},
         "docs": {"mode": "targeted", "doc_ids": [document.doc_id], "reason": "prepared source supplied"},

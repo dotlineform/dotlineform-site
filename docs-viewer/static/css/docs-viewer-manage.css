@@ -254,6 +254,12 @@
   align-items: center;
 }
 
+.docsViewerReport[data-report-collection="themes"] .docsViewerReport__rowContribution--titlePrefix{
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
 .docsViewerReport[data-report-collection="library"] .docsViewerReport__row{
   position: relative;
 }

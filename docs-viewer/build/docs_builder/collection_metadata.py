@@ -44,6 +44,11 @@ def merge_collection_manifest(
 
 def project_catalogue_targets(row: dict[str, Any], record: DocumentLinks) -> None:
     """Keep full Manage coverage. Public selection can only use shared contributions."""
+    if record.document.target.collection == "themes":
+        work_ids = [target.doc_id for target in record.outgoing if target.collection == "catalogue"]
+        if work_ids or record.galleries:
+            row["catalogue_targets"] = {"work_ids": work_ids, "gallery_ids": sorted(record.galleries)}
+        return
     works, galleries = record.catalogue_targets(shared=False)
     if works or galleries:
         row["catalogue_targets"] = {"work_ids": sorted(works), "gallery_ids": sorted(galleries)}

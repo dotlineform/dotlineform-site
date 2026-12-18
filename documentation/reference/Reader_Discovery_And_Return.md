@@ -95,7 +95,9 @@ Manage lists the `.json` filenames in `working/source/saved-searches/` beneath t
 
 A collection report loads the exact configured manifest and sorts and filters the loaded rows. Opening a direct ordinary or collection document route uses its by-ID payload independently of the list. Manage applies committed document effects to its retained lists. Authored artwork uses the document's assigned thumbnail. Catalogue thumbnails use the Work ID and the configured rendition policy. Collection lists display thumbnails as centre-cropped squares using the saved images. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) · [Collection manifests](Generated_Data_Contracts.md#collection-manifest-ownership) · [Thumbnail assignment](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
-Public Library, Moments, Context and Themes start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context and Themes leave the list order and page boundaries unchanged.
+Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context leave the list order and page boundaries unchanged.
+
+In both readers, [Themes](Collections_And_Books.md#context-and-themes) fills the document width with six equal columns, switching to three in narrow panes. The headings run A–Z with a circular crop up to 96 px above each title. Each heading opens the essay. The 32 px Work thumbnails form a single stack below it in order of first appearance. Each opens Media View. All Themes appear together without sorting, filtering or pagination controls. Manage retains **Select** and **Actions**.
 
 ### Concepts Collection Browsing
 
