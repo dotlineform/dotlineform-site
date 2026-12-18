@@ -1723,6 +1723,10 @@ body.docs-viewer-service{
   font-weight: bold;
 }
 
+.docsViewer__mediaDetailCaption:has(.docsViewer__mediaConcepts, .docsViewer__mediaDetailGalleryLinks) > .docsViewer__mediaDetailTitle{
+  margin-block-end: calc(var(--docs-viewer-space-5) * 2);
+}
+
 .docsViewer__content .docsViewer__mediaDetailCatalogueNumber{
   margin: 0 0 var(--docs-viewer-space-3);
 }
@@ -1760,10 +1764,6 @@ body.docs-viewer-service{
 
 .docsViewer__mediaDetailGalleryLinks + .docsViewer__mediaDetailGalleryLinks{
   margin-block-start: var(--docs-viewer-space-2);
-}
-
-.docsViewer__contentDetail--media[data-docs-media-kind="catalogue-gallery"] .docsViewer__mediaDetailGalleryLinks{
-  padding-block-start: 1lh;
 }
 
 .docsViewer__mediaDetailGalleryLinks > li{
