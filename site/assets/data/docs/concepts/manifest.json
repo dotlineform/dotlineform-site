@@ -6,7 +6,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ab",
-      "hexagram_number": 53
+      "hexagram_number": 53,
+      "catalogue_targets": {
+        "work_ids": [
+          "00055"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261128-000355-3e656f",
@@ -38,7 +44,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Bd",
-      "hexagram_number": 48
+      "hexagram_number": 48,
+      "catalogue_targets": {
+        "work_ids": [
+          "05450"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-cbb3d7",
@@ -54,7 +66,14 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ca",
-      "hexagram_number": 43
+      "hexagram_number": 43,
+      "catalogue_targets": {
+        "work_ids": [
+          "00275",
+          "00876"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-ecb7a9",
@@ -62,7 +81,14 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ce",
-      "hexagram_number": 60
+      "hexagram_number": 60,
+      "catalogue_targets": {
+        "work_ids": [
+          "00875",
+          "01508"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-c844db",
@@ -110,7 +136,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Cn",
-      "hexagram_number": 29
+      "hexagram_number": 29,
+      "catalogue_targets": {
+        "work_ids": [
+          "00875"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-31a370",
@@ -126,7 +158,14 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Di",
-      "hexagram_number": 7
+      "hexagram_number": 7,
+      "catalogue_targets": {
+        "work_ids": [
+          "00007",
+          "00463"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-0c16df",
@@ -142,7 +181,13 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Dm",
-      "hexagram_number": 51
+      "hexagram_number": 51,
+      "catalogue_targets": {
+        "work_ids": [
+          "00392"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-186e27",
@@ -158,7 +203,14 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Eg",
-      "hexagram_number": 33
+      "hexagram_number": 33,
+      "catalogue_targets": {
+        "work_ids": [
+          "01508",
+          "01603"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-2065ec",
@@ -174,7 +226,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Fe",
-      "hexagram_number": 39
+      "hexagram_number": 39,
+      "catalogue_targets": {
+        "work_ids": [
+          "00872"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-c913bf",
@@ -198,7 +256,15 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Fg",
-      "hexagram_number": 21
+      "hexagram_number": 21,
+      "catalogue_targets": {
+        "work_ids": [
+          "01207"
+        ],
+        "gallery_ids": [
+          "068"
+        ]
+      }
     },
     {
       "doc_id": "d-20260727-225608-f9d97a",
@@ -206,7 +272,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Fr",
-      "hexagram_number": 16
+      "hexagram_number": 16,
+      "catalogue_targets": {
+        "work_ids": [
+          "00055"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-b2983d",
@@ -222,7 +294,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ge",
-      "hexagram_number": 4
+      "hexagram_number": 4,
+      "catalogue_targets": {
+        "work_ids": [
+          "05448"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261128-000355-4e215f",
@@ -230,7 +308,13 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Gh",
-      "hexagram_number": 14
+      "hexagram_number": 14,
+      "catalogue_targets": {
+        "work_ids": [
+          "00275"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-723889",
@@ -238,7 +322,14 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Gr",
-      "hexagram_number": 44
+      "hexagram_number": 44,
+      "catalogue_targets": {
+        "work_ids": [
+          "00876",
+          "05450"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-0374b9",
@@ -262,7 +353,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Li",
-      "hexagram_number": 50
+      "hexagram_number": 50,
+      "catalogue_targets": {
+        "work_ids": [
+          "05449"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-85a70e",
@@ -270,7 +367,15 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ln",
-      "hexagram_number": 24
+      "hexagram_number": 24,
+      "catalogue_targets": {
+        "work_ids": [
+          "00197"
+        ],
+        "gallery_ids": [
+          "022"
+        ]
+      }
     },
     {
       "doc_id": "d-20260727-225608-8be4b8",
@@ -278,7 +383,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Mp",
-      "hexagram_number": 40
+      "hexagram_number": 40,
+      "catalogue_targets": {
+        "work_ids": [
+          "05332"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-169780",
@@ -286,7 +397,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Mm",
-      "hexagram_number": 41
+      "hexagram_number": 41,
+      "catalogue_targets": {
+        "work_ids": [],
+        "gallery_ids": [
+          "141"
+        ]
+      }
     },
     {
       "doc_id": "d-20261128-000355-cfb1e3",
@@ -318,7 +435,13 @@
       "added_date": "2026-06-24",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ne",
-      "hexagram_number": 10
+      "hexagram_number": 10,
+      "catalogue_targets": {
+        "work_ids": [
+          "00044"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-298290",
@@ -334,7 +457,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "On",
-      "hexagram_number": 47
+      "hexagram_number": 47,
+      "catalogue_targets": {
+        "work_ids": [
+          "05243"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261128-234848-86b804",
@@ -350,7 +479,13 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Pl",
-      "hexagram_number": 25
+      "hexagram_number": 25,
+      "catalogue_targets": {
+        "work_ids": [
+          "00392"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-e40a80",
@@ -366,7 +501,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Qu",
-      "hexagram_number": 62
+      "hexagram_number": 62,
+      "catalogue_targets": {
+        "work_ids": [
+          "05242"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-93d6eb",
@@ -382,7 +523,14 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Rp",
-      "hexagram_number": 27
+      "hexagram_number": 27,
+      "catalogue_targets": {
+        "work_ids": [
+          "05243",
+          "05448"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-3cfeb0",
@@ -390,7 +538,15 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Rd",
-      "hexagram_number": 64
+      "hexagram_number": 64,
+      "catalogue_targets": {
+        "work_ids": [
+          "01207"
+        ],
+        "gallery_ids": [
+          "068"
+        ]
+      }
     },
     {
       "doc_id": "d-20260727-225608-f5791d",
@@ -398,7 +554,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ru",
-      "hexagram_number": 63
+      "hexagram_number": 63,
+      "catalogue_targets": {
+        "work_ids": [
+          "01508"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-c11b96",
@@ -406,7 +568,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Si",
-      "hexagram_number": 59
+      "hexagram_number": 59,
+      "catalogue_targets": {
+        "work_ids": [
+          "05332"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261128-000355-232e45",
@@ -414,7 +582,13 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Sc",
-      "hexagram_number": 9
+      "hexagram_number": 9,
+      "catalogue_targets": {
+        "work_ids": [
+          "05242"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261129-111733-7f5858",
@@ -422,7 +596,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Sl",
-      "hexagram_number": 36
+      "hexagram_number": 36,
+      "catalogue_targets": {
+        "work_ids": [
+          "00872"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-2dd29d",
@@ -446,7 +626,16 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Su",
-      "hexagram_number": 46
+      "hexagram_number": 46,
+      "catalogue_targets": {
+        "work_ids": [
+          "00007",
+          "00463"
+        ],
+        "gallery_ids": [
+          "141"
+        ]
+      }
     },
     {
       "doc_id": "d-20260727-225608-43e86d",
@@ -454,7 +643,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Sy",
-      "hexagram_number": 42
+      "hexagram_number": 42,
+      "catalogue_targets": {
+        "work_ids": [
+          "00044"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261128-000355-4ed4ae",
@@ -462,7 +657,13 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ti",
-      "hexagram_number": 55
+      "hexagram_number": 55,
+      "catalogue_targets": {
+        "work_ids": [
+          "00888"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-7893a2",
@@ -470,7 +671,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Tr",
-      "hexagram_number": 11
+      "hexagram_number": 11,
+      "catalogue_targets": {
+        "work_ids": [
+          "00872"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-12c5ee",
@@ -478,7 +685,13 @@
       "added_date": "2026-07-27",
       "last_updated": "2026-12-01",
       "concept_symbol": "Tf",
-      "hexagram_number": 12
+      "hexagram_number": 12,
+      "catalogue_targets": {
+        "work_ids": [
+          "05243"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20260727-225608-520788",
@@ -494,7 +707,14 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Us",
-      "hexagram_number": 2
+      "hexagram_number": 2,
+      "catalogue_targets": {
+        "work_ids": [
+          "00392",
+          "05449"
+        ],
+        "gallery_ids": []
+      }
     },
     {
       "doc_id": "d-20261128-000355-d571fe",
@@ -502,7 +722,17 @@
       "added_date": "2026-11-28",
       "last_updated": "2026-12-01",
       "concept_symbol": "Ve",
-      "hexagram_number": 3
+      "hexagram_number": 3,
+      "catalogue_targets": {
+        "work_ids": [
+          "00197",
+          "00275",
+          "00875"
+        ],
+        "gallery_ids": [
+          "022"
+        ]
+      }
     },
     {
       "doc_id": "d-20261129-111733-7e802e",
@@ -510,7 +740,13 @@
       "added_date": "2026-11-29",
       "last_updated": "2026-12-01",
       "concept_symbol": "Wa",
-      "hexagram_number": 37
+      "hexagram_number": 37,
+      "catalogue_targets": {
+        "work_ids": [
+          "00888"
+        ],
+        "gallery_ids": []
+      }
     }
   ],
   "hexagrams": {

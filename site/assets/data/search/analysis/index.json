@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-41b6f7730514de90c3aaede6e9a3f5b1",
-    "generated_at_utc": "2026-12-15T17:19:32Z",
+    "version": "blake2b-6c485f508d1a54e20eebac51508c94cb",
+    "generated_at_utc": "2026-12-18T20:08:07Z",
     "count": 358
   },
   "fields": [
@@ -1848,8 +1848,8 @@
     {
       "id": "d-20260801-073846-e0a9ec",
       "title": "nerve",
-      "last_updated": "2026-11-30",
-      "display_meta": "2026-11-30 • Context",
+      "last_updated": "2026-12-18",
+      "display_meta": "2026-12-18 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -2316,8 +2316,8 @@
     {
       "id": "d-20261212-182453-acad09",
       "title": "doll components",
-      "last_updated": "2026-12-14",
-      "display_meta": "2026-12-14 • Context",
+      "last_updated": "2026-12-18",
+      "display_meta": "2026-12-18 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
