@@ -9,25 +9,35 @@ export const references = {
 };
 export const subjects = { image: "Doc image", work: "Work", gallery: "Gallery", document: "Document" };
 
+function defaultSubject(kind) {
+  return kind === "image" ? "work" : "document";
+}
+
+function newDraft(kind, subject) {
+  return {
+    kind, subject, selections: {}, previousDestinations: {}, summary: "", side: "left", body: "", imageSize: "",
+    title: "", targets: {}, fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false
+  };
+}
+
 /** Keep the selected identities and authored fields while trying different answers.
  * Only the active subject and presentation are written to Source. */
 export function createReferenceDraft({ token, capture }, catalogueTarget) {
   const prose = token ? "" : capture.text.trim().replace(/\s+/g, " ");
-  const draft = {
-    kind: prose ? "inline" : "image", subject: prose ? "document" : "image",
-    selections: {}, previousDestinations: {}, label: prose || undefined, summary: "", side: "full", body: "", imageSize: "",
-    title: "", targets: {}, fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false,
-    association: token?.association ?? "automatic",
-    smallText: token?.smallText ?? false, showIcon: token?.showIcon ?? false
-  };
+  const kind = prose ? "inline" : "image";
+  const draft = newDraft(kind, defaultSubject(kind));
+  draft.label = prose || undefined;
+  draft.association = token?.association ?? "automatic";
+  draft.smallText = token?.smallText ?? false;
+  draft.showIcon = token?.showIcon ?? false;
   if (token?.presentation === "image") {
     const [body, side] = token.placement.includes("-") ? token.placement.split("-") : ["", token.placement];
     Object.assign(draft, { body, side, imageSize: token.imageSize, fillWidth: token.fillWidth, summary: token.summary,
       title: token.title, caption: token.caption });
     if (token.family === "image") {
+      draft.subject = "image";
       draft.selections.image = [{ mediaPath: token.mediaPath, alt: token.alt }];
     } else {
-      draft.subject = "work";
       draft.selections.work = catalogueTarget;
       draft.useWorkTitleCaption = token.useWorkTitleCaption;
     }
@@ -100,7 +110,8 @@ export function changeReference(draft, field, value) {
   const previousChoice = draft.destination;
   draft[field] = value;
   const allowed = references[draft.kind].subjects;
-  if (!allowed.includes(draft.subject)) draft.subject = allowed[0];
+  const leavingEmptyImage = previousKind === "image" && draft.kind !== "image" && !draft.selections[previous];
+  if (leavingEmptyImage || !allowed.includes(draft.subject)) draft.subject = defaultSubject(draft.kind);
   const changed = previous !== draft.subject || previousKind !== draft.kind;
   const switchingPictures = previousKind === "image" && draft.kind === "image" && previous !== draft.subject;
   if (changed) {
@@ -178,21 +189,37 @@ function imageLayout(draft) {
   };
 }
 
+function workImageFields(draft) {
+  return {
+    ...imageLayout(draft), useWorkTitleCaption: draft.useWorkTitleCaption,
+    caption: draft.useWorkTitleCaption ? "" : draft.caption
+  };
+}
+
+function imageBatch(tokens) {
+  return tokens.every(Boolean) ? tokens.join("\n\n") : "";
+}
+
+/** Use the editor's Work image defaults in the supplied order, without loading Work records. */
+export function defaultWorkImageSource(workIds) {
+  const draft = newDraft("image", "work");
+  draft.destination = destinations(draft)[0][0];
+  const fields = workImageFields(draft);
+  return imageBatch(Array.from(workIds, targetId => serializeImageToken({ ...fields, targetId })));
+}
+
 /** Commit only active answers in one range edit. */
 export function referenceSource(draft, action) {
   const { subject, kind, destination } = draft;
   const selection = draft.selections[subject];
   if (kind === "image") {
+    if (subject === "work") return serializeImageToken({ ...workImageFields(draft), targetId: selection.targetId });
     const layout = imageLayout(draft);
-    if (subject === "work") return serializeImageToken({
-      ...layout, targetId: selection.targetId, useWorkTitleCaption: draft.useWorkTitleCaption,
-      caption: draft.useWorkTitleCaption ? "" : draft.caption
-    });
     const tokens = selection.map(image => serializeImageToken({
       ...layout, ...image, title: selection.length === 1 ? draft.title : "",
       caption: selection.length === 1 ? draft.caption : draft.batchCaptions ? image.caption : ""
     }));
-    return tokens.every(Boolean) ? tokens.join("\n\n") : "";
+    return imageBatch(tokens);
   }
   if (subject === "document" && kind === "related") return documentTokenSource(selection, "related", action);
   const link = { title: referenceLabel(draft), smallText: draft.smallText, showIcon: draft.showIcon };

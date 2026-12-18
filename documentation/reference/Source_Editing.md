@@ -77,7 +77,7 @@ Edit a document’s optional `summary` field in front matter and write its openi
 
 ### Insert image or link
 
-Choose **Insert image or link** on the desktop Source toolbar. With a caret, the editor starts with **Image → Doc image**. With prose selected, it starts with **Inline link → Document** and uses your words as the link text. Change either choice in place.
+Choose **Insert image or link** on the desktop Source toolbar. With a caret, the editor starts with **Image → Work → This Work in Media View** and uses the Work title and year as the caption. New images start on the **Left** at **50%** with **Fill available width** selected and body text **Below image**. With prose selected, the editor starts with **Inline link → Document** and uses your words as the link text. Editing an existing token restores its saved choices.
 
 1. **What do you want to create?** Choose **Image**, **Inline link** or **Related Links only**. The last option adds a document, Work or Gallery to the generated list and leaves the body clear. **Insert related links** separately places the generated section.
 2. **What does it describe?** Choose an existing Doc image from the Image Catalogue, a Work or Gallery from the Catalogue collection, or a document. Each search opens in place of the editor. Search Works by title or ID. The results show the title and display year together, for example *kylie structure 1 · 2023*. Click a result and press **Choose**. In a document, Work or Gallery search, you can also use the arrow keys and Enter. Escape returns to the draft. Use **Change…** to replace a selection.

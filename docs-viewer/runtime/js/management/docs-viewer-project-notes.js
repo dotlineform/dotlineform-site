@@ -8,7 +8,9 @@ import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.
 import { readProjectNotesMetadata, refreshProjectNotesMetadata } from "./docs-viewer-management-client.js";
 import { loadManagedCollectionControls, showProjectNotesHost } from "./docs-viewer-management-document-reports.js";
 import { buildProjectFolders } from "./docs-viewer-project-folders.js";
+import { mountRowMenu, rowMenuAction } from "./docs-viewer-row-menu.js";
 import { mountLocalFolderLinkActivation } from "./source-editor/local-folder-links.js";
+import { defaultWorkImageSource } from "./source-editor/reference-draft.js";
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 const columns = {
@@ -103,7 +105,27 @@ function indexControls(root, scrollBody, expand, noteIcon) {
   root.dataset.reportCollection = "project-notes";
   root.prepend(toolbar, status);
   scrollBody.append(table);
-  return { actions, refresh, search, field, status, body, finder, headings };
+  return { actions, refresh, search, field, status, table, body, finder, headings };
+}
+
+function mountStarredWorkMenu(table, starredWorks, setStatus) {
+  const menu = element("div");
+  menu.setAttribute("aria-label", "Project actions");
+  return mountRowMenu(table, "tr[data-series-id]", menu, row => {
+    const ids = starredWorks.get(row.dataset.seriesId);
+    if (!ids?.size) return;
+    const works = ids.size === 1 ? "starred Work" : ids.size + " starred Works";
+    menu.replaceChildren(rowMenuAction("copy", "Copy " + works));
+    return async () => {
+      const source = defaultWorkImageSource(ids);
+      if (!source) return setStatus("Could not create the Work image tokens.", true);
+      try {
+        await navigator.clipboard.writeText(source);
+      } catch (error) {
+        setStatus("Could not copy the Work image tokens. " + error.message, true);
+      }
+    };
+  });
 }
 
 /** Keep one editor for the lifetime of this pane. The first Series travels
@@ -176,6 +198,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   let seriesIdByWork;
   let thumbnailSettings;
   const starredWorks = new Map();
+  const closeStarredWorkMenu = mountStarredWorkMenu(controls.table, starredWorks, settings.setStatus);
   let rows = [];
   let sortKey = "project";
   let sortDir = "asc";
@@ -325,6 +348,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   function renderRow(row) {
     const tr = body.insertRow();
     tr.dataset.projectRow = row.folder?.label ?? "";
+    if (row.series) tr.dataset.seriesId = row.series.seriesId;
     row.thumbnailCell = tr.insertCell();
     if (row.series && thumbnailSettings) showThumbnail(row);
     const folderCell = tr.insertCell();
@@ -450,6 +474,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
   }
 
   function join() {
+    closeStarredWorkMenu();
     rows = projectRows(projects, notes);
     sortRows();
     const docIds = rows.flatMap(row => row.notes.map(note => note.doc_id));

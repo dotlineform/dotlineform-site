@@ -508,8 +508,15 @@
   display: none;
 }
 
+.docsViewer__contextMenu[popover]{
+  inset: auto;
+  margin: 0;
+  color: var(--docs-viewer-text);
+}
+
 .docsViewer__navRow.is-context-target,
-.imageCatalogue__list button[aria-expanded="true"]{
+.imageCatalogue__list button.is-context-target,
+.docsViewerProjects__index tr.is-context-target{
   border-radius: 0.6rem;
   outline: 2px solid var(--docs-viewer-focus-ring);
   outline-offset: -2px;
@@ -1598,12 +1605,6 @@ html:has(.docsViewer[data-image-catalogue]){
   width: 1.8rem;
   padding: 0;
   border: 0;
-}
-
-.imageCatalogue__collectionMenu{
-  inset: auto;
-  margin: 0;
-  color: var(--docs-viewer-text);
 }
 
 .imageCatalogue__collectionMenu strong{

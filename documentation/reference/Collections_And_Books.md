@@ -71,6 +71,8 @@ To associate a Gallery with a Series, use [Series view in Studio](Catalogue_Work
 
 The thumbnail uses the Catalogue list image at half size (32 × 32 pixels). Adding or removing a star in this Manage tab or its remembered Studio tab updates the matching rows as soon as the change is saved. The first starred Work stays visible until you remove its star. The next starred Work then appears, or the cell clears if none remain. Use **Refresh projects** to pick up changes from a separate Studio tab.
 
+Right-click anywhere on a row in either view and choose **Copy starred Work**. If the Series has several stars, **Copy 2 starred Works** (or the corresponding count) copies them all in Selected Documents order, starting with the thumbnail Work. Paste into **Source** to insert one [default Work image](Source_Editing.md#insert-image-or-link) per star, separated by a blank line. Each image opens its own Work in Media View and can be edited separately. Copying leaves the current note open. Rows without starred Works keep the browser menu.
+
 The folder icon beside the **Project** heading opens the highlighted row’s top-level folder in Finder. Hover to see the folder name. The button stays available for a selected folder without a note. It is disabled when no folder is selected, the note has no matching folder or the filter hides the row.
 
 To create a note, select a folder without a note or open an existing note for the same folder. **Actions → New doc…** requires a selected folder. The folder name supplies the initial title. Change the title if needed. The new draft opens in Source with its folder already assigned.
