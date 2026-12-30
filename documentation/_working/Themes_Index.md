@@ -16,13 +16,15 @@ parent_id: d-20261118-235100-64ad2e
 
 **dream → conditions → code → vessel → fragment → element**
 
-**Next step.** Read the six numbered drafts in **Project Notes → Themes → Six ways in** with the proposed pictures below. *Reading order.md* traces each passage to the original notes. Use **Selected works.xlsx** as it stands for the first drafts. Further review can follow the writing.
+**Current position.** The six [draft essays](#the-six-drafts) have their first 36 pictures in place. All 64 [Concepts](#illustrating-the-concepts) now have illustrations and the full selection of 190 Series is represented. The fixed index and its filters are still proposed.
+
+**Next step.** [Review the six pictures in each essay](#reviewing-the-pictures) and decide which swaps, if any, should carry into the wider selection. Then [record the edition](#fixing-the-edition). The Concept illustrations can be revised independently.
 
 ## Reviewing the pictures
 
 **The Series is the subject of the association. The Work is an illustration of it.** A picture can change without reopening the question of why its Series belongs in the essay.
 
-The *Six pictures each* proof uses 30 Works from 30 Series in 36 places. Read down each column. Each cell gives the **Work ID / line to insert before** in the numbered Markdown draft. For example, `01491 / 3` puts the cat before line 3 of *dream*. Insert from the bottom upwards to preserve line numbers. Once the prose moves, follow the passage.
+The *Six pictures each* proof uses 30 Works from 30 Series in 36 places. Read down each column. Each cell gives the **Work ID / original line number** in the numbered draft in **Project Notes → Themes → Six ways in**. *Reading order.md* traces each passage to the original notes. Once the prose moves, follow the passage.
 
 | Place | dream | conditions | code | vessel | fragment | element |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +40,6 @@ The *Six pictures each* proof uses 30 Works from 30 Series in 36 places. Read do
 - [ ] **Look at the returns.** *particles 1* (01491) opens *dream* and closes *element*. The cat is seen first through a question about sight, then through an imperfect lens. *3 symbols* (00638) recurs in *code*, *vessel* and *fragment*. Read it as a sign, a container for 630 photographs and a question about what survives of each photograph. Check each occurrence separately before replacing one.
 - [ ] **Look across the grid.** *form space 4* (01179) opens two adjacent columns. *memory loss hope* (01441) and *10,000 (1)* (00635) each appear twice. The lamp in *certainty* (02041) returns within a different Work, *wa 16* (00615). Check the rhythm of colour, light, density and empty space at thumbnail size, then open the full pictures. Review the six circular covers separately.
 - [ ] **Record the final order.** Compare each column with the six [Catalogue Work images](../reference/Document_And_Catalogue_References.md#catalogue-image) in the finished essay. Record the ID of the picture shown, even if it opens something else. Leave covers, Doc images, text links and Related Links out of the six.
-- [ ] **Manually add Concept tiles next to each final Work image in the essays.** Once the picture choices are settled, [choose the tiles for each passage](#choose-concept-links-by-hand). A repeated Work can suggest different Concepts in different essays. Recheck the tiles after any later image swap.
 
 ## The wider selection
 
@@ -52,18 +53,18 @@ The provisional 193 Works represent 190 Series. There are 187 Series with one re
 
 The wider view counts **Works**. Two Themes intersect when the same Work belongs to both. A shared Series alone creates no extra results. The 36 places form a separate sequence. A swap in an essay can leave the existing representative in the wider view.
 
-## Begin with the existing essays
+## The six drafts
 
-Rename the six documents in place and keep the Themes landing page in draft. These suggested pairings put all ten existing illustrations in compatible Themes. Use the proof above to review which pictures to keep. The three title-only documents are interchangeable.
+All six documents have been renamed in place and each now has six Work images. Keep the Themes landing page in draft during review.
 
-| Column | New title | Existing document | Editorial starting point |
-| --- | --- | --- | --- |
-| 1 | dream | [memory](/docs/?collection=themes&doc=d-20261215-200610-de1598) | All four pictures fit *dream*. |
-| 2 | conditions | [chance](/docs/?collection=themes&doc=d-20261215-200610-85f5eb) | Title only. |
-| 3 | code | [particles](/docs/?collection=themes&doc=d-20261215-200610-0026d3) | Title only. |
-| 4 | vessel | [forms](/docs/?collection=themes&doc=d-20261215-200610-3e35db) | Both pictures fit. Revisit the opening sentence about the body and the doll. |
-| 5 | fragment | [composites](/docs/?collection=themes&doc=d-20261215-200610-44e955) | Title only. |
-| 6 | element | [grid](/docs/?collection=themes&doc=d-20261217-232511-8e8fd6) | All four pictures fit *element*, only two fit *code*. Replace the literal `# grid` heading with `[[title]]`. |
+| Column | Draft | Previous title |
+| --- | --- | --- |
+| 1 | [dream](/docs/?collection=themes&doc=d-20261215-200610-de1598) | memory |
+| 2 | [conditions](/docs/?collection=themes&doc=d-20261215-200610-85f5eb) | chance |
+| 3 | [code](/docs/?collection=themes&doc=d-20261215-200610-0026d3) | particles |
+| 4 | [vessel](/docs/?collection=themes&doc=d-20261215-200610-3e35db) | forms |
+| 5 | [fragment](/docs/?collection=themes&doc=d-20261215-200610-44e955) | composites |
+| 6 | [element](/docs/?collection=themes&doc=d-20261217-232511-8e8fd6) | grid |
 
 **Why this order?** The essays lead from perception through conditions, symbols, forms and fragments to particles. The imperfect lens at the end of *element* leads back to the opening of *dream*. Neighbouring columns in this order share 11, 7, 11, 11 and 11 Works in the provisional wider selection. *3 symbols* crosses two gaps, making 50 distinct shared Works. The earlier arrangement maximised overlap at 57. Keep the reading order as an editorial choice.
 
@@ -102,18 +103,30 @@ After image review, record the edition once in `working/source/collections/theme
 
 The [Selected Works stars](../reference/Source_Organisation.md#selected-documents) supplied the starting point. Later changes to stars or the spreadsheet have no effect. A new Work can have its own Context. This needs no ongoing image extraction, picture counts on Save, spreadsheet sync, Studio classification field, assignment editor or new thumbnail production. An index entry alone creates no backlink or Concept association.
 
-## Choose Concept links by hand
+## Illustrating the Concepts
 
-In *particles 1* (01491) the cat may be sending or receiving signals. Its proposed Themes are *element* and *dream*. The suggested Concepts are *signal* and *unseen*. The two decisions answer different questions.
+**Let the reader follow a picture into [Media View](../reference/Catalogue_Media_View.md#what-links-appear) to discover its Concepts.** Rows of tiles beside every image interrupt the essays. They can also associate a Concept with more pictures than intended. [Automatic association](../reference/Related_Links.md#concept-associations) applies to every visible Work in a passage, and the captions in these drafts leave all six pictures in one passage.
 
-The workbook has 334 **Suggested Concepts** pairings. At the time of the study, five of the 193 Works already had direct Concept tiles in Media View, covering 12 pairings. Use the sheet as a prompt. Check **Linked Concepts** for the actual Work chosen and add links by hand with the existing [Insert Concept link](../reference/Source_Editing.md#concept-links) control. A swap within a Series can change which Concepts make sense. Keep the image token and editor unchanged.
+**First pass complete in Working.** The 30 distinct Works in the essays account for only part of the selection. All 193 Works from 190 Series now appear as pictures or links in the Concepts. **Concepts illustration sheet.xlsx** sits beside **Selected works.xlsx** in the Concept drawings outputs. Its 334 suggestions covered 55 Concepts. Choosing an opening picture for each of the other nine from the same selection brought the total to 343 placements.
 
-In [doll components](/docs/?collection=context&doc=d-20261212-182453-acad09), *bird wing* is a Doc image. The small **Tile + text** links to *chance*, *bird* and *absence* have **Association → None**. They invite a reader to follow a thought without recording an association. A titled Work image can already start a passage, with [Automatic](../reference/Related_Links.md#concept-associations) assigning a Concept to **every** visible Work and Gallery in that passage.
+| Placement in the Concept documents | Count | Reader action |
+| --- | ---: | --- |
+| Opening thumbnail, to the left of the Concept text opposite the hexagram reading | 64 | Each opens a different Work in Media View. |
+| Further thumbnails beside the full-width fragments | 51 | These also open Media View. 41 Concepts have one, five have two and 18 have none. |
+| [Related Links only](../reference/Related_Links.md#authoring-decision) in the footer | 228 | The Work title opens its Catalogue entry. |
+
+The 115 new thumbnails are uncaptioned and use the existing 96px Catalogue thumbnail option. The lamp (02041) replaced the test image in [certainty](/docs/?collection=concepts&doc=d-20260727-225608-c844db). The existing illustration in the hexagram reading of [emergence](/docs/?collection=concepts&doc=d-20260727-225608-55e44d) remains separate from these counts. Five inline Concept links now use **Association → Document** to preserve their original destinations when pictures share the passage. All 81 fragment relationships are intact.
+
+**A route to check after swaps.** *particles 1* (01491) opens *dream* and closes *element*. The thumbnail in [unseen](/docs/?collection=concepts&doc=d-20261129-111733-6a56d5) and the footer entry in [signal](/docs/?collection=concepts&doc=d-20260727-225608-c11b96) give the cat both tiles in Media View from either essay. A different Work from Series 111 can serve the same passage, but it has its own links. Check the exact Work ID wherever a tile should follow the change.
+
+The saved Concept documents own these choices. The illustration workbook remains the original shortlist with blank review columns. No editor changes, new image options, Concept fields in the Themes edition or spreadsheet synchronisation are needed.
 
 ## Delivery and acceptance
 
-- [ ] Finish the [picture review](#reviewing-the-pictures), confirm the six essay IDs and prepare the edition once. Check the 36 places against the essays and confirm any separate changes to the wider selection.
-- [ ] Read through all six essays and check that Concept tiles appear beside all 36 final image placements, including every occurrence of a repeated Work.
+- [x] Rename the six essays in place and insert six pictures in each, keeping the prose free of per-image Concept tiles.
+- [x] Apply the first [Concept illustrations](#illustrating-the-concepts) across all 190 Series. Verify opening pictures, body thumbnails, footer destinations and the original 81 relationships.
+- [x] Open the cat from both *dream* and *element* in Working. Confirm both tiles, follow the thumbnail from *unseen* to *signal* through Media View and check the footer link to Catalogue Work 01491.
+- [ ] Finish the [picture review](#reviewing-the-pictures) and prepare the edition once. Check the 36 places against the essays, confirm any separate changes to the wider selection and recheck the links for any substituted Works.
 - [ ] Check the [report](../../docs-viewer/runtime/js/shared/docs-collection-report.js), [collection presentation](../../docs-viewer/runtime/js/shared/docs-collection-browsing.js) and manifest paths. Use the fixed order for Themes in Manage and Public. Preserve Manage actions, draft visibility, backlinks and sorting in other collections.
 - [ ] Confirm a title change, a picture swap on Save, a star change and a full rebuild leave the saved sequences intact. Amend one entry in the edition and rebuild Themes to verify a deliberate change reaches the index.
 - [ ] Check repeated pictures, different representatives of one Series, all Works once, two-Theme filtering, clearing and return from Media View on wide and narrow screens with keyboard and touch.
