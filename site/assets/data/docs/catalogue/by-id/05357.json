@@ -3,7 +3,7 @@
   "title": "what do we do now",
   "added_date": "2026-12-10 21:13:44",
   "last_updated": "2026-12-10 21:13:44",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-3bf2bc\" title=\"fragment\" aria-label=\"fragment\">Fg</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-3926cd\" title=\"place\" aria-label=\"place\">Pl</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261129-111733-93d968\" title=\"question\" aria-label=\"question\">Qu</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [

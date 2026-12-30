@@ -3,7 +3,7 @@
   "title": "a world of non-linearity",
   "added_date": "2026-10-23 14:40:37",
   "last_updated": "2026-10-23 14:40:37",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-cbb3d7\" title=\"boundary\" aria-label=\"boundary\">Bo</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-12c5ee\" title=\"transform\" aria-label=\"transform\">Tf</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [

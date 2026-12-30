@@ -2,7 +2,40 @@
   "doc_id": "d-20261128-000355-3e656f",
   "title": "balance",
   "added_date": "2026-11-28 00:03:55",
-  "last_updated": "2026-12-29 20:18:34",
+  "last_updated": "2026-12-30 21:27:33",
   "draft": false,
-  "content_html": "<div class=\"docsViewer__conceptPair\">\n<section class=\"docsViewer__conceptPassage\">\n<h1 class=\"docsViewer__conceptHeading\"><span class=\"docsViewer__titleSymbol\" aria-hidden=\"true\">Ba</span><span>balance</span></h1>\n\n<p>Balance is the relation that lets competing weights, forces or demands hold together. Remaining steady through change.</p>\n<p><em>Balance</em> is driven by the question: what happens if we <em>loose</em> balance? why is it important to keep it? perhaps we are permanently <em>un</em>balanced and are simply trying to achieve something we have actually never experienced?</p>\n</section>\n<section class=\"docsViewer__conceptPassage\">\n<h1 class=\"docsViewer__conceptHeading\" aria-description=\"Hexagram 52\"><span class=\"docsViewer__titleHexagram\" aria-hidden=\"true\">䷳</span><span>Keeping Still, Mountain</span></h1>\n\n<p>An encounter can go on in the mind for hours after it has ended. Stillness begins when attention comes back to the place where we actually are.</p>\n<p>The last drop falls into a pool and the rings go on widening. Stillness arrives first in one place, then another, as the disturbance dies away.</p>\n</section>\n</div>\n\n<p>When all the elements are in harmony and none are competing to be of more influence on the whole than any of the others, then they are also <em>empty</em>.</p>\n<section data-docs-related-links=\"true\"><ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-55e44d\" title=\"emergence\" aria-label=\"emergence\">Eg</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-85a70e\" title=\"line\" aria-label=\"line\">Ln</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-d571fe\" title=\"vessel\" aria-label=\"vessel\">Ve</a></li>\n</ul></section>\n"
+  "content_html": "<div class=\"docsViewer__conceptPair\">\n<section class=\"docsViewer__conceptPassage\">\n<h1 class=\"docsViewer__conceptHeading\"><span class=\"docsViewer__titleSymbol\" aria-hidden=\"true\">Ba</span><span>balance</span></h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n<p>Balance is the relation that lets competing weights, forces or demands hold together. Remaining steady through change.</p>\n<p><em>Balance</em> is driven by the question: what happens if we <em>loose</em> balance? why is it important to keep it? perhaps we are permanently <em>un</em>balanced and are simply trying to achieve something we have actually never experienced?</p>\n</section>\n<section class=\"docsViewer__conceptPassage\">\n<h1 class=\"docsViewer__conceptHeading\" aria-description=\"Hexagram 52\"><span class=\"docsViewer__titleHexagram\" aria-hidden=\"true\">䷳</span><span>Keeping Still, Mountain</span></h1>\n\n<p>An encounter can go on in the mind for hours after it has ended. Stillness begins when attention comes back to the place where we actually are.</p>\n<p>The last drop falls into a pool and the rings go on widening. Stillness arrives first in one place, then another, as the disturbance dies away.</p>\n</section>\n</div>\n\n<p>When all the elements are in harmony and none are competing to be of more influence on the whole than any of the others, then they are also <em>empty</em>.</p>\n<section data-docs-related-links=\"true\"><ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-55e44d\" title=\"emergence\" aria-label=\"emergence\">Eg</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-85a70e\" title=\"line\" aria-label=\"line\">Ln</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-d571fe\" title=\"vessel\" aria-label=\"vessel\">Ve</a></li>\n</ul></section>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00176"
+        },
+        "work_id": "00176",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": false,
+          "caption": "",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": false,
+          "image_size": "thumbnail",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "all chemical 3",
+          "version": 1,
+          "width_px": 96,
+          "height_px": 96,
+          "media_type": "thumbs",
+          "default": "00176-thumb-96.webp",
+          "candidates": []
+        }
+      }
+    ]
+  }
 }

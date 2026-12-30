@@ -3,7 +3,7 @@
   "title": "architecture 1c",
   "added_date": "2026-10-23 08:10:21",
   "last_updated": "2026-10-23 08:10:21",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-70e623\" title=\"composite\" aria-label=\"composite\">Co</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-723889\" title=\"grid\" aria-label=\"grid\">Gr</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [

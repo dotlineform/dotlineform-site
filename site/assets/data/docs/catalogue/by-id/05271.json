@@ -3,7 +3,7 @@
   "title": "formlinedot - random sort (9:40) - first 2 minutes",
   "added_date": "2026-12-06 09:44:03",
   "last_updated": "2026-12-06 09:44:03",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-8d753d\" title=\"chance\" aria-label=\"chance\">Ch</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261129-111733-621259\" title=\"conditions\" aria-label=\"conditions\">Cn</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [

@@ -3,7 +3,7 @@
   "title": "10000 (1) - 44-26 - 10 minute extract",
   "added_date": "2026-12-05 11:01:09",
   "last_updated": "2026-12-05 11:01:09",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-3bf2bc\" title=\"fragment\" aria-label=\"fragment\">Fg</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-4ed4ae\" title=\"time\" aria-label=\"time\">Ti</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261129-111733-7e802e\" title=\"waiting\" aria-label=\"waiting\">Wa</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [

@@ -3,7 +3,7 @@
   "title": "natural kaleidoscope (13s - 10:01)",
   "added_date": "2026-12-06 19:21:17",
   "last_updated": "2026-12-06 19:21:17",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261129-111733-93d6eb\" title=\"reflect\" aria-label=\"reflect\">Re</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-124217\" title=\"surface\" aria-label=\"surface\">Su</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [
