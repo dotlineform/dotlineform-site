@@ -17,7 +17,7 @@ Docs Viewer owns reader presentation across Public, Manage and Review. Local rou
 | --- | --- |
 | Docs light/dark colour roles | [docs-viewer-theme.css](../../docs-viewer/static/css/docs-viewer-theme.css) |
 | Reader shell, typography, prose, shared controls and artwork classes | [docs-viewer.css](../../docs-viewer/static/css/docs-viewer.css) |
-| Shaded paragraphs, authored panels, responsive rows and side placement in the reader and static HTML | [docs-viewer-panels.css](../../docs-viewer/static/css/docs-viewer-panels.css) |
+| Shaded paragraphs, wrap breaks, authored panels, responsive rows and side placement in the reader and static HTML | [docs-viewer-panels.css](../../docs-viewer/static/css/docs-viewer-panels.css) |
 | Public-safe report presentation | [docs-viewer-reports.css](../../docs-viewer/static/css/docs-viewer-reports.css) |
 | Manage/reports/Source/Import/Review-only presentation | Focused styles under [Docs CSS](../../docs-viewer/static/css/) loaded by that route shell |
 | Reusable field/list/picker interaction presentation | [shared/frontend/css](../../shared/frontend/css/) |

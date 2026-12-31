@@ -42,6 +42,21 @@ Type `[[shade]]` followed by a space at the start of a body paragraph. The [Mark
 
 The [shared styles](../../docs-viewer/static/css/docs-viewer-panels.css) tint the full paragraph in the reader, Review and static HTML. Text stays aligned with the surrounding prose. Adjacent shaded paragraphs have a smaller gap. [Source example](../guide/Source_Editor_Help.md#body-text)
 
+## Ending a wrap
+
+Put `[[clear]]` on its own line between blank lines to resume full-width text below a left or right image, its caption or a wrapped table. It also ends an [image column](Document_And_Catalogue_References.md#body-text-beside-an-image) before another paragraph. For example, the following list starts below the picture even when the introduction is short.
+
+```md
+A short introduction beside the picture.
+
+[[clear]]
+
+1. The first step
+2. The second step
+```
+
+The Markdown renderer turns a standalone top-level marker into an empty block with `clear: both`. It adds no heading, visible rule or Search term and leaves Concept passage associations intact. Inline mentions and code examples stay literal.
+
 ## Math
 
 In the document body or the **Summary** field of a Doc image or Work image, write inline TeX between single dollar signs, such as `$x^2$`. For a display equation in the body, put `$$` on the line above and the line below the TeX. Keep the expression together without an intervening blank line. Escape a literal dollar as `\$`. Use backticks to show the TeX source as inline code.

@@ -5,6 +5,7 @@ import {
   managedDocumentTargetsEqual,
   normalizeManagedDocumentTarget
 } from "../docs-viewer-management-document-target.js";
+import { hideDirectDocumentText } from "../../shared/docs-viewer-main-view-renderer.js";
 import { localFolderPasteReplacement } from "./local-folder-links.js";
 import { sourceBodyStart, sourceTitleError } from "./source-buffer.js";
 import { SOURCE_ACTIONS } from "./source-toolbar.js";
@@ -72,12 +73,7 @@ function renderEditorShell(context, state) {
 
   editor.append(textarea);
   root.append(dirty, status, editor);
-  // CSS hides rendered elements, but direct text nodes need their own session state.
-  mount.childNodes.forEach(function (node) {
-    if (node.nodeType !== Node.TEXT_NODE) return;
-    state.renderedTextNodes.push({ node: node, text: node.data });
-    node.data = "";
-  });
+  state.restoreDocumentText = hideDirectDocumentText(mount);
   mount.appendChild(root);
 
   state.root = root;
@@ -492,8 +488,8 @@ function unbindEvents(context, state) {
 function restoreRenderedContent(context, state) {
   if (!context.mount || !state.root) return;
   state.root.remove();
-  state.renderedTextNodes.forEach(function (saved) { saved.node.data = saved.text; });
-  state.renderedTextNodes = [];
+  state.restoreDocumentText();
+  state.restoreDocumentText = null;
   context.mount.scrollTop = state.renderedScrollTop;
   state.root = null;
   state.textarea = null;
@@ -518,7 +514,7 @@ export function createDocsViewerSourceEditorMode() {
     collectionProvider: null,
     root: null,
     renderedScrollTop: 0,
-    renderedTextNodes: [],
+    restoreDocumentText: null,
     status: null,
     target: null,
     textarea: null,

@@ -30,6 +30,7 @@ PRE_OPEN_PATTERN = re.compile(r"<pre(?:\s[^>]*)?>", re.IGNORECASE)
 PRE_CLOSE_PATTERN = re.compile(r"</pre\s*>", re.IGNORECASE)
 MARKDOWN_LINE_ENDING_PATTERN = re.compile(r"(\r\n|\r|\n|\u2028|\u2029)")
 SHADED_PARAGRAPH_PREFIX = "[[shade]] "
+CLEAR_DIRECTIVE = "[[clear]]"
 TABLE_DETAIL_DIRECTIVE = "<!-- dotlineform:table-detail -->"
 TABLE_DETAIL_DIRECTIVE_PATTERN = re.compile(
     r'<!-- dotlineform:table-detail(?: title="(?P<title>[^"\r\n]*)")? -->(?:\r\n|\r|\n)?'
@@ -130,15 +131,20 @@ def _wrap_table(tokens: list[Token], start: int, end: int, width: str, placement
     tokens.insert(start, wrapper)
 
 
-def shade_paragraphs(state: StateCore) -> None:
-    """Consume the prefix on rendered paragraphs before parsing their inline Markdown."""
-    if SHADED_PARAGRAPH_PREFIX not in state.src:
+def project_paragraph_layout(state: StateCore) -> None:
+    """Apply paragraph layout before parsing inline Markdown, including for Search."""
+    if SHADED_PARAGRAPH_PREFIX not in state.src and CLEAR_DIRECTIVE not in state.src:
         return
     for index, paragraph in enumerate(state.tokens):
         if paragraph.type != "paragraph_open" or paragraph.hidden:
             continue
         inline = state.tokens[index + 1]
-        if inline.content.startswith(SHADED_PARAGRAPH_PREFIX):
+        if paragraph.level == 0 and inline.content == CLEAR_DIRECTIVE:
+            # An empty block ends floats and image columns without starting a new passage.
+            paragraph.tag = state.tokens[index + 2].tag = "div"
+            paragraph.attrSet("class", "docsViewer__clear")
+            inline.content = ""
+        elif inline.content.startswith(SHADED_PARAGRAPH_PREFIX):
             paragraph.attrJoin("class", "docsViewer__shadedParagraph")
             inline.content = inline.content[len(SHADED_PARAGRAPH_PREFIX):]
 
@@ -501,7 +507,7 @@ def build_markdown_renderer(options: MarkdownRenderOptions | None = None) -> Mar
         renderer.disable("html_block")
         renderer.disable("html_inline")
     renderer.core.ruler.after("block", "table_directives", project_table_directives)
-    renderer.core.ruler.before("inline", "shaded_paragraphs", shade_paragraphs)
+    renderer.core.ruler.before("inline", "paragraph_layout", project_paragraph_layout)
     return renderer
 
 

@@ -1,3 +1,5 @@
+import { hideDirectDocumentText } from "./docs-viewer-main-view-renderer.js";
+
 export const CONTENT_DETAIL_BACK_CONTROL_ID = "content-detail-back";
 export const CONTENT_DETAIL_LABEL_CONTROL_ID = "content-detail-label";
 export const CONTENT_DETAIL_OPEN_NEW_TAB_CONTROL_ID = "content-detail-open-new-tab";
@@ -62,9 +64,8 @@ export function createDocsViewerContentDetailView(options) {
       requestReason: context.requestReason,
       restoreDocumentContext: restoreDocumentContext
     });
-    if (current.mount && current.mount.dataset) {
-      delete current.mount.dataset.docsContentDetailActive;
-    }
+    current.restoreDocumentText();
+    delete current.mount.dataset.docsContentDetailActive;
     hideContentDetailControls(context);
     if (!restoreDocumentContext) return;
     if (current.presentation.invocationControl && current.presentation.invocationControl.isConnected) {
@@ -93,7 +94,8 @@ export function createDocsViewerContentDetailView(options) {
     });
     active = {
       mount: mount,
-      presentation: presentation
+      presentation: presentation,
+      restoreDocumentText: hideDirectDocumentText(mount)
     };
     mount.dataset.docsContentDetailActive = "true";
     mount.appendChild(presentation.root);

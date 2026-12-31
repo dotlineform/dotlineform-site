@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260528-224754-964108
 title: Panel Hosts and Control Surfaces
 added_date: "2026-05-28 22:47:54"
-last_updated: "2026-12-14"
+last_updated: "2026-12-31"
 summary: Current panel lifecycle, five control surfaces and exact caller-owned targets.
 parent_id: d-20260424-000000-50b63f
 
@@ -49,6 +49,8 @@ Collection Actions uses immutable checked IDs from that mounted report for Expor
 The [panel layout](../../docs-viewer/runtime/js/shared/docs-viewer-panel-layout.js) projects active Index/Main/Info presentation. Index tree, Search and Recent are retained Index views. Their data acquisition and query state remain with the discovery owner. Saved Index sizing, collapse/expand controls, Graph and the former Index action toolbar are retired.
 
 Main hosts rendered documents, Source mode and Content Detail. [The coordinator](../../docs-viewer/runtime/js/shared/docs-viewer-document-view-coordinator.js) keeps view/mode and control projections aligned. Content Detail temporarily selects `expanded-main`, hiding Index/Info presentation while retaining their state. Return restores the owning document context; navigation releases that target. This layout operation performs no acquisition.
+
+Source and [Content Detail](../../docs-viewer/runtime/js/shared/docs-viewer-content-detail-view.js) keep the document mounted. CSS hides the document elements. The [main view renderer](../../docs-viewer/runtime/js/shared/docs-viewer-main-view-renderer.js) temporarily clears text directly inside the mount because CSS selectors cannot target text nodes. Each view restores the original text in place when it releases the mount.
 
 Info now hosts a pinned Related Links capture. It is opened by Pin related links, retains that capture during later document navigation and clears it on Source/reload. The former metadata/semantic-token-picker Info views are retired. [Info Panel](Info_Panel.md) owns its capture and close lifecycle.
 

@@ -7,6 +7,20 @@ export function mainViewMount(root) {
   return root.querySelector(MAIN_VIEW_MOUNT_SELECTOR);
 }
 
+/** CSS hides sibling elements during Source and Content Detail. Restore bare text on release. */
+export function hideDirectDocumentText(mount) {
+  const saved = [];
+  for (const node of mount.childNodes) {
+    // Skip ordinary HTML indentation. A non-breaking space still occupies a line.
+    if (node.nodeType !== Node.TEXT_NODE || !/[^ \t\r\n\f]/.test(node.data)) continue;
+    saved.push([node, node.data]);
+    node.data = "";
+  }
+  return function restoreDocumentText() {
+    for (const [node, text] of saved) node.data = text;
+  };
+}
+
 export function renderDocsViewerMainView(options = {}) {
   const documentRef = options.document || document;
   const mount = options.mount || null;

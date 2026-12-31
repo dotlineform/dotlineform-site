@@ -53,7 +53,7 @@ The Concept title and hexagram heading come from the document. Continue the essa
 Choose **Left** or **Right** and **In a column** in the image editor. Put the image token on its own line, leave a blank line and write your paragraphs. No column markers are needed.
 
 - **Keep the text beside the picture** by using ordinary paragraphs. A Markdown heading ends the column. Use the image’s **Title** field for a heading that stays beside the picture.
-- **Return to full width** with `---` on a line of its own, with a blank line above and below. This draws a horizontal rule. A new image, heading, table or list also ends the column.
+- **Return to full width** with `[[clear]]` on its own line between blank lines. A new image, heading, table or list also ends the column. Use `---` if you want a visible horizontal rule.
 - **Let text flow under the picture** by choosing **Wrap around image** instead.
 
 ## Panels
@@ -101,6 +101,7 @@ Place the caret anywhere inside a panel and choose **Edit panel** to change its 
 | To do this | What to type |
 | --- | --- |
 | Start a new paragraph | Leave a blank line. |
+| Resume full-width text below a wrapped image or table | Put `[[clear]]` on its own line with a blank line above and below. |
 | Start a new line in body text | End the line with a backslash `\` and press Return. |
 | Start a new line in an image summary | Press Return. |
 | Keep two words together in body text | Use a non-breaking space, as in `3&nbsp;symbols`. On a Mac, you can also press Option + Space. |

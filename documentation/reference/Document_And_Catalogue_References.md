@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-18"
+last_updated: "2026-12-31"
 summary: Document links, Concept tiles, Catalogue references and images in Source and the reader.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -108,7 +108,7 @@ For a document or Catalogue image, choose **Left** or **Right** and set **Body t
 | **Wrap around image** | Prose follows the title and summary, then flows under the picture and caption at full width. | `wrap-left`, `wrap-right` |
 | **In a column** | The title, summary and following paragraphs stay together beside the picture and caption, even when the text extends below it. | `column-left`, `column-right` |
 
-With **In a column**, write as many paragraphs as you need, including source credits and Concept links. The next image, heading, horizontal rule, list, table or other non-paragraph block ends the column. A horizontal rule (`---` on its own line between blank lines) lets you resume full-width prose. Each image starts its own section without opening or closing column tokens. Below 36rem of available reading width, the image comes first and the text stacks underneath. Reading pages and paired Concept passages each keep their own boundaries. [Reader grouping](../../docs-viewer/runtime/js/shared/docs-viewer-image-rows.js)
+With **In a column**, write as many paragraphs as you need, including source credits and Concept links. The next image, heading, horizontal rule, list, table or other non-paragraph block ends the column. To resume full-width prose after a column or wrapped image, put [`[[clear]]`](Source_Editing.md#ending-a-wrap) on its own line between blank lines. Use `---` for a visible horizontal rule. Below 36rem of available reading width, the image comes first and the text stacks underneath. Reading pages and paired Concept passages each keep their own boundaries. [Reader grouping](../../docs-viewer/runtime/js/shared/docs-viewer-image-rows.js)
 
 ### Wrap Body Text
 
