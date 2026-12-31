@@ -1,8 +1,24 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-31T12:31:17Z",
+  "generated_at": "2026-12-31T18:06:08Z",
   "docs": [
+    {
+      "doc_id": "d-20261230-123754-ba0f86",
+      "title": "concepts map",
+      "timestamp": "2026-12-30",
+      "collection": "context",
+      "report_doc_id": "d-20260801-073826-8865a8",
+      "collection_title": "Context"
+    },
+    {
+      "doc_id": "d-20261229-201834-f10ca5",
+      "title": "concept fragments",
+      "timestamp": "2026-12-29",
+      "collection": "context",
+      "report_doc_id": "d-20260801-073826-8865a8",
+      "collection_title": "Context"
+    },
     {
       "doc_id": "d-20261217-232511-8e8fd6",
       "title": "element",
@@ -124,18 +140,6 @@
       "id": "381",
       "title": "what do we do now?",
       "timestamp": "2026-12-10"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "374",
-      "title": "a world of non-linearity (soundtrack)",
-      "timestamp": "2026-12-09"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "375",
-      "title": "balance machine (soundtrack)",
-      "timestamp": "2026-12-09"
     }
   ]
 }

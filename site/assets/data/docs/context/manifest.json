@@ -44,10 +44,31 @@
       }
     },
     {
+      "doc_id": "d-20261229-201834-f10ca5",
+      "title": "concept fragments",
+      "added_date": "2026-12-29",
+      "last_updated": "2026-12-31",
+      "has_thumbnail": true
+    },
+    {
       "doc_id": "d-20261130-215408-c3ede8",
       "title": "concept hexagrams",
       "added_date": "2026-11-30",
       "last_updated": "2026-12-31",
+      "has_thumbnail": true
+    },
+    {
+      "doc_id": "d-20261230-123754-ba0f86",
+      "title": "concepts map",
+      "added_date": "2026-12-30",
+      "last_updated": "2026-12-31",
+      "catalogue_targets": {
+        "work_ids": [
+          "01491",
+          "02886"
+        ],
+        "gallery_ids": []
+      },
       "has_thumbnail": true
     },
     {
