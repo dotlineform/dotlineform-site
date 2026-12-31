@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-fd3cd871667ffc900e6d0b07d6c1f51f",
-    "generated_at_utc": "2026-12-31T12:31:17Z",
+    "version": "blake2b-54dae27ecadcfd0f4ff4d7b1153a47fa",
+    "generated_at_utc": "2026-12-31T14:17:33Z",
     "count": 364
   },
   "fields": [
@@ -2289,8 +2289,8 @@
     {
       "id": "d-20261130-215408-c3ede8",
       "title": "concept hexagrams",
-      "last_updated": "2026-12-18",
-      "display_meta": "2026-12-18 • Context",
+      "last_updated": "2026-12-31",
+      "display_meta": "2026-12-31 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"

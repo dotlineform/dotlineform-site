@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-323d2ae0cde43ac551557f7f9fbbf1d7",
-    "generated_at_utc": "2026-12-18T20:47:05Z",
+    "version": "blake2b-2ef5dcb98781d37751e504908f600df8",
+    "generated_at_utc": "2026-12-31T14:17:33Z",
     "count": 7
   },
   "fields": [
@@ -61,8 +61,8 @@
     {
       "id": "d-20261130-215408-c3ede8",
       "title": "concept hexagrams",
-      "last_updated": "2026-12-18",
-      "display_meta": "2026-12-18 • Context",
+      "last_updated": "2026-12-31",
+      "display_meta": "2026-12-31 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
@@ -122,7 +122,8 @@
         2
       ],
       "body": [
-        2
+        2,
+        5
       ]
     },
     "above": {
@@ -169,6 +170,11 @@
     "accepted": {
       "body": [
         4,
+        5
+      ]
+    },
+    "according": {
+      "body": [
         5
       ]
     },
@@ -293,6 +299,7 @@
       "body": [
         2,
         4,
+        5,
         6
       ]
     },
@@ -301,6 +308,7 @@
         0,
         2,
         3,
+        5,
         6
       ]
     },
@@ -308,6 +316,11 @@
       "body": [
         3,
         4
+      ]
+    },
+    "analysed": {
+      "body": [
+        5
       ]
     },
     "analysis": {
@@ -337,7 +350,8 @@
       "body": [
         1,
         3,
-        4
+        4,
+        5
       ]
     },
     "answer": {
@@ -448,7 +462,8 @@
     },
     "arranged": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "arrangement": {
@@ -459,6 +474,11 @@
     "arrangements": {
       "body": [
         2
+      ]
+    },
+    "arrive": {
+      "body": [
+        5
       ]
     },
     "art": {
@@ -493,6 +513,11 @@
         3
       ]
     },
+    "assignment": {
+      "body": [
+        5
+      ]
+    },
     "associated": {
       "body": [
         6
@@ -507,6 +532,11 @@
       "body": [
         0,
         3
+      ]
+    },
+    "attempted": {
+      "body": [
+        5
       ]
     },
     "attraction": {
@@ -623,7 +653,8 @@
         0,
         2,
         3,
-        4
+        4,
+        5
       ]
     },
     "become": {
@@ -659,6 +690,11 @@
         5
       ]
     },
+    "begins": {
+      "body": [
+        5
+      ]
+    },
     "behind": {
       "body": [
         6
@@ -688,6 +724,11 @@
     "bellmer": {
       "body": [
         0
+      ]
+    },
+    "belong": {
+      "body": [
+        5
       ]
     },
     "belongs": {
@@ -887,6 +928,7 @@
     },
     "bridges": {
       "body": [
+        5,
         6
       ]
     },
@@ -944,6 +986,7 @@
         0,
         2,
         3,
+        5,
         6
       ]
     },
@@ -984,7 +1027,8 @@
     },
     "call": {
       "body": [
-        0
+        0,
+        5
       ]
     },
     "came": {
@@ -1112,7 +1156,8 @@
     },
     "change": {
       "body": [
-        4
+        4,
+        5
       ]
     },
     "changed": {
@@ -1121,6 +1166,11 @@
       ]
     },
     "changes": {
+      "body": [
+        5
+      ]
+    },
+    "changing": {
       "body": [
         5
       ]
@@ -1162,7 +1212,13 @@
     },
     "chosen": {
       "body": [
-        4
+        4,
+        5
+      ]
+    },
+    "circle": {
+      "body": [
+        5
       ]
     },
     "circling": {
@@ -1231,6 +1287,16 @@
         4
       ]
     },
+    "closes": {
+      "body": [
+        5
+      ]
+    },
+    "clusters": {
+      "body": [
+        5
+      ]
+    },
     "cn": {
       "body": [
         5
@@ -1264,7 +1330,8 @@
     },
     "collection": {
       "body": [
-        4
+        4,
+        5
       ]
     },
     "collective": {
@@ -1297,7 +1364,8 @@
     },
     "columns": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "combinations": {
@@ -1471,6 +1539,11 @@
         6
       ]
     },
+    "considerations": {
+      "body": [
+        5
+      ]
+    },
     "constant": {
       "body": [
         3,
@@ -1485,6 +1558,11 @@
     "constructed": {
       "body": [
         3
+      ]
+    },
+    "consult": {
+      "body": [
+        5
       ]
     },
     "consumer": {
@@ -1669,6 +1747,11 @@
         3
       ]
     },
+    "deciding": {
+      "body": [
+        5
+      ]
+    },
     "decimal": {
       "body": [
         4
@@ -1676,7 +1759,8 @@
     },
     "decisions": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "decoded": {
@@ -1794,12 +1878,22 @@
         0
       ]
     },
+    "developed": {
+      "body": [
+        5
+      ]
+    },
     "development": {
       "body": [
         5
       ]
     },
     "di": {
+      "body": [
+        5
+      ]
+    },
+    "diagrams": {
       "body": [
         5
       ]
@@ -1812,6 +1906,11 @@
     "dices": {
       "body": [
         4
+      ]
+    },
+    "did": {
+      "body": [
+        5
       ]
     },
     "differences": {
@@ -1845,6 +1944,11 @@
         3
       ]
     },
+    "direction": {
+      "body": [
+        5
+      ]
+    },
     "directly": {
       "body": [
         3,
@@ -1858,6 +1962,11 @@
       ]
     },
     "discarding": {
+      "body": [
+        5
+      ]
+    },
+    "discover": {
       "body": [
         5
       ]
@@ -1899,6 +2008,11 @@
       ]
     },
     "dissolution": {
+      "body": [
+        5
+      ]
+    },
+    "distances": {
       "body": [
         5
       ]
@@ -2009,6 +2123,11 @@
     "drawings": {
       "body": [
         3
+      ]
+    },
+    "drawn": {
+      "body": [
+        5
       ]
     },
     "draws": {
@@ -2186,6 +2305,11 @@
         3
       ]
     },
+    "enough": {
+      "body": [
+        5
+      ]
+    },
     "entangle": {
       "body": [
         5,
@@ -2222,6 +2346,11 @@
         6
       ]
     },
+    "equidistant": {
+      "body": [
+        5
+      ]
+    },
     "equivalence": {
       "body": [
         3
@@ -2230,6 +2359,19 @@
     "error": {
       "body": [
         4
+      ]
+    },
+    "essay": {
+      "body": [
+        5
+      ]
+    },
+    "essays": {
+      "heading": [
+        5
+      ],
+      "body": [
+        5
       ]
     },
     "essence": {
@@ -2271,6 +2413,16 @@
     "everything": {
       "body": [
         3
+      ]
+    },
+    "examined": {
+      "body": [
+        5
+      ]
+    },
+    "examining": {
+      "body": [
+        5
       ]
     },
     "example": {
@@ -2450,6 +2602,11 @@
         5
       ]
     },
+    "felt": {
+      "body": [
+        5
+      ]
+    },
     "fetched": {
       "body": [
         4
@@ -2498,6 +2655,11 @@
       ]
     },
     "figure": {
+      "body": [
+        5
+      ]
+    },
+    "figures": {
       "body": [
         5
       ]
@@ -2718,6 +2880,11 @@
         5
       ]
     },
+    "fourth": {
+      "body": [
+        5
+      ]
+    },
     "fr": {
       "body": [
         5
@@ -2855,6 +3022,11 @@
         4
       ]
     },
+    "given": {
+      "body": [
+        5
+      ]
+    },
     "gives": {
       "body": [
         4,
@@ -2869,6 +3041,16 @@
     "global": {
       "body": [
         3
+      ]
+    },
+    "go": {
+      "body": [
+        5
+      ]
+    },
+    "going": {
+      "body": [
+        5
       ]
     },
     "golden": {
@@ -2892,6 +3074,11 @@
       ]
     },
     "gradual": {
+      "body": [
+        5
+      ]
+    },
+    "graph": {
       "body": [
         5
       ]
@@ -2997,6 +3184,7 @@
     "had": {
       "body": [
         3,
+        5,
         6
       ]
     },
@@ -3047,6 +3235,11 @@
         4,
         5,
         6
+      ]
+    },
+    "heads": {
+      "body": [
+        5
       ]
     },
     "healing": {
@@ -3241,6 +3434,16 @@
       "body": [
         2,
         3
+      ]
+    },
+    "ideas": {
+      "body": [
+        5
+      ]
+    },
+    "identical": {
+      "body": [
+        5
       ]
     },
     "identifiable": {
@@ -3471,6 +3674,11 @@
         5
       ]
     },
+    "intuitive": {
+      "body": [
+        5
+      ]
+    },
     "intuitively": {
       "body": [
         3
@@ -3550,6 +3758,11 @@
         0
       ]
     },
+    "journeys": {
+      "body": [
+        5
+      ]
+    },
     "joyous": {
       "body": [
         5
@@ -3563,6 +3776,11 @@
     "july": {
       "body": [
         0
+      ]
+    },
+    "jung": {
+      "body": [
+        5
       ]
     },
     "just": {
@@ -3668,7 +3886,8 @@
     },
     "lead": {
       "body": [
-        2
+        2,
+        5
       ]
     },
     "leads": {
@@ -3767,6 +3986,11 @@
         3,
         5,
         6
+      ]
+    },
+    "likely": {
+      "body": [
+        5
       ]
     },
     "limitation": {
@@ -3895,7 +4119,8 @@
     "made": {
       "body": [
         3,
-        4
+        4,
+        5
       ]
     },
     "magazines": {
@@ -4136,7 +4361,13 @@
       "body": [
         0,
         2,
-        3
+        3,
+        5
+      ]
+    },
+    "minds": {
+      "body": [
+        5
       ]
     },
     "mirror": {
@@ -4397,6 +4628,11 @@
         3
       ]
     },
+    "neighbours": {
+      "body": [
+        5
+      ]
+    },
     "nerve": {
       "title": [
         0
@@ -4449,6 +4685,11 @@
         6
       ]
     },
+    "node": {
+      "body": [
+        5
+      ]
+    },
     "noise": {
       "body": [
         5
@@ -4462,6 +4703,11 @@
     "non-linear": {
       "body": [
         6
+      ]
+    },
+    "none": {
+      "body": [
+        5
       ]
     },
     "nonetheless": {
@@ -4490,7 +4736,8 @@
     },
     "now": {
       "body": [
-        0
+        0,
+        5
       ]
     },
     "number": {
@@ -4577,6 +4824,7 @@
     "only": {
       "body": [
         2,
+        5,
         6
       ]
     },
@@ -4638,7 +4886,8 @@
     },
     "original": {
       "body": [
-        4
+        4,
+        5
       ]
     },
     "origination": {
@@ -4667,6 +4916,7 @@
         0,
         2,
         3,
+        5,
         6
       ]
     },
@@ -4795,7 +5045,8 @@
         2
       ],
       "body": [
-        2
+        2,
+        5
       ]
     },
     "passage": {
@@ -4967,6 +5218,7 @@
     },
     "photographs": {
       "body": [
+        5,
         6
       ]
     },
@@ -4994,7 +5246,8 @@
     "picture": {
       "body": [
         2,
-        3
+        3,
+        5
       ]
     },
     "pictures": {
@@ -5049,6 +5302,11 @@
         5
       ]
     },
+    "points": {
+      "body": [
+        5
+      ]
+    },
     "polarised": {
       "body": [
         3
@@ -5093,6 +5351,7 @@
     "possible": {
       "body": [
         3,
+        5,
         6
       ]
     },
@@ -5189,7 +5448,8 @@
     },
     "produce": {
       "body": [
-        4
+        4,
+        5
       ]
     },
     "products": {
@@ -5205,6 +5465,11 @@
     "properties": {
       "body": [
         3
+      ]
+    },
+    "property": {
+      "body": [
+        5
       ]
     },
     "provides": {
@@ -5250,6 +5515,16 @@
       ]
     },
     "pushing": {
+      "body": [
+        5
+      ]
+    },
+    "put": {
+      "body": [
+        5
+      ]
+    },
+    "putting": {
       "body": [
         5
       ]
@@ -5322,7 +5597,8 @@
     },
     "quite": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "qīng": {
@@ -5423,6 +5699,14 @@
     "read": {
       "body": [
         4,
+        5
+      ]
+    },
+    "reading": {
+      "heading": [
+        5
+      ],
+      "body": [
         5
       ]
     },
@@ -5585,6 +5869,11 @@
         3
       ]
     },
+    "relationships": {
+      "body": [
+        5
+      ]
+    },
     "released": {
       "body": [
         3
@@ -5740,7 +6029,8 @@
     },
     "reversed": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "revisiting": {
@@ -5754,6 +6044,11 @@
       ]
     },
     "right": {
+      "body": [
+        5
+      ]
+    },
+    "round": {
       "body": [
         5
       ]
@@ -5919,7 +6214,8 @@
     "seems": {
       "body": [
         2,
-        3
+        3,
+        5
       ]
     },
     "seen": {
@@ -5945,7 +6241,8 @@
     },
     "selection": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "selects": {
@@ -5956,6 +6253,11 @@
     "self": {
       "body": [
         2
+      ]
+    },
+    "semantic": {
+      "body": [
+        5
       ]
     },
     "sense": {
@@ -5998,7 +6300,8 @@
     },
     "set": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "seven": {
@@ -6069,6 +6372,11 @@
         5
       ]
     },
+    "showing": {
+      "body": [
+        5
+      ]
+    },
     "shows": {
       "body": [
         4
@@ -6089,6 +6397,11 @@
       ]
     },
     "si": {
+      "body": [
+        5
+      ]
+    },
+    "side": {
       "body": [
         5
       ]
@@ -6136,7 +6449,8 @@
     },
     "simply": {
       "body": [
-        0
+        0,
+        5
       ]
     },
     "since": {
@@ -6162,8 +6476,12 @@
       ]
     },
     "six": {
+      "heading": [
+        5
+      ],
       "body": [
-        4
+        4,
+        5
       ]
     },
     "size": {
@@ -6272,12 +6590,14 @@
       "body": [
         2,
         3,
-        4
+        4,
+        5
       ]
     },
     "somewhere": {
       "body": [
         3,
+        5,
         6
       ]
     },
@@ -6287,6 +6607,11 @@
       ]
     },
     "sorted": {
+      "body": [
+        5
+      ]
+    },
+    "sorts": {
       "body": [
         5
       ]
@@ -6525,6 +6850,11 @@
         3
       ]
     },
+    "subsequently": {
+      "body": [
+        5
+      ]
+    },
     "substance": {
       "body": [
         0,
@@ -6623,6 +6953,11 @@
         2,
         3,
         6
+      ]
+    },
+    "symmetrical": {
+      "body": [
+        5
       ]
     },
     "system": {
@@ -6737,13 +7072,20 @@
         0,
         2,
         3,
+        5,
         6
       ]
     },
     "theme": {
       "body": [
         0,
-        2
+        2,
+        5
+      ]
+    },
+    "themes": {
+      "body": [
+        5
       ]
     },
     "themselves": {
@@ -6767,7 +7109,8 @@
     },
     "theory": {
       "body": [
-        2
+        2,
+        5
       ]
     },
     "there": {
@@ -6796,6 +7139,7 @@
         2,
         3,
         4,
+        5,
         6
       ]
     },
@@ -6847,7 +7191,8 @@
     },
     "thought": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "thoughts": {
@@ -6926,6 +7271,11 @@
       ]
     },
     "title": {
+      "body": [
+        5
+      ]
+    },
+    "titles": {
       "body": [
         5
       ]
@@ -7056,6 +7406,11 @@
         5
       ]
     },
+    "triangles": {
+      "body": [
+        5
+      ]
+    },
     "trigram": {
       "body": [
         5
@@ -7102,7 +7457,8 @@
     },
     "ultimately": {
       "body": [
-        2
+        2,
+        5
       ]
     },
     "unbroken": {
@@ -7212,6 +7568,16 @@
     "unsolvable": {
       "body": [
         6
+      ]
+    },
+    "until": {
+      "body": [
+        5
+      ]
+    },
+    "unusual": {
+      "body": [
+        5
       ]
     },
     "up": {
@@ -7328,6 +7694,11 @@
         3
       ]
     },
+    "visible": {
+      "body": [
+        5
+      ]
+    },
     "vision": {
       "body": [
         0
@@ -7388,7 +7759,13 @@
       "body": [
         0,
         3,
-        4
+        4,
+        5
+      ]
+    },
+    "ways": {
+      "body": [
+        5
       ]
     },
     "we": {
@@ -7453,6 +7830,7 @@
       "body": [
         0,
         3,
+        5,
         6
       ]
     },
@@ -7536,6 +7914,7 @@
     },
     "without": {
       "body": [
+        5,
         6
       ]
     },
@@ -7556,13 +7935,15 @@
     },
     "word": {
       "body": [
-        3
+        3,
+        5
       ]
     },
     "words": {
       "body": [
         0,
-        3
+        3,
+        5
       ]
     },
     "work": {
@@ -7645,6 +8026,7 @@
     "yet": {
       "body": [
         0,
+        5,
         6
       ]
     },
