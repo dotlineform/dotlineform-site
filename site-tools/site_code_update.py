@@ -76,6 +76,12 @@ PROJECTION_POLICIES = {
         destination_root="site/docs-viewer/static/icons",
         suffix=".svg",
     ),
+    "docs-viewer-shared-masks": ProjectionPolicy(
+        source_root="docs-viewer/static/masks",
+        destination_root="site/docs-viewer/static/masks",
+        suffix=".webp",
+        exact_files=frozenset({"moments-forms.webp"}),
+    ),
     "shared-frontend-js": ProjectionPolicy(
         source_root="shared/frontend/js",
         destination_root="site/shared/frontend/js",

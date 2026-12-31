@@ -95,7 +95,15 @@ Manage lists the `.json` filenames in `working/source/saved-searches/` beneath t
 
 A collection report loads the exact configured manifest and sorts and filters the loaded rows. Opening a direct ordinary or collection document route uses its by-ID payload independently of the list. Manage applies committed document effects to its retained lists. Authored artwork uses the document's assigned thumbnail. Catalogue thumbnails use the Work ID and the configured rendition policy. Collection lists display thumbnails as centre-cropped squares using the saved images. [Collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) · [Collection manifests](Generated_Data_Contracts.md#collection-manifest-ownership) · [Thumbnail assignment](Media_And_Asset_Handling.md#assigned-document-thumbnails)
 
-Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context leave the list order and page boundaries unchanged.
+Public Library and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context leave the list order and page boundaries unchanged.
+
+### Moments
+
+**[Moments](/docs/?doc=d-20260907-180859-c425b2)** opens as a grid of thumbnail links in Manage and Public. The grid has eight columns in a wide pane, six or four in narrower panes. Hover over a shape to see its title. The title also names the link for screen readers. A grey shape opens a Moment with no [assigned thumbnail](Media_And_Asset_Handling.md#assigned-document-thumbnails).
+
+In the top site row, choose **Switch to List view** to read the titles as text links, or **Switch to Grid view** to return to the shapes. Manage puts **Select** and **Actions** beside the switch. Opening a Moment replaces these controls with the reading controls. Choose **index** to return to the view you were using. Both views show the whole collection in A–Z order, which **Previous** and **Next** also follow.
+
+The 64 shapes from *forms* (Work 01196) follow A–Z position. Adding or renaming a Moment can change which shape frames it. Narrowing the pane keeps the same shape on each link. The 65th Moment starts the sequence again.
 
 ### Themes
 
@@ -154,6 +162,8 @@ The ordinary Catalogue query uses `catalogue-search` on its host URL, independen
 | Action | What is restored |
 | --- | --- |
 | Open an ordinary Search or Recent document result, then **browser Back** | The immediate calling document or report, its reading position and the opener when it is still visible. The Index retains its current view, query and result scroll. |
+| Open a document from its collection, then choose **index** | The reader reuses the collection view you just left, including its position and loaded thumbnails. The shortcut adds a history entry, so **browser Back** returns to the document. |
+| Choose **index** after arriving by direct link or from a different view | The reader opens the document’s own collection index. It can restore that collection’s saved controls from the tab. |
 | Open a tile from Concepts, then **browser Back** | The grid at the available pane width, the current filter and focus on the invoking tile when it is still visible. |
 | Open a Work from the Catalogue list or its search, then **browser Back** | The retained Catalogue report and its browsing state. The reader can reuse the mounted list and data. |
 | Open Work A, follow **Next** to Work B, then **browser Back** | Work A. The report is now outside the retained pair. The Work's **index** shortcut opens Catalogue and restores its last-visible controls from the tab snapshot. |

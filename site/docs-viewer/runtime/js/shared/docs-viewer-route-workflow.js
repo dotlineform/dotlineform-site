@@ -191,9 +191,10 @@ export function initDocsViewerRouteWorkflow(context) {
       url: viewerUrl(target.doc_id, hash, search.searchQuery, target, catalogueSearch ?? (sameTarget ? displayedCatalogueSearch : ""), page)
     }, {
       replace: options.historyMode === "replace",
-      returnToMatchingCaller: options.returnToMatchingCaller ? function (caller) {
+      matchesCaller: options.collectionIndex ? function (caller) {
         return documentTargetKey(caller.document?.record?.target) === key;
-      } : null
+      } : null,
+      returnToMatchingCaller: options.returnToMatchingCaller
     });
     pendingDocumentOpen = { key: key, promise: promise };
     return promise.finally(function () {
@@ -213,7 +214,7 @@ export function initDocsViewerRouteWorkflow(context) {
   }
   function openCollectionIndex(options) {
     var target = collectionIndexTarget();
-    return target ? loadDoc(target, options) : Promise.resolve(null);
+    return target ? loadDoc(target, { ...options, collectionIndex: true }) : Promise.resolve(null);
   }
   async function returnToDocument() {
     await context.returnToDocument();

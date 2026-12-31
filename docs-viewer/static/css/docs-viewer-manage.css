@@ -254,6 +254,11 @@
   align-items: center;
 }
 
+.docsViewerReport__momentsGrid .docsViewerReport__rowContribution--leading{
+  justify-self: center;
+}
+
+.docsViewerReport__momentsGrid .docsViewerReport__rowContribution--titlePrefix,
 .docsViewerReport[data-report-collection="themes"] .docsViewerReport__rowContribution--titlePrefix{
   position: absolute;
   inset-block-start: 0;
@@ -361,6 +366,21 @@
   .docsViewerReport__collectionSelectionToolbar{
   flex-wrap: nowrap;
   width: auto;
+}
+
+.docsViewer__momentsToolbar{
+  /* Leave room for the absolutely positioned Document actions button. */
+  margin-inline-end: var(--docs-viewer-control-height);
+  min-width: 0;
+
+  & .docsViewerReport__collectionSelectionToolbar{
+    gap: 0;
+  }
+
+  & :has(> [data-docs-collection-select]:not([hidden])) .docsViewerReport__collectionActionsMenu{
+    left: 0;
+    right: auto;
+  }
 }
 
 .docsViewerReport__collectionActionsHost{

@@ -40,6 +40,12 @@ Public and Manage use an 18px top inset and ordinary 2rem reader controls. Above
 
 In the split Book view in Manage, the top-row controls align with the document column in both rendered and Source modes. The Book pane supplies that column’s measured start as the pane or Index rail resizes. In rendered mode the **Table of contents** button sits to the left of the document controls. In Source mode the return buttons move with the rest of the Source controls. [Book layout](../../docs-viewer/static/css/docs-viewer-local-reports.css)
 
+The [Moments index](Reader_Discovery_And_Return.md#moments) puts its controls in the reader’s collection action mount. On wide screens the view switch aligns with the **index** button on an open Moment. Manage groups **Select** and **Actions** beside the switch and allows them to wrap together when space is tight. Selection uses the report root supplied by the collection, so its checkboxes can stay in the grid or list while the controls occupy the site header.
+
+In panes at least 36rem wide, the eight-column Moments grid is centred and sized to 80% of the small viewport height, with a minimum width of 32rem and a maximum of the pane width. This leaves space around the square when the browser controls are visible. Narrower panes use the full width for six or four columns. The text list keeps its usual width.
+
+The Moments grid uses a single [luminance mask](../../docs-viewer/static/masks/moments-forms.webp) from Work 01196. The 1600px square contains eight rows and columns of 175px cells inside a 100px margin. The collection report assigns each link its cell from the sorted rows. Report CSS applies that cell to the saved thumbnail or an empty grey shape. Switching views reuses the same links and images. The reader ships the mask with its styles, so opening the index requires no Catalogue lookup or image processing.
+
 Moments documents use a centred maximum 50ch width keyed to the resolved collection on each document mount. A retained hidden Moments mount cannot narrow another collection or list. Content Detail and Source keep their own width owners. Authored `pre.moment-text` separately selects poetry typography and compact title spacing. Axis-aligned verse gives each authored line its own row with a 47% split. In Manage and Public at viewport widths up to 40rem, text can wrap within each side of that split. A title or date marked for axis alignment flows as ordinary text in its own block at those widths.
 
 ## Themes And Shared Fields

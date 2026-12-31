@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260331-000000-c313fd
 title: Runtime
 added_date: "2026-03-31 00:00:00"
-last_updated: "2026-12-15"
+last_updated: "2026-12-31"
 summary: Public, manage, and review execution paths; browser/server authority boundaries; extension method; rationale; and known weak spots.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -59,7 +59,7 @@ The [management control resolver](../../docs-viewer/runtime/js/management/docs-v
 
 The Draft icon reflects the saved draft value. Ready reports can stay local without a Draft icon. `/docs/index-tree` reads saved Working navigation. Publication generation uses the configured Manage-only roots and the ordinary hierarchy.
 
-The [main toolbar renderer](../../docs-viewer/runtime/js/shared/docs-viewer-main-view-renderer.js) presents document and collection actions in the existing page-wide top row beside management controls. Document navigation uses browser Back/Forward. A rendered named-collection document has a `list.svg` shortcut with tooltip and accessible label `index`; it opens the configured ordinary report host regardless of the document's entry path and adds a normal browser entry. The active Index view and search query remain independent of that opening. Ordinary documents have no document Back or index shortcut. Source and Content Detail hide the shortcut; Content Detail keeps its own within-document return control. Existing spacing, narrow-header wrapping and document-width placement remain with the shared renderer and styles.
+The [main toolbar renderer](../../docs-viewer/runtime/js/shared/docs-viewer-main-view-renderer.js) presents document and collection actions in the top row beside management controls. The **index** shortcut on a collection document opens its configured report host as a new browser history entry. The active Index view and search query remain independent of that opening. Ordinary documents have no document Back or index shortcut. Source and Content Detail hide the shortcut. Content Detail keeps its own within-document return control.
 
 Collection search and filters remain beside the list. Sort and row-selection controls are Manage-only; public lists retain their default order: recently updated for Catalogue and title A–Z for the other collections. Manage's sort button follows the collection search field with the standard report toolbar gap (`0.55rem`). The clock switches to recently updated, and the A–Z icon switches to title order. The tooltip and accessible label name the current order and the action. There is no duplicate detail action row. Source and Content Detail hide the collection controls while retaining their mounted nodes; generated detail refresh updates content and context without rebuilding those controls. [Shared layout](../../docs-viewer/static/css/docs-viewer.css), [report styling](../../docs-viewer/static/css/docs-viewer-reports.css) and [Manage styling](../../docs-viewer/static/css/docs-viewer-manage.css) own these presentation rules.
 
@@ -84,6 +84,8 @@ The Index panel owns its tree, Search and Recent independently of the displayed 
 ## Exact Document Navigation And Return
 
 The route workflow opens ordinary `?doc=<id>` or named `?collection=<owner>&doc=<id>` through the configured provider. Copy Link identifies the document, while the collection shortcut opens its configured host. Review opens exact package members under its own authority. Content Detail runs inside the current document mount and releases it back to its invocation position. [Reader return paths](Reader_Discovery_And_Return.md#exact-document-navigation-and-return)
+
+For the **index** shortcut, the [route workflow](../../docs-viewer/runtime/js/shared/docs-viewer-route-workflow.js) compares the exact destination with the immediately preceding view. On a match, [navigation](../../docs-viewer/runtime/js/shared/docs-viewer-navigation.js) keeps that view mounted while creating the new entry. The reader can resume the existing report without fetching its manifest or recreating its rows. The document becomes the new entry’s caller, so browser Back still opens it. Only the current entry and its caller stay mounted.
 
 ## Public Execution Path
 
@@ -277,6 +279,6 @@ These are useful constraints to expose, not invitations to add another coordinat
 
 Local Manage and Review serve canonical browser code from `docs-viewer/`. Public preview and GitHub Pages serve the explicit tracked subset projected under `site/docs-viewer/`; that deploy tree is not a fallback source for local runtime loading.
 
-The document index shortcut and tab-scoped collection report state have focused source/diff review, changed-file JavaScript lint and public projection/site validation. No behavior tests, automated browser checks or live document writes were exercised for that change. Report restoration through the shortcut, Index host and native history, keyboard behavior and narrow public layout remain manual review; static checks do not establish those presentation and interaction outcomes.
+Focused Chromium checks in Manage and local site preview covered **index** from Moments, Concepts and filtered Catalogue results. The Moments check also covered list position, browser Back, a direct document link and returning after **Next**. Safari presentation remains a manual check.
 
 Use [Runtime Module Ownership](Runtime_Module_Ownership.md) when an implementation change needs the current grouped module map. Use [Generated Data Contracts](Generated_Data_Contracts.md) for payload and read authority.

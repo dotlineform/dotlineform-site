@@ -413,39 +413,39 @@ body.docs-viewer-service{
 }
 
 /* Keep collection controls on the document's shared axis. */
-.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate]){
+.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate], .docsViewer__momentsToolbar){
   grid-template-columns:
     auto
     minmax(0, calc(var(--docs-viewer-document-start) - 2 * var(--docs-viewer-toolbar-icon-size) - 2 * var(--docs-viewer-top-row-gap)))
     minmax(0, 1fr)
     auto
     auto;
-}
 
-.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate]) .docsViewer__topBar{
-  display: contents;
-}
+  & .docsViewer__topBar{
+    display: contents;
+  }
 
-.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate]) .docsViewer__viewerToolbar{
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
-  width: auto;
-}
+  & .docsViewer__viewerToolbar{
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    width: auto;
+  }
 
-.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate]) .docsViewer__mainViewToolbar{
-  grid-column: 3;
-  grid-row: 1;
-}
+  & .docsViewer__mainViewToolbar{
+    grid-column: 3;
+    grid-row: 1;
+  }
 
-.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate]) .docsViewer__manageToolbarMount{
-  grid-column: 4;
-  grid-row: 1;
-}
+  & .docsViewer__manageToolbarMount{
+    grid-column: 4;
+    grid-row: 1;
+  }
 
-.docsViewer__topRow:has(.docsViewer__collectionIndex:not([hidden]), [data-docs-collection-regenerate]) > [data-docs-viewer-theme-toggle]{
-  grid-column: 5;
-  grid-row: 1;
+  & > [data-docs-viewer-theme-toggle]{
+    grid-column: 5;
+    grid-row: 1;
+  }
 }
 
 .docsViewer__homeLink{

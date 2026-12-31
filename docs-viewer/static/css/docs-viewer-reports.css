@@ -143,7 +143,7 @@
   margin: 0;
 }
 
-.docsViewerReport[data-report-collection]:not([data-report-collection="themes"]) .docsViewerReport__row:has(> .docsViewerReport__collectionButton:focus){
+.docsViewerReport[data-report-collection]:not([data-report-collection="themes"]) :where(:not(.docsViewerReport__momentsGrid)) > .docsViewerReport__row:has(> .docsViewerReport__collectionButton:focus){
   margin-inline-start: -6px;
   padding-inline-start: 6px;
   border-radius: 6px;
@@ -245,6 +245,98 @@
 
 .docsViewerReport__collectionButton--thumbnail .docsViewerReport__title{
   min-width: 0;
+}
+
+.docsViewer__momentsToolbar{
+  --docs-viewer-control-height: var(--docs-viewer-toolbar-control-height);
+  gap: 0;
+}
+
+.docsViewerReport[data-report-collection="moments"]{
+  & .docsViewerReport__table{
+    container: docs-moments / inline-size;
+    padding-top: 0;
+  }
+
+  & .docsViewerReport__row{
+    min-width: 0;
+    padding: 2px 0;
+  }
+
+  & .docsViewerReport__collectionButton{
+    width: fit-content;
+    font-size: var(--docs-viewer-font-body);
+    line-height: 1.75;
+  }
+
+  & .docsViewerReport__documentThumbnail{
+    display: none;
+  }
+
+  & .docsViewerReport__momentsGrid{
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+
+    & .docsViewerReport__empty{
+      grid-column: 1 / -1;
+    }
+
+    & .docsViewerReport__row{
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+      padding: 0;
+    }
+
+    & .docsViewerReport__collectionButton{
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    & .docsViewerReport__collectionButton:focus-visible{
+      outline: 2px solid var(--docs-viewer-focus-ring);
+    }
+
+    & .docsViewerReport__title{
+      display: none;
+    }
+
+    /* forms (01196) has 175px cells and 100px margins on a 1600px square.
+       CSS positions use the difference between the sheet and cell sizes. */
+    & .docsViewerReport__documentThumbnail{
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      background: var(--docs-viewer-theme-empty-form);
+      mask-image: url("../masks/moments-forms.webp");
+      mask-mode: luminance;
+      mask-repeat: no-repeat;
+      mask-size: calc(100% * 1600 / 175);
+      mask-position: calc((100 + 175 * var(--form-column)) * 100% / 1425)
+                     calc((100 + 175 * var(--form-row)) * 100% / 1425);
+    }
+  }
+}
+
+@container docs-moments (width >= 36rem){
+  .docsViewerReport[data-report-collection="moments"] .docsViewerReport__momentsGrid{
+    width: clamp(32rem, 80svh, 100%);
+    margin-inline: auto;
+  }
+}
+
+@container docs-moments (width < 36rem){
+  .docsViewerReport[data-report-collection="moments"] .docsViewerReport__momentsGrid{
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@container docs-moments (width < 27rem){
+  .docsViewerReport[data-report-collection="moments"] .docsViewerReport__momentsGrid{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .docsViewer__icon--dlf-intersection{

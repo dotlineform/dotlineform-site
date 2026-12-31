@@ -126,17 +126,6 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
     return currentDocIds;
   }
 
-  function reportRoot() {
-    if (listToolbar) {
-      return listToolbar.actionsHost.closest(".docsViewerReport, [data-report-collection]");
-    }
-    for (var record of rowSelections.values()) {
-      var root = record.host.closest(".docsViewerReport, [data-report-collection]");
-      if (root) return root;
-    }
-    return null;
-  }
-
   function hideActionsMenu(focusButton) {
     if (!listToolbar) return;
     listToolbar.menu.hidden = true;
@@ -157,9 +146,8 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
     var allSelected = eligible.length > 0 && eligible.every(function (docId) {
       return selected.has(docId);
     });
-    var root = reportRoot();
-    if (root) root.dataset.reportCollectionSelection = active ? "active" : "inactive";
     if (!listToolbar) return snapshot;
+    listToolbar.reportRoot.dataset.reportCollectionSelection = active ? "active" : "inactive";
 
     var checkedIds = active ? eligible.filter(id => selected.has(id)) : null;
     listToolbar.checkedDocIds = checkedIds;
@@ -454,6 +442,7 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
     }
 
     listToolbar = {
+      reportRoot: settings.reportRoot,
       actionsButton: actionsButton,
       actionsHost: actionsHost,
       bookControls: bookControls,

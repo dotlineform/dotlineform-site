@@ -481,7 +481,7 @@ export async function mountProjectNotesIndex({ settings, config, reportRoot, scr
     contribution.notify({ type: "refresh", collection, docIds, membershipChanged: true });
     controls.actions.replaceChildren();
     selection = contribution.renderListToolbar({
-      collection, actionContext: { collectionTarget: collection },
+      collection, reportRoot, actionContext: { collectionTarget: collection },
       host: controls.actions, actionHost: element("div"), docIds, selectionReady: true,
       refreshAndOpenDocument: target => managementDocumentActions.openDocument(target),
       selectionChanged(active) {

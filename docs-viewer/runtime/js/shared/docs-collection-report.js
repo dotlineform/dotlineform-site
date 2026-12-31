@@ -97,10 +97,10 @@ function collectionTitle(record) {
 /** Select shared capabilities independently of the current page-display choice. */
 function collectionBrowsingFeatures(collection, managementContext, publicReader) {
   var contextList = collection.collection === "context";
-  var publicPaginationToggle = publicReader && (contextList || ["library", "moments"].includes(collection.collection));
+  var publicPaginationToggle = publicReader && (contextList || collection.collection === "library");
   var boundedBrowsing = publicPaginationToggle || contextList || collection.collection === "catalogue"
     || collection.collectionType === "book-collection";
-  var sortControl = collection.collection !== "themes" && (managementContext || collection.collection !== "texts");
+  var sortControl = !["themes", "moments"].includes(collection.collection) && (managementContext || collection.collection !== "texts");
   return { pagination: boundedBrowsing, publicPaginationToggle, sortControl };
 }
 
@@ -143,9 +143,16 @@ function collectionSequenceForRow(state, docId) {
   if (position >= 0) return { rows: state.readingRows, position: position };
 }
 
-function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoading) {
+function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoading, index) {
   var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading,
     state.collection.collectionType !== "curated-book", state.themeIndex?.appendCover);
+  if (state.momentsToggle) {
+    // Follow A–Z position on the 8 × 8 sheet, independent of the visible column count.
+    item.link.style.setProperty("--form-column", index % 8);
+    item.link.style.setProperty("--form-row", Math.floor(index / 8) % 8);
+    item.link.title = item.titleText.textContent;
+    item.link.setAttribute("aria-label", item.link.title);
+  }
   if (doc.workId && doc.record.work_marker) {
     const medium = doc.record.work_marker;
     const label = document.createElement("span");
@@ -154,7 +161,7 @@ function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoad
     item.titleText.append(catalogueMarker(medium), label);
   }
   registerCollectionNavigationLink(item.link, function () { return collectionSequenceForRow(state, doc.docId); });
-  if (catalogueDiscoveryActive(state) || state.starFilterReturn) rememberCollectionLinkFocus(item.link);
+  if (state.momentsToggle || catalogueDiscoveryActive(state) || state.starFilterReturn) rememberCollectionLinkFocus(item.link);
   contributeDocRow(state, item, doc);
   state.themeIndex?.appendColumn(item, doc);
   rowsNode.appendChild(item.row);
@@ -417,6 +424,13 @@ function appendToolbarToggle(toolbar, iconClass) {
   return button;
 }
 
+function updateGridToggle(button, gridActive, gridName) {
+  button.title = gridActive ? "Switch to List view" : "Switch to " + gridName + " view";
+  button.setAttribute("aria-label", button.title);
+  button.firstElementChild.classList.toggle("docsViewer__icon--list", gridActive);
+  button.firstElementChild.classList.toggle("docsViewer__icon--layout-grid", !gridActive);
+}
+
 function renderShell(context, collection, features) {
   var root = context.reportRoot;
   clearNode(root);
@@ -436,10 +450,16 @@ function renderShell(context, collection, features) {
   var rows = document.createElement("ul");
   rows.className = "docsViewerReport__rows";
   rows.setAttribute("aria-label", collectionItemsLabel(collection));
-  if (collectionId(collection) === "concepts") rows.setAttribute("role", "list");
+  if (["concepts", "moments"].includes(collectionId(collection))) rows.setAttribute("role", "list");
 
   table.appendChild(rows);
-  root.appendChild(filters.toolbarNode);
+  var momentsToggle = null;
+  if (collectionId(collection) === "moments") {
+    filters.toolbarNode.classList.add("docsViewer__momentsToolbar");
+    momentsToggle = appendToolbarToggle(filters.toolbarNode, "docsViewer__icon--list");
+  } else {
+    root.appendChild(filters.toolbarNode);
+  }
   root.appendChild(status);
   root.appendChild(table);
 
@@ -463,13 +483,7 @@ function renderShell(context, collection, features) {
     shuffle.setAttribute("aria-label", shuffle.title);
     shuffle.appendChild(createDocsViewerToolbarIcon(shuffle.ownerDocument, "docsViewer__icon--dices"));
     filters.toolbarNode.appendChild(shuffle);
-    galleryToggle = document.createElement("button");
-    galleryToggle.type = "button";
-    galleryToggle.className = "docsViewer__toolbarIconButton";
-    galleryToggle.title = "Switch to Gallery view";
-    galleryToggle.setAttribute("aria-label", galleryToggle.title);
-    galleryToggle.appendChild(createDocsViewerToolbarIcon(document, "docsViewer__icon--layout-grid"));
-    filters.toolbarNode.appendChild(galleryToggle);
+    galleryToggle = appendToolbarToggle(filters.toolbarNode, "docsViewer__icon--layout-grid");
     resetDiscoveryList = document.createElement("button");
     resetDiscoveryList.type = "button";
     resetDiscoveryList.className = "docsViewer__toolbarIconButton";
@@ -524,6 +538,7 @@ function renderShell(context, collection, features) {
     discoveryGrid,
     galleryToggle,
     starFilterToggle,
+    momentsToggle,
     hexagramToggle,
     tintToggle,
     collectionSortNode: collectionSort,
@@ -803,6 +818,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   }
   if (state.galleryShortcuts) state.galleryShortcuts.disabled = !state.manifestLoaded || locked;
   if (state.albumList) state.albumList.inert = !state.manifestLoaded || locked;
+  if (state.momentsToggle) state.momentsToggle.disabled = !state.manifestLoaded || locked;
   if (state.hexagramToggle) state.hexagramToggle.disabled = !state.hexagrams;
   if (state.tintToggle) state.tintToggle.disabled = !state.manifestLoaded;
   state.selectionControls?.setReady(selectionReady(state));
@@ -842,11 +858,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   if (state.galleryToggle) {
     state.galleryToggle.hidden = !discoveryActive || !state.galleryFits;
     state.galleryToggle.disabled = locked || pending || Boolean(state.shufflePending);
-    var toggleLabel = gallery ? "Switch to List view" : "Switch to Gallery view";
-    state.galleryToggle.title = toggleLabel;
-    state.galleryToggle.setAttribute("aria-label", toggleLabel);
-    state.galleryToggle.firstElementChild.classList.toggle("docsViewer__icon--list", gallery);
-    state.galleryToggle.firstElementChild.classList.toggle("docsViewer__icon--layout-grid", !gallery);
+    updateGridToggle(state.galleryToggle, gallery, "Gallery");
   }
   if (state.resetDiscoveryList) {
     state.resetDiscoveryList.hidden = !discoveryActive || gallery;
@@ -891,6 +903,7 @@ function renderListToolbar(state, docIds) {
   host.dataset.reportContributionHost = "list-toolbar";
   state.selectionControls = renderToolbar({
     actionContext: state.actionContext,
+    reportRoot: state.root,
     collection: state.actionContext.collectionTarget,
     docIds: docIds,
     selectionReady: selectionReady(state),
@@ -1011,6 +1024,12 @@ function renderConceptTiles(state, matches) {
   }
 }
 
+function setMomentsList(state, list) {
+  state.momentsList = list;
+  state.rowsNode.classList.toggle("docsViewerReport__momentsGrid", !list);
+  updateGridToggle(state.momentsToggle, !list, "Grid");
+}
+
 function renderRows(state, matches, thumbnailLoading, retainList) {
   if (state.collectionId === "concepts") {
     state.conceptTiles = [];
@@ -1023,7 +1042,7 @@ function renderRows(state, matches, thumbnailLoading, retainList) {
       return;
     }
   }
-  var reserveThumbnailSpace = state.browsingData.hasThumbnails;
+  var reserveThumbnailSpace = Boolean(state.momentsToggle) || state.browsingData.hasThumbnails;
   var rows = [];
   state.root.removeAttribute("data-report-leading-column");
   if (retainList && state.renderedDiscoveryList?.matches === matches) {
@@ -1055,9 +1074,9 @@ function renderRows(state, matches, thumbnailLoading, retainList) {
       return;
     }
     if (!treeRendered) {
-      matches.forEach(function (match) {
+      matches.forEach(function (match, index) {
         if (match.galleryId) appendGalleryRow(state, match);
-        else rows.push(appendDocRow(state, match, reserveThumbnailSpace, state.rowsNode, thumbnailLoading));
+        else rows.push(appendDocRow(state, match, reserveThumbnailSpace, state.rowsNode, thumbnailLoading, index));
       });
     }
     if (retainList) state.renderedDiscoveryList = { matches, items: rows };
@@ -1074,6 +1093,7 @@ function renderRows(state, matches, thumbnailLoading, retainList) {
 function publishState(state, reportState, target, reason) {
   if (reportState === "error" || reportState === "unmounted") cancelCollectionSearch(state);
   var active = !["inactive", "unmounted"].includes(reportState);
+  var headerActions = state.momentsToggle ? state.filterToolbarNode : state.listActionHost;
   state.actionContext = Object.freeze({
     state: reportState, reason: reason,
     parentTarget: active ? state.parentTarget : null,
@@ -1081,7 +1101,7 @@ function publishState(state, reportState, target, reason) {
     collectionLabel: collectionTitle(state.collection),
     documentTarget: reportState === "list" ? state.parentTarget : null,
     documentRecord: reportState === "list" ? state.parentRecord : null,
-    actionHost: reportState === "list" ? state.listActionHost : null,
+    actionHost: reportState === "list" ? headerActions : null,
     refreshDocument: state.openDocument,
     ...(state.management ? { refreshCollection: state.management.refreshCollection } : {})
   });
@@ -1174,6 +1194,7 @@ function captureListControls(state) {
     ...(state.starFilterReturn ? { starFilterReturn: state.starFilterReturn } : {}),
     ...(state.albumList && !state.albumList.hidden ? { albumsOpen: true } : {}),
     ...(state.showHexagrams ? { hexagrams: true } : {}),
+    ...(state.momentsList ? { momentsList: true } : {}),
     ...(state.themeIndex ? { themes: state.themeIndex.capture() } : {}),
     ...(state.showPalaceTints === false ? { tints: false } : {}),
     page: state.searchTimer !== null ? 0 : state.pageIndex,
@@ -1238,6 +1259,7 @@ function restoreListControls(state, saved) {
   if (state.filterInputNode && typeof saved.query === "string") state.query = saved.query;
   if (state.albumList?.hidden === Boolean(saved.albumsOpen)) setAlbumsOpen(state, Boolean(saved.albumsOpen));
   if (state.hexagramToggle) setConceptSymbolMode(state, saved.hexagrams === true && Boolean(state.hexagrams));
+  if (state.momentsToggle) setMomentsList(state, saved.momentsList === true);
   if (state.tintToggle) setConceptTints(state, saved.tints !== false);
   state.themeIndex?.restore(saved.themes);
   restoreListSort(state, saved);
@@ -1372,6 +1394,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     discoveryMediaNode: refs.discoveryMediaNode,
     discoveryGrid: refs.discoveryGrid,
     galleryToggle: refs.galleryToggle,
+    momentsToggle: refs.momentsToggle,
     starFilterToggle: refs.starFilterToggle,
     starFilterReturn: null,
     hexagramToggle: refs.hexagramToggle,
@@ -1459,6 +1482,13 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     if (renderListProjectionContained(state, "sort-change")
       && (shuffleAvailable || state.alternateSort === COLLECTION_PALACE_SORT)) remembered.save();
   });
+  if (state.momentsToggle) {
+    setMomentsList(state, false);
+    state.momentsToggle.addEventListener("click", function () {
+      setMomentsList(state, !state.momentsList);
+      remembered.save();
+    });
+  }
   if (state.hexagramToggle) {
     state.conceptTiles = [];
     setConceptSymbolMode(state, false);

@@ -58,19 +58,20 @@ export function createDocsViewerNavigation(options) {
     try {
       if (!await options.confirm()) return null;
       await options.prepare();
-      if (settings.returnToMatchingCaller) {
-        var caller = records.get(active?.callerId);
-        if (caller && settings.returnToMatchingCaller(caller) && options.callerAvailable(caller)) {
-          await restoreCaller(caller);
-          return destination.target;
-        }
+      var caller = settings.matchesCaller && records.get(active?.callerId);
+      var match = caller && settings.matchesCaller(caller) ? caller : null;
+      if (match && settings.returnToMatchingCaller && options.callerAvailable(match)) {
+        await restoreCaller(match);
+        return destination.target;
       }
       await capture();
       var replace = settings.replace === true;
       var previous = active;
       active = replace && previous ? previous : entry(previous ? previous.position + 1 : 0, previous && previous.entryId);
       window.history[replace ? "replaceState" : "pushState"](active, "", destination.url);
-      records.set(active.entryId, null);
+      // Keep the matching index mounted across pruning. The new entry gets its
+      // own snapshot after open, with the document we just left as its caller.
+      records.set(active.entryId, match);
       retainPair();
       var result = await options.open(destination);
       await capture();
