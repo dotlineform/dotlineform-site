@@ -1,9 +1,9 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-54c7e234b8e16aeeccc5060427013b14",
-    "generated_at_utc": "2026-12-30T23:07:29Z",
-    "count": 357
+    "version": "blake2b-fd3cd871667ffc900e6d0b07d6c1f51f",
+    "generated_at_utc": "2026-12-31T12:31:17Z",
+    "count": 364
   },
   "fields": [
     "title"
@@ -2312,6 +2312,64 @@
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"
+    },
+    {
+      "id": "d-20261215-200610-0026d3",
+      "title": "code",
+      "last_updated": "2026-12-30",
+      "display_meta": "2026-12-30 • Themes",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "id": "d-20261215-200610-3e35db",
+      "title": "vessel",
+      "last_updated": "2026-12-30",
+      "display_meta": "2026-12-30 • Themes",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "id": "d-20261215-200610-44e955",
+      "title": "fragment",
+      "last_updated": "2026-12-30",
+      "display_meta": "2026-12-30 • Themes",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "id": "d-20261215-200610-85f5eb",
+      "title": "conditions",
+      "last_updated": "2026-12-30",
+      "display_meta": "2026-12-30 • Themes",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "id": "d-20261215-200610-d8dcea",
+      "title": "Themes"
+    },
+    {
+      "id": "d-20261215-200610-de1598",
+      "title": "dream",
+      "last_updated": "2026-12-30",
+      "display_meta": "2026-12-30 • Themes",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "id": "d-20261217-232511-8e8fd6",
+      "title": "element",
+      "last_updated": "2026-12-30",
+      "display_meta": "2026-12-30 • Themes",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
     }
   ],
   "terms": {
@@ -2651,7 +2709,8 @@
     },
     "code": {
       "title": [
-        350
+        350,
+        357
       ]
     },
     "codes": {
@@ -2727,7 +2786,8 @@
         152,
         153,
         251,
-        342
+        342,
+        360
       ]
     },
     "context": {
@@ -2878,7 +2938,8 @@
     "dream": {
       "title": [
         219,
-        317
+        317,
+        362
       ]
     },
     "dreams": {
@@ -2910,7 +2971,8 @@
     },
     "element": {
       "title": [
-        333
+        333,
+        363
       ]
     },
     "emergence": {
@@ -3088,7 +3150,8 @@
     },
     "fragment": {
       "title": [
-        281
+        281,
+        359
       ]
     },
     "fragments": {
@@ -4172,6 +4235,11 @@
         315
       ]
     },
+    "themes": {
+      "title": [
+        361
+      ]
+    },
     "theory": {
       "title": [
         8,
@@ -4279,7 +4347,8 @@
       "title": [
         248,
         261,
-        327
+        327,
+        358
       ]
     },
     "vessels": {

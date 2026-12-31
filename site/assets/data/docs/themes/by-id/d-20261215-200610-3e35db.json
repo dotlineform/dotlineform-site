@@ -1,0 +1,176 @@
+{
+  "doc_id": "d-20261215-200610-3e35db",
+  "title": "vessel",
+  "added_date": "2026-12-15 20:06:10",
+  "last_updated": "2026-12-30 18:15:56",
+  "draft": false,
+  "has_thumbnail": true,
+  "content_html": "<h1>vessel</h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n<p>is there behind our solid world, a space of ghostly, translucent, floating forms?</p>\n<p>simple forms can be used to represent abstract concepts concerning the relationship between form and substance. if form is the shape of an object and substance is the volume and texture, then can one exist without the other? In our everyday lives, do we perceive either unity or separation? can separating the two in a painting or photograph help us understand the difference between the world around us and our perception of it?</p>\n<p><strong>emergence</strong><br />\nforms revealed<br />\nminimal<br />\n&lt;-&gt;<br />\n<strong>reduction</strong><br />\nforms hidden<br />\ncomplex</p>\n<p>patterns are revealed by looking beneath the surface. they are both of the surface and not of the surface, in the same way that meaning and structure arises from the words on a page but is not contained in the words themselves; the space between words.</p>\n<p>revealing forms is an act of minimalism, because they exist in the invisible. forms are not found by reduction, distillation or purification, since that only leads to other surfaces, as opaque as the ones they were derived from. <em>forms</em> exist in all things and all moments, they can only be intuited from a state of simplicity and wonder.</p>\n<p>the idea of fundamental forms and the ways in which the nature of forms can be explored in photographs; is it possible to peel away the layers of forms until there is almost nothing left – and is it possible that at some point in this uncovering/reduction process we might arrive at a stage that perfectly describes the true nature of a form? if we take an image and progressively sample and re-sample it, or distort it, at what point does it lose its recognisable identity and become something purely abstract?</p>\n<div data-docs-catalogue-ref=\"c2\"></div>\n<p>complex systems and patterns can arise out of many simple objects interacting; these complex systems will display features that we can see and measure, but at the same time they are not visible when we look for them in the component parts of the system (common examples of this are the flocking behaviour of colonies of bacteria or large groups of birds). perhaps what we experience and perceive of the world is a set of emergent properties, in which case, what are the component parts?</p>\n<p>body as a cell, a fluid organic structure<br />\ncell as an enclosing, constricting space<br />\ncell as a symbolic, transforming space</p>\n<div data-docs-catalogue-ref=\"c3\"></div>\n<p>Forms come from the body, so they are originally just observations. Perhaps it is because we witness, confront, and accept the decay of physical form that we wish to calm ourselves with ideas of permanence. At some point, the body is no longer necessary, the curves exist in their own right, as symbols for the space between physical and conceptual forms. Eventually they become so abstract that they lose all meaning and simply become tokens for the need to express and communicate.</p>\n<div data-docs-catalogue-ref=\"c4\"></div>\n<p>fragments reveal particle forms<br />\nwhere do lines go to, when they have no form to follow? where do they return to?</p>\n<p>dissection points at the edge of a composite, lines extend out of the image, magnetic curves…</p>\n<p>an image is unique in that it captures a ghost of an idea<br />\nfluid, crystallisation, solidification of a gaseous form<br />\nall moments are unique so they are all the same in their uniqueness<br />\nand so an image is no more valid than any other<br />\nas long as the idea is true, all images are true<br />\nbut no single truth can be found<br />\nparticles having fluid nature<br />\na world with no boundaries<br />\ndarkness containing undefinable mechanisms<br />\ncurves with tension<br />\ninvisible forces binding will with substance<br />\nemptiness with form</p>\n<div data-docs-catalogue-ref=\"c5\"></div>\n<p>a composite is 2 things:</p>\n<ul>\n<li>the <em>idea</em> of the expansion of the still, lifeless body/object into a moving, dynamic state</li>\n<li>the <em>idea</em> of the reduction of a moving, living body into a static, lifeless object</li>\n</ul>\n<p>this is either 2 opposites co-existing in a paradoxical state, or the 3rd idea that it is really just about creating a balance of the 2 opposites, life and life-less. giving these 2 opposites equal share in a single composite idea, means either reducing life into a paradox, which is to deny life, or it means understanding that what we experience as living is not the same as what we think of as life – there is a mismatch between what we think we are, and what we really are. understanding lifeless matter – physics – is the same as understanding life. matter vs life: it is not that they are the same thing, more that they are the junction of 2 aspects.</p>\n<p>at a very small granularity matter becomes pure mathematical concepts, since that is the only way in which we can represent paradoxical states, where waves and particles are the same thing. this physics is no longer about the mechanism of the machine, it is about the machine itself, and the machine itself is its own soul. when art expresses the paradoxical nature of reality, it is expressing the same idea as physics. we only perceive of subject and object, instead of what is really there, which is both subject and object at the same time.</p>\n<div data-docs-catalogue-ref=\"c6\"></div>\n<p>if purpose is a form, what would that form be? would it be a grid of colours, sampled images, or would it be a field of interlocking forces? is our nature one of separation or one of composition? if it is both, a balance between 2 opposing states/processes, then what form can be used to show this existence? before we can understand what we are (know what we are), how can we just describe what we are? it is almost that we know the answer but cannot express it – that the understanding and the description are each really only complete when both are complete; the description and the understanding are part of the same thing and both reach a point of completeness (or truth) at the same moment. until that moment, both are incomplete, and equally incomplete.</p>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01179"
+        },
+        "work_id": "01179",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "form space 4 · 2007",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "form space 4",
+          "width_px": 4724,
+          "height_px": 3543,
+          "version": 1,
+          "default": "01179-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c2",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00775"
+        },
+        "work_id": "00775",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "birds [2] · 2020",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "birds [2]",
+          "width_px": 11811,
+          "height_px": 6644,
+          "version": 1,
+          "default": "00775-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c3",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00078"
+        },
+        "work_id": "00078",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "body forms 5 · 1991",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "body forms 5",
+          "width_px": 4961,
+          "height_px": 7016,
+          "version": 1,
+          "default": "00078-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c4",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00197"
+        },
+        "work_id": "00197",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "book of curves 0 · 1994",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "book of curves 0",
+          "width_px": 2256,
+          "height_px": 3420,
+          "version": 1,
+          "default": "00197-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c5",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00638"
+        },
+        "work_id": "00638",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "3 symbols · 2007",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "3 symbols",
+          "width_px": 1804,
+          "height_px": 1804,
+          "version": 1,
+          "default": "00638-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c6",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00635"
+        },
+        "work_id": "00635",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "10,000 (1) · 2009",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "10,000 (1)",
+          "width_px": 5906,
+          "height_px": 5906,
+          "version": 1,
+          "default": "00635-primary-800.webp",
+          "candidates": []
+        }
+      }
+    ]
+  }
+}

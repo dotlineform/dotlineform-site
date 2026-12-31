@@ -1,8 +1,56 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-15T17:19:32Z",
+  "generated_at": "2026-12-31T12:31:17Z",
   "docs": [
+    {
+      "doc_id": "d-20261217-232511-8e8fd6",
+      "title": "element",
+      "timestamp": "2026-12-17",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "doc_id": "d-20261215-200610-0026d3",
+      "title": "code",
+      "timestamp": "2026-12-15",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "doc_id": "d-20261215-200610-85f5eb",
+      "title": "conditions",
+      "timestamp": "2026-12-15",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "doc_id": "d-20261215-200610-de1598",
+      "title": "dream",
+      "timestamp": "2026-12-15",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "doc_id": "d-20261215-200610-44e955",
+      "title": "fragment",
+      "timestamp": "2026-12-15",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
+    {
+      "doc_id": "d-20261215-200610-3e35db",
+      "title": "vessel",
+      "timestamp": "2026-12-15",
+      "collection": "themes",
+      "report_doc_id": "d-20261215-200610-d8dcea",
+      "collection_title": "Themes"
+    },
     {
       "kind": "catalogue-gallery",
       "id": "386",
@@ -88,42 +136,6 @@
       "id": "375",
       "title": "balance machine (soundtrack)",
       "timestamp": "2026-12-09"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "373",
-      "title": "intuition",
-      "timestamp": "2026-12-07"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "372",
-      "title": "signals",
-      "timestamp": "2026-12-07"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "367",
-      "title": "formlinedot",
-      "timestamp": "2026-12-06"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "368",
-      "title": "home is where the light is",
-      "timestamp": "2026-12-06"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "369",
-      "title": "memory",
-      "timestamp": "2026-12-06"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "370",
-      "title": "natural kaleidoscope",
-      "timestamp": "2026-12-06"
     }
   ]
 }

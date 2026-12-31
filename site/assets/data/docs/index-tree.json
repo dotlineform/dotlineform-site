@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T11:00:50Z",
+  "generated_at": "2026-12-31T12:31:14Z",
   "schema": "docs_index_tree_v1",
   "docs": [
     {
@@ -9,6 +9,11 @@
     {
       "doc_id": "d-20260801-073826-8865a8",
       "title": "Context",
+      "report_id": "docs_collection"
+    },
+    {
+      "doc_id": "d-20261215-200610-d8dcea",
+      "title": "Themes",
       "report_id": "docs_collection"
     },
     {

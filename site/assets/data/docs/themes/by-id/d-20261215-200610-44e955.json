@@ -1,0 +1,176 @@
+{
+  "doc_id": "d-20261215-200610-44e955",
+  "title": "fragment",
+  "added_date": "2026-12-15 20:06:10",
+  "last_updated": "2026-12-30 18:15:56",
+  "draft": false,
+  "has_thumbnail": true,
+  "content_html": "<h1>fragment</h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n<p>photographs of lego bricks arranged on a flat surface. the photos were processed and composite images created, so that the forms of the lego become ghostly, translucent, floating.</p>\n<p>noise removal was done manually, pixel by pixel. during this process, details showing the noise (black pixels) were saved as an image series in its own right, because i started to see the tiny black bricks of noise as beautiful and meaningful as the image from which they were being extracted.</p>\n<p>in spending so much time at the pixel level of an image, i realised that every pixel had as much right to be there as any other; the noise is as valid as the signal. so where does that leave our pictures, when their equality with random noise is made visible? and is this noise really random, or are there connections between the noise and the conceptual space of the image which still remain hidden?</p>\n<p>perhaps what exists in reality cannot be visualised in terms of fundamental parts, but instead can only be understood in terms of transformation, how something changes into something else whilst retaining some kind of common identity / archetypal symbolism. if we imagine that there are many layers to the material world (in terms of scale, materiality, form etc) and that they all exist together simultaneously as a unified reality, how does this tally with the way we actually perceive things? how does our perception that we have a permanent identity (perhaps akin to a soul) correspond to our recognition that at the same time everything is in a state of flux and transformation from one state to another?</p>\n<div data-docs-catalogue-ref=\"c2\"></div>\n<p>writing -&gt; composites -&gt; particles</p>\n<p>a composite acting as a mechanism of reduction and decomposition</p>\n<div data-docs-catalogue-ref=\"c3\"></div>\n<p>the consequence of making a composite image – flattening many images into a single one – is that the individual images are at the same time made redundant <em>and</em> necessary. by making a composite, it is saying ‘the individual images are not significant – but many of these uninteresting images are interesting’. the underlying paradox of this needs to be confronted; composites are a tool for reconciling beauty and horror within static images. they have no context other than the reality of the images from which they are formed. the truth of the abstract is not something outside of the truth of the object.</p>\n<p>is the validity of the composite determined by the validity of the individual images from which it is formed? the composite reduces each image to a trace. in this sense, it reaches for the abstract.</p>\n<div data-docs-catalogue-ref=\"c4\"></div>\n<p>reducing movement into a static image… but it felt like a dead end, because it could go on forever, since all movement can be reduced in this way, and there is no mystery... this led to using composites to show movement in stillness. perhaps though, there is a way to reconcile the two?</p>\n<p>Overlay allows juxtaposition, irony, and critique by fusing disparate images. The technique disrupts realism and reveals hidden relations (class, war, advertising). Double exposures can suggest presence, absence, or invisible connections (ghosts, aura, metaphysics). Overlays reveal more than the eye can see, hinting at spiritual or unseen dimensions, producing unexpected textures, patterns, and harmonies. The medium itself has unexplored formal possibilities; overlay creates visual poetry, it shows photography is not just objective record, but creates new meanings through juxtaposition and synthesis.</p>\n<div data-docs-catalogue-ref=\"c5\"></div>\n<p>Small elements from a photo were extracted, for example, selected forms or colours, resulting in a minimal almost contextless version of the original. When these elements (which often subsequently went through additional transformations) from many photographs sharing the same theme (for example, home, flowers) are composited together, the results were naturally abstract but each composition seems to embody the nature and feeling of the original photographic theme. Images of tulips become fires of bright colour and petal-like forms swimming in a translucent medium whose nature is unreal but is clearly flower-like; trees become imaginary forest landscapes which are home to strange patterns and lights; a seagull finds itself flying through a landscape where earth, sea and sky have all become merged into a diffuse abstract space, where all their individual qualities co-exist. There is no ground-level anymore, no above and below. If we could take ourselves out of our moment-by-moment perceptions, and see all the elements dance at micro- and macro- scales, what would we see and feel?</p>\n<p>the idea is that the same thing can be repeated, and each time it leaves us in an incomplete state. this incompleteness is all there is.</p>\n<div data-docs-catalogue-ref=\"c6\"></div>\n<p>words on a page are static – they are the same words, in the same order, no matter how many times you read them. the real story is created pass by pass – from mystery, not knowing what happens next, to familiarity, knowing what happens next but not understanding why. when you know what happens next, you can see what is between the lines, and appreciate why the fact is stated in a certain way. there is still no answer or resolution, but you’re no longer reading in linear sequence. the certainty that was suggested by the beginning turns out to be as uncertain as the end.</p>\n<p>the static describes the dynamic by leaving spaces, which we fill with our own thoughts, consistent with the frame in which we are contained.</p>\n<p>abstract images should be flat and unframed, and full of empty spaces. they are not works of art, complete and ready to be shipped out, duplicated, essayed. they are incomplete, but their incompleteness is not a question, to be interpreted and analysed. nor should they be questions with no answers, which would make them stupid and pointless things. they are not to be discussed, they are not points of reference, they are not pointing to other ideas beyond ideas, just so they can be hung up for slaughter in words. just let images remain as images, creating words invisibly, just as words remain as words, fragments of stories creating images with no physical substance.</p>\n<p>images create other images, ones that you have not seen before. words cannot describe this new image. words are the destruction and prevention of images.</p>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01179"
+        },
+        "work_id": "01179",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "form space 4 · 2007",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "form space 4",
+          "width_px": 4724,
+          "height_px": 3543,
+          "version": 1,
+          "default": "01179-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c2",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00801"
+        },
+        "work_id": "00801",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "book dna · 2010",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "book dna",
+          "width_px": 4724,
+          "height_px": 3543,
+          "version": 1,
+          "default": "00801-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c3",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00638"
+        },
+        "work_id": "00638",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "3 symbols · 2007",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "3 symbols",
+          "width_px": 1804,
+          "height_px": 1804,
+          "version": 1,
+          "default": "00638-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c4",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01575"
+        },
+        "work_id": "01575",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "pole vault (grigorieva 1) · 2004",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "pole vault (grigorieva 1)",
+          "width_px": 5906,
+          "height_px": 3543,
+          "version": 1,
+          "default": "01575-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c5",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01873"
+        },
+        "work_id": "01873",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "tulips 5 · 2023",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "tulips 5",
+          "width_px": 8268,
+          "height_px": 8268,
+          "version": 1,
+          "default": "01873-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c6",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00001"
+        },
+        "work_id": "00001",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "a poem divided into 4 parts (\"our dreams are real\") · 2025",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "a poem divided into 4 parts (\"our dreams are real\")",
+          "width_px": 3508,
+          "height_px": 2480,
+          "version": 1,
+          "default": "00001-primary-800.webp",
+          "candidates": []
+        }
+      }
+    ]
+  }
+}

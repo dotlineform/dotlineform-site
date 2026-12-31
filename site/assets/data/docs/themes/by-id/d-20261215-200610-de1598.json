@@ -1,0 +1,176 @@
+{
+  "doc_id": "d-20261215-200610-de1598",
+  "title": "dream",
+  "added_date": "2026-12-15 20:06:10",
+  "last_updated": "2026-12-30 18:15:56",
+  "draft": false,
+  "has_thumbnail": true,
+  "content_html": "<h1>dream</h1>\n<div data-docs-catalogue-ref=\"c1\"></div>\n<p>photography is an abstraction, it's not real. Our sight, what we 'see' through our eyes, is also an abstraction, it's not reality that we are seeing... We see certain wavelengths of light (animals see differently) and from that construct, an approximation of what is out there is calculated that is good enough to keep us alive.</p>\n<p>even when quite still, our eyes are minutely moving, refocusing, and perceiving things as having intrinsic movement</p>\n<div data-docs-catalogue-ref=\"c2\"></div>\n<p>there is the movement due to changing light conditions: fleeting shadows from passing objects, the act of blinking and remembering a moment just gone, that always colours our perception of what we know</p>\n<p>movement makes associative thoughts<br />\nmemories, dream-like ideas</p>\n<p>photography without context and memory, though that might be impossible without words, remains a strange sense of being able to capture moments that would otherwise be lost. there is a simple awe about the particles of light that we see, the movement from one state to another, dawn to sunshine, where the leaves glow, and dusk where the forms show themselves.</p>\n<p>make visible the fluidity and changing states within a moment, to show what is inside a moment in time and hence make visible what otherwise would be unseen</p>\n<p>time is dilated …it all happens after the event</p>\n<p>A single image cannot capture the flow of time; overlay allows multiple moments to coexist. Composite images better represent how memory works — layered, overlapping, and non-linear. Overlay expresses inner states, emotions, or psychological complexity better than a single exposure, the “real” subject isn’t just external reality, but inner experience. Reality is not singular — we perceive through multiple perspectives simultaneously. Composites demonstrate that truth is constructed, layered, perspectival.</p>\n<div data-docs-catalogue-ref=\"c3\"></div>\n<p>extracting a small sample from the original is equated to a ‘moment’<br />\ncomponent memories are made visible</p>\n<p><em>Chance</em> is when something happens that you ascribe meaning to but which seems you had no active involvement in. Like when you are walking down a busy street in a town you’ve never been to, and bump into someone you haven’t met for ages. Chance is both something and nothing, it has a tricky quality, what you take from it is up to you, some moments over others. It happens many times almost every day, so every moment, however slight, is potentially one that might hold great significance, including those moments that you discard without a thought.</p>\n<p><em>Randomness</em> is when something happens that has no correlation to anything. if at the root of our existence there is a true (pure) randomness, how does that filter through to the lives and thoughts we have?</p>\n<div data-docs-catalogue-ref=\"c4\"></div>\n<p><em>Time</em> is a room full of vessels gathering dust in a cellar many levels below. you choose a path - we are all taking a path. None of the paths are easy, and we don’t know which is the right one. At the very least, I guess we should at least acknowledge that we are on a path.</p>\n<p>is time reducible to moments or is it a continuous flow without division? are our moments like photographs, static abstractions of a continuous present? or perhaps moments are intrinsically dynamic, like small bubbles, capsules of contained movement and life that we perceive to be static and indivisible but are in reality in a process of constant, infinitely-divisible change?</p>\n<div data-docs-catalogue-ref=\"c5\"></div>\n<p>what do we intuitively feel? we feel our moments but they slip away from us as soon as they have happened. perhaps we realise that our memories do not capture moments, they return us to a composite of moments, each memory is a complex return/revision of moments that we know lie in the past. but even now, in retrospect, we cannot isolate a single, indivisible moment. we cannot see a photograph for what it is, a snapshot of light on film, because it is impossible for us not to expand that captured image into feelings, context, environment, life</p>\n<p>and all these things with which we perceive, interpret the photograph, are things that cannot be reduced to single moments. we cannot see anything for what it is, devoid of any connections or dependencies with other things or moments</p>\n<p>all of which might lead us to understand that single moments cannot be extracted from the flow of past → present → future… therefore moments do not exist, and that perhaps time is something that exists outside of moments</p>\n<p>what do we really intuitively feel? when we listen to our heart beat, and in quiet moments almost perceive the tick-tick-tick of one-thought-leading-to-another… when we listen to music, a melody built upon a rhythm built upon a metronomic framework of moments, bars counting time in atoms… we sense the individual spaces, beat by beat (even when the beat is not explicit, just the invisible framework of bars and quavers) but we don’t understand music in terms of moments directly: we feel the quality of the moments, how they are interpreted and layered on top of each other, the inflection and emotion added onto the written music; we feel what is either behind the beats, or in addition to them – the beats themselves, moments, are still somehow hidden from perception</p>\n<p>there can be no sequence that describes how any one moment or idea might be placed in relation to all. the order of transforms is not important because all moments are equivalent</p>\n<p>memories reveal our purpose in this world</p>\n<p>but this is not a negative thing when we realise that our present moments become these memories and that we create our present. perhaps why we don't always realise this (why it is so difficult to live in the present) is because we can't capture the present and the future is unformed, so all we have to define ourselves is the past.</p>\n<p>the future is not without form, it is in our thoughts all the time. our sense of future is what defines our actions in the present. our belief in the future is why we exist now. perhaps that is why we often find ourselves unable to enjoy the present - all we are thinking about is the future, but all we can remember is our past.</p>\n<div data-docs-catalogue-ref=\"c6\"></div>\n<p>hope and loss<br />\npast and future<br />\nthe past is missing<br />\nthe future is missing<br />\nempty (no past, no future)</p>\n",
+  "catalogue": {
+    "schema": "docs_catalogue_presentation_v2",
+    "references": [
+      {
+        "reference_id": "c1",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01491"
+        },
+        "work_id": "01491",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "particles 1 · 2013",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "particles 1",
+          "width_px": 5906,
+          "height_px": 5906,
+          "version": 1,
+          "default": "01491-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c2",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "02041"
+        },
+        "work_id": "02041",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "2007-04-05 20꞉11 · 2001-26",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "2007-04-05 20꞉11",
+          "width_px": 2816,
+          "height_px": 2112,
+          "version": 1,
+          "default": "02041-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c3",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "00464"
+        },
+        "work_id": "00464",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "forest memories 1-48 · 2023",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "forest memories 1-48",
+          "width_px": 14173,
+          "height_px": 5906,
+          "version": 1,
+          "default": "00464-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c4",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01446"
+        },
+        "work_id": "01446",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "memory loss · 2023",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "memory loss",
+          "width_px": 8622,
+          "height_px": 8622,
+          "version": 1,
+          "default": "01446-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c5",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01785"
+        },
+        "work_id": "01785",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "2010-02-03 08꞉55꞉23 · 2010",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-left",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "2010-02-03 08꞉55꞉23",
+          "width_px": 4724,
+          "height_px": 3543,
+          "version": 1,
+          "default": "01785-primary-800.webp",
+          "candidates": []
+        }
+      },
+      {
+        "reference_id": "c6",
+        "target": {
+          "kind": "catalogue-work",
+          "id": "01441"
+        },
+        "work_id": "01441",
+        "presentation": "image",
+        "options": {
+          "use_work_title_caption": true,
+          "caption": "memory loss hope · 2010",
+          "title": "",
+          "summary_html": "",
+          "placement": "wrap-right",
+          "fill_width": true,
+          "image_size": "third",
+          "destination_label": ""
+        },
+        "render": {
+          "alt": "memory loss hope",
+          "width_px": 8858,
+          "height_px": 8858,
+          "version": 1,
+          "default": "01441-primary-800.webp",
+          "candidates": []
+        }
+      }
+    ]
+  }
+}
