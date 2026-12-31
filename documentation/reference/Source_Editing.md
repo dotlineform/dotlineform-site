@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-18"
+last_updated: "2026-12-31"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -35,6 +35,12 @@ Working resolves the exact owner, confines the direct-child Markdown path and ch
 Select source text and use **Bold**, just before **Add date** on the Source toolbar. If the selection contains complete Markdown bold spans, the button removes their paired markers. It skips literal code and spans that cross a selection boundary. This works across table cells and paragraphs. To add bold, select text within one inline region, such as a paragraph, heading or table cell.
 
 The button is disabled with no selection. After a change, Source focuses the editor and selects the edited range again. **Save** persists the edit. [Bold control](../../docs-viewer/runtime/js/management/source-editor/source-editor-bold.js)
+
+## Shaded paragraphs
+
+Type `[[shade]]` followed by a space at the start of a body paragraph. The [Markdown renderer](../../studio/shared/python/markdown_renderer.py) removes the prefix from the paragraph before parsing inline formatting and adds a class to the existing `<p>`. The same pass gives Search the paragraph text without the marker. Mid-paragraph mentions, headings and code examples stay literal.
+
+The [shared styles](../../docs-viewer/static/css/docs-viewer-panels.css) tint the full paragraph in the reader, Review and static HTML. Text stays aligned with the surrounding prose. Adjacent shaded paragraphs have a smaller gap. [Source example](../guide/Source_Editor_Help.md#body-text)
 
 ## Math
 

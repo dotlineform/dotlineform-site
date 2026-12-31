@@ -114,10 +114,13 @@ Leave a blank line before and after a heading, list or quotation.
 | --- | --- |
 | Section heading | `## 3 symbols` |
 | Subheading | `### symbols and states` |
+| Shaded paragraph | `[[shade]] *boundary → dot → origin*` |
 | Bullet list | `- first item` |
 | Numbered list | `1. first item` |
 | Quotation | `> A line of quoted text.` |
 | Website link | `[link text](https://example.org/)` |
+
+To shade a paragraph, type `[[shade]]` and a space at the start of its first line. The shading follows the text as it wraps and ends with the paragraph. Leave a blank line and repeat the prefix to shade the next paragraph. Italics, bold and links work as usual.
 
 Use **Insert image or link** for links to other documents. Put links in the body, including a paragraph beside an image. Image summaries display link syntax literally.
 

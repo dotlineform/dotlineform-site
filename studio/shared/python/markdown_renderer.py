@@ -29,6 +29,7 @@ FENCED_CODE_OPEN_PATTERN = re.compile(r"^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,}
 PRE_OPEN_PATTERN = re.compile(r"<pre(?:\s[^>]*)?>", re.IGNORECASE)
 PRE_CLOSE_PATTERN = re.compile(r"</pre\s*>", re.IGNORECASE)
 MARKDOWN_LINE_ENDING_PATTERN = re.compile(r"(\r\n|\r|\n|\u2028|\u2029)")
+SHADED_PARAGRAPH_PREFIX = "[[shade]] "
 TABLE_DETAIL_DIRECTIVE = "<!-- dotlineform:table-detail -->"
 TABLE_DETAIL_DIRECTIVE_PATTERN = re.compile(
     r'<!-- dotlineform:table-detail(?: title="(?P<title>[^"\r\n]*)")? -->(?:\r\n|\r|\n)?'
@@ -127,6 +128,19 @@ def _wrap_table(tokens: list[Token], start: int, end: int, width: str, placement
     wrapper.attrSet("data-placement", placement)
     tokens.insert(end + 1, Token("table_layout_close", "div", -1, block=True))
     tokens.insert(start, wrapper)
+
+
+def shade_paragraphs(state: StateCore) -> None:
+    """Consume the prefix on rendered paragraphs before parsing their inline Markdown."""
+    if SHADED_PARAGRAPH_PREFIX not in state.src:
+        return
+    for index, paragraph in enumerate(state.tokens):
+        if paragraph.type != "paragraph_open" or paragraph.hidden:
+            continue
+        inline = state.tokens[index + 1]
+        if inline.content.startswith(SHADED_PARAGRAPH_PREFIX):
+            paragraph.attrJoin("class", "docsViewer__shadedParagraph")
+            inline.content = inline.content[len(SHADED_PARAGRAPH_PREFIX):]
 
 
 def project_table_directives(state: StateCore) -> None:
@@ -487,6 +501,7 @@ def build_markdown_renderer(options: MarkdownRenderOptions | None = None) -> Mar
         renderer.disable("html_block")
         renderer.disable("html_inline")
     renderer.core.ruler.after("block", "table_directives", project_table_directives)
+    renderer.core.ruler.before("inline", "shaded_paragraphs", shade_paragraphs)
     return renderer
 
 

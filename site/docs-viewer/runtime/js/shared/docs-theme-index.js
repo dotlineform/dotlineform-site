@@ -89,11 +89,12 @@ export function createThemeIndex({ rows, settings, concepts, bindWork, save }) {
   }
 
   function picture(id, inEssay) {
-    const label = works.has(id) ? id + " · " + works.get(id).title : id;
+    const title = works.get(id)?.title;
+    const label = title ? id + " · " + title : id;
     const control = button("Picture");
     control.dataset.workId = id;
     control.setAttribute("aria-label", "Open " + label + " in Media View");
-    if (inEssay) control.title = label;
+    if (inEssay && title) control.title = title;
     const img = document.createElement("img");
     img.alt = "";
     img.width = img.height = settings.size;
