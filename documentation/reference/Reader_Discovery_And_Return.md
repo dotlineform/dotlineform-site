@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-18"
+last_updated: "2026-12-31"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -97,7 +97,13 @@ A collection report loads the exact configured manifest and sorts and filters th
 
 Public Library, Moments and Context start with 20 documents per page. When there is more than one page, the pagination icon switches between **Show all documents** and **Show pages**. The tab remembers the chosen mode when returning to the list. Stars in Context leave the list order and page boundaries unchanged.
 
-In both readers, [Themes](Collections_And_Books.md#context-and-themes) fills the document width with six equal columns, switching to three in narrow panes. The headings run A–Z with a circular crop up to 96 px above each title. Each heading opens the essay. The 32 px Work thumbnails form a single stack below it in order of first appearance. Each opens Media View. All Themes appear together without sorting, filtering or pagination controls. Manage retains **Select** and **Actions**.
+### Themes
+
+**[Themes](Collections_And_Books.md#context-and-themes)** opens **In the essays**. Six columns become two rows of three in narrow panes. A circular cover and title open the essay. Next and Previous follow the saved order when entering from this list. Hover over a picture or focus it with the keyboard to see its title and pick out the same Work elsewhere in the six columns.
+
+**All 193 works** opens the contact sheet in Series order. The number below an essay opens the sheet with that Theme already selected. Choose one heading to see its Works and how many it shares with each other Theme. Choose a second for the intersection. For example, *element* has 47 Works and shares three with *dream*. The same Work must belong to both. Different pictures from one Series can belong to different Themes.
+
+Choose a selected heading again to release it. A third heading starts a new selection. **Show all** clears the filters. Opening a picture in either view uses Media View. **Back to document** returns to the same picture and scroll position. The tab remembers the view and filters. Manage **Select** temporarily shows the essay checkboxes and **Done** restores the previous view.
 
 ### Concepts Collection Browsing
 

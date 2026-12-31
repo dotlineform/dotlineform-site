@@ -67,9 +67,6 @@ export function createDocsViewerContentDetailView(options) {
     }
     hideContentDetailControls(context);
     if (!restoreDocumentContext) return;
-    if (current.window && typeof current.window.scrollTo === "function") {
-      current.window.scrollTo({ left: current.scrollX, top: current.scrollY, behavior: "auto" });
-    }
     if (current.presentation.invocationControl && current.presentation.invocationControl.isConnected) {
       current.presentation.invocationControl.focus({ preventScroll: true });
     }
@@ -89,9 +86,6 @@ export function createDocsViewerContentDetailView(options) {
       throw new Error("Content Detail View requires the current document mount.");
     }
     var documentRef = mount.ownerDocument;
-    var windowRef = documentRef.defaultView;
-    var scrollX = windowRef ? windowRef.scrollX : 0;
-    var scrollY = windowRef ? windowRef.scrollY : 0;
     var presentation = adapter.mountPresentation({
       content: mount,
       document: documentRef,
@@ -99,10 +93,7 @@ export function createDocsViewerContentDetailView(options) {
     });
     active = {
       mount: mount,
-      presentation: presentation,
-      scrollX: scrollX,
-      scrollY: scrollY,
-      window: windowRef
+      presentation: presentation
     };
     mount.dataset.docsContentDetailActive = "true";
     mount.appendChild(presentation.root);

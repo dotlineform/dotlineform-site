@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-12-18"
+last_updated: "2026-12-31"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -37,9 +37,11 @@ Living Memory chapters support the same `[[title]]` directive. Copy to Book carr
 
 **Context** (`context`) describes how particular works or related projects were conceived and made. **[Themes](/docs/?doc=d-20261215-200610-d8dcea)** (`themes`) follows recurring questions across the portfolio. Each essay is a Markdown document in the collection. The author chooses which Works, Galleries, Concepts and other writing to link. A shared title with a Concept creates no association.
 
-Themes follows Context in the Index. Open an essay by selecting its circular thumbnail or the title beneath it. Each column shows the Works referenced in that essay. Select a small thumbnail to open the Work in Media View.
+Themes follows Context in the Index. **In the essays** presents six columns in reading order, *dream → conditions → code → vessel → fragment → element*. Select a circular cover or title to read the essay. The six pictures below each title follow its chosen sequence. Select a small picture to open the Work in Media View. **All 193 works** opens the wider [contact sheet](Reader_Discovery_And_Return.md#themes). The number under each column opens that Theme in the same sheet.
 
-To change the stack, add, remove or move Work references in the essay and **Save**. The first appearance of each Work determines its position, including references added through **Related Links only**. A Gallery link leaves its member Works out of the stack unless the essay also references them individually. The report updates automatically.
+The index is a fixed edition. **Save** changes the essay and its authored links, including Media View backlinks. The order of its pictures in the index and membership of the wider selection are separate editorial choices. Changing a star or editing the original spreadsheet leaves both intact. The essay titles, circular covers and Catalogue images for the chosen IDs stay live.
+
+To revise the index, edit [the edition](Generated_Data_Contracts.md#themes-edition) in the Docs workspace at `working/source/collections/themes/selection.json`. Change the appropriate `essays` sequence, the wider `works` list or both. Keep leading zeroes and check any replacement against the intended Series and Concept links. Rebuild the full Themes collection with `python3 docs-viewer/build/build_docs.py --stage working --write --collection themes --skip-media-builds` and reload Themes. An exact essay rebuild preserves the saved edition.
 
 In Manage, choose **Actions → New** above the report to start another draft. Use **Document actions → Mark ready** on each finished essay and separately on the Themes landing page. While the landing page is a draft, Manage lists all the essays and publication excludes them. [Search and Recent](Reader_Discovery_And_Return.md#scope-and-eligibility) · [Catalogue backlinks](Catalogue_Media_View.md#what-links-appear)
 

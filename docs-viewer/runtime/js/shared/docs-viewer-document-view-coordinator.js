@@ -133,11 +133,16 @@ export function createDocsViewerDocumentViewCoordinator(options) {
     });
   }
 
+  // Detail widens the document pane. A responsive grid can lose several rows
+  // before the detail adapter mounts, so retain the position across both layouts.
+  var documentScroll;
   async function returnToDocument() {
-    if (mainViewHost.activeViewId() !== "rendered-document") {
+    var previous = mainViewHost.activeViewId();
+    if (previous !== "rendered-document") {
       mainViewHost.requestView("rendered-document", { force: true, warn: false, reason: "back" });
     }
     await mainViewHost.whenReady();
+    if (previous === "content-detail") window.scrollTo(documentScroll);
   }
 
   async function prepareDocumentNavigation() {
@@ -149,6 +154,7 @@ export function createDocsViewerDocumentViewCoordinator(options) {
     prepareDocumentNavigation: prepareDocumentNavigation,
     returnToDocument: returnToDocument,
     openPresentation: async function (targetContext) {
+      documentScroll = { left: window.scrollX, top: window.scrollY, behavior: "auto" };
       if (!mainViewHost.requestView("content-detail", { reason: "content-detail-open", targetContext: targetContext, warn: true })) {
         throw new Error("Content detail is unavailable.");
       }

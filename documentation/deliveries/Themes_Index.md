@@ -3,22 +3,20 @@ draft: false
 doc_id: d-20261230-150052-11e9eb
 title: Themes Index
 added_date: "2026-12-30 15:00:52"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 summary: A fixed edition of six essays, their 36 pictures and a wider selection of Works to explore by one Theme or a pair.
-ui_status: proposed
-parent_id: d-20261118-235100-64ad2e
+ui_status: done
+parent_id: d-20260728-113139-763354
 ---
 # Themes Index
 
-**Proposed.** Keep the [Themes index](/docs/?doc=d-20261215-200610-d8dcea) as a companion to the searchable Catalogue. [Six ways in](/docs/?collection=context&doc=d-20261230-123754-ba0f86) describes how a question about travelling between 64 Concepts led to six possible essays. What happens when two of those essays lead to the same picture?
-
-**Agreed direction.** Compose the index as a fixed edition. Review six pictures in each essay, then record the 36 places and the wider selection together. Keep the same left-to-right order for the essay columns and the filters.
+**Implemented in Working.** The [Themes index](/docs/?doc=d-20261215-200610-d8dcea) is a companion to the searchable Catalogue. [Six ways in](/docs/?collection=context&doc=d-20261230-123754-ba0f86) describes how a question about travelling between 64 Concepts led to six possible essays. What happens when two of those essays lead to the same picture?
 
 **dream → conditions → code → vessel → fragment → element**
 
-**Current position.** The six [draft essays](#the-six-drafts) have their first 36 pictures in place. All 64 [Concepts](#illustrating-the-concepts) now have illustrations and the full selection of 190 Series is represented. The fixed index and its filters are still proposed.
+The [six essays](#the-six-drafts) supplied 36 places. [The wider selection](#the-wider-selection) gives 193 Works from 190 Series. Readers can see what any two Themes share. All 64 [Concepts](#illustrating-the-concepts) have illustrations. The landing page remains in draft.
 
-**Next step.** [Review the six pictures in each essay](#reviewing-the-pictures) and decide which swaps, if any, should carry into the wider selection. Then [record the edition](#fixing-the-edition). The Concept illustrations can be revised independently.
+**For a future edit.** The author chose to fix the edition with the current pictures. The [review prompts](#reviewing-the-pictures) remain useful for later swaps. Decide separately which changes should reach the [index](../reference/Collections_And_Books.md#context-and-themes) and the Concept illustrations.
 
 ## Reviewing the pictures
 
@@ -39,11 +37,11 @@ The *Six pictures each* proof uses 30 Works from 30 Series in 36 places. Read do
 - [ ] **Check what a swap changes.** In Series 093, *maps*, try *kylie grid map* (01420) in place of *kylie map* (01421) in *code*. The same Series could supply *hudf (black)* (01418) for the distant galaxies in *element*. Decide separately whether to change the wider selection. If the Series itself changes, reconsider the association for that passage.
 - [ ] **Look at the returns.** *particles 1* (01491) opens *dream* and closes *element*. The cat is seen first through a question about sight, then through an imperfect lens. *3 symbols* (00638) recurs in *code*, *vessel* and *fragment*. Read it as a sign, a container for 630 photographs and a question about what survives of each photograph. Check each occurrence separately before replacing one.
 - [ ] **Look across the grid.** *form space 4* (01179) opens two adjacent columns. *memory loss hope* (01441) and *10,000 (1)* (00635) each appear twice. The lamp in *certainty* (02041) returns within a different Work, *wa 16* (00615). Check the rhythm of colour, light, density and empty space at thumbnail size, then open the full pictures. Review the six circular covers separately.
-- [ ] **Record the final order.** Compare each column with the six [Catalogue Work images](../reference/Document_And_Catalogue_References.md#catalogue-image) in the finished essay. Record the ID of the picture shown, even if it opens something else. Leave covers, Doc images, text links and Related Links out of the six.
+- [x] **Record the order for this edition.** Compare each column with the six [Catalogue Work images](../reference/Document_And_Catalogue_References.md#catalogue-image) in the finished essay. Record the ID of the picture shown, even if it opens something else. Leave covers, Doc images, text links and Related Links out of the six.
 
 ## The wider selection
 
-The provisional 193 Works represent 190 Series. There are 187 Series with one representative and three with two. Preserve the individual choices below. Assigning every Theme to both Works in a Series would change the results when a reader chooses two Themes.
+The 193 Works represent 190 Series. There are 187 Series with one representative and three with two. Preserve the individual choices below. Assigning every Theme to both Works in a Series would change the results when a reader chooses two Themes.
 
 | Series | First representative | Second representative |
 | --- | --- | --- |
@@ -66,7 +64,7 @@ All six documents have been renamed in place and each now has six Work images. K
 | 5 | [fragment](/docs/?collection=themes&doc=d-20261215-200610-44e955) | composites |
 | 6 | [element](/docs/?collection=themes&doc=d-20261217-232511-8e8fd6) | grid |
 
-**Why this order?** The essays lead from perception through conditions, symbols, forms and fragments to particles. The imperfect lens at the end of *element* leads back to the opening of *dream*. Neighbouring columns in this order share 11, 7, 11, 11 and 11 Works in the provisional wider selection. *3 symbols* crosses two gaps, making 50 distinct shared Works. The earlier arrangement maximised overlap at 57. Keep the reading order as an editorial choice.
+**Why this order?** The essays lead from perception through conditions, symbols, forms and fragments to particles. The imperfect lens at the end of *element* leads back to the opening of *dream*. Neighbouring columns in this order share 11, 7, 11, 11 and 11 Works in the wider selection. *3 symbols* crosses two gaps, making 50 distinct shared Works. The earlier arrangement maximised overlap at 57. Keep the reading order as an editorial choice.
 
 ## A way through the pictures
 
@@ -78,19 +76,25 @@ The local study in **Concept drawings → Prototypes → themes-index.html** ill
 4. Release *element* to see all of *dream*. Release both or choose **Show all** to return to the whole selection. As in the study, choosing a third heading starts again with that Theme. Give the pair and its result count in words. Leave a clear way back even for an empty result.
 5. **Open a picture** in either view using the existing [Media View](../reference/Catalogue_Media_View.md). Its catalogue number leads to the full Work entry. Back restores the view, choices, scroll position and invoking thumbnail. The prototype's selected Work page stands in for this interaction. No additional panel or set of Work summaries is needed.
 
-The provisional selection has 193 Works and 320 assignments. There are 69 Works with a single Theme, 121 with two Themes and 3 with three Themes. All 15 pairs have something in common. Derive the counts from the reviewed selection. A Work shared by three Themes belongs to three different pairs and appears only once in any result.
+This edition has 193 Works and 320 assignments. There are 69 Works with a single Theme, 121 with two Themes and 3 with three Themes. All 15 pairs have something in common. A Work shared by three Themes belongs to three different pairs and appears only once in any result.
+
+| Theme | Works | dream | conditions | code | vessel | fragment | element |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dream | 39 | — | 11 | 4 | 6 | 7 | 3 |
+| conditions | 66 | 11 | — | 7 | 14 | 9 | 8 |
+| code | 43 | 4 | 7 | — | 11 | 6 | 10 |
+| vessel | 72 | 6 | 14 | 11 | — | 11 | 12 |
+| fragment | 53 | 7 | 9 | 6 | 11 | — | 11 |
+| element | 47 | 3 | 8 | 10 | 12 | 11 | — |
 
 ## Fixing the edition
 
 **Editorial decision.** The six essays can bring the enquiry begun in *nerve* to a close. Leave that connection for readers to discover. The pictures, their sequence and the links between them can carry much of the argument. There is no need to find more writing to fill six essays.
 
-The [current report](../reference/Collections_And_Books.md#context-and-themes) sorts columns alphabetically and takes each stack from `catalogue_targets.work_ids` in first-reference order. Save can change the stack today. The proposed edition keeps those references for ordinary links and backlinks and gives the index its own sequence.
+The [report](../reference/Reader_Discovery_And_Return.md#themes) takes the edition from `working/source/collections/themes/selection.json` via the [Themes manifests](../reference/Generated_Data_Contracts.md#themes-edition). The two lists are independent.
 
-After image review, record the edition once in `working/source/collections/themes/selection.json`. Keep three things together.
-
-1. The six stable Theme document IDs in column order.
-2. Six ordered five-digit Work IDs for each essay, including deliberate returns across columns.
-3. The wider selection in the agreed Series order, with each representative Work ID, its Series ID and its individual Theme document IDs.
+1. `essays` records the six stable Theme document IDs in column order, each with six ordered Work IDs. The 36 places match the current essay images.
+2. `works` records the individual Work IDs, Series, thumbnail titles and Theme memberships in the order of the saved *Six ways in* selection. This was taken from the illustrated snapshot in `working/source/snapshots/six-ways-in/2026-12-30/`. The snapshot preserves the original interpretation.
 
 **Swapping or moving a picture in an essay later will leave its index column unchanged.** To carry that change into the index, amend the relevant entries in the source file and rebuild Themes. The [manifest](../reference/Generated_Data_Contracts.md) is regenerated from source, so a hand edit there would be lost. The edition fixes the picture choices and order. It continues to use the current Catalogue images for those IDs.
 
@@ -126,8 +130,17 @@ The saved Concept documents own these choices. The illustration workbook remains
 - [x] Rename the six essays in place and insert six pictures in each, keeping the prose free of per-image Concept tiles.
 - [x] Apply the first [Concept illustrations](#illustrating-the-concepts) across all 190 Series. Verify opening pictures, body thumbnails, footer destinations and the original 81 relationships.
 - [x] Open the cat from both *dream* and *element* in Working. Confirm both tiles, follow the thumbnail from *unseen* to *signal* through Media View and check the footer link to Catalogue Work 01491.
-- [ ] Finish the [picture review](#reviewing-the-pictures) and prepare the edition once. Check the 36 places against the essays, confirm any separate changes to the wider selection and recheck the links for any substituted Works.
-- [ ] Check the [report](../../docs-viewer/runtime/js/shared/docs-collection-report.js), [collection presentation](../../docs-viewer/runtime/js/shared/docs-collection-browsing.js) and manifest paths. Use the fixed order for Themes in Manage and Public. Preserve Manage actions, draft visibility, backlinks and sorting in other collections.
-- [ ] Confirm a title change, a picture swap on Save, a star change and a full rebuild leave the saved sequences intact. Amend one entry in the edition and rebuild Themes to verify a deliberate change reaches the index.
-- [ ] Check repeated pictures, different representatives of one Series, all Works once, two-Theme filtering, clearing and return from Media View on wide and narrow screens with keyboard and touch.
-- [ ] Check the [public projection and validation](../development/Verification.md), complete the [implementation review](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review) and update Reference. Publication remains a separate decision.
+- [x] Match the 36 places to the six essays and the snapshot. Preserve the individual memberships of all three double-represented Series.
+- [x] Check the six columns, the five Next and Previous transitions, repeated Work highlighting, Manage selection and return from Media View.
+- [x] Check all 193 Works, all six single filters and all 15 pairs against the edition. Verify clearing, starting again with a third Theme and a deliberately empty pair.
+- [x] Check the [public projection and validation](../development/Verification.md), review the changed owners and update Reference.
+
+### Implementation review
+
+The [Themes module](../../docs-viewer/runtime/js/shared/docs-theme-index.js) owns ordering, counts, filtering and picture buttons. The [collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) retains document actions, navigation, tab state and Media View. The document view coordinator now captures scroll before widening the pane and restores it after returning to document width. The earlier timing lost rows near the end of a long contact sheet.
+
+**Redundancy and defensive behaviour.** The browser builds the wider sheet on demand, reuses picture controls and reads neither essay bodies nor individual Work records to populate it. The old reference-driven stacks have been removed. Authored references still supply real backlinks. Full generation reads one confined source file. Exact builds merge into the saved manifest. Public projection uses the existing eligible IDs and explicit reader fields to exclude drafts. There is no secondary classification, spreadsheet read, star lookup, source audit or recovery path.
+
+**Evidence.** The complete Themes build with `--skip-media-builds` updated the Manage manifest and left the public manifest empty. A disposable source copy exercised title and picture edits, the targeted merge and an intentional change to the edition on a full rebuild. Separate projections covered an excluded host, one hidden essay and the full edition. Chromium checks used Manage and the projected reader on `bin/site-preview` with temporary reader data. Keyboard and simulated touch checks covered the cat, the last repeated picture and a return from the bottom of the grid. Focused JavaScript and Python lint, `bin/site-code-update --check` and `bin/site-validate` passed.
+
+**Limits.** Real stars and essay sources were left alone. The source-copy check exercised generation without saving over a live essay. Visual and physical-device acceptance remain with the author. Publication and deployment are separate decisions.

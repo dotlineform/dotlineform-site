@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+import json
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -24,7 +25,7 @@ from docs_concept_symbols import concept_symbol_fields, read_hexagrams
 from docs_document_identity import doc_updated_date
 from docs_source_model import private_collection_fields
 from docs_subtitles import subtitle_fields
-from docs_workspace_config import DocsWorkspaceConfig
+from docs_workspace_config import DocsWorkspaceConfig, source_control_path
 
 
 class CollectionDocsBuilder(DocsDataBuilder):
@@ -108,6 +109,10 @@ class CollectionDocsBuilder(DocsDataBuilder):
         payload: dict[str, Any] = {"docs": rows}
         if self.collection_id == "concepts" and not self.targeted_build:
             payload["hexagrams"] = read_hexagrams(self.repo_root)
+        if self.collection_id == "themes" and not self.targeted_build:
+            # Exact essay builds merge into the saved edition without reopening it.
+            path = source_control_path(self.collection_config, "selection.json")
+            payload["selection"] = json.loads(path.read_bytes())
         return payload
 
     def saved_collection_metadata(self) -> dict[str, Any]:

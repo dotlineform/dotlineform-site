@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261230-164324-4364df
 title: formlinedot.com
 added_date: "2026-12-30 16:43:24"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 summary: Replace the old Adobe Portfolio destination with an independent one-page site. Start with the reversed mark and let the portfolio disappear into its dot.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
@@ -41,4 +41,4 @@ One site assembles thousands of Works, texts and relationships. The other could 
 
 **Leave open** whether the dot changes on each visit, at an interval or only when touched. Can the visitor ever recover the original image? The page could end there, with no explanation.
 
-**Writing to revisit.** Consider a short Context piece called *dotlineform ↔ formlinedot*. The proposed reverse reading of the [six Themes](Themes_Index.md) follows the same enquiry from experience back towards its instructions, *dream → conditions → vessel → fragment → element → code*. Neither the writing nor the interactive dot needs to hold up the first page.
+**Writing to revisit.** Consider a short Context piece called *dotlineform ↔ formlinedot*. The [six Themes](../deliveries/Themes_Index.md) follow the same enquiry from experience back towards its instructions, *dream → conditions → code → vessel → fragment → element*. Neither the writing nor the interactive dot needs to hold up the first page.

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-12-18"
+last_updated: "2026-12-31"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -58,7 +58,16 @@ Reads preserve saved discovery and document state. Recover missing output throug
 
 Working `manage-manifest.json` has the complete saved rows for an owner. Public `manifest.json` carries eligible reader rows. Both have a root `docs` array. Book management also carries its authored order and private edition/provenance fields. Exact builds merge selected rows into saved metadata. Complete collection builds project all current rows. Media presence contributes `has_thumbnail: true`; the field is otherwise omitted. Context, Themes, Texts and Concepts rows may carry `catalogue_targets` (`work_ids`, `gallery_ids`) for Media View backlinks. Where eligibility changes the target set, a Manage Concept row also carries `public_catalogue_targets`. Public projection uses that set for `catalogue_targets` and omits empty sets and the private field. [Collection builder](../../docs-viewer/build/docs_builder/collection.py) · [Public metadata](../../docs-viewer/services/docs_publication_metadata.py) · [Media View backlink inputs](Catalogue_Media_View.md#what-links-appear)
 
-For [Themes](Collections_And_Books.md#context-and-themes), `catalogue_targets.work_ids` preserves the first appearance of each distinct Work in the essay. Working Links retains this order in the Theme's outgoing references. Source Save passes the generated targets back to the retained Manage report. Public reads the published manifest in the same order. Neither reader needs the essay bodies or individual Work records to display the stacks.
+### Themes edition
+
+The [Themes index](Collections_And_Books.md#context-and-themes) reads a root `selection` beside `docs`. A complete Themes build reads `working/source/collections/themes/selection.json` once. Targeted builds carry the stored edition forward. The two ordered arrays have different purposes.
+
+- `essays` gives each column's stable `doc_id` and ordered `work_ids`. A Work can recur in several places. The current document row supplies the title, cover and reader route.
+- `works` gives each representative's five-digit `work_id`, three-digit `series_id`, saved `title` and individual `theme_ids` (essay document IDs). The title labels thumbnails. The browser counts each matching Work once in list order and requests the wider thumbnails on demand.
+
+Public generation omits the edition when the Themes host is excluded. Otherwise it keeps eligible columns and memberships, dropping Works with no visible membership. The editor's notes stay out of the manifests. `catalogue_targets` still describes actual essay references for backlinks. Adding a picture to the edition alone creates no document link. [Reader implementation](../../docs-viewer/runtime/js/shared/docs-theme-index.js)
+
+### Concepts
 
 Concepts rows and committed Manage records carry two optional fields from source front matter. `concept_symbol` accepts any string, including `""`. Short symbols and their uniqueness are editorial choices. `hexagram_number` accepts an integer from 1 through 64, the Wilhelm–Baynes book number assigned to that essay. The original draw used each number once. Source Save and source generation check the individual document's field types and range. [Concepts collection browsing](Reader_Discovery_And_Return.md#concepts-collection-browsing)
 

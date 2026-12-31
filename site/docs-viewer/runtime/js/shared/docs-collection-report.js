@@ -155,7 +155,7 @@ function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoad
   registerCollectionNavigationLink(item.link, function () { return collectionSequenceForRow(state, doc.docId); });
   if (catalogueDiscoveryActive(state) || state.starFilterReturn) rememberCollectionLinkFocus(item.link);
   contributeDocRow(state, item, doc);
-  if (doc.themeWorks?.length) appendThemeWorks(state, item.row, doc.themeWorks);
+  state.themeIndex?.appendColumn(item.row, doc);
   rowsNode.appendChild(item.row);
   return item;
 }
@@ -231,25 +231,6 @@ function contributeDocRow(state, item, doc) {
   item.hasLeadingContent = leadingHost.childNodes.length > 0;
   if (item.hasLeadingContent) row.prepend(leadingHost);
   if (trailingHost.childNodes.length) row.appendChild(trailingHost);
-}
-
-function appendThemeWorks(state, column, works) {
-  const stack = document.createElement("div");
-  stack.className = "docsViewerReport__themeWorks";
-  for (const { id, thumbnail } of works) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", "Open " + thumbnail.alt + " in Media View");
-    const image = document.createElement("img");
-    image.alt = "";
-    image.width = image.height = 32;
-    image.loading = "lazy";
-    image.src = thumbnail.src;
-    button.appendChild(image);
-    bindMediaOpen(state, button, { kind: "catalogue-work", id });
-    stack.appendChild(button);
-  }
-  column.appendChild(stack);
 }
 
 function bindMediaOpen(state, button, mediaTarget) {
@@ -573,6 +554,7 @@ function catalogueGalleryActive(state) {
 }
 
 function visibleDocuments(state, discoveryActive) {
+  if (state.themeIndex) return state.themeIndex.order(state.browsingData.rows);
   if (discoveryActive) {
     if (catalogueGalleryActive(state)) return [];
     return state.listDiscovery.selection ??= state.browsingData.project("", COLLECTION_ADDED_SORT).slice(0, CATALOGUE_LIST_SIZE);
@@ -921,6 +903,7 @@ function renderListToolbar(state, docIds) {
       if (state.selectionActive === active) return;
       var wasGallery = catalogueGalleryActive(state);
       state.selectionActive = active;
+      state.themeIndex?.setSelecting(active);
       if (wasGallery !== catalogueGalleryActive(state) && !state.listNeedsRender) {
         renderListProjectionContained(state, "catalogue-gallery-selection");
         if (!active) {
@@ -1150,6 +1133,7 @@ function renderListPage(state) {
     renderDiscoveryColumns(state);
   } else {
     renderRows(state, pageRows, paginate ? "eager" : "lazy", discovery);
+    state.themeIndex?.render(pageRows, state.selectionActive);
   }
   state.selectionControls?.project();
   updateCollectionControls(state, pageIndex);
@@ -1188,6 +1172,7 @@ function captureListControls(state) {
     ...(state.starFilterReturn ? { starFilterReturn: state.starFilterReturn } : {}),
     ...(state.albumList && !state.albumList.hidden ? { albumsOpen: true } : {}),
     ...(state.showHexagrams ? { hexagrams: true } : {}),
+    ...(state.themeIndex ? { themes: state.themeIndex.capture() } : {}),
     ...(state.showPalaceTints === false ? { tints: false } : {}),
     page: state.searchTimer !== null ? 0 : state.pageIndex,
     ...(state.discoveryGrid ? { rollingDiscovery: {
@@ -1252,6 +1237,7 @@ function restoreListControls(state, saved) {
   if (state.albumList?.hidden === Boolean(saved.albumsOpen)) setAlbumsOpen(state, Boolean(saved.albumsOpen));
   if (state.hexagramToggle) setConceptSymbolMode(state, saved.hexagrams === true && Boolean(state.hexagrams));
   if (state.tintToggle) setConceptTints(state, saved.tints !== false);
+  state.themeIndex?.restore(saved.themes);
   restoreListSort(state, saved);
   if (state.paginationControl && typeof saved.pagination === "boolean") {
     state.pagedBrowsing = saved.pagination;
@@ -1754,7 +1740,20 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       cancelCollectionSearch(state);
       if (state.hexagramToggle) state.hexagrams = payload.hexagrams;
       state.browsingData.replace(payload.docs);
-      await resolvePendingThumbnails();
+      if (collectionIdValue === "themes") {
+        state.thumbnailSettingsRead ??= loadCatalogueCollectionThumbnailSettings(context);
+        const [{ createThemeIndex }, settings] = await Promise.all([
+          import("./docs-theme-index.js"), state.thumbnailSettingsRead
+        ]);
+        if (!state.mounted) return false;
+        state.themeIndex ??= createThemeIndex({
+          rows: state.rowsNode, settings, save: remembered.save,
+          bindWork: (button, id) => bindMediaOpen(state, button, { kind: "catalogue-work", id })
+        });
+        state.themeIndex.setEdition(payload.selection);
+      } else {
+        await resolvePendingThumbnails();
+      }
       if (!state.mounted) return false;
       state.gallerySearch = readGallerySearch ? { read: readGallerySearch } : null;
       if (state.albumList && !state.albumList.hidden) setAlbumsOpen(state, true);

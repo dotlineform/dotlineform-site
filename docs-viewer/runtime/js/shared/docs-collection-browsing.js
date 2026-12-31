@@ -149,7 +149,7 @@ function shuffleCollectionRows(rows, seed) {
   }
 }
 
-/** Context and Themes share document labels and numeric title ordering. */
+/** Context and Themes share document labels. */
 export function usesContextList(collectionId) {
   return collectionId === "context" || collectionId === "themes";
 }
@@ -165,7 +165,6 @@ export function usesContextList(collectionId) {
  */
 export function createCollectionPresentation(options) {
   const catalogue = options.collectionId === "catalogue";
-  const themes = options.collectionId === "themes";
   const titleCollator = usesContextList(options.collectionId)
     ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
   const mediaRoot = options.mediaRoot?.replace(/\/+$/, "");
@@ -184,7 +183,6 @@ export function createCollectionPresentation(options) {
       rawTitle: catalogue ? record.title : record.title.trim(),
       authoredThumbnail, hasThumbnail: authoredThumbnail || Boolean(workId), thumbnailSrc: "", workThumbnail: null
     };
-    if (themes) row.themeWorks = [];
     if (options.collectionId === "concepts") row.palaceTile = conceptPalaceTile(record.hexagram_number);
     if (row.authoredThumbnail) {
       if (!mediaRoot) throw new Error("Document thumbnail media is not configured.");
@@ -203,16 +201,10 @@ export function createCollectionPresentation(options) {
   return {
     prepareRecord,
     needsWorkThumbnails(row) {
-      return Boolean(row.workId || (themes && row.record.catalogue_targets?.work_ids.length));
+      return Boolean(row.workId);
     },
     prepareWorkThumbnails(row, settings) {
-      if (themes) {
-        row.themeWorks = row.record.catalogue_targets.work_ids.map(id => ({
-          id, thumbnail: catalogueWorkThumbnail(id, "Work " + id, settings)
-        }));
-      } else {
-        row.workThumbnail = catalogueWorkThumbnail(row.workId, row.title, settings);
-      }
+      row.workThumbnail = catalogueWorkThumbnail(row.workId, row.title, settings);
     },
     clearOrders(sortMode) {
       if (!sortMode || projection?.ordered === orders.get(sortMode)) projection = null;

@@ -252,11 +252,55 @@
 
   & .docsViewerReport__table{
     container: docs-themes / inline-size;
+    --picture-size: clamp(46px, 8cqi, 64px);
   }
 
-  & .docsViewerReport__rows{
+  & .docsViewerReport__table [hidden]{
+    display: none;
+  }
+
+  & .docsViewerReport__rows,
+  & .docsViewerReport__themeFilters{
+    display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    row-gap: 1.625rem;
+    gap: 1.25rem 4px;
+  }
+
+  & .docsViewerReport__table button{
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  & .docsViewerReport__table button:disabled{
+    opacity: .55;
+    cursor: default;
+  }
+
+  & .docsViewerReport__themeSwitch{
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 1.35rem;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 9px;
+    background: var(--docs-viewer-panel-2);
+    font-size: var(--docs-viewer-font-small);
+
+    & button{
+      padding: .38rem .85rem;
+      min-height: 32px;
+      border-radius: 7px;
+      color: var(--docs-viewer-muted);
+    }
+
+    & button[aria-pressed="true"]{
+      background: var(--docs-viewer-text);
+      color: var(--docs-viewer-panel);
+    }
   }
 
   & .docsViewerReport__empty{
@@ -267,7 +311,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: .55rem;
     padding: 0;
   }
 
@@ -282,52 +326,128 @@
   }
 
   & .docsViewerReport__collectionButton:focus-visible,
-  & .docsViewerReport__themeWorks button:focus-visible{
+  & .docsViewerReport__table button:focus-visible{
     outline: 2px solid var(--docs-viewer-focus-ring);
     outline-offset: 2px;
   }
 
-  & .docsViewerReport__documentThumbnail{
+  & .docsViewerReport__documentThumbnail,
+  & .docsViewerReport__themePicture img{
     flex: none;
-    width: min(96px, 100% - 12px);
-    height: auto;
+    width: var(--picture-size);
+    height: var(--picture-size);
+    object-fit: cover;
     border-radius: 50%;
+    background-color: var(--docs-viewer-panel-2);
   }
 
-  & .docsViewerReport__themeWorks{
+  & .docsViewerReport__themeWorks,
+  & .docsViewerReport__themeGrid{
     display: grid;
+    justify-items: center;
 
     & button{
       display: grid;
       place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      cursor: pointer;
+      width: calc(var(--picture-size) + 10px);
+      aspect-ratio: 1;
+      border-radius: 50%;
     }
 
-    & img{
-      border-radius: 3px;
+    & button:hover img,
+    & button.is-related img{
+      outline: 2px solid var(--docs-viewer-text);
+      outline-offset: 3px;
+    }
+  }
+
+  & .docsViewerReport__themeGrid{
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--picture-size) + 10px), 1fr));
+    row-gap: 3px;
+  }
+
+  & .docsViewerReport__table .docsViewerReport__themeMore,
+  & .docsViewerReport__table .docsViewerReport__themeReset{
+    min-height: 36px;
+    padding-inline: .4rem;
+    font-size: var(--docs-viewer-font-small);
+    white-space: nowrap;
+  }
+
+  & .docsViewerReport__themeMore::after{
+    content: "›";
+    margin-left: .36em;
+  }
+
+  & .docsViewerReport__themeMore:hover,
+  & .docsViewerReport__themeReset,
+  & .docsViewerReport__themeFilter:hover .docsViewerReport__themeName,
+  & .docsViewerReport__themeFilter[aria-pressed="true"] .docsViewerReport__themeName{
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+
+  & .docsViewerReport__themeCaption{
+    min-height: 1.5em;
+    margin-top: .6rem;
+    color: var(--docs-viewer-muted);
+    font-size: var(--docs-viewer-font-small);
+    text-align: center;
+  }
+
+  & .docsViewerReport__themeFilter{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+    overflow-wrap: anywhere;
+
+    & .docsViewerReport__documentThumbnail{
+      margin-bottom: 4px;
     }
 
-    & button:hover img{
-      outline: 1px solid var(--docs-viewer-muted);
-      outline-offset: 2px;
+    &[aria-pressed="true"] .docsViewerReport__documentThumbnail{
+      outline: 2px solid var(--docs-viewer-text);
+      outline-offset: 3px;
     }
+  }
+
+  & .docsViewerReport__themeCount,
+  & .docsViewerReport__themeHint{
+    font-size: var(--docs-viewer-font-small);
+    color: var(--docs-viewer-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .docsViewerReport__themeBand{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 1rem 0 .6rem;
+    padding-top: .6rem;
+    border-top: 1px solid var(--docs-viewer-border);
+    min-height: 36px;
+
+    & .docsViewerReport__themeResult{ margin-inline-end: auto; }
   }
 }
 
-@container docs-themes (width < 27rem){
-  .docsViewerReport[data-report-collection="themes"] .docsViewerReport__rows{
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@container docs-themes (width < 32rem){
+  .docsViewerReport[data-report-collection="themes"]{
+    & .docsViewerReport__rows,
+    & .docsViewerReport__themeFilters{
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      font-size: var(--docs-viewer-font-small);
+    }
+
+    & .docsViewerReport__themeHint{ order: 1; width: 100%; }
   }
 }
 
-@container docs-themes (27rem <= width < 34rem) or (width < 19rem){
-  .docsViewerReport[data-report-collection="themes"] .docsViewerReport__rows{
-    font-size: var(--docs-viewer-font-caption);
+@media (pointer: coarse){
+  .docsViewerReport[data-report-collection="themes"] .docsViewerReport__table button{
+    min-height: 44px;
   }
 }
 

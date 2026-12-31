@@ -13,6 +13,23 @@ from docs_subtitles import SUBTITLE_FIELDS
 from docs_workspace_config import DocsStageConfig, generated_documents_path, is_curated_book
 
 
+def public_theme_selection(selection: dict[str, Any], eligible: set[str]) -> dict[str, Any]:
+    """Keep edition order and only the Work memberships of reader-visible essays."""
+    essays = [
+        {"doc_id": essay["doc_id"], "work_ids": essay["work_ids"]}
+        for essay in selection["essays"] if essay["doc_id"] in eligible
+    ]
+    works = []
+    for work in selection["works"]:
+        themes = [doc_id for doc_id in work["theme_ids"] if doc_id in eligible]
+        if themes:
+            works.append({
+                "work_id": work["work_id"], "series_id": work["series_id"],
+                "title": work["title"], "theme_ids": themes,
+            })
+    return {"essays": essays, "works": works}
+
+
 def tree_ids(rows: list[dict[str, Any]]) -> set[str]:
     result: set[str] = set()
     for row in rows:
@@ -136,6 +153,8 @@ class PublicMetadata:
         if collection == "concepts" and owner.report_host_doc_id in self.membership(""):
             fields += CONCEPT_SYMBOL_FIELDS
             payload["hexagrams"] = manifest["hexagrams"]
+        if collection == "themes" and owner.report_host_doc_id in self.membership(""):
+            payload["selection"] = public_theme_selection(manifest["selection"], selected)
         for row in manifest["docs"]:
             if row["doc_id"] not in selected:
                 continue

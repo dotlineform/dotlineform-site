@@ -754,7 +754,7 @@ def document_source_path(config: DocsStageConfig | DocsCollectionConfig) -> Path
     return source_container_path(config) / config.source.documents_path
 
 
-def source_control_path(config: DocsStageConfig, filename: str) -> Path:
+def source_control_path(config: DocsStageConfig | DocsCollectionConfig, filename: str) -> Path:
     """Resolve an owned control filename at the source root without symlink traversal.
 
     Callers supply their fixed filename; document bodies remain in documents/.
