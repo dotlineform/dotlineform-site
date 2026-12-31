@@ -310,8 +310,7 @@
       height: 100%;
       border-radius: 0;
       background: var(--docs-viewer-theme-empty-form);
-      mask-image: url("../masks/moments-forms.webp");
-      mask-mode: luminance;
+      mask-image: url("../masks/moments-forms.webp?v=alpha-1");
       mask-repeat: no-repeat;
       mask-size: calc(100% * 1600 / 175);
       mask-position: calc((100 + 175 * var(--form-column)) * 100% / 1425)
