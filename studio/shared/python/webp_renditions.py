@@ -4,10 +4,26 @@ from pathlib import Path
 import subprocess
 
 
-def encode_webp(source: Path, destination: Path, variant: str, size: int, encoding: dict) -> None:
+def validate_thumbnail_crop(crop: object) -> None:
+    """Pan is a fraction of the available travel on each axis. Side is relative to the shorter edge."""
+    if crop is None:
+        return
+    if (not isinstance(crop, dict) or set(crop) != {"x", "y", "side"}
+            or any(type(v) not in (int, float) or not 0 <= v <= 1 for v in crop.values())
+            or crop["side"] < 0.125):
+        raise ValueError("Choose a thumbnail position between 0 and 1 and zoom between 1× and 8×")
+
+
+def encode_webp(source: Path, destination: Path, variant: str, size: int, encoding: dict, *,
+                thumbnail_crop: dict | None = None) -> None:
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
                "-i", str(source), "-map_metadata", "-1"]
-    if variant == "thumb":
+    if variant == "thumb" and thumbnail_crop is not None:
+        # FFmpeg applies orientation before the filters. Crop before scaling to keep fine detail.
+        crop = (f"crop=w='max(1,round(min(iw,ih)*{thumbnail_crop['side']}))':h=ow:"
+                f"x='round((iw-ow)*{thumbnail_crop['x']})':y='round((ih-oh)*{thumbnail_crop['y']})':exact=1")
+        command.extend(["-vf", f"{crop},scale={size}:{size}:flags=lanczos+accurate_rnd,format=yuv420p|yuva420p"])
+    elif variant == "thumb":
         scale = f"scale='if(gt(iw,ih),-1,{size})':'if(gt(iw,ih),{size},-1)':flags=lanczos+accurate_rnd"
         command.extend(["-vf", f"{scale},format=yuv420p|yuva420p,crop={size}:{size}"])
     elif variant == "primary":

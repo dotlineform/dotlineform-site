@@ -1,6 +1,6 @@
 # Image Catalogue help
 
-[Files and previews](#files-and-previews) · [Import](#import) · [Resolution](#resolution) · [Edit an original](#edit-an-original) · [Duplicate](#duplicate) · [Organise](#organise) · [Use in a document](#use-in-a-document) · [Delete](#delete)
+[Files and previews](#files-and-previews) · [Import](#import) · [Resolution](#resolution) · [Edit a thumbnail](#edit-a-thumbnail) · [Edit an original](#edit-an-original) · [Duplicate](#duplicate) · [Organise](#organise) · [Use in a document](#use-in-a-document) · [Delete](#delete)
 
 **Edited a file but still see the old picture?** Select the image and choose **Prepare image…** to refresh the preview and update every saved use. If only one copy should change, [duplicate the image](#duplicate) before editing.
 
@@ -28,6 +28,19 @@ The usual WebP widths are 800, 1200 and 1600 pixels. Preparation never enlarges 
 Some older entries still have an 800-pixel WebP even if the original is smaller. Preparing the image again uses the current original. There’s no need to enlarge it to match an old preview.
 
 [When to prepare a full-resolution WebP](../recipes/When_To_Preserve_Original_Resolution.md) compares the files produced with the box ticked and unticked for a 4032 × 3024 photograph.
+
+## Edit a thumbnail
+
+Select a picture and choose **Edit thumbnail…**, or right-click its row. Drag the picture under the square and adjust **Zoom**. You can also focus the picture and use the arrow keys. Hold Shift for larger steps. The small square shows the result.
+
+**Apply** saves one framing for this picture. **Cancel** discards the edit. Choose **Reset** then **Apply** to return to the automatic centre crop.
+
+- For a raster image, **Apply** updates its square previews in documents. Editing needs a managed original. The original and larger pictures stay intact.
+- For an SVG, **Apply** saves just the framing for the catalogue and cover picker. You can use the prepared SVG even without a separate original. Diagrams in the text still show the whole drawing, even at thumbnail width.
+
+**Prepare image…** keeps the framing. **Re-import…** and **Replace** start again with the centre crop. If you’ve edited the original in place, prepare it first so the preview matches it.
+
+For a document cover, open **Document actions → Thumb → Image Catalogue**. Choose the picture and apply it, even if the document has no images. For an SVG, this is when Manage makes a single WebP for both light and dark views. Each cover keeps a separate copy. To update it after reframing, choose the picture again and apply it. **From this document** and **From file** keep their automatic framing.
 
 ## Edit an original
 

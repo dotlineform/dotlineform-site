@@ -1674,13 +1674,29 @@ html:has(.docsViewer[data-image-catalogue]){
   margin-bottom: 0.2rem;
 }
 
-.imageCatalogue__list img{
-  width: 100%;
+.imageCatalogue__list button > img,
+.imageCatalogue__list .imageCatalogue__square{
+  width: 3.15rem;
   height: 3.15rem;
+  justify-self: center;
   object-fit: contain;
   background: var(--docs-viewer-panel);
   border: 1px solid var(--docs-viewer-border);
   border-radius: 0.25rem;
+}
+
+.imageCatalogue__square{
+  display: block;
+  overflow: hidden;
+  width: 64px;
+  aspect-ratio: 1;
+}
+
+.imageCatalogue__square > img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .imageCatalogue__list small,

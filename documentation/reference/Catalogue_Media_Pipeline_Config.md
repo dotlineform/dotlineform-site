@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260331-154730-b019e0
 title: Catalogue Media Pipeline Config
 added_date: "2026-03-31 15:47:30"
-last_updated: "2026-12-13"
+last_updated: "2026-12-31"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -22,17 +22,17 @@ Studio accepts `.tif` and `.tiff` as Work image sources. For a file you can use 
 
 Normal Save calls `catalogue_build_media.py` to prepare the selected original's configured renditions in temporary files. `catalogue_output_media.py` supplies Projects staging as the destination and the current flag-selected staging/Working bytes for comparison. `catalogue_media_version.py` commits the prepared bytes, dimensions, version and flags through the transaction owner.
 
-The editor reads staged bytes when `image_staged` or the download's `staged` flag is true. Refresh hands those exact selected bytes to Working, clears flags and removes the copied staging files. Regenerate and Publish carry the completed version and selection onward. [Save trace](Catalogue_Services.md#follow-a-work-save-and-refresh) · [Media/version lifecycle](Catalogue_Save_And_Refresh.md#work-media-authoring)
+The editor reads the staged image set when `image_staged` is true, or just the staged square when `thumbnail_staged` is true. Each download has its own `staged` flag. Refresh hands those exact selected bytes to Working, clears flags and removes the copied staging files. Regenerate and Publish carry the completed version and selection onward. [Save trace](Catalogue_Services.md#follow-a-work-save-and-refresh) · [Media/version lifecycle](Catalogue_Save_And_Refresh.md#work-media-authoring)
 
 `variants.primary.widths` supplies the primary widths for generation, the reader policy and media transfer. The checked widths are 800, 1200 and 1600 px, with a 96 px thumbnail and WebP encoding. Catalogue Save, Studio’s derivative utility and Docs raster intake call the [shared WebP encoder](../../studio/shared/python/webp_renditions.py) with these settings. Each workflow owns its file selection, destinations and publication. A change to variants can affect generation, filenames, browser references and public transfers, so trace those owners together.
 
 ## Thumbnail Colour Conversion
 
-The thumbnail encoder uses Lanczos scaling with accurate rounding to keep grayscale artwork neutral at 96 px. It selects `yuv420p|yuva420p` before the square crop to preserve transparency and avoid the green cast previously observed on colour artwork. To regenerate an existing Work thumbnail, confirm the original with **Choose image** and **Save**. **Refresh Catalogue** hands the prepared image to Working. [Shared encoder](../../studio/shared/python/webp_renditions.py) · [Colour thumbnail diagnosis](../deliveries/Studio_And_Catalogue_Ownership_Review.md#thumbnail-colour-diagnosis)
+The thumbnail encoder uses Lanczos scaling with accurate rounding and selects `yuv420p|yuva420p` to preserve transparency and keep greys neutral at 96 px. Automatic framing crops the centre after scaling. For a saved [custom square](Catalogue_Source_Model.md), FFmpeg crops the original before scaling to preserve detail. Studio and Docs Image Catalogue share this encoder and the [browser editor](../../shared/frontend/js/thumbnail-crop.js). [Shared encoder](../../studio/shared/python/webp_renditions.py) · [Colour thumbnail diagnosis](../deliveries/Studio_And_Catalogue_Ownership_Review.md#thumbnail-colour-diagnosis)
 
 ## Derivative Builder
 
-The standalone utility prepares derivatives from staged inputs for explicit maintenance.
+The standalone utility prepares derivatives from staged inputs for explicit maintenance. When writing selected five-digit Work files it reads the Works map once and applies each saved crop to the matching thumbnail.
 
 ```bash
 python3 studio/services/media/make_srcset_images.py INPUT_DIR OUTPUT_DIR JOBS

@@ -1,4 +1,6 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
+import { editThumbnail, showThumbnailCrop } from "/shared/frontend/js/thumbnail-crop.js";
+import { buildWorkPrimaryPreview } from "./catalogue-media-preview.js";
 import { createStudioIcon } from "./studio-icon.js";
 import { openWorkPaperSizes } from "./catalogue-work-editor-modals.js";
 import { createWorkGalleryPicker, renderWorkGalleryPicker, setWorkGalleryPickerAvailability } from "./catalogue-work-gallery-picker.js";
@@ -295,6 +297,7 @@ function renderMediaSourceField(field, fieldsNode, state, options) {
     }
     const storedSourceId = nextSourceId === config.defaultSourceId ? "" : nextSourceId;
     state.draft.media_source_id = storedSourceId;
+    state.draft.thumbnail_crop = null;
     clearWorkImagePreview(state);
     clearAutomaticWorkDimensions(state);
     state.regenerateImage = false;
@@ -399,6 +402,24 @@ function renderProjectMediaDisplayField(field, fieldsNode, state, options) {
     });
     control.appendChild(button);
     state.projectMediaChooseButton = button;
+    const crop = document.createElement("button");
+    crop.type = "button";
+    crop.className = "thumbnailCropButton";
+    crop.setAttribute("aria-label", "Edit thumbnail…");
+    crop.title = "Edit thumbnail…";
+    const preview = document.createElement("img");
+    preview.alt = "";
+    crop.append(preview);
+    crop.addEventListener("click", async () => {
+      const choice = await editThumbnail({
+        src: crop.dataset.source, crop: state.draft.thumbnail_crop, circle: true
+      });
+      if (!choice) return;
+      state.draft.thumbnail_crop = choice.crop;
+      notifyStateChange(options);
+    });
+    control.append(crop);
+    state.thumbnailCropButton = crop;
   }
 
   if (isMediaSource) {
@@ -665,6 +686,20 @@ export function setModeFieldAvailability(state) {
   }
   if (state.projectMediaChooseButton) {
     state.projectMediaChooseButton.disabled = state.mode === "bulk" || state.isSaving || state.isBuilding || state.isDeleting;
+    const crop = state.thumbnailCropButton;
+    const record = state.currentRecord;
+    const primary = state.imagePreview || !record ? null : buildWorkPrimaryPreview(state.mediaConfig, record.work_id, {
+      mediaVersion: record.media_version, imageStaged: record.image_staged
+    });
+    const src = state.imagePreview?.url || primary?.src;
+    crop.hidden = isBulk || Boolean(state.pendingWorkBatch) || !state.draft.project_filename || !src;
+    crop.disabled = busy;
+    if (!crop.hidden) {
+      crop.dataset.source = primary?.fullSrc || src;
+      const image = crop.firstChild;
+      if (image.getAttribute("src") !== src) image.src = src;
+      showThumbnailCrop(image, state.draft.thumbnail_crop);
+    }
   }
   for (const [key, controls] of state.sourceControls) {
     const other = key === "video_source" ? "audio_source" : "video_source";

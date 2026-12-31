@@ -99,11 +99,16 @@ function applyProjectMediaSelection(state, selection, options = {}) {
   state.pendingWorkBatch = null;
   state.pendingSourceFolder = null;
   state.regenerateImage = true;
+  const sourceId = selection.media_source_id === state.workMediaSourceConfig.defaultMediaSourceId ? "" : selection.media_source_id;
+  if (state.draft.media_source_id !== sourceId ||
+      ["project_folder", "project_subfolder", "project_filename"].some(key => state.draft[key] !== (selection[key] ?? ""))) {
+    state.draft.thumbnail_crop = null;
+  }
   if (state.mode === "new" && !state.draft.work_id) {
     state.draft.work_id = state.nextSuggestedWorkId;
     state.searchNode.value = state.draft.work_id;
   }
-  setDraftField(state, "media_source_id", selection.media_source_id === state.workMediaSourceConfig.defaultMediaSourceId ? "" : selection.media_source_id, options);
+  setDraftField(state, "media_source_id", sourceId, options);
   setDraftField(state, "project_folder", selection.project_folder, options);
   setDraftField(state, "project_subfolder", selection.project_subfolder, options);
   setDraftField(state, "project_filename", selection.project_filename, options);

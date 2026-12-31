@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Iterable
 
-from studio.services.catalogue.catalogue_pending_state import load_pending_queue, pending_path, persist_pending_queue
+from studio.services.catalogue.catalogue_pending_state import load_pending_queue, merge_image_selection, pending_path, persist_pending_queue
 from studio.services.catalogue.catalogue_playback_selections import merge_playback_changes, prior_current_selection
 from studio.services.catalogue.catalogue_shared_changes import SHARED_FIELDS, merge_shared_changes, public_shared_outputs
 from docs_workspace_config import DocsWorkspaceConfig
@@ -41,12 +41,12 @@ def merge_completed_work_selections(
 ) -> None:
     """Merge known completed effects into carried state without rereads or audits."""
     for family, work_id, selection, download_names in completed:
-        record = {key: value for key, value in selection.items() if key != "refreshed"}
+        record = {key: value for key, value in selection.items() if key not in {"refreshed", "thumbnail_only"}}
         if family == "current_works":
             prior = prior_current_selection(pending, work_id)
             record.update(
                 metadata=record["metadata"] or prior.get("metadata", False),
-                image=record["image"] or prior.get("image", False),
+                **merge_image_selection(prior, selection),
                 file_names=sorted((set(record["file_names"]) | set(prior.get("file_names", []))) & download_names),
             )
             merge_playback_changes(prior, record)

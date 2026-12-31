@@ -172,7 +172,7 @@ export function createWorkSeriesBrowser(state, elements, options) {
       })
       .map(record => {
         const preview = buildWorkThumbPreview(state.mediaConfig, record.work_id, {
-          mediaVersion: record.media_version, imageStaged: record.image_staged
+          mediaVersion: record.media_version, imageStaged: record.thumbnail_staged
         });
         const position = music ? record.track_ids?.[browseTarget.id] : undefined;
         return {

@@ -52,6 +52,7 @@ IMAGE_RENAME_PATH = "/docs/image-catalogue/rename"
 IMAGE_DUPLICATE_PATH = "/docs/image-catalogue/duplicate"
 IMAGE_ATTACH_PATH = "/docs/image-catalogue/attach-original"
 IMAGE_PREPARE_PATH = "/docs/image-catalogue/prepare"
+IMAGE_THUMBNAIL_PATH = "/docs/image-catalogue/thumbnail"
 SOURCE_MEDIA_PREPARE_PATH = "/docs/source/media"
 SET_DRAFT_PATH = "/docs/set-draft"
 SET_SELECTED_PATH = "/docs/set-selected"
@@ -134,6 +135,7 @@ POST_PATHS = (
     IMAGE_DUPLICATE_PATH,
     IMAGE_ATTACH_PATH,
     IMAGE_PREPARE_PATH,
+    IMAGE_THUMBNAIL_PATH,
     SOURCE_MEDIA_PREPARE_PATH,
     SET_DRAFT_PATH,
     SET_SELECTED_PATH,

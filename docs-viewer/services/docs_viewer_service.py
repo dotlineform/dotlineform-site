@@ -87,6 +87,8 @@ RUNTIME_STATIC_ROUTES = (
 SHARED_STATIC_ROUTES = {
     "/shared/frontend/js/catalogue-gallery-order.js": Path("shared/frontend/js/catalogue-gallery-order.js"),
     "/shared/frontend/js/search-field.js": Path("shared/frontend/js/search-field.js"),
+    "/shared/frontend/js/thumbnail-crop.js": Path("shared/frontend/js/thumbnail-crop.js"),
+    "/shared/frontend/css/thumbnail-crop.css": Path("shared/frontend/css/thumbnail-crop.css"),
     "/shared/frontend/css/search-field.css": Path("shared/frontend/css/search-field.css"),
     "/docs-viewer/runtime/js/shared-frontend/folder-picker.js": Path(
         "shared/frontend/js/folder-picker.js"

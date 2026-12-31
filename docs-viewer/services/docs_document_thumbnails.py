@@ -9,6 +9,8 @@ from typing import Any
 from docs_catalogue_media import read_catalogue_media_config
 from docs_document_identity import is_document_id
 from docs_document_images import document_thumbnail_path, supports_document_thumbnail, thumbnail_work_path
+from docs_image_catalogue import preview_file, read_image_index
+from docs_image_renditions import rendition_names
 from docs_json_files import load_json_object
 from docs_management_document_target import committed_document_record, normalize_managed_document_target
 from docs_publication_paths import confined, document_path, shared_path
@@ -73,15 +75,15 @@ def read_thumbnail_work(repo_root: Path, target: dict[str, str]) -> dict[str, An
 
 
 def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, Any]:
-    """Save submitted image pixels, copy a Work thumbnail, or delete with work_id=null.
+    """Save submitted pixels, copy either catalogue's square, or delete with work_id=null.
 
     Source, dates, tokens and relationships are untouched. Saved generated
     metadata owns document/public membership; existing queued body-media writes
-    survive this thumbnail-only operation. Only a Catalogue choice retains its ID.
+    survive this thumbnail-only operation. Only a Work choice retains its ID.
     """
     target_fields = {"collection", "doc_id"}
-    if set(body) not in (target_fields | {"work_id"}, target_fields | {"image_png"}):
-        raise ValueError("Thumb requires collection and doc_id with either work_id (null to delete) or image_png")
+    if set(body) not in (target_fields | {"work_id"}, target_fields | {"image_png"}, target_fields | {"image_stem"}):
+        raise ValueError("Choose one thumbnail source or supply work_id=null to delete")
     target = normalize_managed_document_target({key: body[key] for key in ("collection", "doc_id")})
     collection, doc_id = target["collection"], target["doc_id"]
     if "image_png" in body and not isinstance(body["image_png"], str):
@@ -93,6 +95,15 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
     workspace = load_docs_workspace_config(repo_root)
     working = select_workspace_stage(workspace, "working")
     require_document_authoring(working)
+    square = None
+    if "image_stem" in body:
+        stem = body["image_stem"]
+        images = read_image_index(confined(workspace.image_catalogue.path, "images.json"))
+        image = images.get(stem) if isinstance(stem, str) else None
+        if not image or "raster" not in image:
+            raise ValueError("Choose a prepared raster thumbnail from Image Catalogue")
+        _, filename, _ = rendition_names(image["filename"], image["raster"])
+        square = preview_file(workspace, filename)
     owner = _thumbnail_owner(working, collection)
     root = owner.generated.documents.location.path
     by_id_path = confined(root, Path("by-id") / f"{doc_id}.json")
@@ -107,13 +118,15 @@ def set_document_thumbnail(repo_root: Path, body: dict[str, Any]) -> dict[str, A
     pending = read_queue(workspace)
     thumbnail = document_thumbnail_path(owner, doc_id)
     work_path = thumbnail_work_path(owner, doc_id)
-    present = work_id is not None or image_png is not None
+    present = work_id is not None or image_png is not None or square is not None
     phase = "thumbnail input"
     completed: list[str] = []
     try:
         if present:
             if image_png is not None:
                 data = _document_image_thumbnail(image_png)
+            elif square is not None:
+                data = square.read_bytes()
             else:
                 policy = read_catalogue_media_config(repo_root, workspace=workspace.catalogue.working)
                 rendition = policy["thumbnails"]

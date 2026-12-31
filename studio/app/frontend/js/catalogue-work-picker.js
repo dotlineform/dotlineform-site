@@ -53,7 +53,7 @@ function buildGalleryRow(state, work, galleryId, selected) {
 
 function appendWorkDetails(row, state, work) {
   const thumb = buildWorkThumbPreview(state.mediaConfig, work.work_id, {
-    mediaVersion: work.media_version, imageStaged: work.image_staged
+    mediaVersion: work.media_version, imageStaged: work.thumbnail_staged
   });
   const frame = document.createElement("span");
   frame.className = "catalogueGalleryWorks__thumb";

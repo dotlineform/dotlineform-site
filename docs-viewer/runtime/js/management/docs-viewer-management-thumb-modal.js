@@ -1,10 +1,12 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
+import { showThumbnailCrop } from "/shared/frontend/js/thumbnail-crop.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
-import { readCatalogueMediaTargets, readManagedThumbWork, setManagedDocThumbnail } from "./docs-viewer-management-client.js";
+import { imagePreviewUrl, readCatalogueMediaTargets, readManagedThumbWork, setManagedDocThumbnail } from "./docs-viewer-management-client.js";
 import { createCatalogueTargetPickerList } from "./source-editor/catalogue-target-picker.js";
 import { collectCatalogueMediaTargetMatches, loadCatalogueMediaTargets } from "./source-editor/catalogue-media-targets.js";
 import { requestUrl } from "../shared/docs-viewer-asset-url.js";
 import { catalogueWorkThumbnail } from "../shared/docs-viewer-catalogue-media.js";
+import { imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
 
 const THUMBNAIL_MAX_SHORT_EDGE = 128;
 const THUMBNAIL_MAX_LONG_EDGE = 800;
@@ -33,22 +35,29 @@ function imageChoices(images) {
     }).join("") + '</fieldset>';
 }
 
-async function thumbnailPixels(image) {
+async function thumbnailPixels(image, svg = null) {
   try {
     image.loading = "eager";
     await image.decode();
     const { naturalWidth: width, naturalHeight: height } = image;
-    const scale = Math.min(
-      1,
-      THUMBNAIL_MAX_SHORT_EDGE / Math.min(width, height),
-      THUMBNAIL_MAX_LONG_EDGE / Math.max(width, height)
-    );
     const canvas = image.ownerDocument.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(width * scale));
-    canvas.height = Math.max(1, Math.round(height * scale));
-    const context = canvas.getContext("2d");
-    context.imageSmoothingQuality = "high";
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    if (svg) {
+      // Size and position the whole vector under the canvas, like the editor's frame.
+      // A viewBox-only SVG has no fixed pixel grid for a drawImage source rectangle.
+      canvas.width = canvas.height = 96;
+      const { x, y, side } = svg.thumbnail_crop ?? { x: 0.5, y: 0.5, side: 1 };
+      const scale = canvas.width / (Math.min(width, height) * side);
+      canvas.getContext("2d").drawImage(image, (canvas.width - width * scale) * x,
+        (canvas.height - height * scale) * y, width * scale, height * scale);
+    } else {
+      const scale = Math.min(1, THUMBNAIL_MAX_SHORT_EDGE / Math.min(width, height),
+        THUMBNAIL_MAX_LONG_EDGE / Math.max(width, height));
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      const context = canvas.getContext("2d");
+      context.imageSmoothingQuality = "high";
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    }
     return canvas.toDataURL("image/png").split(",")[1];
   } catch (error) {
     throw new Error("Could not prepare the selected image: " + error.message, { cause: error });
@@ -69,7 +78,7 @@ async function thumbnailFilePixels(file, document) {
   }
 }
 
-/** Choose independent artwork from the rendered document, a local file or Catalogue Works.
+/** Choose independent artwork from the rendered document, a local file or either catalogue.
  * @param {Object} options
  * @param {HTMLElement} options.root Management modal owner.
  * @param {{collection: string, doc_id: string}} options.target Exact authored document.
@@ -106,7 +115,12 @@ export function openDocumentThumbModal(options) {
       + '<select class="docsViewer__fieldInput" data-role="thumb-source">'
       + '<option value="document"' + (showDocument ? ' selected' : '') + '>From this document</option>'
       + '<option value="file">From file</option>'
-      + '<option value="catalogue"' + (showDocument ? '' : ' selected') + '>Catalogue Works</option></select></label>'
+      + '<option value="catalogue"' + (showDocument ? '' : ' selected') + '>Catalogue Works</option>'
+      + '<option value="images">Image Catalogue</option></select></label>'
+      + '<div data-role="thumb-images" hidden><div class="docsViewerThumb__current">'
+      + '<span class="imageCatalogue__square" hidden><img alt="Selected thumbnail"></span>'
+      + '<p class="muted small" role="status"></p></div>'
+      + '<div class="imageCatalogue__rail imageCatalogue__picker">' + imageListHtml + '</div></div>'
       + '<div data-role="thumb-document"' + (showDocument ? '' : ' hidden') + '>' + imageChoices(images) + '</div>'
       + '<div data-role="thumb-file" hidden>'
       + '<label class="docsViewer__field"><span class="docsViewer__fieldLabel">Image file</span>'
@@ -140,6 +154,7 @@ export function openDocumentThumbModal(options) {
       const previewImage = filePreview.querySelector("img");
       const fileStatus = fileChoices.querySelector('[data-role="thumb-file-status"]');
       const catalogueChoices = api.host.querySelector('[data-role="thumb-catalogue"]');
+      const imageChoicesPanel = api.host.querySelector('[data-role="thumb-images"]');
       const search = api.host.querySelector('[data-role="thumb-search"]');
       const results = api.host.querySelector('[data-role="thumb-results"]');
       const count = catalogueChoices.querySelector("[data-count]");
@@ -161,15 +176,47 @@ export function openDocumentThumbModal(options) {
       function projectSelection() {
         if (form.dataset.busy) return;
         if (source.value === "document") primary.disabled = !documentChoices.querySelector('input:checked');
+        else if (source.value === "images") primary.disabled = !state.imageStem;
         else if (source.value === "file") primary.disabled = !state.filePixels;
         else primary.disabled = !state.work;
+      }
+      async function loadImages() {
+        if (state.imagesRequested) return;
+        state.imagesRequested = true;
+        const message = imageChoicesPanel.querySelector("p");
+        const frame = imageChoicesPanel.querySelector(".imageCatalogue__square");
+        const preview = frame.querySelector("img");
+        message.textContent = "Loading thumbnails…";
+        try {
+          const catalogue = await loadImageCatalogue(options.clientOptions);
+          if (state.disposed) return;
+          const list = mountImageList(imageChoicesPanel, catalogue, { client: options.clientOptions, covers: true }, stem => {
+            state.imageStem = stem;
+            const image = catalogue.images[stem];
+            state.svg = image?.filename.endsWith(".svg") ? image : null;
+            frame.hidden = !stem;
+            if (stem) {
+              preview.src = imagePreviewUrl(options.clientOptions, image.thumbnail);
+              showThumbnailCrop(preview, state.svg?.thumbnail_crop);
+            }
+            message.textContent = stem ? "Copy thumbnail · " + image.display_name : "No matching images.";
+            projectSelection();
+          });
+          list.render();
+        } catch (error) {
+          if (state.disposed) return;
+          state.imagesRequested = false;
+          message.textContent = error.message;
+        }
       }
       source.addEventListener("change", () => {
         documentChoices.hidden = source.value !== "document";
         fileChoices.hidden = source.value !== "file";
         catalogueChoices.hidden = source.value !== "catalogue";
+        imageChoicesPanel.hidden = source.value !== "images";
         projectSelection();
         if (source.value === "catalogue") loadCatalogue();
+        if (source.value === "images") loadImages();
       });
       documentChoices.addEventListener("change", projectSelection);
       fileInput.addEventListener("change", async () => {
@@ -197,6 +244,7 @@ export function openDocumentThumbModal(options) {
       });
       form.addEventListener("docs-viewer-modal-busy-change", (event) => {
         catalogueChoices.inert = event.detail.busy;
+        imageChoicesPanel.inert = event.detail.busy;
         clearButton.disabled = event.detail.busy;
         if (!event.detail.busy) {
           if (state.works) search.disabled = false;
@@ -268,6 +316,11 @@ export function openDocumentThumbModal(options) {
     },
     async onSubmit(api) {
       const source = api.host.querySelector('[data-role="thumb-source"]').value;
+      if (source === "images") {
+        if (!state.svg) return save({ image_stem: state.imageStem });
+        const preview = api.host.querySelector('[data-role="thumb-images"] .docsViewerThumb__current img');
+        return save({ image_png: await thumbnailPixels(preview, state.svg) });
+      }
       if (source === "catalogue") {
         return save({ work_id: state.work.targetId });
       }

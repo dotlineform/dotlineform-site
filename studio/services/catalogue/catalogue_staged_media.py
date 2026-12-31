@@ -54,14 +54,15 @@ def work_image_paths(
     return work_rendition_paths(work_id, assets, config=config)
 
 
-def work_rendition_paths(work_id: str, assets: Any, *, config: Mapping[str, Any]) -> list[Path]:
+def work_rendition_paths(work_id: str, assets: Any, *, config: Mapping[str, Any],
+                         thumbnail_only: bool = False) -> list[Path]:
     """Derive confined paths using the supplied identity and operation's media policy."""
+    variants = [(assets.work_thumbnails, config["variants"]["thumb"], "sizes")]
+    if not thumbnail_only:
+        variants.insert(0, (assets.work_primary, config["variants"]["primary"], "widths"))
     return [
         location_child(family, Path(f"{work_id}-{policy['suffix']}-{size}.{config['encoding']['format']}")).path
-        for family, policy, sizes in (
-            (assets.work_primary, config["variants"]["primary"], "widths"),
-            (assets.work_thumbnails, config["variants"]["thumb"], "sizes"),
-        )
+        for family, policy, sizes in variants
         for size in policy[sizes]
     ]
 

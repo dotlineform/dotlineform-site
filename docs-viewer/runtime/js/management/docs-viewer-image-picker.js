@@ -1,4 +1,5 @@
 import { imagePreviewUrl, readImageCatalogue } from "./docs-viewer-management-client.js";
+import { showThumbnailCrop } from "/shared/frontend/js/thumbnail-crop.js";
 import { addCollectionFilters, mountImageMenu } from "./docs-viewer-image-collections.js";
 import { escapeHtml, openDocsViewerManagementModal } from "./docs-viewer-management-modal-shell.js";
 
@@ -43,7 +44,7 @@ export const imageListHtml = `
   <div class="imageCatalogue__collections docsViewerReport__collectionFilters" role="group" aria-label="Filter images by collection"></div>
   <div class="imageCatalogue__list" aria-label="Images" role="group"></div>`;
 
-export function mountImageList(host, catalogue, { client, multiple = false, actions, selection = [] }, onSelect) {
+export function mountImageList(host, catalogue, { client, multiple = false, actions, covers = false, selection = [] }, onSelect) {
   const search = host.querySelector('[type="search"]');
   const view = { filter: "", query: search.value, selection: new Set(selection) };
   addCollectionFilters(host, catalogue.collections);
@@ -105,6 +106,8 @@ export function mountImageList(host, catalogue, { client, multiple = false, acti
       a.display_name.localeCompare(b.display_name, undefined, { numeric: true }));
     let index = 0;
     for (const [stem, image] of entries) {
+      const svg = image.filename.endsWith(".svg");
+      if (covers && !image.raster && !svg) continue;
       let row = previous.get(stem);
       if (row?.image !== image) {
         row?.button.remove();
@@ -114,8 +117,21 @@ export function mountImageList(host, catalogue, { client, multiple = false, acti
         button.setAttribute("aria-pressed", "false");
         if (actions) button.setAttribute("aria-haspopup", "menu");
         describeCollection(button, image);
-        button.innerHTML = `<img loading="lazy" alt="" src="${escapeHtml(imagePreviewUrl(client, image.thumbnail))}">
-          <span><strong>${escapeHtml(image.display_name)}</strong><small>${escapeHtml(image.filename)}</small></span>`;
+        const preview = document.createElement("img");
+        preview.loading = "lazy";
+        preview.alt = "";
+        preview.src = imagePreviewUrl(client, image.thumbnail);
+        // Source chooses the whole diagram. Only catalogue and cover rows show its crop.
+        if (svg && (actions || covers)) {
+          const frame = document.createElement("span");
+          frame.className = "imageCatalogue__square";
+          frame.append(preview);
+          showThumbnailCrop(preview, image.thumbnail_crop);
+          button.append(frame);
+        } else {
+          button.append(preview);
+        }
+        button.insertAdjacentHTML("beforeend", `<span><strong>${escapeHtml(image.display_name)}</strong><small>${escapeHtml(image.filename)}</small></span>`);
         row = { button, image, search: [image.display_name, stem, image.original_filename].join(" ").toLowerCase() };
       }
       rows.set(stem, row);

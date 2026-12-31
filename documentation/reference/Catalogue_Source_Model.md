@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260519-000000-a0da45
 title: Catalogue Source Model
 added_date: "2026-05-19 00:00:00"
-last_updated: "2026-12-08"
+last_updated: "2026-12-31"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -33,6 +33,8 @@ Series–Gallery relevance is authored independently. It makes a Gallery relevan
 ## Metadata And Ordering
 
 Work fields are defined in `catalogue_source.py`. They include identity and Series, Title, Year/Year display, Medium, Duration, Credit, Storage location, physical dimensions, original-media location, intrinsic pixel dimensions, `media_version`, `image_staged`, downloads and links. A Work's `media_source_id` is omitted for the configured default and names an exact non-default root when supplied. [Field definition](../../studio/services/catalogue/catalogue_source.py) · [Media roots](Catalogue_Media_Pipeline_Config.md#work-media-sources)
+
+An optional `thumbnail_crop` stores a square relative to the upright image. Its `side` is a fraction of the shorter edge from 0.125 to 1. Each of `x` and `y` is a fraction from 0 to 1 of the remaining travel on that axis, measured from the left and top. A value of 0.5 centres that axis. Omitting the crop restores the automatic square. The optional `thumbnail_staged` flag identifies a prepared square awaiting Refresh on its own. Both fields stay private. [Work media authoring](Catalogue_Save_And_Refresh.md#work-media-authoring)
 
 The optional `credit` string holds the authored attribution, including any inline website links. Refresh carries it into the selected Work record. Regenerate prepares its text and linked names for the reader and static exports. [Credit authoring](Catalogue_Work_Editor.md#create-and-save)
 

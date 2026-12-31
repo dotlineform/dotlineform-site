@@ -3,13 +3,13 @@ from __future__ import annotations
 from typing import Any, Dict, Mapping
 
 SCHEMAS = {
-    "work_search": "studio_catalogue_lookup_work_search_v3",
+    "work_search": "studio_catalogue_lookup_work_search_v4",
     "series_search": "studio_catalogue_lookup_series_search_v2",
     "work_record": "studio_catalogue_work_record_v3",
 }
 
 WORK_SEARCH_FIELDS = frozenset({
-    "work_id", "title", "medium", "year", "year_display", "series_id", "media_version", "image_staged",
+    "work_id", "title", "medium", "year", "year_display", "series_id", "media_version", "thumbnail_staged",
 })
 SERIES_SEARCH_FIELDS = frozenset({"series_id", "title"})
 
@@ -24,7 +24,7 @@ def build_work_search_item(work_id: str, record: Mapping[str, Any]) -> Dict[str,
         "year_display": record["year_display"],
         "series_id": record.get("series_id"),
         "media_version": record.get("media_version"),
-        "image_staged": record["image_staged"],
+        "thumbnail_staged": record["image_staged"] or record.get("thumbnail_staged", False),
     }
 
 

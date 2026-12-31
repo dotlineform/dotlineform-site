@@ -161,6 +161,7 @@ function buildWorkDraftFromRecord(record, options = {}) {
     draftScalarValue(field, record?.[field.key])
   ]));
   draft.track_ids = { ...record?.track_ids };
+  draft.thumbnail_crop = record?.thumbnail_crop ?? null;
   draft.gallery_ids = galleryIds === undefined ? [] : galleryIds.slice().sort();
   if (options.downloadFields) draft.downloads = cloneEmbeddedEntries(record?.downloads, options.downloadFields);
   if (options.linkFields) draft.links = cloneEmbeddedEntries(record?.links, options.linkFields);
@@ -178,6 +179,7 @@ function buildWorkRecordFromDraft(draft, options = {}) {
   record.project_folder = draft.project_folder || null;
   record.project_subfolder = draft.project_subfolder || null;
   record.project_filename = draft.project_filename || null;
+  record.thumbnail_crop = draft.thumbnail_crop;
   record.video_source = draft.video_source || null;
   record.audio_source = draft.audio_source || null;
   record.title = normalizeText(draft.title) || null;

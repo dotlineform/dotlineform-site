@@ -136,7 +136,7 @@ export function readManagedThumbWork(target, options) {
   return fetchManagementJson("/docs/thumbnail?" + targetQuery(target), "GET", undefined, options);
 }
 
-/** Save submitted image pixels, copy a Work thumbnail, or remove the document thumbnail. */
+/** Save submitted image pixels, copy either catalogue's square, or remove the document thumbnail. */
 export function setManagedDocThumbnail(target, selection, options) {
   return fetchManagementJson("/docs/thumbnail", "POST", targetPayload(target, selection), options);
 }

@@ -44,11 +44,15 @@ def finalize_catalogue_media_versions(
             raise ValueError(f"Work {item_id}: media_version must be a positive whole number")
         work_id = item_id
         version = previous_version + int(advance)
-        updates = {"media_version": version, "width_px": task["source_width_px"], "height_px": task["source_height_px"]}
-        if task["status"] == "pending":
-            updates["image_staged"] = True
-        if any(record.get(key) != value for key, value in updates.items()):
-            record = {**record, **updates}
+        updated = {**record, "media_version": version}
+        if task["thumbnail_only"]:
+            if not record["image_staged"]:
+                updated["thumbnail_staged"] = True
+        else:
+            updated.update(width_px=task["source_width_px"], height_px=task["source_height_px"], image_staged=True)
+            updated.pop("thumbnail_staged", None)
+        if updated != record:
+            record = updated
             works[item_id] = record
             changed_records[item_id] = record
         finalized.append(MediaVersionFinalization("works", item_id, work_id, previous_version, version, advance, f"works/index/{work_id}.json"))

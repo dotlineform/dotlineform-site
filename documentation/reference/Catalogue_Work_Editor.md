@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260422-000000-45a776
 title: Catalogue Work Editor
 added_date: "2026-04-22 00:00:00"
-last_updated: "2026-12-16"
+last_updated: "2026-12-31"
 parent_id: d-20260423-000000-d015e6
 
 ---
@@ -92,6 +92,12 @@ Studio keeps each paper size once in [the Work editor’s size list](../../studi
 **Choose image** uses the current draft folder, or the highest-ID cached Work with a folder in the displayed Series as a provisional starting point. Cancel leaves the draft intact. Confirm requests a temporary still WebP at up to 512px on its long edge, without generating persistent renditions. For still images, the preview shows the pixel dimensions and a print size at 300 dpi. Original pixel dimensions fill initially blank physical fields using `round(pixels × 2.54 ÷ 300, 1)`. Existing or manually edited values, including a deliberate clear, take precedence.
 
 When **Medium** is **video** or **music**, Studio omits both size lines below the poster or cover image and skips print-size autofill. Choosing either medium after selecting an image clears any size suggestions from that selection. Catalogue entries for films and music tracks omit physical dimensions. The image’s pixel dimensions still determine its renditions.
+
+### Edit a thumbnail
+
+Click the square beside **Choose image** on a single Work to open **Edit thumbnail…**. Drag the image or use the arrow keys and adjust **Zoom**. Hold Shift for larger steps. The square and the Themes circle show the same framing. **Apply** updates the draft. **Save** prepares the square from the original. **Cancel** discards the edit, and **Reset** followed by **Apply** and **Save** restores the automatic centre crop.
+
+Reconfirming the same image or relinking its folder keeps the crop. Choosing a different image starts with automatic framing. You can adjust it before saving. A crop-only Save leaves the full artwork and primary files alone. Follow the usual [Refresh, Regenerate and Publish](Catalogue_Save_And_Refresh.md#work-media-authoring) sequence. Existing document covers keep their independent copies.
 
 ### Persistent Media
 

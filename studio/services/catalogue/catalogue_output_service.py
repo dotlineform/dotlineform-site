@@ -19,7 +19,7 @@ def download_filenames(record: dict[str, Any]) -> set[str]:
 def changed_work_media(
     previous: CatalogueSourceRecords, current: CatalogueSourceRecords, candidate_ids: set[str],
     attachment_names: set[str], source_folder_relinks: set[str],
-) -> tuple[list[str], dict[str, set[str]]]:
+) -> tuple[set[str], set[str], dict[str, set[str]]]:
     """Select changed image sources, added downloads and supplied replacement bytes.
 
     Unchanged downloads are assumed to remain available. Removed references do
@@ -27,21 +27,24 @@ def changed_work_media(
     A confirmed folder relink ignores location changes only; changed filenames
     still select image preparation, independently of explicit regeneration.
     """
-    image_ids = []
+    image_ids = set()
+    thumbnail_ids = set()
     file_changes = {}
     for key in sorted(candidate_ids & current.works.keys()):
         record = current.works[key]
         old = previous.works.get(key)
         source_fields = ("project_filename",) if key in source_folder_relinks else MEDIA_SOURCE_FIELDS
-        if record.get("project_filename") and (
-            old is None or any(old.get(field) != record.get(field) for field in source_fields)
-        ):
-            image_ids.append(key)
+        if record.get("project_filename"):
+            if old is None or any(old.get(field) != record.get(field) for field in source_fields):
+                image_ids.add(key)
+            elif old.get("thumbnail_crop") != record.get("thumbnail_crop"):
+                image_ids.add(key)
+                thumbnail_ids.add(key)
         names = download_filenames(record)
         changed_names = (names - download_filenames(old or {})) | (names & attachment_names)
         if changed_names:
             file_changes[key] = changed_names
-    return image_ids, file_changes
+    return image_ids, thumbnail_ids, file_changes
 
 
 def complete_saved_catalogue_edit(
@@ -67,7 +70,8 @@ def complete_saved_catalogue_edit(
     failures: list[str] = []
     current = current_records
     refresh_needed = False
-    image_ids: list[str] = []
+    image_ids: set[str] = set()
+    thumbnail_ids: set[str] = set()
     candidate_ids: set[str] = set()
     media_work_ids: set[str] = set()
     file_changes: dict[str, set[str]] = {}
@@ -78,18 +82,17 @@ def complete_saved_catalogue_edit(
             ) if key in current.works
         }
         if candidate_ids:
-            image_ids, file_changes = changed_work_media(
+            image_ids, thumbnail_ids, file_changes = changed_work_media(
                 previous, current, candidate_ids, set(attachment_files or {}), source_folder_relinks,
             )
         if regenerate_image:
-            image_ids = sorted(set(image_ids) | {response["work_id"]})
-        media_work_ids = set(image_ids) | set(file_changes)
+            image_ids.add(response["work_id"])
+            thumbnail_ids.discard(response["work_id"])
+        media_work_ids = image_ids | set(file_changes)
         if media_work_ids:
             response["media"] = complete_catalogue_media(
-                context.repo_root, context.source_dir, records=current, previous=previous,
-                work_ids=sorted(media_work_ids), image_work_ids=image_ids, download_names_by_work=file_changes, write=True,
-                attachment_files=attachment_files,
-                force_image_ids=[response["work_id"]] if regenerate_image else [],
+                context.repo_root, context.source_dir, records=current, image_work_ids=image_ids,
+                thumbnail_ids=thumbnail_ids, download_names_by_work=file_changes, attachment_files=attachment_files,
             )
     except (Exception, SystemExit) as error:
         failures.append(f"Local Save preparation: {error}")
@@ -127,6 +130,7 @@ def complete_saved_catalogue_edit(
         targets = (changed_ids | image_changes | set(file_changes)) & current.works.keys()
         selections = {
             wid: {"metadata": wid in changed_ids or wid in image_changes,
+                  "thumbnail_only": bool(current.works[wid].get("thumbnail_staged")),
                   "image": wid in image_changes, "file_names": sorted(file_changes.get(wid, set()))}
             for wid in targets
         }

@@ -11,7 +11,7 @@ export function projectWorkSearchRecord(workId, record) {
     year_display: record.year_display,
     series_id: record.series_id,
     media_version: record.media_version,
-    image_staged: record.image_staged,
+    thumbnail_staged: Boolean(record.image_staged || record.thumbnail_staged),
     gallery_ids: record.gallery_ids.slice(),
     track_ids: record.track_ids
   };

@@ -1,9 +1,11 @@
 import { buildViewerUrl } from "../shared/docs-viewer-router.js";
+import { editThumbnail } from "/shared/frontend/js/thumbnail-crop.js";
 import { fetchDocsCollectionManifest } from "../shared/docs-viewer-data.js";
 import { announceCatalogueAdditions, encodeDecodedLocalTarget, fetchManagementJson, imagePreviewUrl, listenForImageChanges, openLocalTarget } from "./docs-viewer-management-client.js";
 import { escapeHtml, openDocsViewerConfirmModal } from "./docs-viewer-management-modal-shell.js";
 import { chooseCatalogueFolderImport, chooseCatalogueImageImport, chooseCatalogueImageName, prepareCatalogueImage } from "./docs-viewer-image-catalogue-import.js";
 import { applyImageUses, imageListHtml, loadImageCatalogue, mountImageList } from "./docs-viewer-image-picker.js";
+import { canEditThumbnail } from "./docs-viewer-image-collections.js";
 
 const button = "docsViewer__actionButton docsViewer__actionButton--defaultWidth";
 const icon = name => `<span class="docsViewer__toolbarIcon docsViewer__icon--${name}" aria-hidden="true"></span>`;
@@ -42,6 +44,7 @@ function imageDetails(stem, image, client) {
           <div><dt>Prepared file</dt><dd>${prepared}</dd></div>
         </dl>
         <div class="imageCatalogue__actions">
+          ${canEditThumbnail(image) ? `<button type="button" class="${button}" data-role="edit-thumbnail">${icon("image")} Edit thumbnail…</button>` : ""}
           ${image.original ? `<button type="button" class="${button}" data-role="prepare-image">${icon("refresh-cw")} Prepare image…</button>` : ""}
           <button type="button" class="${button}" data-role="reimport-image">${icon("import")} Re-import…</button>
           ${image.original ? "" : `<button type="button" class="${button}" data-role="attach-original">${icon("paperclip")} Attach original…</button>`}
@@ -199,6 +202,7 @@ export async function openImageCatalogue(options) {
       const choice = await chooseCatalogueImageName(catalogue, { root, stem, client, restoreFocus: rename, operation: "rename" });
       if (choice.confirmed) await finish(choice.result, "File renamed.");
     });
+    selection.querySelector('[data-role="edit-thumbnail"]')?.addEventListener("click", () => changeThumbnail(stem));
     const prepare = selection.querySelector('[data-role="prepare-image"]');
     prepare?.addEventListener("click", async () => {
       const choice = await prepareCatalogueImage(catalogue, { root, stem, client, restoreFocus: prepare });
@@ -220,7 +224,25 @@ export async function openImageCatalogue(options) {
     showUses();
   }
 
+  async function changeThumbnail(stem) {
+    const image = catalogue.images[stem];
+    const choice = await editThumbnail({ src: imagePreviewUrl(client, image.preview), crop: image.thumbnail_crop });
+    if (!choice) return;
+    editor.inert = true;
+    try {
+      const result = await fetchManagementJson("/docs/image-catalogue/thumbnail", "POST", {
+        stem, thumbnail_crop: choice.crop
+      }, client);
+      await finish(result, "Thumbnail saved.", false);
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      editor.inert = false;
+    }
+  }
+
   const actions = {
+    editThumbnail: changeThumbnail,
     async copyPath(image) {
       const file = image.original || "prepared/" + image.preview;
       status.textContent = "";

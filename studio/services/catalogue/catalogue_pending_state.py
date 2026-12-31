@@ -37,6 +37,14 @@ def working_queue_path(workspace_root: Path, filename: str) -> Path:
     return path
 
 
+def merge_image_selection(prior: dict, selected: dict) -> dict:
+    """A pending complete image set always includes and takes precedence over a crop."""
+    images = [item for item in (prior, selected) if item.get("image")]
+    if images and all(item.get("thumbnail_only") for item in images):
+        return {"image": True, "thumbnail_only": True}
+    return {"image": bool(images)}
+
+
 def validate_pending_state(repo_root: Path, value: Any, *, schema: str, progress: str) -> dict[str, Any]:
     """Validate headers, exact Work records and shared family/output selections."""
     publishing = progress == "published"
@@ -64,8 +72,11 @@ def validate_pending_state(repo_root: Path, value: Any, *, schema: str, progress
             playback_fields = {"audio_files", "video_files"}
             if family == "current_works":
                 playback_fields.update(("removed_audio_files", "removed_video_files"))
-            if not isinstance(entry, dict) or set(entry) - playback_fields != fields:
+            optional = playback_fields | ({"thumbnail_only"} if family == "current_works" else set())
+            if not isinstance(entry, dict) or set(entry) - optional != fields:
                 raise ValueError(f"Work {work_id}: invalid Catalogue queue fields")
+            if "thumbnail_only" in entry and (entry["thumbnail_only"] is not True or not entry["image"]):
+                raise ValueError(f"Work {work_id}: invalid thumbnail selection")
             if any(type(entry[field]) is not bool for field in fields - {"file_names"}):
                 raise ValueError(f"Work {work_id}: Catalogue queue flags must be booleans")
             names = entry["file_names"]

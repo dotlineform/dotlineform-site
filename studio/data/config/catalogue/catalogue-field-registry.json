@@ -1,7 +1,7 @@
 {
   "schema": "catalogue_field_registry_v2",
   "status": "active",
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-31",
   "description": "Canonical and operational field ownership. Save stages media and queues known changes; Refresh, Regenerate and Publish complete their separate handoffs.",
   "artifact_families": {
     "source-json": "Canonical Studio Catalogue records.",
@@ -23,12 +23,14 @@
         "project_folder",
         "project_subfolder",
         "project_filename",
+        "thumbnail_crop",
         "video_source",
         "audio_source",
         "video_package",
         "audio_copy",
         "media_version",
         "image_staged",
+        "thumbnail_staged",
         "title",
         "width_cm",
         "height_cm",
@@ -52,7 +54,7 @@
         "local-media",
         "remote-media"
       ],
-      "reason": "Save owns image_staged and per-download staged booleans; Refresh clears completed location flags. Known Work changes select downstream metadata/documents and exact media through private queues. Public JSON omits operational flags."
+      "reason": "Save owns the crop, image and thumbnail staging flags and staged downloads. Refresh clears completed location flags. Known Work changes select downstream metadata, documents and exact media through private queues. Public JSON omits crop settings and operational flags."
     },
     {
       "id": "series",

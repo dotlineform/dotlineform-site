@@ -7744,7 +7744,12 @@
       "series_id": "061",
       "project_folder": "forest memories 1-48",
       "project_filename": "forest memories 1-48.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.6578643070291769,
+        "y": 0.5189524991859316,
+        "side": 0.5464480874316939
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "forest memories 1-48",
       "width_cm": 120,
@@ -27156,7 +27161,12 @@
       "series_id": "124",
       "project_folder": "spider webs",
       "project_filename": "spider webs 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "spider webs 2",
       "width_cm": 30,

@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 import re
 import shutil
+import tempfile
 from typing import Any
 
 from docs_build_manifest import remove_build_manifest
@@ -17,6 +18,8 @@ from docs_image_catalogue import (
     read_image_index, store_catalogue_images, write_master,
 )
 from docs_image_renditions import write_records
+from docs_source_image_conversion import prepare_image_renditions
+from webp_renditions import validate_thumbnail_crop
 from docs_management_document_target import confined_document_path, resolve_managed_document_collection, source_doc_from_path
 from docs_media_inventory import active_image_paths
 from docs_publication_metadata import saved_public_membership
@@ -372,6 +375,35 @@ def import_image(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict, up
     return _prepare_import(repo_root, workspace, images, stem, collection, body["preserve_resolution"], upload)
 
 
+def edit_thumbnail(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
+    """Save SVG framing as metadata only. Rasters also need a new prepared square."""
+    if set(body) != {"stem", "thumbnail_crop"}:
+        raise ValueError("Select an image and its thumbnail crop")
+    stem, crop = _stem(body["stem"]), body["thumbnail_crop"]
+    validate_thumbnail_crop(crop)
+    root = workspace.image_catalogue.path
+    images = read_image_index(confined(root, "images.json"))
+    current = images.get(stem, {})
+    vector = current.get("filename", "").endswith(".svg")
+    if not vector and ("raster" not in current or not current.get("original")):
+        raise ValueError("Choose an SVG or a raster image with a managed original")
+    record = dict(current)
+    if crop is None:
+        record.pop("thumbnail_crop", None)
+    else:
+        record["thumbnail_crop"] = crop
+    if vector:
+        # The browser frames the existing sanitised SVG. No change to any document file.
+        return _change(repo_root, workspace, images, stem, stem, record, prepared={})
+    with tempfile.TemporaryDirectory(prefix="docs-thumb-") as temporary:
+        _, files = prepare_image_renditions(
+            confined(root, current["original"]), current["filename"], Path(temporary),
+            preserve_resolution=current["preserve_resolution"], thumbnail_crop=crop, thumbnail_only=True,
+        )
+        prepared = {name: path.read_bytes() for name, path in files.items()}
+    return _change(repo_root, workspace, images, stem, stem, record, prepared=prepared)
+
+
 def prepare_original(repo_root: Path, workspace: DocsWorkspaceConfig, body: dict) -> dict:
     """Read the current managed file, including any edits saved in place."""
     if set(body) != {"stem", "preserve_resolution"} or type(body["preserve_resolution"]) is not bool:
@@ -392,6 +424,7 @@ def _prepare_import(
         source = upload if upload is not None else confined(workspace.image_catalogue.path, previous["original"])
         record, prepared, warnings = prepare_catalogue_image(
             stem, source, preserve_resolution=preserve,
+            thumbnail_crop=previous.get("thumbnail_crop") if upload is None else None,
             inline_svg=upload is None and previous["source_format"] == "inline_svg",
         )
     except OSError as error:

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-15"
+last_updated: "2026-12-31"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -66,6 +66,7 @@ Some existing figure paths end in `.png` and use responsive WebP files. They kee
 
 Check **Used in** before changing an image. The [image service](../../docs-viewer/services/docs_image_changes.py) updates saved references, including drafts and private notes. Finish editing any affected Source buffer before renaming or switching formats. Open Source buffers retain their unsaved text.
 
+- **Edit thumbnail…** opens the [shared square editor](../guide/Image_Catalogue_Help.md#edit-a-thumbnail) for a raster with a managed original or a prepared SVG. **Apply** saves the optional `thumbnail_crop` with the image. For a raster, the service prepares its 96 px WebP from the original and sends only changed squares to saved document uses and eligible publication selections. For an SVG, only the catalogue metadata changes. The catalogue and cover picker frame the prepared SVG in the browser. Embedded SVGs retain the whole drawing at every width. Full-size renditions and independent document covers stay as they were. **Prepare image…** keeps the crop. **Replace** and **Re-import…** clear it.
 - **Rename file** changes the catalogue stem. Enter an unused name with lowercase letters, digits and single hyphens. Keep the `-themed` ending on a theme-aware SVG. Working renames managed files, reuses the prepared bytes and updates active image paths in saved Markdown. The source filename, display name, document dates, alt text, captions and layout stay intact.
 - Right-click the image row and choose **Show in Finder** to select the current original on your Mac, including after a catalogue rename. Edit it in place and save with the same name and format. The prepared copies stay unchanged until you choose **Prepare image…**.
 - **Prepare image…** shows the stored filename and affected documents. For a raster, review **Prepare full-resolution WebP**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
@@ -81,7 +82,7 @@ Changes to URLs, dimensions or the detail target regenerate affected figures. Pr
 
 ### Using a catalogue image
 
-Save or Build resolves a new logical document image path against the catalogue. For example, `[[image:docs/collections/library/img/<doc_id>/study.webp|alt=Study&placement=full&fill_width=false]]` uses the catalogue key `study` in that document. Use the actual document ID. The document receives the prepared raster files and dimensions for its figure. An inline embed such as `![Study]([[media:docs/collections/library/img/<doc_id>/study.webp]])` needs a literal file, so Working copies the smallest primary WebP to `study.webp`. An SVG uses the `svg` family and its sanitized filename. Both forms keep the authored presentation. [Image syntax](Document_And_Catalogue_References.md#docs-owned-images)
+Save or Build resolves a new logical document image path against the catalogue. For example, `[[image:docs/collections/library/img/<doc_id>/study.webp|alt=Study&placement=full&fill_width=false&opens=detail]]` uses the catalogue key `study` in that document. Use the actual document ID. The document receives the prepared raster files and dimensions for its figure. An inline embed such as `![Study]([[media:docs/collections/library/img/<doc_id>/study.webp]])` needs a literal file, so Working copies the smallest primary WebP to `study.webp`. An SVG uses the `svg` family and its sanitized filename. Both forms keep the authored presentation. [Image syntax](Document_And_Catalogue_References.md#docs-owned-images)
 
 Working records distinct stems under collection and document ID in `working/generated/image-catalogue/document-uses.json`. Ordinary documents use the `workspace` key. Drafts and private Project Notes count. Multiple occurrences count once. A caption edit leaves the index untouched. Removing the final saved occurrence or deleting the document clears that use and selects only the document's own files for removal. The master, original, prepared files and other documents' copies remain available. Neither the catalogue nor its usage index goes to Preview or R2. [Document image handling](../../docs-viewer/services/docs_document_image_uses.py)
 
@@ -131,9 +132,11 @@ Open **Document actions → Thumb** in a Library, Book, Context, Themes, Concept
 
 **Catalogue Works** shows the first 100 matches with a 48 px preview beside each Work ID and title. The count shows how many matches you can see and how many were found. Click **Show more** to append up to 100 more without losing your scroll position. Activating **Show more** from the keyboard moves focus to the first new result. Changing the search starts again at the top. Click a preview or its row, or use the arrow keys and Enter to choose a Work. The ID and title remain selectable if a preview is unavailable. **Apply** copies the Work’s existing thumbnail to the document. Reapply **Thumb** to regenerate a saved thumbnail from its image. **Delete thumbnail** removes it, saving the public removal first. Removing or replacing the originating body image leaves the thumbnail in place.
 
-When you apply a **Catalogue Works** choice, Manage saves its five-digit Work ID beside the independent image in `<doc_id>-thumb.json`. Reopening **Thumb** shows the ID and current Catalogue title beside **Current thumbnail**. If the Work is gone, its ID remains. Choosing a different Work updates the ID on Apply. Using **From file** or **From this document**, deleting the thumbnail or deleting the document removes the saved ID. Earlier copies without an ID keep their image alone until you apply a Work again. The ID stays in Working and creates no Related Link.
+**Image Catalogue** offers prepared raster squares and SVGs with the usual search and collection filters. Edit framing in Image Catalogue. **Apply** copies the prepared raster WebP or renders the selected SVG framing as one 96 × 96 px WebP for both light and dark views. Neither choice needs a separate original or inserts the image into the text. To refresh a copy, reselect it in **Thumb** and apply again. **From this document** and **From file** keep their automatic centre crop for display.
 
-The WebP file's presence supplies `has_thumbnail` for by-ID, collection and Selected rows. Thumb updates those exact records and their publication selections while preserving queued body-media writes. There is no `thumbnail:` source field to maintain. The browser supplies canvas PNG pixels from the chosen image. For **From file**, the selected original stays with its owner and only the thumbnail is saved to Working. The service checks the submitted PNG dimensions at the encoding boundary and writes WebP at quality 85. Docs Media excludes these independent list thumbnails from its Working file/reference inventory. [Thumbnail service](../../docs-viewer/services/docs_document_thumbnails.py) · [Working and R2 reports](#docs-media-inventory-report)
+When you apply a **Catalogue Works** choice, Manage saves its five-digit Work ID beside the independent image in `<doc_id>-thumb.json`. Reopening **Thumb** shows the ID and current Catalogue title beside **Current thumbnail**. If the Work is gone, its ID remains. Choosing a different Work updates the ID on Apply. Using any other source, deleting the thumbnail or deleting the document removes the saved ID. The ID stays in Working and creates no Related Link.
+
+The WebP file's presence supplies `has_thumbnail` for by-ID, collection and Selected rows. Thumb updates those exact records and their publication selections while preserving queued body-media writes. There is no `thumbnail:` source field to maintain. The browser supplies canvas PNG pixels for **From this document**, **From file** and **Image Catalogue** SVGs. The service checks the submitted PNG dimensions at the encoding boundary and writes WebP at quality 85. Catalogue Works and Image Catalogue rasters use prepared bytes directly. Docs Media excludes these independent list thumbnails from its Working file/reference inventory. [Thumbnail service](../../docs-viewer/services/docs_document_thumbnails.py) · [Working and R2 reports](#docs-media-inventory-report)
 
 ## Link Resolution And Delivery
 
@@ -141,7 +144,7 @@ Build preserves portable `docs-media:` identities in generated payloads. Manage 
 
 ```md
 [Download data]([[media:docs/files/d-20261118-090000-abcdef/example.json]])
-[[image:docs/collections/context/img/d-20261118-090000-abcdef/example.webp|alt=Evening%20light&placement=full&fill_width=true]]
+[[image:docs/collections/context/img/d-20261118-090000-abcdef/example.webp|alt=Evening%20light&placement=full&fill_width=true&opens=detail]]
 ```
 
 **Publish** applies the selected body, media writes and removals to Preview and configured public destinations. A removal can complete without the Working file still present. The unit clears only after its selected effects complete. Missing selected inputs and transfer failures report the phase and target. Fix the cause and rerun Publish for the remaining selections. Exact R2 uploads can reuse matching objects. R2 deletions take effect during Publish, so an older deployed Pages snapshot can temporarily request media that has already been removed. Commit and push the updated `site/` snapshot before Deploy Public. [Selected publication](../../docs-viewer/services/docs_selected_publication.py) · [Publish and deploy](../guide/Publish_And_Deploy.md)

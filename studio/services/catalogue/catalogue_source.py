@@ -40,12 +40,14 @@ WORK_FIELDS = [
     "project_folder",
     "project_subfolder",
     "project_filename",
+    "thumbnail_crop",
     "video_source",
     "audio_source",
     "video_package",
     "audio_copy",
     MEDIA_VERSION_FIELD,
     "image_staged",
+    "thumbnail_staged",
     "title",
     "width_cm",
     "height_cm",
@@ -68,6 +70,8 @@ SERIES_FIELDS = [
 ]
 
 WORK_TEXT_FIELDS = set(WORK_FIELDS) - {
+    "thumbnail_crop",
+    "thumbnail_staged",
     "image_staged",
     "video_package",
     "audio_copy",
@@ -82,12 +86,14 @@ WORK_TEXT_FIELDS = set(WORK_FIELDS) - {
     MEDIA_VERSION_FIELD,
 }
 WORK_PRESERVED_VALUE_FIELDS = frozenset({
+    "thumbnail_crop", "thumbnail_staged",
     "work_id", "series_id", "title", "medium", "duration", "credit", "storage_location",
     "year", "year_display", "height_cm", "width_cm", "depth_cm", "width_px", "height_px",
     "video_package",
     "audio_copy",
 })
 OMIT_EMPTY_SOURCE_FIELDS = {
+    "thumbnail_crop", "thumbnail_staged",
     "series_id",
     MEDIA_SOURCE_FIELD,
     "project_folder",
@@ -120,7 +126,7 @@ SOURCE_IDENTITY_FIELDS_BY_RECORD_FAMILY = {
 }
 
 SOURCE_DERIVED_FIELDS_BY_RECORD_FAMILY = {
-    "work": ("width_px", "height_px", MEDIA_VERSION_FIELD, "image_staged", "video_package", "audio_copy"),
+    "work": ("width_px", "height_px", MEDIA_VERSION_FIELD, "image_staged", "thumbnail_staged", "video_package", "audio_copy"),
     "series": (),
 }
 

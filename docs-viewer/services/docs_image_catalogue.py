@@ -42,6 +42,8 @@ def image_uses_path(workspace: DocsWorkspaceConfig) -> Path:
 def browser_image_record(record: dict) -> dict:
     image = {key: record[key] for key in ("display_name", "collection", "original_filename", "filename", "preserve_resolution")}
     image["original"] = record.get("original")
+    if "thumbnail_crop" in record:
+        image["thumbnail_crop"] = record["thumbnail_crop"]
     if "raster" in record:
         primaries, thumbnail, _ = rendition_names(record["filename"], record["raster"])
         image.update(thumbnail=thumbnail, preview=primaries[max(primaries)], raster=record["raster"])
@@ -130,6 +132,7 @@ def catalogue_payload(workspace: DocsWorkspaceConfig) -> dict:
 
 
 def prepare_catalogue_image(stem: str, source: SourceMediaUpload | Path, *, preserve_resolution: bool,
+                            thumbnail_crop: dict | None = None,
                             sanitized_svg: bytes | None = None, inline_svg: bool = False) -> tuple[dict, dict[str, bytes], list[str]]:
     """Prepare once under the selected key, independent of the incoming basename or document count."""
     source_name = source.name if isinstance(source, Path) else source.filename
@@ -145,6 +148,8 @@ def prepare_catalogue_image(stem: str, source: SourceMediaUpload | Path, *, pres
         "filename": filename,
         "preserve_resolution": preserve_resolution and not vector,
     }
+    if thumbnail_crop is not None:
+        record["thumbnail_crop"] = thumbnail_crop
     if vector:
         if sanitized_svg is not None:
             return record, {filename: sanitized_svg}, []
@@ -160,6 +165,7 @@ def prepare_catalogue_image(stem: str, source: SourceMediaUpload | Path, *, pres
             original.write_bytes(source.data)
         facts, files = prepare_image_renditions(
             original, filename, Path(temporary) / "outputs", preserve_resolution=preserve_resolution,
+            thumbnail_crop=thumbnail_crop,
         )
         record["raster"] = facts
         # Small sources share an encoded file across multiple width targets.

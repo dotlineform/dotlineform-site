@@ -224,10 +224,14 @@ def docs_management_post_response(
         if path == routes.IMAGE_DUPLICATE_PATH:
             return HTTPStatus.OK, docs_image_changes.duplicate_image(workspace, body)
         return HTTPStatus.OK, docs_image_catalogue.edit_image(workspace, body, delete=path == routes.IMAGE_DELETE_PATH)
-    if path in {routes.IMAGE_RENAME_PATH, routes.IMAGE_PREPARE_PATH}:
+    if path in {routes.IMAGE_RENAME_PATH, routes.IMAGE_PREPARE_PATH, routes.IMAGE_THUMBNAIL_PATH}:
         if dry_run:
             raise ValueError("Image Catalogue edits do not support dry_run")
-        operation = docs_image_changes.rename_image if path == routes.IMAGE_RENAME_PATH else docs_image_changes.prepare_original
+        operation = {
+            routes.IMAGE_RENAME_PATH: docs_image_changes.rename_image,
+            routes.IMAGE_PREPARE_PATH: docs_image_changes.prepare_original,
+            routes.IMAGE_THUMBNAIL_PATH: docs_image_changes.edit_thumbnail,
+        }[path]
         return HTTPStatus.OK, operation(repo_root, load_docs_workspace_config(repo_root), body)
     if path in {routes.IMAGE_IMPORT_PATH, routes.IMAGE_ATTACH_PATH}:
         if dry_run or native_upload is None:

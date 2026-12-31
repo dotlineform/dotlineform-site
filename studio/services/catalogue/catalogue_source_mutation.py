@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Dict, Mapping
 
+from webp_renditions import validate_thumbnail_crop
+
 from catalogue.catalogue_source import (
     MEDIA_VERSION_FIELD,
     WORK_FIELDS,
@@ -31,6 +33,13 @@ class SourceRecordPlan:
 def normalize_work_update(work_id: str, current_record: Mapping[str, Any], update: Mapping[str, Any]) -> Dict[str, Any]:
     merged = dict(current_record)
     merged.update(update)
+    if "thumbnail_crop" in update:
+        validate_thumbnail_crop(update["thumbnail_crop"])
+    if not merged.get("project_filename") or (
+        "thumbnail_crop" not in update and merged["project_filename"] != current_record.get("project_filename")
+    ):
+        merged.pop("thumbnail_crop", None)
+    merged["thumbnail_staged"] = current_record.get("thumbnail_staged")
     # Operational location flags remain server-owned across metadata edits.
     merged["image_staged"] = current_record.get("image_staged", False)
     if merged["image_staged"] is None:

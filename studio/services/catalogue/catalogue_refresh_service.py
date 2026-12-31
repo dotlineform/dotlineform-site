@@ -311,11 +311,19 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                 else:
                     record = records.works[work_id]
                     staged_sources = []
+                    flags_changed = False
                     if entry["image"]:
-                        if record["image_staged"] and staging is None:
+                        thumbnail_only = record.get("thumbnail_staged", False)
+                        staged = record["image_staged"] or thumbnail_only
+                        if staged and staging is None:
                             staging = catalogue_staging_assets(repo_root, config=media_config)
-                        destinations = work_rendition_paths(work_id, working, config=media_config)
-                        sources = work_rendition_paths(work_id, staging if record["image_staged"] else working, config=media_config)
+                        flags_changed = staged
+                        if not staged:
+                            thumbnail_only = entry.get("thumbnail_only", False)
+                        destinations = work_rendition_paths(work_id, working, config=media_config,
+                                                           thumbnail_only=thumbnail_only)
+                        sources = work_rendition_paths(work_id, staging, config=media_config,
+                                                      thumbnail_only=thumbnail_only) if staged else destinations
                         for source, destination in zip(sources, destinations, strict=True):
                             if _handoff_file(source, destination):
                                 staged_sources.append(source)
@@ -354,12 +362,12 @@ def refresh_catalogue(repo_root: Path) -> dict[str, Any]:
                         _write_payload(path, work_payload)
                         output["written"].append(f"works/index/{work_id}.json")
                     phase = "staging flags"
-                    flags_changed = entry["image"] and record["image_staged"]
                     for field in staged_playback:
                         record[field]["staged"] = False
                         flags_changed = True
                     if entry["image"]:
                         record["image_staged"] = False
+                        record.pop("thumbnail_staged", None)
                     for name in entry["file_names"]:
                         flags_changed = flags_changed or downloads[name]["staged"]
                         downloads[name]["staged"] = False

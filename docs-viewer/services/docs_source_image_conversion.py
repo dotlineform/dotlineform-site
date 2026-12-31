@@ -11,6 +11,7 @@ TIFF_SUFFIXES = {".tif", ".tiff"}
 
 def prepare_image_renditions(
     source: Path, identity: str, temporary: Path, *, preserve_resolution: bool,
+    thumbnail_crop: dict | None = None, thumbnail_only: bool = False,
 ) -> tuple[dict, dict[str, Path]]:
     """Return the catalogue renditions, sharing one encoding across equal widths."""
     try:
@@ -55,10 +56,12 @@ def prepare_image_renditions(
 
     def encode(name: str, variant: str, size: int) -> Path:
         output = temporary / Path(name).name
-        encode_webp(source, output, variant, size, ENCODING)
+        encode_webp(source, output, variant, size, ENCODING, thumbnail_crop=thumbnail_crop)
         return output
 
     files = {thumb: encode(thumb, "thumb", THUMB["sizes"][0])}
+    if thumbnail_only:
+        return facts, files
     by_width = {}
     for target, name in primaries.items():
         actual = min(width, target)

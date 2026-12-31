@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-import os
 import re
 import shutil
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, Mapping
 
-from catalogue.catalogue_output_paths import catalogue_workspace_config, output_path
+from catalogue.catalogue_output_paths import output_path
 from catalogue_work_media_sources import (
     WorkMediaSourceRoot,
     resolve_work_media_path,
@@ -49,18 +48,6 @@ def detect_projects_base_dir_optional(env: Dict[str, str] | None = None) -> tupl
         return detect_projects_base_dir(env), ""
     except ValueError as exc:
         return None, str(exc)
-
-
-def display_source_path(path: Path | None, projects_base_dir: Path | None = None) -> str:
-    if path is None:
-        return ""
-    normalized = path.resolve()
-    if projects_base_dir is not None:
-        try:
-            return str(normalized.relative_to(projects_base_dir.resolve())).replace(os.sep, "/")
-        except ValueError:
-            pass
-    return str(normalized)
 
 
 def validate_project_filename(value: Any) -> str | None:
@@ -158,36 +145,30 @@ def resolve_work_media_source(
 
 
 def build_local_media_task(
-    *, repo_root: Path, kind: str, item_id: str, source_path: Path,
-    projects_base_dir: Path, force: bool = False, destination_assets: Any = None, comparison_assets: Any = None,
+    *, item_id: str, source_path: Path, assets: Any, comparison: Any, thumbs: Any,
+    thumbnail_crop: dict | None, thumbnail_only: bool,
 ) -> Dict[str, Any]:
-    """Plan one complete local rendition set; mtimes select conversion, bytes decide version."""
-    if kind != "work":
-        raise ValueError(f"unsupported local media kind: {kind}")
-    if not source_path.is_file():
-        raise ValueError(f"{item_id}: source image is unavailable")
-    assets = destination_assets if destination_assets is not None else catalogue_workspace_config(repo_root).assets
-    comparison = comparison_assets if comparison_assets is not None else assets
+    """Plan the selected Work renditions. Only the thumbnail needs encoding for a framing change."""
     outputs = [
         {"variant": "thumb", "size": size,
          "path": output_path(assets.work_thumbnails, f"{item_id}-{THUMB_SUFFIX}-{size}.{ASSET_FORMAT}"),
-         "comparison_path": output_path(comparison.work_thumbnails, f"{item_id}-{THUMB_SUFFIX}-{size}.{ASSET_FORMAT}")}
+         "comparison_path": output_path(thumbs.work_thumbnails, f"{item_id}-{THUMB_SUFFIX}-{size}.{ASSET_FORMAT}")}
         for size in THUMB_SIZES
     ] + [
         {"variant": "primary", "size": width,
          "path": output_path(assets.work_primary, f"{item_id}-{PRIMARY_SUFFIX}-{width}.{ASSET_FORMAT}"),
          "comparison_path": output_path(comparison.work_primary, f"{item_id}-{PRIMARY_SUFFIX}-{width}.{ASSET_FORMAT}")}
-        for width in PRIMARY_WIDTHS
+        for width in (() if thumbnail_only else PRIMARY_WIDTHS)
     ]
-    source_mtime = source_path.stat().st_mtime
-    pending = force or any(not item["comparison_path"].is_file() or item["comparison_path"].stat().st_mtime < source_mtime for item in outputs)
-    width, height = read_image_dims_px(source_path)
-    if width is None or height is None or width < 1 or height < 1:
-        raise ValueError(f"{item_id}: source image dimensions are unavailable")
+    dimensions = {}
+    if not thumbnail_only:
+        width, height = read_image_dims_px(source_path)
+        if width is None or height is None or width < 1 or height < 1:
+            raise ValueError(f"{item_id}: source image dimensions are unavailable")
+        dimensions = {"source_width_px": width, "source_height_px": height}
     return {
-        "kind": kind, "id": item_id, "source_path": display_source_path(source_path, projects_base_dir),
-        "source_abs_path": str(source_path), "source_width_px": width, "source_height_px": height,
-        "status": "pending" if pending else "current", "outputs": outputs,
+        "id": item_id, "source_path": source_path, **dimensions, "outputs": outputs,
+        "thumbnail_crop": thumbnail_crop, "thumbnail_only": thumbnail_only,
     }
 
 
@@ -198,15 +179,14 @@ def prepare_local_media_task(task: Mapping[str, Any], temporary_root: Path) -> t
     alone is repair, not a new version. The caller commits the complete set with
     its dimensions/version through the Catalogue write owner.
     """
-    if task["status"] == "current":
-        return {}, False
-    source = Path(task["source_abs_path"])
+    source = task["source_path"]
     prepared = {}
     changed = False
     for output in task["outputs"]:
         destination = output["path"]
         temporary = temporary_root / destination.name
-        encode_webp(source, temporary, output["variant"], output["size"], PIPELINE_CONFIG["encoding"])
+        encode_webp(source, temporary, output["variant"], output["size"], PIPELINE_CONFIG["encoding"],
+                    thumbnail_crop=task["thumbnail_crop"])
         data = temporary.read_bytes()
         comparison = output["comparison_path"]
         if comparison.is_file() and comparison.read_bytes() != data:

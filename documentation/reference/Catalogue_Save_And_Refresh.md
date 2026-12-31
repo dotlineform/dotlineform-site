@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260927-223812-8042fc
 title: Catalogue Save And Refresh
 added_date: "2026-09-27 22:38:12"
-last_updated: "2026-12-15"
+last_updated: "2026-12-31"
 summary: Current Catalogue Save, local Refresh, reader freshness and recovery boundaries.
 ui_status: stable
 parent_id: d-20260519-000000-a0da45
@@ -30,6 +30,10 @@ To locate a stale result, check the surface that owns it. Studio shows saved fie
 The editor owns the draft, field completion, membership choices and selected image/upload intent. Python persists canonical changes and prepares selected files. The editor adopts the returned saved records; normal Save does not do another Work lookup. A post-write failure can leave a valid saved Work with unfinished local media or queue effects. Use the reported ID and phase, correct the selected input or destination and continue on the existing Work. In batch creation, use the reported created IDs instead of repeating Create. [Write service](../../studio/services/catalogue/catalogue_write_service.py) · [Work Editor](Catalogue_Work_Editor.md#create-and-save)
 
 ### Work Media Authoring
+
+Changing only the [thumbnail crop](Catalogue_Work_Editor.md#edit-a-thumbnail) prepares the 96 px square from the original and leaves all three primary files in place. Studio sets `thumbnail_staged` for that square alone. If the full set is already staged, Studio replaces its square and keeps `image_staged` for the set. Refresh hands off the staged files and clears their flags.
+
+An image selection with `thumbnail_only: true` carries just the square through Regenerate and Publish. A full image selection already awaiting either step still includes the primary files. The latest square travels with them. Metadata-only edits preserve both kinds of pending selection.
 
 **Choose image** confirms a Projects original. New Works, changed image inputs and explicitly confirmed selections prepare a complete primary rendition and thumbnail set. Successful Save exposes it under Projects `dotlineform-site/catalogue/media-staging/`. `image_staged` selects that set and each managed download has its own `staged` flag. False selects the Working copy. `media_version` changes when existing rendition bytes differ. First media at a fresh ID starts at 1. A reused ID with differing existing bytes can advance the version. Refresh and Publish carry the version through unchanged.
 

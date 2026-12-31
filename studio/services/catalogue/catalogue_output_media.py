@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict
 from pathlib import Path
 import tempfile
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 from catalogue import catalogue_build_media as media
 from catalogue.catalogue_media_version import finalize_catalogue_media_versions
@@ -21,9 +21,8 @@ MEDIA_SOURCE_FIELDS = ("media_source_id", "project_folder", "project_subfolder",
 
 def complete_catalogue_media(
     repo_root: Path, source_dir: Path, *, records: CatalogueSourceRecords,
-    previous: CatalogueSourceRecords | None, work_ids: Sequence[str], image_work_ids: Sequence[str],
-    download_names_by_work: Mapping[str, set[str]], write: bool,
-    attachment_files: Mapping[str, bytes] | None = None, force_image_ids: Sequence[str] = (),
+    image_work_ids: set[str], thumbnail_ids: set[str], download_names_by_work: Mapping[str, set[str]],
+    attachment_files: Mapping[str, bytes] | None = None,
 ) -> dict[str, Any]:
     """Prepare selected images/downloads and persist metadata into the supplied map.
 
@@ -32,14 +31,7 @@ def complete_catalogue_media(
     Missing selected downloads fail; unchanged downloads are not inspected.
     Removed references leave bytes for manual cleanup. No network dependency.
     """
-    work_ids = sorted(set(work_ids))
-    image_work_ids = sorted(set(image_work_ids))
-    if not set(image_work_ids).issubset(work_ids):
-        raise ValueError("Image work IDs must be included in media work IDs")
-    if not set(force_image_ids).issubset(image_work_ids):
-        raise ValueError("Forced image IDs must be included in image work IDs")
-    if not work_ids:
-        return {"status": "completed" if write else "planned", "targets": []}
+    work_ids = sorted(image_work_ids | set(download_names_by_work))
     working = catalogue_workspace_config(repo_root).assets
     staging = catalogue_staging_assets(repo_root)
     env = runtime_env(repo_root=repo_root)
@@ -69,31 +61,24 @@ def complete_catalogue_media(
                 raise ValueError(f"Required local Catalogue download is unavailable: {filename}")
 
     tasks = []
-    for item_id in image_work_ids:
+    for item_id in sorted(image_work_ids):
         record = records.works.get(item_id)
         if not record or not record.get("project_filename"):
             continue
-        old = previous.works.get(item_id) if previous else None
         source, reason, base, error = media.resolve_work_media_source(records, item_id, env=env)
         if error or reason or source is None or base is None or not source.is_file():
             raise ValueError(f"{item_id}: {error or reason or 'source media file is missing'}")
-        force = old is None or item_id in force_image_ids or (
-            old is not None and any(old.get(field) != record.get(field) for field in MEDIA_SOURCE_FIELDS)
-        )
+        current = staging if record["image_staged"] else working
         tasks.append(media.build_local_media_task(
-            repo_root=repo_root, kind="work", item_id=item_id, source_path=source,
-            projects_base_dir=base, force=force,
-            destination_assets=staging, comparison_assets=staging if record["image_staged"] else working,
+            item_id=item_id, source_path=source, assets=staging, comparison=current,
+            thumbs=staging if record.get("thumbnail_staged") else current,
+            thumbnail_crop=record.get("thumbnail_crop"), thumbnail_only=item_id in thumbnail_ids,
         ))
-    pending = [task["id"] for task in tasks if task["status"] == "pending"]
-    if not write:
-        return {"status": "planned", "pending_media": pending,
-                "downloads": sorted(path.name for path in download_files), "targets": work_ids}
-
     changed_images = set()
     dimensions_changed = any(
         records.works[task["id"]].get("width_px") != task["source_width_px"]
-        or records.works[task["id"]].get("height_px") != task["source_height_px"] for task in tasks
+        or records.works[task["id"]].get("height_px") != task["source_height_px"]
+        for task in tasks if not task["thumbnail_only"]
     )
     prepared = dict(download_files)
     with tempfile.TemporaryDirectory(prefix="catalogue-media-") as temporary:
@@ -109,7 +94,7 @@ def complete_catalogue_media(
                 for wid in work_ids
             },
         )
-    return {"status": "completed", "targets": work_ids, "prepared_images": pending,
+    return {"status": "completed", "targets": work_ids, "prepared_images": [task["id"] for task in tasks],
             "changed": bool(download_files or changed_images or dimensions_changed),
             "downloads": sorted(path.name for path in download_files),
             "media_versions": [asdict(item) for item in finalized]}

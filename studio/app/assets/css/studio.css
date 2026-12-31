@@ -1697,6 +1697,18 @@ label.catalogueGalleryWorks__row:focus-within {
   align-items: center;
 }
 
+.catalogueProjectMediaPicker__displayControl:has(.thumbnailCropButton:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.thumbnailCropButton {
+  width: var(--studio-control-height);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 .catalogueWorkPlayback__actions {
   flex-wrap: wrap;
   grid-column: 2;

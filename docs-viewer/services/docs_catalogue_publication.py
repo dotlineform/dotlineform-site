@@ -43,7 +43,8 @@ def publish_catalogue_works(repo_root: Path, workspace: Any, pending: dict[str, 
             if selection["image"]:
                 if policy is None:
                     policy = load_pipeline_config(repo_root=repo_root)
-                for target in work_rendition_paths(work_id, assets, config=policy):
+                for target in work_rendition_paths(work_id, assets, config=policy,
+                                                   thumbnail_only=selection.get("thumbnail_only", False)):
                     key = "primary" if target.parent == assets.work_primary.path else "thumbs"
                     media.append((f"catalogue/works/{key}", target))
             media.extend(("catalogue/works/files", location_child(assets.work_files, Path(safe_download_filename(name))).path) for name in selection["file_names"])

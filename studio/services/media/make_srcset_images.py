@@ -28,6 +28,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 
 from display_paths import format_display_command, format_display_path
 
+from catalogue.catalogue_source import DEFAULT_SOURCE_DIR, read_source_map
 from catalogue_media_paths import configured_catalogue_media_root
 from webp_renditions import encode_webp
 from pipeline_config import (
@@ -167,14 +168,14 @@ def display_filename(path: Path | str) -> str:
     return Path(path).name
 
 
-def make_thumb(src: Path, size: int, out: Path, dry_run: bool, result: ProcessResult) -> None:
+def make_thumb(src: Path, size: int, out: Path, dry_run: bool, result: ProcessResult, thumbnail_crop: dict | None) -> None:
     label = THUMB_SUFFIX
     if dry_run:
         result.messages.append(f"DRY-RUN write thumb: {display_filename(out)}")
         result.dry_counts[label] = result.dry_counts.get(label, 0) + 1
         return
 
-    encode_webp(src, out, "thumb", size, PIPELINE_CONFIG["encoding"])
+    encode_webp(src, out, "thumb", size, PIPELINE_CONFIG["encoding"], thumbnail_crop=thumbnail_crop)
     result.messages.append(f"Wrote thumb: {display_filename(out)}")
     result.written_counts[label] = result.written_counts.get(label, 0) + 1
 
@@ -237,6 +238,7 @@ def process_one(
     selected_ids: set[str],
     has_sips: bool,
     has_heif_convert: bool,
+    thumbnail_crop: dict | None,
 ) -> ProcessResult:
     item_id = src.stem
     result = ProcessResult(item_id=item_id)
@@ -259,6 +261,7 @@ def process_one(
                 output_path(output_dir, THUMB_OUTPUT_SUBDIR, item_id, f"{THUMB_SUFFIX}-{size}"),
                 dry_run,
                 result,
+                thumbnail_crop,
             )
         for width in PRIMARY_WIDTHS:
             make_primary(
@@ -315,14 +318,21 @@ def main() -> int:
         return 1
 
     selected_ids = read_selected_ids(selected_ids_env)
+    works = {}
     if not dry_run:
+        if any(len(src.stem) == 5 and src.stem.isdigit() and (not selected_ids or src.stem in selected_ids) for src in sources):
+            works = read_source_map(REPO_ROOT / DEFAULT_SOURCE_DIR, "works")
         (output_dir / PRIMARY_OUTPUT_SUBDIR).mkdir(parents=True, exist_ok=True)
         (output_dir / THUMB_OUTPUT_SUBDIR).mkdir(parents=True, exist_ok=True)
+
+    def prepare(src: Path) -> ProcessResult:
+        return process_one(src, output_dir, dry_run, selected_ids, has_sips, has_heif_convert,
+                           works.get(src.stem, {}).get("thumbnail_crop"))
 
     results: List[ProcessResult] = []
     if jobs <= 1:
         for src in sources:
-            result = process_one(src, output_dir, dry_run, selected_ids, has_sips, has_heif_convert)
+            result = prepare(src)
             results.append(result)
             for message in result.messages:
                 print(message)
@@ -331,7 +341,7 @@ def main() -> int:
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
             futures = {
-                executor.submit(process_one, src, output_dir, dry_run, selected_ids, has_sips, has_heif_convert): src
+                executor.submit(prepare, src): src
                 for src in sources
             }
             try:

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from studio.services.catalogue.catalogue_pending_state import (
-    read_pending_state, write_pending_state,
+    merge_image_selection, read_pending_state, write_pending_state,
 )
 from studio.services.catalogue.catalogue_shared_changes import merge_shared_changes, validate_shared_changes
 from studio.services.catalogue.catalogue_playback_selections import merge_playback_changes, prior_current_selection
@@ -40,9 +40,9 @@ def accumulate_work_changes(
         old = prior_current_selection(pending, work_id)
         names = (set(old.get("file_names", [])) | set(changes["file_names"])) & downloads_by_work[work_id]
         pending["current_works"][work_id] = {
-            **old,
+            **{key: value for key, value in old.items() if key != "thumbnail_only"},
             "metadata": old.get("metadata", False) or changes["metadata"],
-            "image": old.get("image", False) or changes["image"],
+            **merge_image_selection(old, changes),
             "file_names": sorted(names), "refreshed": False,
         }
     for work_id, selection in deleted.items():

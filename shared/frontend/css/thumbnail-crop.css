@@ -1,0 +1,68 @@
+/* Local crop controls shared by Studio and Docs Viewer Manage. */
+.thumbnailCrop {
+  --crop-border: color-mix(in srgb, currentColor 20%, transparent);
+  width: min(33rem, 92vw);
+  max-height: 94dvh;
+  box-sizing: border-box;
+  padding: 1.25rem;
+  border: 1px solid var(--crop-border);
+  border-radius: 0.75rem;
+  background: var(--docs-viewer-theme-canvas, Canvas);
+  color: var(--docs-viewer-theme-text, CanvasText);
+  font: inherit;
+  box-shadow: 0 12px 48px #0003;
+  overscroll-behavior: contain;
+}
+
+.thumbnailCrop::backdrop { background: #0006; }
+.thumbnailCrop h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+.thumbnailCrop p { font-size: 0.875rem; margin: 0.85rem 0; }
+.thumbnailCrop__layout, .thumbnailCrop__previews, .thumbnailCrop__actions, .thumbnailCrop label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.thumbnailCrop__layout { justify-content: space-between; gap: 1.25rem; }
+.thumbnailCrop__previews { flex-direction: column; }
+.thumbnailCrop__frame, .thumbnailCrop__square, .thumbnailCrop__circle, .thumbnailCropButton {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 0.25rem;
+  outline: 1px solid var(--crop-border);
+}
+.thumbnailCrop__frame {
+  width: min(100%, 51dvh);
+  min-width: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.thumbnailCrop__frame:active { cursor: grabbing; }
+.thumbnailCrop__square, .thumbnailCrop__circle { width: min(96px, 18vw); }
+.thumbnailCrop__circle { border-radius: 50%; }
+.thumbnailCrop img, .thumbnailCropButton img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.thumbnailCrop input { min-width: 0; flex: 1; accent-color: currentColor; }
+.thumbnailCrop output { text-align: right; min-width: 3.5em; font-variant-numeric: tabular-nums; }
+.thumbnailCrop__actions { margin-top: 1.25rem; }
+.thumbnailCrop button {
+  border: 1px solid var(--crop-border);
+  background: transparent;
+  color: inherit;
+  border-radius: 0.4rem;
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+.thumbnailCrop button:enabled:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.thumbnailCrop button:disabled { opacity: 0.45; cursor: default; }
+.thumbnailCrop [data-reset] { margin-right: auto; }
+.thumbnailCrop [data-apply]:enabled { font-weight: 600; border-color: currentColor; }
+.thumbnailCrop :focus-visible, .thumbnailCropButton:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

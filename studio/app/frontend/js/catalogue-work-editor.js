@@ -155,6 +155,10 @@ function draftHasChanges(state) {
     canonicalizeScalar,
     extraComparisons: [
       {
+        key: "thumbnail_crop",
+        changed: ({ draft, baselineDraft }) => JSON.stringify(draft.thumbnail_crop) !== JSON.stringify(baselineDraft.thumbnail_crop)
+      },
+      {
         key: "downloads",
         changed: ({ draft, baselineDraft }) => !embeddedEntriesEqual(draft.downloads, baselineDraft.downloads, DOWNLOAD_FIELDS)
       },
