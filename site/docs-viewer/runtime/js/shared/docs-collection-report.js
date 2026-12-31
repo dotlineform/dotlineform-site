@@ -144,7 +144,8 @@ function collectionSequenceForRow(state, docId) {
 }
 
 function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoading) {
-  var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, state.collection.collectionType !== "curated-book");
+  var item = createDocRow(doc, reserveThumbnailSpace, thumbnailLoading,
+    state.collection.collectionType !== "curated-book", state.themeIndex?.appendCover);
   if (doc.workId && doc.record.work_marker) {
     const medium = doc.record.work_marker;
     const label = document.createElement("span");
@@ -155,7 +156,7 @@ function appendDocRow(state, doc, reserveThumbnailSpace, rowsNode, thumbnailLoad
   registerCollectionNavigationLink(item.link, function () { return collectionSequenceForRow(state, doc.docId); });
   if (catalogueDiscoveryActive(state) || state.starFilterReturn) rememberCollectionLinkFocus(item.link);
   contributeDocRow(state, item, doc);
-  state.themeIndex?.appendColumn(item.row, doc);
+  state.themeIndex?.appendColumn(item, doc);
   rowsNode.appendChild(item.row);
   return item;
 }
@@ -183,7 +184,7 @@ function createRowContributionHosts() {
   return { leadingHost, titlePrefixHost, trailingHost };
 }
 
-function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle) {
+function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle, appendCover) {
   var row = document.createElement("li");
   row.className = "docsViewerReport__row";
   row.dataset.reportSubdocId = doc.docId;
@@ -191,7 +192,8 @@ function createDocRow(doc, reserveThumbnailSpace, thumbnailLoading, showSubtitle
   var title = document.createElement("a");
   title.className = "docsViewerReport__cellLink docsViewerReport__collectionButton";
   title.href = doc.href;
-  if (reserveThumbnailSpace) appendCollectionThumbnail(title, doc.workThumbnail?.src || doc.thumbnailSrc || undefined,
+  if (appendCover) appendCover(title, doc);
+  else if (reserveThumbnailSpace) appendCollectionThumbnail(title, doc.workThumbnail?.src || doc.thumbnailSrc || undefined,
     thumbnailLoading);
 
   var titleText = document.createElement("span");
@@ -1741,15 +1743,18 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       if (state.hexagramToggle) state.hexagrams = payload.hexagrams;
       state.browsingData.replace(payload.docs);
       if (collectionIdValue === "themes") {
-        state.thumbnailSettingsRead ??= loadCatalogueCollectionThumbnailSettings(context);
-        const [{ createThemeIndex }, settings] = await Promise.all([
-          import("./docs-theme-index.js"), state.thumbnailSettingsRead
-        ]);
-        if (!state.mounted) return false;
-        state.themeIndex ??= createThemeIndex({
-          rows: state.rowsNode, settings, save: remembered.save,
-          bindWork: (button, id) => bindMediaOpen(state, button, { kind: "catalogue-work", id })
-        });
+        if (!state.themeIndex) {
+          const [{ createThemeIndex }, settings, concepts] = await Promise.all([
+            import("./docs-theme-index.js"),
+            loadCatalogueCollectionThumbnailSettings(context),
+            context.collectionProvider.readCollectionManifest(context.workspaceConfig.collectionsById.get("concepts"))
+          ]);
+          if (!state.mounted) return false;
+          state.themeIndex = createThemeIndex({
+            rows: state.rowsNode, settings, concepts, save: remembered.save,
+            bindWork: (button, id) => bindMediaOpen(state, button, { kind: "catalogue-work", id })
+          });
+        }
         state.themeIndex.setEdition(payload.selection);
       } else {
         await resolvePendingThumbnails();

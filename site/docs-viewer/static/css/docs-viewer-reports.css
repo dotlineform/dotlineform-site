@@ -247,6 +247,10 @@
   min-width: 0;
 }
 
+.docsViewer__icon--dlf-intersection{
+  mask-image: url("../icons/dlf-intersection.svg");
+}
+
 .docsViewerReport[data-report-collection="themes"]{
   max-width: 100%;
 
@@ -266,7 +270,8 @@
     gap: 1.25rem 4px;
   }
 
-  & .docsViewerReport__table button{
+  & .docsViewerReport__themePicture,
+  & .docsViewerReport__themeFilter{
     padding: 0;
     border: 0;
     color: inherit;
@@ -278,29 +283,6 @@
   & .docsViewerReport__table button:disabled{
     opacity: .55;
     cursor: default;
-  }
-
-  & .docsViewerReport__themeSwitch{
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 1.35rem;
-    padding: 3px;
-    gap: 2px;
-    border-radius: 9px;
-    background: var(--docs-viewer-panel-2);
-    font-size: var(--docs-viewer-font-small);
-
-    & button{
-      padding: .38rem .85rem;
-      min-height: 32px;
-      border-radius: 7px;
-      color: var(--docs-viewer-muted);
-    }
-
-    & button[aria-pressed="true"]{
-      background: var(--docs-viewer-text);
-      color: var(--docs-viewer-panel);
-    }
   }
 
   & .docsViewerReport__empty{
@@ -341,6 +323,25 @@
     background-color: var(--docs-viewer-panel-2);
   }
 
+  & .docsViewerReport__collectionButton:hover{
+    text-decoration: none;
+  }
+
+  & .docsViewerReport__collectionButton:hover .docsViewerReport__documentThumbnail,
+  & .docsViewerReport__themeFilter:is(:hover, [aria-pressed="true"]) .docsViewerReport__documentThumbnail{
+    outline: 2px solid var(--docs-viewer-text);
+    outline-offset: 3px;
+  }
+
+  & .docsViewerReport__themePicture img{
+    box-shadow: 0 0 0 1px var(--docs-viewer-border);
+  }
+
+  & .docsViewerReport__themePicture:hover img,
+  & .docsViewerReport__themePicture.is-related img{
+    box-shadow: 0 0 0 1px var(--docs-viewer-link);
+  }
+
   & .docsViewerReport__themeWorks,
   & .docsViewerReport__themeGrid{
     display: grid;
@@ -353,38 +354,34 @@
       aspect-ratio: 1;
       border-radius: 50%;
     }
-
-    & button:hover img,
-    & button.is-related img{
-      outline: 2px solid var(--docs-viewer-text);
-      outline-offset: 3px;
-    }
   }
 
   & .docsViewerReport__themeGrid{
     grid-template-columns: repeat(auto-fill, minmax(calc(var(--picture-size) + 10px), 1fr));
     row-gap: 3px;
+    margin-top: 1rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--docs-viewer-border);
   }
 
-  & .docsViewerReport__table .docsViewerReport__themeMore,
-  & .docsViewerReport__table .docsViewerReport__themeReset{
-    min-height: 36px;
-    padding-inline: .4rem;
-    font-size: var(--docs-viewer-font-small);
-    white-space: nowrap;
+  & .docsViewerReport__themeResult{
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
   }
 
-  & .docsViewerReport__themeMore::after{
-    content: "›";
-    margin-left: .36em;
-  }
+  & .docsViewerReport__themeMore{
+    --docs-viewer-control-height: var(--docs-viewer-report-control-height);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--picture-size);
+    padding-block: 0;
 
-  & .docsViewerReport__themeMore:hover,
-  & .docsViewerReport__themeReset,
-  & .docsViewerReport__themeFilter:hover .docsViewerReport__themeName,
-  & .docsViewerReport__themeFilter[aria-pressed="true"] .docsViewerReport__themeName{
-    text-decoration: underline;
-    text-underline-offset: .22em;
+    & .docsViewer__toolbarIcon{
+      width: auto;
+      aspect-ratio: 34 / 24;
+    }
   }
 
   & .docsViewerReport__themeCaption{
@@ -405,31 +402,6 @@
     & .docsViewerReport__documentThumbnail{
       margin-bottom: 4px;
     }
-
-    &[aria-pressed="true"] .docsViewerReport__documentThumbnail{
-      outline: 2px solid var(--docs-viewer-text);
-      outline-offset: 3px;
-    }
-  }
-
-  & .docsViewerReport__themeCount,
-  & .docsViewerReport__themeHint{
-    font-size: var(--docs-viewer-font-small);
-    color: var(--docs-viewer-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  & .docsViewerReport__themeBand{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
-    margin: 1rem 0 .6rem;
-    padding-top: .6rem;
-    border-top: 1px solid var(--docs-viewer-border);
-    min-height: 36px;
-
-    & .docsViewerReport__themeResult{ margin-inline-end: auto; }
   }
 }
 
@@ -440,8 +412,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       font-size: var(--docs-viewer-font-small);
     }
-
-    & .docsViewerReport__themeHint{ order: 1; width: 100%; }
   }
 }
 

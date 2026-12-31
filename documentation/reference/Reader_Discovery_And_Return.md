@@ -99,11 +99,15 @@ Public Library, Moments and Context start with 20 documents per page. When there
 
 ### Themes
 
-**[Themes](Collections_And_Books.md#context-and-themes)** opens **In the essays**. Six columns become two rows of three in narrow panes. A circular cover and title open the essay. Next and Previous follow the saved order when entering from this list. Hover over a picture or focus it with the keyboard to see its title and pick out the same Work elsewhere in the six columns.
+**[Themes](Collections_And_Books.md#context-and-themes)** opens on six essay columns, arranged in two rows of three in narrow panes. A circular cover or title opens the essay. Next and Previous follow the saved order when entering from this list. Hover over a picture or focus it with the keyboard to see its title and pick out the same Work elsewhere in the six columns.
 
-**All 193 works** opens the contact sheet in Series order. The number below an essay opens the sheet with that Theme already selected. Choose one heading to see its Works and how many it shares with each other Theme. Choose a second for the intersection. For example, *element* has 47 Works and shares three with *dream*. The same Work must belong to both. Different pictures from one Series can belong to different Themes.
+Select the overlapping circles below *element* to open its 47 Works in Series order. The tooltip and accessible name give the action, count and Theme, for example **Browse all 47 works in element**. The six headings now act as filters. A ring marks each selected Theme. Choose *dream* to see the three Works shared by both. The same Work must belong to both Themes. Different pictures from one Series can belong to different Themes.
 
-Choose a selected heading again to release it. A third heading starts a new selection. **Show all** clears the filters. Opening a picture in either view uses Media View. **Back to document** returns to the same picture and scroll position. The tab remembers the view and filters. Manage **Select** temporarily shows the essay checkboxes and **Done** restores the previous view.
+The selected names appear in bold below the gallery in the order chosen, for example **element + dream**. Hover over a picture or focus it with the keyboard to see its title on the next line.
+
+Choose a selected heading again to release it. Releasing the last Theme restores the six columns and places keyboard focus on that essay link. Choosing a third Theme starts a new selection. The contact sheet always shows one Theme or a pair.
+
+Opening a picture in either view uses Media View. **Back to document** returns to the same picture and scroll position. The tab remembers the selected Themes. Manage **Select** temporarily shows the essay checkboxes and **Done** restores the previous view.
 
 ### Concepts Collection Browsing
 

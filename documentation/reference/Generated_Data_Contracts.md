@@ -62,7 +62,7 @@ Working `manage-manifest.json` has the complete saved rows for an owner. Public 
 
 The [Themes index](Collections_And_Books.md#context-and-themes) reads a root `selection` beside `docs`. A complete Themes build reads `working/source/collections/themes/selection.json` once. Targeted builds carry the stored edition forward. The two ordered arrays have different purposes.
 
-- `essays` gives each column's stable `doc_id` and ordered `work_ids`. A Work can recur in several places. The current document row supplies the title, cover and reader route.
+- `essays` gives each column's stable `doc_id` and ordered `work_ids`. A Work can recur in several places. The current document row supplies the title and reader route. For the circular covers, the reader matches each essay title to the visible [Concepts](#concepts) manifest and draws its six lines from the saved bits using the shared Palace palette.
 - `works` gives each representative's five-digit `work_id`, three-digit `series_id`, saved `title` and individual `theme_ids` (essay document IDs). The title labels thumbnails. The browser counts each matching Work once in list order and requests the wider thumbnails on demand.
 
 Public generation omits the edition when the Themes host is excluded. Otherwise it keeps eligible columns and memberships, dropping Works with no visible membership. The editor's notes stay out of the manifests. `catalogue_targets` still describes actual essay references for backlinks. Adding a picture to the edition alone creates no document link. [Reader implementation](../../docs-viewer/runtime/js/shared/docs-theme-index.js)

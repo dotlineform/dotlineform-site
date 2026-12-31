@@ -14,7 +14,7 @@ parent_id: d-20260728-113139-763354
 
 **dream → conditions → code → vessel → fragment → element**
 
-The [six essays](#the-six-drafts) supplied 36 places. [The wider selection](#the-wider-selection) gives 193 Works from 190 Series. Readers can see what any two Themes share. All 64 [Concepts](#illustrating-the-concepts) have illustrations. The landing page remains in draft.
+The [six essays](#the-six-drafts) supplied 36 places. [The wider selection](#the-wider-selection) gives 193 Works from 190 Series. Readers can reach every Work through the six Themes. Only an omniscient reader would see them all at once. All 64 [Concepts](#illustrating-the-concepts) have illustrations.
 
 **For a future edit.** The author chose to fix the edition with the current pictures. The [review prompts](#reviewing-the-pictures) remain useful for later swaps. Decide separately which changes should reach the [index](../reference/Collections_And_Books.md#context-and-themes) and the Concept illustrations.
 
@@ -53,7 +53,7 @@ The wider view counts **Works**. Two Themes intersect when the same Work belongs
 
 ## The six drafts
 
-All six documents have been renamed in place and each now has six Work images. Keep the Themes landing page in draft during review.
+All six documents were renamed in place and each received six Work images. The landing page stayed in draft during the first review.
 
 | Column | Draft | Previous title |
 | --- | --- | --- |
@@ -66,14 +66,31 @@ All six documents have been renamed in place and each now has six Work images. K
 
 **Why this order?** The essays lead from perception through conditions, symbols, forms and fragments to particles. The imperfect lens at the end of *element* leads back to the opening of *dream*. Neighbouring columns in this order share 11, 7, 11, 11 and 11 Works in the wider selection. *3 symbols* crosses two gaps, making 50 distinct shared Works. The earlier arrangement maximised overlap at 57. Keep the reading order as an editorial choice.
 
+## Six covers, four Palaces
+
+The [Concepts](../reference/Reader_Discovery_And_Return.md#concepts-collection-browsing) supplied the covers after the essays and pictures were chosen. The six titles happen to lead to four of the Eight Palaces.
+
+| Essay | Hexagram | Palace |
+| --- | --- | --- |
+| dream | 51 · The Arousing (Shock, Thunder) | Thunder |
+| conditions | 29 · The Abysmal (Water) | Water |
+| code | 20 · Contemplation (View) | Heaven |
+| vessel | 3 · Difficulty at the Beginning | Water |
+| fragment | 21 · Biting Through | Wind |
+| element | 35 · Progress | Heaven |
+
+*Conditions* and *vessel* share Water. *Code* and *element* share Heaven. The two remaining figures, *dream* and *fragment*, differ only in their top line.
+
+Both views use the same six circular drawings. The reader takes the patterns from the Concepts manifest and the colours from the [Palace table](../../docs-viewer/runtime/js/shared/docs-concept-palaces.js). This leaves the original thumbnails, the 36 pictures and the graph of authored links intact.
+
 ## A way through the pictures
 
 The local study in **Concept drawings → Prototypes → themes-index.html** illustrates the interaction. Its order, covers and sample pictures predate the six drafts.
 
-1. **In the essays** opens with the six columns in the agreed order. The circular image and title open the essay. The six small pictures below follow the saved sequence. Focusing or hovering over a picture picks out other occurrences of that Work ID.
-2. **All 47** beneath *element* opens a full-width contact sheet of its 47 Works. **All 193 works** opens the entire selection, once per Work, in the saved series order. Here the six headings act as filters. Keep the two views visibly distinct.
-3. With *element* selected, the other five counts give the number of Works shared with it. Choose *dream* and three pictures remain. They are *home is where the light is (still)*, *particles 1* and *rose signals*. The lamp, the cat and the rose have become neighbours. Neither essay has to explain why.
-4. Release *element* to see all of *dream*. Release both or choose **Show all** to return to the whole selection. As in the study, choosing a third heading starts again with that Theme. Give the pair and its result count in words. Leave a clear way back even for an empty result.
+1. With no Theme selected, the six columns appear in reading order. The circular cover and title open the essay. The six pictures below follow the saved sequence. Focusing or hovering over a picture picks out other occurrences of that Work ID.
+2. The pill beneath each column shows [two overlapping Theme circles](../../docs-viewer/static/icons/dlf-intersection.svg). The solid centre suggests what they share. The tooltip and accessible name give the count. Select the pill beneath *element* to open its 47 Works in Series order. The same six headings now act as filters. A ring marks each selection.
+3. Choose *dream* and three pictures remain, with **element + dream** beneath them. Hover over each picture or focus it with the keyboard to reveal its title on the line below. They are *home is where the light is (still)*, *particles 1* and *rose signals*. The lamp, the cat and the rose have become neighbours. Neither essay has to explain why.
+4. Release *element* to see all of *dream*. Release *dream* to return to the essays. Choose *dream* once more and the essay opens. Choosing a third heading while a pair is selected starts again with that Theme.
 5. **Open a picture** in either view using the existing [Media View](../reference/Catalogue_Media_View.md). Its catalogue number leads to the full Work entry. Back restores the view, choices, scroll position and invoking thumbnail. The prototype's selected Work page stands in for this interaction. No additional panel or set of Work summaries is needed.
 
 This edition has 193 Works and 320 assignments. There are 69 Works with a single Theme, 121 with two Themes and 3 with three Themes. All 15 pairs have something in common. A Work shared by three Themes belongs to three different pairs and appears only once in any result.
@@ -132,15 +149,17 @@ The saved Concept documents own these choices. The illustration workbook remains
 - [x] Open the cat from both *dream* and *element* in Working. Confirm both tiles, follow the thumbnail from *unseen* to *signal* through Media View and check the footer link to Catalogue Work 01491.
 - [x] Match the 36 places to the six essays and the snapshot. Preserve the individual memberships of all three double-represented Series.
 - [x] Check the six columns, the five Next and Previous transitions, repeated Work highlighting, Manage selection and return from Media View.
-- [x] Check all 193 Works, all six single filters and all 15 pairs against the edition. Verify clearing, starting again with a third Theme and a deliberately empty pair.
+- [x] Check that the six single selections reach all 193 Works and that all 15 pairs match the edition. Verify releasing the last Theme, starting again with a third Theme and returning to an essay.
 - [x] Check the [public projection and validation](../development/Verification.md), review the changed owners and update Reference.
 
 ### Implementation review
 
-The [Themes module](../../docs-viewer/runtime/js/shared/docs-theme-index.js) owns ordering, counts, filtering and picture buttons. The [collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) retains document actions, navigation, tab state and Media View. The document view coordinator now captures scroll before widening the pane and restores it after returning to document width. The earlier timing lost rows near the end of a long contact sheet.
+The [Themes module](../../docs-viewer/runtime/js/shared/docs-theme-index.js) owns ordering, counts, filtering and picture buttons. The number of selected Themes determines the view. This removes the separate view switch and the unfiltered contact sheet. The [collection report](../../docs-viewer/runtime/js/shared/docs-collection-report.js) retains document actions, navigation, tab state and Media View. The document view coordinator captures scroll before widening the pane and restores it after returning to document width. The earlier timing lost rows near the end of a long contact sheet.
 
 **Redundancy and defensive behaviour.** The browser builds the wider sheet on demand, reuses picture controls and reads neither essay bodies nor individual Work records to populate it. The old reference-driven stacks have been removed. Authored references still supply real backlinks. Full generation reads one confined source file. Exact builds merge into the saved manifest. Public projection uses the existing eligible IDs and explicit reader fields to exclude drafts. There is no secondary classification, spreadsheet read, star lookup, source audit or recovery path.
 
 **Evidence.** The complete Themes build with `--skip-media-builds` updated the Manage manifest and left the public manifest empty. A disposable source copy exercised title and picture edits, the targeted merge and an intentional change to the edition on a full rebuild. Separate projections covered an excluded host, one hidden essay and the full edition. Chromium checks used Manage and the projected reader on `bin/site-preview` with temporary reader data. Keyboard and simulated touch checks covered the cat, the last repeated picture and a return from the bottom of the grid. Focused JavaScript and Python lint, `bin/site-code-update --check` and `bin/site-validate` passed.
+
+**Navigation review.** With the edition available in the local public preview, keyboard checks in Manage and simulated touch in the public reader covered releasing a pair one Theme at a time, reloading with zero or two Themes, returning from Media View and opening the essay after deselection. The six individual lists together reached all 193 Works.
 
 **Limits.** Real stars and essay sources were left alone. The source-copy check exercised generation without saving over a live essay. Visual and physical-device acceptance remain with the author. Publication and deployment are separate decisions.

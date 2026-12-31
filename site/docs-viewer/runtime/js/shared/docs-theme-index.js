@@ -1,5 +1,7 @@
 import { appendCollectionThumbnail } from "./docs-collection-browsing.js";
+import { conceptPalaceTile } from "./docs-concept-palaces.js";
 import { catalogueWorkThumbnail } from "./docs-viewer-catalogue-media.js";
+import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
 
 function element(tag, name, text) {
   const node = document.createElement(tag);
@@ -8,53 +10,60 @@ function element(tag, name, text) {
   return node;
 }
 
-function button(name, text, click) {
-  const control = element("button", name, text);
+function button(name, click) {
+  const control = element("button", name);
   control.type = "button";
   if (click) control.addEventListener("click", click);
   return control;
 }
 
+// The saved bits run from the top line to the bottom. Draw the same figure
+// at either cover size without depending on the reader's hexagram font.
+function hexagramCover(number, bits) {
+  const { fill, ink } = conceptPalaceTile(number);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 64 64");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("docsViewerReport__documentThumbnail");
+  svg.style.backgroundColor = fill;
+  const lines = document.createElementNS(svg.namespaceURI, "path");
+  lines.setAttribute("stroke", ink);
+  lines.setAttribute("stroke-width", "4");
+  lines.setAttribute("d", Array.from(bits, (bit, i) =>
+    "M14 " + (17 + 6 * i) + (bit === "1" ? "h36" : "h15m6 0h15")
+  ).join(" "));
+  svg.append(lines);
+  return svg;
+}
+
 /**
  * One retained Themes report. The edition fixes the order of the pictures and
  * the memberships of each Work. Essay titles, covers and actions stay live.
- * Only the selected essay IDs cross the session boundary. Null means essays,
- * an empty array means the entire contact sheet.
+ * Only the selected essay IDs cross the session boundary. No picks means
+ * essays, one shows its Works and two show their intersection.
  * @param {Object} options
  * @param {HTMLElement} options.rows Existing essay list, also used for Manage selection.
  * @param {Object} options.settings Resolved Catalogue thumbnail settings.
+ * @param {Object} options.concepts Reader-visible Concept rows and their shared hexagram table.
  * @param {function(HTMLButtonElement, string): void} options.bindWork Register a Media View opener.
  * @param {function(): void} options.save Remember controls with this collection report.
  */
-export function createThemeIndex({ rows, settings, bindWork, save }) {
-  const switcher = element("div", "Switch");
-  switcher.setAttribute("role", "group");
-  switcher.setAttribute("aria-label", "Themes view");
-  const essays = button("View", "In the essays", () => choose(null));
-  const all = button("View", "", () => choose([]));
-  switcher.append(essays, all);
+export function createThemeIndex({ rows, settings, concepts, bindWork, save }) {
+  const numbers = new Map(concepts.docs.map(doc => [doc.title, doc.hexagram_number]));
   const sheet = element("div", "Sheet");
   const filters = element("div", "Filters");
   filters.setAttribute("role", "group");
   filters.setAttribute("aria-label", "Filter by Theme");
-  const band = element("div", "Band");
   const result = element("strong", "Result");
   result.setAttribute("role", "status");
-  const hint = element("span", "Hint");
-  const reset = button("Reset", "Show all", () => {
-    choose([]);
-    all.focus({ preventScroll: true });
-  });
-  band.append(result, hint, reset);
   const grid = element("div", "Grid");
-  sheet.append(filters, band, grid);
+  sheet.append(filters, grid, result);
   const caption = element("div", "Caption");
-  rows.before(switcher);
   rows.after(sheet, caption);
 
   let columns;
   let works;
-  let picks = null;
+  let picks = [];
   let selecting = false;
   const headings = new Map();
   const pictures = new Map();
@@ -68,7 +77,11 @@ export function createThemeIndex({ rows, settings, bindWork, save }) {
     pictures.clear();
   }
 
-  function highlight(control) {
+  function highlight(control, inEssay) {
+    if (!inEssay) {
+      caption.textContent = control ? works.get(control.dataset.workId).title : "";
+      return;
+    }
     caption.textContent = control?.title || "";
     for (const other of rows.querySelectorAll("[data-work-id]")) {
       other.classList.toggle("is-related", other.dataset.workId === control?.dataset.workId);
@@ -80,7 +93,7 @@ export function createThemeIndex({ rows, settings, bindWork, save }) {
     const control = button("Picture");
     control.dataset.workId = id;
     control.setAttribute("aria-label", "Open " + label + " in Media View");
-    control.title = label;
+    if (inEssay) control.title = label;
     const img = document.createElement("img");
     img.alt = "";
     img.width = img.height = settings.size;
@@ -88,12 +101,12 @@ export function createThemeIndex({ rows, settings, bindWork, save }) {
     img.decoding = "async";
     img.src = catalogueWorkThumbnail(id, label, settings).src;
     control.append(img);
-    if (inEssay) {
-      control.addEventListener("mouseenter", () => highlight(control));
-      control.addEventListener("mouseleave", () => highlight(rows.querySelector("[data-work-id]:focus-visible")));
-      control.addEventListener("focus", () => highlight(control));
-      control.addEventListener("blur", () => highlight(rows.querySelector("[data-work-id]:hover")));
-    }
+    const container = inEssay ? rows : grid;
+    const show = () => highlight(control, inEssay);
+    control.addEventListener("mouseenter", show);
+    control.addEventListener("focus", show);
+    control.addEventListener("mouseleave", () => highlight(container.querySelector("[data-work-id]:focus-visible"), inEssay));
+    control.addEventListener("blur", () => highlight(container.querySelector("[data-work-id]:hover"), inEssay));
     bindWork(control, id);
     return control;
   }
@@ -109,97 +122,90 @@ export function createThemeIndex({ rows, settings, bindWork, save }) {
     return [...ordered, ...byId.values()];
   }
 
-  function appendColumn(row, { docId: id, title }) {
+  function appendCover(control, doc) {
+    const number = columns.has(doc.docId) && numbers.get(doc.title);
+    if (!number) {
+      appendCollectionThumbnail(control, doc.thumbnailSrc);
+      return;
+    }
+    const figure = concepts.hexagrams[number];
+    control.setAttribute("aria-description", figure.name + " · Hexagram " + number);
+    control.append(hexagramCover(number, figure.bits));
+  }
+
+  function appendColumn({ row, link }, { docId: id, title }) {
     const column = columns.get(id);
     if (!column) return;
+    column.link = link;
     const stack = element("div", "Works");
     for (const workId of column.ids) stack.append(picture(workId, true));
-    const more = button("More", "All " + column.count, () => {
-      choose([id]);
-      headings.get(id).control.focus({ preventScroll: true });
-      switcher.scrollIntoView({ block: "nearest" });
-    });
-    more.setAttribute("aria-label", "All " + column.count + " works in " + title);
+    const more = button("More", () => toggle(id));
+    more.classList.add("docsViewer__actionButton");
+    more.title = "Browse all " + column.count + " works in " + title;
+    more.setAttribute("aria-label", more.title);
+    more.append(createDocsViewerToolbarIcon(document, "docsViewer__icon--dlf-intersection"));
     row.append(stack, more);
   }
 
   function toggle(id) {
-    if (picks.includes(id)) choose(picks.filter(other => other !== id));
-    else choose(picks.length === 2 ? [id] : [...picks, id]);
+    const entering = !picks.length;
+    if (picks.includes(id)) picks = picks.filter(other => other !== id);
+    else picks = picks.length === 2 ? [id] : [...picks, id];
+    display();
+    if (entering) {
+      headings.get(id).control.focus({ preventScroll: true });
+      filters.scrollIntoView({ block: "nearest" });
+    } else if (!picks.length) {
+      columns.get(id).link.focus();
+    }
+    save();
   }
 
   function showSheet() {
     const matches = [];
-    const counts = new Map();
     for (const work of works.values()) {
       if (!picks.every(id => work.theme_ids.includes(id))) continue;
-      matches.push(work.work_id);
-      if (picks.length === 1) {
-        for (const id of work.theme_ids) counts.set(id, (counts.get(id) || 0) + 1);
-      }
+      const id = work.work_id;
+      if (!pictures.has(id)) pictures.set(id, picture(id, false));
+      matches.push(pictures.get(id));
     }
     for (const [id, heading] of headings) {
-      const count = picks.length === 1 ? counts.get(id) || 0 : heading.count;
-      heading.number.textContent = count;
       heading.control.setAttribute("aria-pressed", picks.includes(id));
     }
-    const names = picks.map(id => headings.get(id).title);
-    result.textContent = (names.join(" + ") || "All") + " · " + matches.length
-      + (matches.length === 1 ? " work" : " works");
-    reset.hidden = !picks.length;
-    hint.textContent = !matches.length ? "No shared works. Choose another Theme."
-      : picks.length === 1 ? "Counts show works shared with " + names[0]
-        : picks.length === 2 ? "Choose another Theme to start again" : "Choose one or two Themes";
-    grid.replaceChildren(...matches.map(id => {
-      if (!pictures.has(id)) pictures.set(id, picture(id, false));
-      return pictures.get(id);
-    }));
+    grid.replaceChildren(...matches);
+    result.textContent = picks.map(id => headings.get(id).title).join(" + ");
   }
 
   function display() {
-    const wide = picks !== null && !selecting;
-    rows.hidden = wide;
-    sheet.hidden = !wide;
-    caption.hidden = wide;
-    essays.setAttribute("aria-pressed", !wide);
-    all.setAttribute("aria-pressed", wide);
-    essays.disabled = selecting;
-    all.disabled = selecting;
+    const browsing = picks.length > 0 && !selecting;
+    rows.hidden = browsing;
+    sheet.hidden = !browsing;
+    caption.textContent = "";
     for (const more of rows.querySelectorAll(".docsViewerReport__themeMore")) more.disabled = selecting;
-    if (wide) showSheet();
-  }
-
-  function choose(next) {
-    picks = next;
-    display();
-    save();
+    if (browsing) showSheet();
   }
 
   function render(records, active) {
     selecting = active;
     headings.clear();
     filters.replaceChildren();
-    caption.textContent = "";
     for (const row of records) {
       const id = row.docId;
       if (!columns.has(id)) continue;
-      const control = button("Filter", "", () => toggle(id));
-      appendCollectionThumbnail(control, row.thumbnailSrc);
-      const number = element("span", "Count");
-      control.append(element("span", "Name", row.title), number);
+      const control = button("Filter", () => toggle(id));
+      appendCover(control, row);
+      control.append(element("span", "Name", row.title));
       filters.append(control);
-      headings.set(id, { control, number, title: row.title, count: columns.get(id).count });
+      headings.set(id, { control, title: row.title });
     }
-    if (picks) picks = picks.filter(id => headings.has(id));
-    all.textContent = "All " + works.size + " works";
-    switcher.hidden = !headings.size;
+    picks = picks.filter(id => headings.has(id));
     display();
   }
 
   return {
-    setEdition, order, appendColumn, render,
+    setEdition, order, appendCover, appendColumn, render,
     capture: () => picks,
-    restore(saved) { picks = Array.isArray(saved) ? saved : null; },
+    restore(saved) { picks = Array.isArray(saved) ? saved : []; },
     setSelecting(active) {
       selecting = active;
       display();
