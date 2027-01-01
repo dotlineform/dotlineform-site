@@ -88267,6 +88267,22 @@
       "medium": "mixed media on paper",
       "width_px": 2000,
       "height_px": 2861
+    },
+    "05456": {
+      "work_id": "05456",
+      "series_id": "111",
+      "project_folder": "particles",
+      "project_filename": "particles 1 (negative).tiff",
+      "media_version": 1,
+      "image_staged": false,
+      "title": "particles 1 (negative)",
+      "width_cm": 50,
+      "height_cm": 50,
+      "year": 2013,
+      "year_display": "2013",
+      "medium": "digital c-type print",
+      "width_px": 5906,
+      "height_px": 5906
     }
   }
 }

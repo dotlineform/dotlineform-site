@@ -305,7 +305,8 @@ export function startDocsViewerRuntime(options) {
   if (mainViewRefs.collectionIndex) {
     mainViewRefs.collectionIndex.addEventListener("click", function () {
       if (mainViewRefs.collectionIndex.hidden || mainViewRefs.collectionIndex.disabled) return;
-      openCollectionIndex();
+      if (latestCollectionReportState.indexAction) latestCollectionReportState.indexAction();
+      else openCollectionIndex();
     });
   }
   appViewerControlHost.render();
@@ -851,7 +852,7 @@ export function startDocsViewerRuntime(options) {
     }
     var report = latestCollectionReportState;
     if (mainViewRefs.collectionIndex) {
-      mainViewRefs.collectionIndex.hidden = !rendered || !collectionIndexTarget;
+      mainViewRefs.collectionIndex.hidden = !rendered || !(report.indexAction || collectionIndexTarget);
       mainViewRefs.collectionIndex.disabled = managementBusy;
       var indexLabel = bookChapter ? "Table of contents" : "index";
       mainViewRefs.collectionIndex.title = indexLabel;

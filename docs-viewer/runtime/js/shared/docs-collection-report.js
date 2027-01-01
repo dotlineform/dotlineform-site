@@ -1102,6 +1102,7 @@ function publishState(state, reportState, target, reason) {
     documentTarget: reportState === "list" ? state.parentTarget : null,
     documentRecord: reportState === "list" ? state.parentRecord : null,
     actionHost: reportState === "list" ? headerActions : null,
+    indexAction: reportState === "list" ? state.indexAction : null,
     refreshDocument: state.openDocument,
     ...(state.management ? { refreshCollection: state.management.refreshCollection } : {})
   });
@@ -1377,6 +1378,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     parentRecord: context.doc,
     collectionTarget: Object.freeze(collectionTarget(collectionIdValue)),
     listActionHost: contribution ? root.ownerDocument.createElement("div") : null,
+    indexAction: null,
     collection: collection,
     collectionId: collectionIdValue,
     manifestLoaded: false,
@@ -1781,7 +1783,12 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
           ]);
           if (!state.mounted) return false;
           state.themeIndex = createThemeIndex({
-            rows: state.rowsNode, settings, concepts, save: remembered.save,
+            rows: state.rowsNode, settings, concepts, remembered,
+            setIndexAction(action) {
+              if (state.indexAction === action) return;
+              state.indexAction = action;
+              if (state.actionContext.state === "list") publishState(state, "list", null, "theme-view");
+            },
             bindWork: (button, id) => bindMediaOpen(state, button, { kind: "catalogue-work", id })
           });
         }

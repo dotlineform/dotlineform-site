@@ -46,9 +46,10 @@ function hexagramCover(number, bits) {
  * @param {Object} options.settings Resolved Catalogue thumbnail settings.
  * @param {Object} options.concepts Reader-visible Concept rows and their shared hexagram table.
  * @param {function(HTMLButtonElement, string): void} options.bindWork Register a Media View opener.
- * @param {function(): void} options.save Remember controls with this collection report.
+ * @param {function(Function|null): void} options.setIndexAction Offer the toolbar a return to the essay columns while browsing.
+ * @param {{save: Function, resetPosition: Function}} options.remembered Collection controls and reading position.
  */
-export function createThemeIndex({ rows, settings, concepts, bindWork, save }) {
+export function createThemeIndex({ rows, settings, concepts, bindWork, setIndexAction, remembered }) {
   const numbers = new Map(concepts.docs.map(doc => [doc.title, doc.hexagram_number]));
   const sheet = element("div", "Sheet");
   const filters = element("div", "Filters");
@@ -149,17 +150,26 @@ export function createThemeIndex({ rows, settings, concepts, bindWork, save }) {
   }
 
   function toggle(id) {
-    const entering = !picks.length;
-    if (picks.includes(id)) picks = picks.filter(other => other !== id);
-    else picks = picks.length === 2 ? [id] : [...picks, id];
+    if (picks.includes(id)) setPicks(picks.filter(other => other !== id));
+    else setPicks(picks.length === 2 ? [id] : [...picks, id]);
+  }
+
+  function showEssays() {
+    setPicks([]);
+  }
+
+  function setPicks(next) {
+    const [first] = picks;
+    picks = next;
     display();
-    if (entering) {
-      headings.get(id).control.focus({ preventScroll: true });
-      filters.scrollIntoView({ block: "nearest" });
-    } else if (!picks.length) {
-      columns.get(id).link.focus();
+    if (!first) {
+      headings.get(picks[0]).control.focus({ preventScroll: true });
+      // The compact toolbar sits above the filters. Reveal both on entry.
+      remembered.resetPosition();
+      return;
     }
-    save();
+    if (!picks.length) columns.get(first).link.focus();
+    remembered.save();
   }
 
   function showSheet() {
@@ -184,6 +194,7 @@ export function createThemeIndex({ rows, settings, concepts, bindWork, save }) {
     caption.textContent = "";
     for (const more of rows.querySelectorAll(".docsViewerReport__themeMore")) more.disabled = selecting;
     if (browsing) showSheet();
+    setIndexAction(browsing ? showEssays : null);
   }
 
   function render(records, active) {
