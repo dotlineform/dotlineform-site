@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2026-12-31"
+last_updated: "2027-01-01"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -69,8 +69,8 @@ The Source toolbar groups buttons by task. Hover over a button to see its name. 
 
 - **Document** includes Return to doc, Return to collection when available, and Save Markdown source. A Book chapter uses Table of contents for the collection button.
 - **Formatting** includes Bold, Add date and Title.
-- **Media** includes Insert image or link, Add file and Insert icon.
-- **Links** includes Insert Concept link and Insert related links.
+- **Media** includes Insert image, Add file and Insert icon.
+- **Links** includes Insert link, Insert Concept link and Insert related links.
 - **Structure** includes Insert panel, Table options and Page break.
 - **External editor** contains Open in VS Code, which opens the saved file.
 - **Help** opens [Source editor help](../guide/Source_Editor_Help.md) in a new tab. This link leaves the selection and unsaved text in place.
@@ -81,7 +81,8 @@ The editor shows **Title** and **Page break** only where supported. A toolbar ac
 
 | Control | Effect in source |
 | --- | --- |
-| **Insert image or link** / **Edit image or link** | Choose an image, an inline link or a Related Links-only reference. Place the caret inside a supported token or select it exactly to edit that occurrence. [Using the editor](#insert-image-or-link) |
+| **Insert image** / **Edit image** | Choose a Work or Doc image, its layout and its destination. [Image and link editor](#insert-images-and-links) |
+| **Insert link** / **Edit link** | Link prose to a document, Work or Gallery, or add an individual Related Links-only reference. |
 | **Add file** | Insert or edit an exact download reference. The editor holds a new File until Save. [Media intake](Media_And_Asset_Handling.md#add-a-new-image-or-download) |
 | **Insert Concept link** / **Edit Concept link** | Select a Concept and choose **Tile**, **Tile + text**, **Text link**, **Selected text** or **Related Links only**. Place the caret inside a tile, title or Related Links-only Concept reference or select it exactly to change its destination or display. [Concept links](#concept-links) |
 | **Insert panel** / **Edit panel** | Wrap selected Markdown or insert an empty panel. Edit the settings or remove the surrounding markers at the caret. [Panels](#panels) |
@@ -96,9 +97,14 @@ Place the caret between top-level Markdown blocks before choosing **Page break**
 
 Edit a document’s optional `summary` field in front matter and write its opening in the Markdown body. [Document summary](Builder.md#document-summary)
 
-### Insert image or link
+### Insert images and links
 
-Choose **Insert image or link** on the desktop Source toolbar. With a caret, the editor starts with **Image → Work → This Work in Media View** and uses the Work title and year as the caption. New images start on the **Left** at **50%** with **Fill available width** selected and body text **Below image**. With prose selected, the editor starts with **Inline link → Document** and uses your words as the link text. Editing an existing token restores its saved choices.
+The picture and chain buttons open the same editor. You can change the type of reference in section 1.
+
+- **Insert image** (picture) starts with **Image → Work → This Work in Media View** and uses the Work title and year as the caption. New images start on the **Left** at **50%** with **Fill available width** selected and body text **Below image**. Choose **Doc image** for a picture from the Image Catalogue.
+- **Insert link** (chain) starts with **Inline link → Document**. Click **Choose Document…**, search by title or ID, select the result and press **Choose**, then **Insert**. Selected words supply the initial search and link text. With no selection, the link uses the document title.
+
+Place the caret inside a token or select it exactly to restore its saved choices with **Edit image** or **Edit link**. The other button is disabled there to prevent inserting a reference inside the token.
 
 1. **What do you want to create?** Choose **Image**, **Inline link** or **Related Links only**. The last option adds a document, Work or Gallery to the generated list and leaves the body clear. **Insert related links** separately places the generated section.
 2. **What does it describe?** Choose an existing Doc image from the Image Catalogue, a Work or Gallery from the Catalogue collection, or a document. Each search opens in place of the editor. Search Works by title or ID. The results show the title and display year together, for example *kylie structure 1 · 2023*. Click a result and press **Choose**. In a document, Work or Gallery search, you can also use the arrow keys and Enter. Escape returns to the draft. Use **Change…** to replace a selection.
@@ -109,7 +115,7 @@ Type formatting directly in **Summary**. For example, `3<sup>rd</sup>` raises th
 
 To show a catalogued detail and open the whole picture, choose **Image → Work** and find the detail, for example *kylie structure 1.1* (`03058`). Select **Another Work in Media View → Search Works…**. The picker starts with the previous search or, after an exact ID search, the detail’s title. Shorten the query if needed. Choose *kylie structure 1* (`00520`) and check the two IDs before applying. **Change…** in section 3 replaces the destination and keeps the picture in section 2. [Multiple Doc images](Media_And_Asset_Handling.md#add-a-new-image-or-download)
 
-**Insert** or **Apply** writes one change into the captured Source range. A Related Links-only document reference follows selected prose. Every new inline link can be reopened with **Edit image or link**, including a link to a Work’s Catalogue document. Place the caret inside the token or select it exactly. Existing Markdown links remain editable directly in Source. Cancel leaves the original Source untouched. **Save** persists the changes. [Editor](../../docs-viewer/runtime/js/management/source-editor/reference-editor.js) · [Draft and source choice](../../docs-viewer/runtime/js/management/source-editor/reference-draft.js)
+**Insert** or **Apply** writes one change into the captured Source range. A Related Links-only document reference follows selected prose. **Edit link** also reopens links to a Work’s Catalogue document. Existing Markdown links remain editable directly in Source. Cancel leaves the original Source untouched. **Save** persists the changes. [Editor](../../docs-viewer/runtime/js/management/source-editor/reference-editor.js) · [Draft and source choice](../../docs-viewer/runtime/js/management/source-editor/reference-draft.js)
 
 ### Title
 
@@ -121,7 +127,7 @@ The **List title** preview in Living Memory shows the main title only, matching 
 
 Choose **Insert Concept link** on the Source toolbar. The 8 × 8 grid reads A–Z down each column, with the symbol, title and Palace colour from the Concepts collection. Click a tile or use the arrow keys to select it. Choose an option beneath the grid, then **Insert link**. The [picker](../../docs-viewer/runtime/js/management/source-editor/concept-link-modal.js) reads the Working Concepts manifest once on first use in this Source session.
 
-Choose **Association** separately for each visible Concept link. **Automatic** uses all visible Works and Galleries in the passage, or the document when there are none. **Document** always creates a document association. **None** keeps the link clickable without recording an association. Edit a tile or title in the grid and an inline Concept in **Edit image or link**. Both restore the choice on reopening. Changing the display keeps the choice while the link remains visible.
+Choose **Association** separately for each visible Concept link. **Automatic** uses all visible Works and Galleries in the passage, or the document when there are none. **Document** always creates a document association. **None** keeps the link clickable without recording an association. Edit a tile or title in the grid and an inline Concept in **Edit link**. Both restore the choice on reopening. Changing the display keeps the choice while the link remains visible.
 
 An H1, H2, horizontal rule or image Title begins a passage. H3, H4 and image captions leave it intact. To associate a Concept with a Work in the passage and also list it on the document, keep the visible occurrence on **Automatic** and add a second occurrence as **Related Links only**. [Passage rules and backlinks](Related_Links.md#concept-associations)
 
@@ -131,7 +137,7 @@ An H1, H2, horizontal rule or image Title begins a passage. H3, H4 and image cap
 
 To use your own words, highlight them in Source, choose **Insert Concept link**, pick a Concept and select **Selected text**. For example, select *waiting for something to happen* and pick *waiting*. The whole phrase becomes one link and keeps its wording if the Concept title changes. Surrounding spaces stay outside the link. This option is disabled at the caret, for a blank selection and when editing a token.
 
-**Edit Concept link** restores the selection and display, including for Concept references inserted with **Insert image or link → Related Links only → Document**. **Apply** replaces the token in place. **Cancel** leaves the buffer unchanged. **Selected text** creates the same inline document link as **Insert image or link → Inline link → Document**. Reopen it with **Edit image or link** to change the wording or destination, use small text or show the destination icon. [Source forms](Document_And_Catalogue_References.md#concept-links)
+**Edit Concept link** restores the selection and display, including for Concept references inserted with **Insert link → Related Links only → Document**. **Apply** replaces the token in place. **Cancel** leaves the buffer unchanged. **Selected text** creates the same inline document link as **Insert link → Document**. Reopen it with **Edit link** to change the wording or destination, use small text or show the destination icon. [Source forms](Document_And_Catalogue_References.md#concept-links)
 
 ### Concept paired readings
 
@@ -139,7 +145,7 @@ Edit a Concept’s `title` and `concept_symbol` in front matter. Its saved `hexa
 
 Put each marker in its own top-level paragraph, with a blank line around it. Write the Concept opening after `[[concepts_titles]]` and the hexagram reading after `[[hexagram_reading]]`. Aim for two short passages of roughly equal length so they can be read together. Both use the reader’s small type. Close the pair with `[[/concepts_titles]]`. Continue a longer essay below that marker in ordinary paragraphs, which use the full document width and normal body type. Place `[[links|]]` after the continuation.
 
-Edit both passages and the continuation as ordinary Markdown and choose **Save**. Use **Insert image or link** in either passage. [Images and placement](Document_And_Catalogue_References.md#body-text-beside-an-image)
+Edit both passages and the continuation as ordinary Markdown and choose **Save**. Use **Insert image** or **Insert link** in either passage. [Images and placement](Document_And_Catalogue_References.md#body-text-beside-an-image)
 
 ### Panels
 
@@ -181,7 +187,7 @@ The local editor uses the bundled markdown-it 15.0.3 block parser to locate the 
 
 ### `GET /docs/document-link-targets`
 
-The first document search in one **Insert image or link** session makes a Working lookup. Repeating the search reuses those targets. Editing a saved document reference uses its existing ID and label until you choose a replacement. The service reads exact ordinary Index members and direct-child named collection sources to extract identity and stored title. `docs_document_link_targets_v3` supplies `collections` and `documents`, each document with its exact target and title. Generation builds the reader URL from that identity. The picker displays configured collection titles in the filter and result rows. It uses the collection ID for filtering and the selected target for insertion. Search matches the document title or ID. Drafts and excluded documents can be chosen. Source Save and Build handle the authored link and its relationship effects. [Picker service](../../docs-viewer/services/docs_document_link_targets.py) · [Picker UI](../../docs-viewer/runtime/js/management/source-editor/reference-picker.js)
+The first document search in the shared editor makes a Working lookup. Repeating the search reuses those targets. Editing a saved document reference uses its existing ID and label until you choose a replacement. The service reads exact ordinary Index members and direct-child named collection sources to extract identity and stored title. `docs_document_link_targets_v3` supplies `collections` and `documents`, each document with its exact target and title. Generation builds the reader URL from that identity. The picker displays configured collection titles in the filter and result rows. It uses the collection ID for filtering and the selected target for insertion. Search matches the document title or ID. Drafts and excluded documents can be chosen. Source Save and Build handle the authored link and its relationship effects. [Picker service](../../docs-viewer/services/docs_document_link_targets.py) · [Picker UI](../../docs-viewer/runtime/js/management/source-editor/reference-picker.js)
 
 ### Image Catalogue
 

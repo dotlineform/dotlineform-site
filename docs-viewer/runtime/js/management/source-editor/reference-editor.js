@@ -211,7 +211,7 @@ export async function openReferenceEditor({ root, adapter, action }) {
     returning = result.choose;
     const choosingTarget = returning === destinationButton;
     const subject = choosingTarget ? destinationPicker(draft) : draft.subject;
-    const query = choosingTarget || action.token || draft.selections[subject] ? "" : action.capture.text.trim();
+    const query = choosingTarget || draft.selections[subject] ? "" : action.selectedText;
     const pictured = choosingTarget && draft.subject === "work" ? draft.selections.work : null;
     const choice = await pickers.choose(subject, !action.token, query, draft.selections[subject], pictured);
     if (!adapter.isCurrent()) return;

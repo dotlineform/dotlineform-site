@@ -9,13 +9,13 @@ parent_id: d-20260424-000000-50b63f
 ---
 # Document and Catalogue References
 
-Choose [Insert image or link](Source_Editing.md#insert-image-or-link) for a Doc image, Work image, inline link or Related Links-only reference. Source stores the exact identities and the author’s presentation choices. **Insert Concept link** offers the symbol tile, the current title, both together, the selected prose or a Related Links-only reference. [Related Links](Related_Links.md)
+Choose **Insert image** for a Doc or Work image and **Insert link** for an inline link or Related Links-only reference. Both open the [same editor](Source_Editing.md#insert-images-and-links). Source stores the exact identities and the author’s presentation choices. **Insert Concept link** offers the symbol tile, the current title, both together, the selected prose or a Related Links-only reference. [Related Links](Related_Links.md)
 
 ## Supported Source Forms
 
 ### Inline links
 
-**Insert image or link → Inline link** records the exact destination and the words that appear in the prose. Placing the caret in the token or selecting it exactly reopens the same editor. A document link uses `[[doc:inline:<collection>:<doc_id>|<label>]]`. Omit the collection for a scope-level document. The required single-line label escapes backslashes, pipes and closing brackets. It stays as written when the destination title changes, including for a Concept.
+**Insert link** records the exact destination and the words that appear in the prose. Placing the caret in the token or selecting it exactly reopens the same editor. A document link uses `[[doc:inline:<collection>:<doc_id>|<label>]]`. Omit the collection for a scope-level document. The required single-line label escapes backslashes, pipes and closing brackets. It stays as written when the destination title changes, including for a Concept.
 
 ```text
 [[doc:inline:context:d-20260801-073846-e0a9ec|nerve]]
@@ -28,7 +28,7 @@ Choose [Insert image or link](Source_Editing.md#insert-image-or-link) for a Doc 
 
 ### Related Links only
 
-**Insert image or link → Related Links only → Document** includes the selected document’s title in Source, for example `[[doc:related:concepts:d-20260727-225608-3bf2bc|fragment]]`. A scope-level reference omits the collection. The label after the pipe records the title at insertion and escapes backslashes, pipes and closing brackets. An untitled document uses the ID-only form, which is valid for any destination. The reference can sit within prose or on its own line. Build omits it from the body and resolves the ID for Related Links, so a renamed document appears there under its current title.
+**Insert link → Related Links only → Document** includes the selected document’s title in Source, for example `[[doc:related:concepts:d-20260727-225608-3bf2bc|fragment]]`. A scope-level reference omits the collection. The label after the pipe records the title at insertion and escapes backslashes, pipes and closing brackets. An untitled document uses the ID-only form, which is valid for any destination. The reference can sit within prose or on its own line. Build omits it from the body and resolves the ID for Related Links, so a renamed document appears there under its current title.
 
 ### Concept links
 
@@ -53,7 +53,7 @@ Only Concepts support `tile`, `tile-text` and `text`. The reader shows the **Fg*
 
 **Small text** adds `:small` after the ID and any association modifier for `tile-text`, `text` or `inline`. Generation wraps the link in `<small>` and the symbol keeps its usual size. The picker selects this option by default for new **Tile + text** links. Tokens without the suffix keep their normal label size. Any surrounding Markdown or HTML formatting remains independent.
 
-**Selected text** uses the [inline document form](#inline-links). Its label is the authored phrase, including when the Concept is renamed. The Concept grid inserts it and **Edit image or link** edits it.
+**Selected text** uses the [inline document form](#inline-links). Its label is the authored phrase, including when the Concept is renamed. The Concept grid inserts it and **Edit link** edits it.
 
 HTML snapshots keep the inline tile. Text and Markdown conversions of rendered package content use the full title. Standalone Review has no Working relationships and uses the saved label for visible references. [Concept picker](Source_Editing.md#concept-links) · [Relationship maintenance](Builder.md#document-relationship-maintenance)
 
@@ -142,7 +142,7 @@ Keep the registered `img` or `svg` path with literal slash separators and an ind
 
 ## Source editing
 
-Place the caret strictly inside a supported token or select its exact range to reveal **Edit image or link**. Editing loads stored fields. For new inline links or Catalogue row labels, selected source text supplies the label. Otherwise the destination title follows the selection until the author edits it. Edit treats reopened text as authored, even when it matches the previous title. A saved Gallery outside current direct membership stays selected until the author changes it. Apply uses the captured range, buffer revision and mounted editor to update only the dirty source. Cancel leaves the buffer intact. Save writes the complete source and awaits exact generation and fresh display. Inline, fenced and indented code, preformatted HTML and comments are inactive. Unsupported forms remain literal. [Image and link editor](../../docs-viewer/runtime/js/management/source-editor/reference-editor.js) · [Source editor ownership](Source_Editing.md)
+Place the caret strictly inside a supported token or select its exact range to reveal **Edit image** or **Edit link**. Editing loads stored fields. For new inline links or Catalogue row labels, selected source text supplies the label. Otherwise the destination title follows the selection until the author edits it. Edit treats reopened text as authored, even when it matches the previous title. A saved Gallery outside current direct membership stays selected until the author changes it. Apply uses the captured range, buffer revision and mounted editor to update only the dirty source. Cancel leaves the buffer intact. Save writes the complete source and awaits exact generation and fresh display. Inline, fenced and indented code, preformatted HTML and comments are inactive. Unsupported forms remain literal. [Image and link editor](../../docs-viewer/runtime/js/management/source-editor/reference-editor.js) · [Source editor ownership](Source_Editing.md)
 
 ## Catalogue Target Lookup
 

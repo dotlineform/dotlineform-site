@@ -110,12 +110,14 @@ function projectSourceControls(state) {
     "return-to-doc": { busy, disabled: busy }
   };
   for (const button of SOURCE_ACTIONS) {
+    const editing = token && button.edits?.(token);
     controls[button.id] = {
       busy,
-      disabled: busy || !loaded || Boolean(button.requiresSelection && !hasSelection),
+      disabled: busy || !loaded || Boolean(button.requiresSelection && !hasSelection)
+        || Boolean(token && button.referenceKind && !editing),
       hidden: Boolean(button.capability && !adapter[button.capability])
     };
-    if (token && button.edits?.(token)) controls[button.id].label = button.editLabel;
+    if (editing) controls[button.id].label = button.editLabel;
     if (button.id === "source-panel") controls[button.id].label = editingPanel ? button.editLabel : button.label;
   }
   state.projectMainViewControlStates(controls);

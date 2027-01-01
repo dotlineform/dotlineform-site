@@ -3,13 +3,13 @@ draft: false
 doc_id: d-20261018-191000-687cad
 title: Document Image Detail
 added_date: "2026-10-18 19:10:00"
-last_updated: "2026-12-14"
+last_updated: "2027-01-01"
 summary: Open a document image in Content Detail with a click, tap or keyboard.
 parent_id: d-20260424-000000-50b63f
 ---
 # Document Image Detail
 
-In Source, **Insert image or link → Image → Doc image** starts with **Image detail** for each new raster or SVG, including a batch. The editor writes `opens=detail`. **No link** writes `opens=none`. To show a crop and open the complete artwork, choose [Work in Media View](Document_And_Catalogue_References.md#docs-owned-images) and select the Work. **Edit image or link** restores the saved choice, so an existing static image stays static. **Save** applies the change to the document.
+In Source, **Insert image → Doc image** starts with **Image detail** for each new raster or SVG, including a batch. The editor writes `opens=detail`. **No link** writes `opens=none`. To show a crop and open the complete artwork, choose [Work in Media View](Document_And_Catalogue_References.md#docs-owned-images) and select the Work. **Edit image** restores the saved choice, so an existing static image stays static. **Save** applies the change to the document.
 
 Check the result on an iPad in portrait and landscape. A useful enlargement lets the reader see something that was hard to make out in the passage. If tapping offers little extra detail, consider changing the picture, its size on the page or its prepared resolution.
 

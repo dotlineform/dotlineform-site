@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260514-184303-7914e2
 title: Media And Asset Handling
 added_date: "2026-05-14 18:43:03"
-last_updated: "2026-12-31"
+last_updated: "2027-01-01"
 summary: Document-owned media and thumbnails through Save, reuse, Delete, publication and inventory.
 parent_id: d-20260424-000000-50b63f
 
@@ -46,7 +46,7 @@ Right-click the source row and choose **Duplicate image…**. Edit the suggested
 
 The catalogue selects the new image and uses its new filename stem as the initial display name. It keeps the source collection, original filename history and resolution setting. The copy starts **Unused**. It has independent copies of all prepared files and the managed original when one exists. An image with only prepared files still supports **Attach original…**.
 
-For a different crop, use **Show in Finder** on the duplicate, edit its original in place, then choose **Prepare image…** on the duplicate. Until then the preview shows the copied prepared image. In Source, choose **Edit image or link → Change…** on the existing image, select the duplicate and save. Other occurrences keep the original.
+For a different crop, use **Show in Finder** on the duplicate, edit its original in place, then choose **Prepare image…** on the duplicate. Until then the preview shows the copied prepared image. In Source, choose **Edit image → Change…** on the existing image, select the duplicate and save. Other occurrences keep the original.
 
 ### Import a folder
 
@@ -54,7 +54,7 @@ In **Image Catalogue**, select a collection and choose **Import folder**. Choose
 
 Folder import never replaces an existing image. The review marks existing catalogue stems as skipped. If two files in the folder would produce the same stem, both are skipped. For example, `Study 1.jpg` and `study-1.tif` both become `study-1`. Rename one file or use **Import image** to choose a different stem. To update an existing image, use **Re-import…**.
 
-Confirm the count to import the ready images one at a time. The catalogue reports any failures and warnings by filename and continues with the next image. Successful imports stay in Working. You can correct a failed file and choose the same folder again. The original folder stays untouched. Use **Insert image or link** in Source when you want to insert an imported image into a document.
+Confirm the count to import the ready images one at a time. The catalogue reports any failures and warnings by filename and continues with the next image. Successful imports stay in Working. You can correct a failed file and choose the same folder again. The original folder stays untouched. Use **Insert image** in Source when you want to insert an imported image into a document.
 
 ### Images brought into the catalogue
 
@@ -72,7 +72,7 @@ Check **Used in** before changing an image. The [image service](../../docs-viewe
 - **Prepare image…** shows the stored filename and affected documents. For a raster, review **Prepare full-resolution WebP**. When you confirm, Working reads the latest saved file and prepares responsive WebP files or a sanitized SVG. You can also use this action just to change the resolution setting.
 - **Re-import…** lets you choose a replacement file with any name under the existing catalogue stem. Import’s **Replace** action uses the same preparation and delivery process. A raster/SVG switch changes the saved media family and extension for every use.
 - **Attach original…** appears when Working has no separate original. It stores the chosen source privately and leaves prepared files and documents unchanged. **Show in Finder** and **Prepare image…** then become available.
-- **Delete image** remains available only for an unused image. To change a single occurrence, [duplicate the image](#duplicate-an-image) or import a distinct one and choose it through **Edit image or link**.
+- **Delete image** remains available only for an unused image. To change a single occurrence, [duplicate the image](#duplicate-an-image) or import a distinct one and choose it through **Edit image**.
 
 After **Prepare image…**, **Re-import…** or **Replace**, open Image Catalogue tabs refresh the preview and thumbnail wherever the picture changed. Trimming an edge can change the preview while leaving the square thumbnail identical.
 
@@ -90,7 +90,7 @@ Working records distinct stems under collection and document ID in `working/gene
 
 ## Add A New Image Or Download
 
-1. Import any new pictures in **Image Catalogue**. In Source, choose **Insert image or link → Image → Doc image**. Choose an existing picture from the catalogue. Check the title, caption, layout and **Alt text and summary** for this occurrence. Choose **Image detail**, **No link**, or a [Work, Gallery or document](Document_And_Catalogue_References.md#docs-owned-images). A linked crop keeps its own file and saved use. Choose **Insert**.
+1. Import any new pictures in **Image Catalogue**. In Source, choose **Insert image → Doc image**. Choose an existing picture from the catalogue. Check the title, caption, layout and **Alt text and summary** for this occurrence. Choose **Image detail**, **No link**, or a [Work, Gallery or document](Document_And_Catalogue_References.md#docs-owned-images). A linked crop keeps its own file and saved use. Choose **Insert**.
 2. For a download, choose **Add file** and review the link label. **Save** uploads only the downloads still referenced in the buffer, copies prepared images to the document's media paths, writes the source and awaits generation and publication handoff. Discard releases pending downloads.
 3. Use **Edit → Thumb** separately when the document needs artwork in collection lists. [Assigned document thumbnails](#assigned-document-thumbnails)
 
@@ -98,7 +98,7 @@ To insert several catalogue images, click the first image in the Doc image picke
 
 Choose the layout, **Body text** and either **Image detail** or **No link** once. Edit individual tokens to add titles or other destinations. Each image uses its own display name for alt text and, by default, its caption. Turn off **Add caption from each image’s display name** to omit all captions. Leave **Summary for all images** blank unless you want to repeat the same text for every image.
 
-Confirm with **Insert 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image or link**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
+Confirm with **Insert 3 images** to insert three separate image directives in list order with a blank line between them. Edit any one with **Edit image**. Choose **In a column** to keep a separate commentary beside each image and write the paragraphs after each directive. With **Wrap around image**, consecutive images on the same side share a row until you add the text. [Body text beside an image](Document_And_Catalogue_References.md#body-text-beside-an-image)
 
 Raster import uses Studio’s WebP recipe. It prepares 800, 1200 and 1600 width targets and a centre-cropped 96 × 96 thumbnail. Small images keep their available width. **Prepare full-resolution WebP** adds a full-size detail file when the source is wider than 1600px. SVG is sanitized and stored as SVG. **Add file** keeps supported downloads such as PDF, ZIP, CSV, ordinary JSON/JSONL and supported Office files as opaque bytes. The Source upload limit is 64 MiB per file and combined, with a 1 MiB source/metadata limit and 1 MiB multipart overhead allowance. [Image processing](../../docs-viewer/services/docs_source_image_conversion.py) · [Upload limits](../../docs-viewer/services/docs_source_media_upload.py)
 
@@ -106,7 +106,7 @@ The token keeps its authored filename. For the catalogue reference `sheet.webp`,
 
 For an iPhone JPEG containing an auxiliary HDR gain map, import uses the primary photograph. Images migrated from the previous 800px workflow keep their available pixels. To use a larger source for one occurrence, import it with a distinct stem and choose that image for the occurrence. [Migration and reader checks](../deliveries/Shared_Media_Encoder_And_Document_Images.md#reader-evidence)
 
-To reopen an image occurrence, place the caret inside its token or select the exact token, then choose **Edit image or link**. Leave Caption empty to omit it. **Change…** lets you switch to a different catalogue image while keeping the current presentation fields. Review the alt text and caption before applying. Use **Add file** from an authored download link to reopen its dialog and change its label or replace its file. Identical prepared bytes are reused. Competing selected Files for one destination report a conflict. [Source media preparation](../../docs-viewer/services/docs_source_media_service.py) · [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
+To reopen an image occurrence, place the caret inside its token or select the exact token, then choose **Edit image**. Leave Caption empty to omit it. **Change…** lets you switch to a different catalogue image while keeping the current presentation fields. Review the alt text and caption before applying. Use **Add file** from an authored download link to reopen its dialog and change its label or replace its file. Identical prepared bytes are reused. Competing selected Files for one destination report a conflict. [Source media preparation](../../docs-viewer/services/docs_source_media_service.py) · [Image source form](Document_And_Catalogue_References.md#docs-owned-images)
 
 ## Source Save Media Adoption
 

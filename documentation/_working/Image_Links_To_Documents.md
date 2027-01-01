@@ -3,16 +3,16 @@ draft: false
 doc_id: d-20261213-120251-d4ad64
 title: Image Links to Documents
 added_date: "2026-12-13 12:02:51"
-last_updated: "2026-12-14"
+last_updated: "2027-01-01"
 summary: The unified Source editor, shared image fields, reader changes and completed Working migration. Desktop and physical iPad acceptance remain open.
 ui_status: active
 parent_id: d-20261118-235100-64ad2e
 ---
 # Image Links to Documents
 
-**Active delivery · 13 December 2026.** One **Insert image or link** button replaces **Add image**, **Add Catalogue reference** and **Insert doc link** on the Source toolbar. The same editor handles pictures, inline links, references shown only in Related Links and hidden Catalogue associations.
+**Source toolbar · 1 January 2027.** The shared editor originally replaced three dialogs with one button. The picture icon made links hard to find. **Insert image** and **Insert link** now open the same editor with separate starting choices.
 
-**Current state.** The author accepted [Stage 1](#stage-1-with-the-existing-reader) after using the desktop editor. [Stage 2](#stage-2-with-new-image-capabilities) is implemented locally. The [approved image conversion](#one-time-migration) and targeted regeneration are complete. The [inline link follow-up](#editable-inline-links) and conversion of 134 document links are complete in Working. See [Source Editing](../reference/Source_Editing.md#insert-image-or-link) for the current controls.
+**Current state.** The author accepted [Stage 1](#stage-1-with-the-existing-reader) after using the desktop editor. [Stage 2](#stage-2-with-new-image-capabilities) is implemented locally. The [approved image conversion](#one-time-migration) and targeted regeneration are complete. The [inline link follow-up](#editable-inline-links) and conversion of 134 document links are complete in Working. See [Source Editing](../reference/Source_Editing.md#insert-images-and-links) for the current controls.
 
 **Next step.** Restart the local services with `bin/local-all` and reload Manage before saving. Review the desktop and iPad experience. Changes to captions, titles and destinations belong to the [editorial review](#separate-editorial-review). Release the reader code and published data together once accepted.
 
@@ -32,13 +32,13 @@ Stage 1 kept the existing grammar through desktop acceptance. It preserved previ
 
 Stage 2 uses one current image grammar. The reader and Working output changed together. The [migration table](#one-time-migration) records the previous spellings.
 
-## One button, four questions
+## One editor, four questions
 
 The following sections describe the finished editor. The [delivery boundary](#delivery-boundary) defines the subset available at first acceptance.
 
 In [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09), the author wants to show a detail of *forest* and let the reader open the whole Work. The crop is a picture in its own right. Its caption describes what the reader sees. The title introduces the commentary alongside it.
 
-| Section in **Insert image or link** | The *forest* example |
+| Section in **Insert image** | The *forest* example |
 |---|---|
 | **1. What do you want to create?** | Image |
 | **2. What does it describe?** | Doc image · `doll-components-08.webp` from the Image Catalogue |
@@ -147,7 +147,7 @@ Keep the existing [body text choices](../reference/Document_And_Catalogue_Refere
 
 ## Inserting and editing
 
-1. **Insert image or link** captures the Source selection. With the caret inside a supported token or its exact range selected, **Edit image or link** restores the saved choices directly. Keep ordinary inline Markdown editable as Markdown. Leave Concept tile editing with the Concept editor.
+1. Both **Insert image** and **Insert link** capture the Source selection. With the caret inside a supported token or its exact range selected, the matching **Edit image** or **Edit link** button restores the saved choices directly. Keep ordinary inline Markdown editable as Markdown. Leave Concept tile editing with the Concept editor.
 2. A picker temporarily replaces the editor. Only one modal is active. **Choose** returns a selection to the requesting field. **Cancel** or Escape in a picker returns to the previous draft with focus on the invoking control. The picker never inserts anything.
 3. Keep compatible choices when changing an answer. A Work can switch between an image and an inline link without losing its identity. When swapping a Work image for a Doc image of a detail, keep the authored title, custom caption, summary and layout. The selected Work can become the detail’s explicit destination.
 4. **Insert** or **Apply** makes one edit to the captured range once all necessary selections are present. Write only the active choices. Keep selected prose when adding a Related Links-only document reference after it. Cancelling the editor leaves Source and both catalogues untouched.

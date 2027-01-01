@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
-last_updated: "2026-12-18"
+last_updated: "2027-01-01"
 summary: The Related Links directive, Concept symbol tiles, document and Gallery rows, and the relationship records used to build them.
 parent_id: d-20260419-000000-d2e47b
 ---
@@ -17,7 +17,7 @@ Put `[[links|]]` on its own line. Choose **Insert related links** on the Source 
 
 If A visibly links to B, B can list A. If B also links visibly to A, both can list each other. To list B on A without waiting for a backlink, add a **Related Links only** occurrence on A. B still appears just once.
 
-Choose **Insert image or link → Related Links only** and select a document, Work or Gallery. Documents use their current titles. A Work opens its Catalogue document and a Gallery opens Media View. The first deliberate Work or Gallery row label takes precedence over any visible reference to the same destination. For a Concept, the grid also offers **Related Links only**. Save creates the association even without a section.
+Choose **Insert link → Related Links only** and select a document, Work or Gallery. Documents use their current titles. A Work opens its Catalogue document and a Gallery opens Media View. The first deliberate Work or Gallery row label takes precedence over any visible reference to the same destination. For a Concept, the grid also offers **Related Links only**. Save creates the association even without a section.
 
 Each exact destination appears once. Concept tiles come first in title order, then one alphabetical list with destination icons. A Context essay and a Work with the same title remain separate. The accessible names include the destination type for matching titles. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
 

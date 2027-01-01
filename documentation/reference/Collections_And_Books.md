@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260728-113139-763354
 title: Sub-Scope Index Architecture
 added_date: "2026-07-28 11:31:39"
-last_updated: "2026-12-31"
+last_updated: "2027-01-01"
 summary: Collection host ownership, exact actions, Book placement, editions and publication.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -79,7 +79,7 @@ To associate a Gallery with a Series, use [Series view in Studio](Catalogue_Work
 
 The thumbnail uses the Catalogue list image at half size (32 × 32 pixels). Adding or removing a star in this Manage tab or its remembered Studio tab updates the matching rows as soon as the change is saved. The first starred Work stays visible until you remove its star. The next starred Work then appears, or the cell clears if none remain. Use **Refresh projects** to pick up changes from a separate Studio tab.
 
-Right-click anywhere on a row in either view and choose **Copy starred Work**. If the Series has several stars, **Copy 2 starred Works** (or the corresponding count) copies them all in Selected Documents order, starting with the thumbnail Work. Paste into **Source** to insert one [default Work image](Source_Editing.md#insert-image-or-link) per star, separated by a blank line. Each image opens its own Work in Media View and can be edited separately. Copying leaves the current note open. Rows without starred Works keep the browser menu.
+Right-click anywhere on a row in either view and choose **Copy starred Work**. If the Series has several stars, **Copy 2 starred Works** (or the corresponding count) copies them all in Selected Documents order, starting with the thumbnail Work. Paste into **Source** to insert one [default Work image](Source_Editing.md#insert-images-and-links) per star, separated by a blank line. Each image opens its own Work in Media View and can be edited separately. Copying leaves the current note open. Rows without starred Works keep the browser menu.
 
 The folder icon beside the **Project** heading opens the highlighted row’s top-level folder in Finder. Hover to see the folder name. The button stays available for a selected folder without a note. It is disabled when no folder is selected, the note has no matching folder or the filter hides the row.
 
@@ -87,7 +87,7 @@ To create a note, select a folder without a note or open an existing note for th
 
 To reassign a note, edit `project_folder` in its front matter and save. Use the top-level folder name alone, for example `project_folder: nerve` for both *drunken vultures* and *nerve (abattoir)*. The assignment is independent of the note title and any Finder links in its body. A missing or unmatched folder leaves the note accessible for correction. Compact view shows **No folder** and the note title. Expanded view shows the title with the other cells blank. New, Save and Delete update the mounted list from completed document changes.
 
-**Filter projects** matches the displayed rows by note, folder, Series, Gallery, Context or Concept title. It includes Concepts beyond the first three. Matching one Gallery keeps the project's other Galleries visible. The main Index searches the full collection, including draft bodies. Use **Refresh Search and Recent** when you want edits included in Search. Use **Source → Insert image or link → Inline link** to link a Work or Gallery. [Search scopes](Reader_Discovery_And_Return.md#scope-and-eligibility)
+**Filter projects** matches the displayed rows by note, folder, Series, Gallery, Context or Concept title. It includes Concepts beyond the first three. Matching one Gallery keeps the project's other Galleries visible. The main Index searches the full collection, including draft bodies. Use **Refresh Search and Recent** when you want edits included in Search. Use **Source → Insert link** to link a Work or Gallery. [Search scopes](Reader_Discovery_And_Return.md#scope-and-eligibility)
 
 **Refresh projects** updates the folder index after folder, Catalogue, Context or Concept changes. Opening Project Notes reads the saved snapshot through `GET /docs/project-notes`. If there is no snapshot, use Refresh projects. The empty-object `POST /docs/project-notes` scans top-level Projects folders except names beginning with `.` or `_` and reads the saved Catalogue relationships and the Context and Concepts Manage manifests. It saves and returns `working/generated/collections/project-notes/metadata.json`. There is no separate Links report refresh to run. [Refresh service](../../docs-viewer/services/docs_project_notes.py) · [Catalogue inputs](Catalogue_Indexes_And_Payloads.md#shared-private-report-inputs)
 

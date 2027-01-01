@@ -22,7 +22,9 @@ Use backticks to show markup literally. For a single punctuation mark, put a bac
 
 ## Links and Concepts
 
-Use **Insert image or link → Related Links only** to list a document, Work or Gallery without adding a link in the prose. Put `[[links|]]` on its own line where you want those choices and incoming links to appear. Give the list a heading with `[[links|Further reading]]` if you want one. An empty list disappears.
+Choose **Insert link** (the chain button), then **Choose Document…**. Search by title or ID, select the result, press **Choose** and then **Insert**. Select words in Source first to use them as the link text and initial search. If you haven’t selected any text, the link uses the document title. To change it, put the cursor inside the token and choose **Edit link**.
+
+Use **Insert link → Related Links only** to list a document, Work or Gallery without adding a link in the prose. Put `[[links|]]` on its own line where you want those choices and incoming links to appear. Give the list a heading with `[[links|Further reading]]` if you want one. An empty list disappears.
 
 In **Insert Concept link**, choose a tile or text link and set **Association**. **Automatic** connects that occurrence to all visible Works and Galleries in its passage, or to the document if there are none. An H1, H2, horizontal rule or image Title starts a passage. A caption or H3 keeps the passage together.
 
@@ -50,7 +52,7 @@ The Concept title and hexagram heading come from the document. Continue the essa
 
 ### Text beside an image
 
-Choose **Left** or **Right** and **In a column** in the image editor. Put the image token on its own line, leave a blank line and write your paragraphs. No column markers are needed.
+Choose **Insert image** (the picture button), then **Left** or **Right** and **In a column**. Put the image token on its own line, leave a blank line and write your paragraphs. No column markers are needed.
 
 - **Keep the text beside the picture** by using ordinary paragraphs. A Markdown heading ends the column. Use the image’s **Title** field for a heading that stays beside the picture.
 - **Return to full width** with `[[clear]]` on its own line between blank lines. A new image, heading, table or list also ends the column. Use `---` if you want a visible horizontal rule.
@@ -123,7 +125,7 @@ Leave a blank line before and after a heading, list or quotation.
 
 To shade a paragraph, type `[[shade]]` and a space at the start of its first line. The shading follows the text as it wraps and ends with the paragraph. Leave a blank line and repeat the prefix to shade the next paragraph. Italics, bold and links work as usual.
 
-Use **Insert image or link** for links to other documents. Put links in the body, including a paragraph beside an image. Image summaries display link syntax literally.
+Use **Insert link** for links to other documents. Put links in the body, including a paragraph beside an image. Image summaries display link syntax literally.
 
 ## Tables
 

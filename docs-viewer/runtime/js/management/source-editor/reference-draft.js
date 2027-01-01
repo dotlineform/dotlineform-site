@@ -22,11 +22,9 @@ function newDraft(kind, subject) {
 
 /** Keep the selected identities and authored fields while trying different answers.
  * Only the active subject and presentation are written to Source. */
-export function createReferenceDraft({ token, capture }, catalogueTarget) {
-  const prose = token ? "" : capture.text.trim().replace(/\s+/g, " ");
-  const kind = prose ? "inline" : "image";
+export function createReferenceDraft({ token, kind, selectedText }, catalogueTarget) {
   const draft = newDraft(kind, defaultSubject(kind));
-  draft.label = prose || undefined;
+  draft.label = selectedText.replace(/\s+/g, " ") || undefined;
   draft.association = token?.association ?? "automatic";
   draft.smallText = token?.smallText ?? false;
   draft.showIcon = token?.showIcon ?? false;

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260903-154141-7c9e4b
 title: Catalogue Media View
 added_date: "2026-09-03 15:41:41"
-last_updated: "2026-12-18"
+last_updated: "2027-01-01"
 summary: Exact Work and Gallery links, responsive images and film playback, Gallery navigation and static-consumer boundaries.
 ui_status: done
 parent_id: d-20260519-000000-a0da45
@@ -34,7 +34,7 @@ Work and Gallery captions group all links together below the title. At the defau
 
 ## Authoring
 
-Choose **Insert image or link** on the Source toolbar. **Image → Work** can open that Work in Media View, its Catalogue document, another Work in Media View or a document. **Image → Doc image** can open a Work or Gallery in Media View while keeping the chosen crop or screenshot in the passage. **Inline link → Work** can open that Work, its entry or one of its Galleries. **Related Links only → Work** puts the entry in the generated section and keeps the Work backlink. **Related Links only → Gallery** lists a Gallery by its row label. Both section choices keep the body clear. Save the source to update the reader. [Source forms and editing](Document_And_Catalogue_References.md#supported-source-forms)
+On the Source toolbar, **Insert image → Work** can open that Work in Media View, its Catalogue document, another Work in Media View or a document. **Insert image → Doc image** can open a Work or Gallery in Media View while keeping the chosen crop or screenshot in the passage. **Insert link → Work** can open that Work, its entry or one of its Galleries. **Related Links only → Work** puts the entry in the generated section and keeps the Work backlink. **Related Links only → Gallery** lists a Gallery by its row label. Both section choices keep the body clear. Save the source to update the reader. [Source forms and editing](Document_And_Catalogue_References.md#supported-source-forms)
 
 ## Gallery Presentations
 

@@ -61,7 +61,7 @@ To trim a border for just one document, make a copy first.
 2. The catalogue selects the copy. It has its own prepared files and, if available, its own original. It starts **Unused**.
 3. Right-click the copy, choose **Show in Finder**, trim the border and save the file in place.
 4. Choose **Prepare image…** on the copy and check the preview.
-5. In Source, put the cursor in the existing image and choose **Edit image or link → Change…**. Select the copy, check the caption and alt text, then apply the change and save the document.
+5. In Source, put the cursor in the existing image and choose **Edit image → Change…**. Select the copy, check the caption and alt text, then apply the change and save the document.
 
 ## Organise
 
@@ -71,7 +71,7 @@ Right-click a row or focus it and press **Shift+F10**. Under **Collection**, cho
 
 ## Use in a document
 
-In Source, choose **Insert image or link → Image → Doc image**. Select the picture and set its layout, caption and alt text. Choose **Image detail** to let readers open the largest prepared version from this occurrence. Choose **Insert**, then save the document.
+In Source, choose **Insert image → Doc image**. Select the picture and set its layout, caption and alt text. Choose **Image detail** to let readers open the largest prepared version from this occurrence. Choose **Insert**, then save the document.
 
 **Used in** links to saved documents. A new insertion appears there when you save. You can use the same image in several documents, each with its own caption and layout.
 
