@@ -1,4 +1,5 @@
-.docsViewer__clear{
+.docsViewer__clear,
+:is(.docsViewer__documentMount, .docsExport__document) hr{
   clear: both;
 }
 
@@ -67,7 +68,7 @@ p.docsViewer__shadedParagraph{
   display: flow-root;
   container-type: inline-size;
 
-  & > :is(h1, h2, h3, h4, h5, h6, hr){ clear: both; }
+  & > :is(h1, h2, h3, h4, h5, h6){ clear: both; }
 }
 
 .docsViewerPanel,

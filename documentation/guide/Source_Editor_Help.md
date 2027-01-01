@@ -115,6 +115,8 @@ Place the cursor between passages, for example just after `[[/concepts_titles]]`
 
 To change a rule, put the cursor on its line, including an existing `---`, and choose **Edit horizontal rule**. Pick a style and press **Apply**, then **Save**. All five start a new passage for Concept associations.
 
+A rule after a wrapped picture sits below it. To keep a picture beside the opening lines of the next passage, put the rule before the picture.
+
 ## Body text
 
 Leave a blank line before and after a heading, list or quotation.
