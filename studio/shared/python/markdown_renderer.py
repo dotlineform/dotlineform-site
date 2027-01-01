@@ -29,7 +29,10 @@ FENCED_CODE_OPEN_PATTERN = re.compile(r"^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,}
 PRE_OPEN_PATTERN = re.compile(r"<pre(?:\s[^>]*)?>", re.IGNORECASE)
 PRE_CLOSE_PATTERN = re.compile(r"</pre\s*>", re.IGNORECASE)
 MARKDOWN_LINE_ENDING_PATTERN = re.compile(r"(\r\n|\r|\n|\u2028|\u2029)")
-SHADED_PARAGRAPH_PREFIX = "[[shade]] "
+PARAGRAPH_STYLES = {
+    "[[shade]]": "docsViewer__shadedParagraph",
+    "[[centre]]": "docsViewer__centredParagraph",
+}
 CLEAR_DIRECTIVE = "[[clear]]"
 TABLE_DETAIL_DIRECTIVE = "<!-- dotlineform:table-detail -->"
 TABLE_DETAIL_DIRECTIVE_PATTERN = re.compile(
@@ -133,7 +136,7 @@ def _wrap_table(tokens: list[Token], start: int, end: int, width: str, placement
 
 def project_paragraph_layout(state: StateCore) -> None:
     """Apply paragraph layout before parsing inline Markdown, including for Search."""
-    if SHADED_PARAGRAPH_PREFIX not in state.src and CLEAR_DIRECTIVE not in state.src:
+    if CLEAR_DIRECTIVE not in state.src and not any(marker in state.src for marker in PARAGRAPH_STYLES):
         return
     for index, paragraph in enumerate(state.tokens):
         if paragraph.type != "paragraph_open" or paragraph.hidden:
@@ -144,9 +147,12 @@ def project_paragraph_layout(state: StateCore) -> None:
             paragraph.tag = state.tokens[index + 2].tag = "div"
             paragraph.attrSet("class", "docsViewer__clear")
             inline.content = ""
-        elif inline.content.startswith(SHADED_PARAGRAPH_PREFIX):
-            paragraph.attrJoin("class", "docsViewer__shadedParagraph")
-            inline.content = inline.content[len(SHADED_PARAGRAPH_PREFIX):]
+        while inline.content.startswith("[["):
+            marker, space, content = inline.content.partition(" ")
+            if not space or marker not in PARAGRAPH_STYLES:
+                break
+            paragraph.attrJoin("class", PARAGRAPH_STYLES[marker])
+            inline.content = content
 
 
 def project_table_directives(state: StateCore) -> None:

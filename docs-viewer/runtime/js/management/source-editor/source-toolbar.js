@@ -5,7 +5,7 @@ import { openConceptLinkModal } from "./concept-link-modal.js";
 import { openHorizontalRule } from "./horizontal-rule.js";
 import {
   addFile, insertIcon, insertRelatedLinks,
-  insertPageBreak, openPanel, openTableOptions, openTitle, openVsCode
+  insertPageBreak, openPanel, openTableOptions, openTitle, openVsCode, toggleCentre
 } from "./directive-actions.js";
 
 function group(groupLabel, buttons) {
@@ -27,6 +27,7 @@ const documentButtons = group("Document", [
 export const SOURCE_ACTIONS = [
   ...group("Formatting", [
     { id: "source-toggle-bold", label: "Bold", requiresSelection: true, artwork: "bold", handle: handleSourceBoldControl },
+    { id: "source-toggle-centre", label: "Centre paragraph", artwork: "text-align-center", handle: toggleCentre },
     { id: "source-add-date", label: "Add date", artwork: "calendar", dialog: true, handle: handleSourceAddDateControl },
     { id: "source-title", label: "Title", artwork: "heading-1", dialog: true, capability: "supportsTitleDirective", handle: openTitle }
   ]),

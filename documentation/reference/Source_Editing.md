@@ -32,9 +32,15 @@ Working resolves the exact owner, confines the direct-child Markdown path and ch
 
 ## Bold
 
-Select source text and use **Bold**, just before **Add date** on the Source toolbar. If the selection contains complete Markdown bold spans, the button removes their paired markers. It skips literal code and spans that cross a selection boundary. This works across table cells and paragraphs. To add bold, select text within one inline region, such as a paragraph, heading or table cell.
+Select source text and use **Bold** on the Source toolbar. If the selection contains complete Markdown bold spans, the button removes their paired markers. It skips literal code and spans that cross a selection boundary. This works across table cells and paragraphs. To add bold, select text within one inline region, such as a paragraph, heading or table cell.
 
 The button is disabled with no selection. After a change, Source focuses the editor and selects the edited range again. **Save** persists the edit. [Bold control](../../docs-viewer/runtime/js/management/source-editor/source-editor-bold.js)
+
+## Centred paragraphs
+
+Place the caret or select text within one body paragraph and choose **Centre paragraph** beside **Bold**. The button adds or removes `[[centre]]` and a space on the first line, keeping the caret or selection on the same words. [Source block detection](../../docs-viewer/runtime/js/management/source-editor/source-markdown-blocks.js) uses the same Markdown blocks as Bold and leaves front matter, headings, tables and code blocks alone.
+
+The [Markdown renderer](../../studio/shared/python/markdown_renderer.py) applies the alignment to the paragraph before parsing inline formatting. Search reads the text without the prefix. The [shared styles](../../docs-viewer/static/css/docs-viewer-panels.css) centre the text within its available width. Combine `[[centre]]` and `[[shade]]` in either order. [Source example](../guide/Source_Editor_Help.md#body-text)
 
 ## Shaded paragraphs
 
@@ -74,7 +80,7 @@ In a table cell, use `\lvert` or `\rvert` for vertical bars so the Markdown tabl
 The Source toolbar groups buttons by task. Hover over a button to see its name. When the toolbar needs another row, each group stays together.
 
 - **Document** includes Return to doc, Return to collection when available, and Save Markdown source. A Book chapter uses Table of contents for the collection button.
-- **Formatting** includes Bold, Add date and Title.
+- **Formatting** includes Bold, Centre paragraph, Add date and Title.
 - **Media** includes Insert image, Add file and Insert icon.
 - **Links** includes Insert link, Insert Concept link and Insert related links.
 - **Structure** includes Insert panel, Table options, Insert horizontal rule and Page break.

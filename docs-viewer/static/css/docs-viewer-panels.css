@@ -48,6 +48,10 @@
   }
 }
 
+p.docsViewer__centredParagraph{
+  text-align: center;
+}
+
 /* Extend the tint into the margins so the text keeps its usual measure and alignment. */
 p.docsViewer__shadedParagraph{
   margin-inline: -0.75em;

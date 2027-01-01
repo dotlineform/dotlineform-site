@@ -4,13 +4,13 @@ doc_id: d-20270101-145220-afdb55
 title: Graph Observations and Search
 added_date: "2027-01-01 14:52:20"
 last_updated: "2027-01-01"
-summary: Where to keep something the artist remembers, how to find a passage nobody has linked to and what a local search might leave behind in Graph.
+summary: How one word in vessel brought doll back to the cellar, what a local search could help us notice and how a private observation might shape a public drawing.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
 ---
 # Graph Observations and Search
 
-*A companion to [Document Graph](Document_Graph.md#what-earns-a-line) and [Kylie, Beauty and Noise](Kylie_Beauty_And_Noise.md#six-ways-out). A proposal for Working in Manage, 1 January 2027.*
+*A companion to [Document Graph](Document_Graph.md#what-earns-a-line) and [Kylie, Beauty and Noise](Kylie_Beauty_And_Noise.md#six-ways-out). A proposal for local research and a shared Graph in Manage and Public, 1 January 2027.*
 
 How did Kylie get into *conditions*? We had to go back to the [Project Notes for *k crystals*](/docs/?collection=project-notes&doc=d-20261204-144454-a8185e). Four words, “kylie source images (detail)”, gave us the sixth line in a drawing.
 
@@ -51,7 +51,7 @@ Keep three judgements independent.
 
 - **Certainty.** How well do we know what happened? Preserve the difference between a documented process, a recollection and a possible reading.
 - **Strength.** How much does the association matter, and [from which end](Document_Graph.md#how-does-it-feel-in-the-other-direction)? A speculative reading might be the reason for making the entire drawing.
-- **Visibility.** Who may see the connection, its explanation and its sources? A future public drawing might show a line whose explanation stays private. Review that choice separately, since the line alone can give something away.
+- **Visibility.** What does the line itself give away? Consider this when drawing it. The [observation that prompted it](#a-private-observation-and-a-public-line) can stay private.
 
 ## Seven lines
 
@@ -75,7 +75,7 @@ That is the useful freedom of special data. We can give a few observations enoug
 
 The [existing Search scopes](../reference/Reader_Discovery_And_Return.md#scope-and-eligibility) answer different questions. Portfolio concentrates on titles. The Library searches titles, subtitles and summaries. Project Notes has a private full-text search. What happens if we can ask one question across all the writing, including everything left out of publication?
 
-Try a local research search in Manage. Search the complete text of ordinary pages and every Working collection, including drafts, Project Notes, headings, captions and tables. Include Catalogue Works, Galleries and Series, their titles, filenames and project folders, and the observations written in Graph. A further choice would be to include selected working texts and project documentation outside Docs Viewer.
+Try a local research search in Manage. Search the complete text of ordinary pages and every Working collection, including drafts, Project Notes, headings, captions, image alt text and tables. Include Catalogue Works, Galleries and Series, their titles, filenames and project folders, and the observations written in Graph. A further choice would be to include selected working texts and project documentation outside Docs Viewer.
 
 | Try searching for | What it brings together |
 |---|---|
@@ -86,12 +86,106 @@ Try a local research search in Manage. Search the complete text of ordinary page
 
 Show the matching passage in context, with its source, publication status and any relevant thumbnail. Let the reader distinguish a filename match from a sentence in an essay, combine terms, exclude a word, narrow the collections and open the source at the passage. Keep exact phrases available even if we also explore variations.
 
+## One word in vessel
+
+On 1 January 2027 the artist changed “things possible” to “transformation possible” in [*vessel*](/docs/?collection=concepts&doc=d-20261128-000355-d571fe).
+
+> an empty space makes a vessel useful, holding something inside and keeping space available makes transformation possible.
+
+How likely is the artist to search for `"transformation possible"`? Try `transform`. Better still, try `change`. Could we find our way to this passage in [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09) without thinking of doll, vessels or alchemy?
+
+> the cellar was cold and damp<br>
+> in here, doll transformed
+
+Beside [*doll cell*](/docs/?collection=catalogue&doc=00875) the artist had already placed three Concept tiles. They read *cell*, *conditions*, *vessel*.
+
+### How we found the cellar
+
+That afternoon we searched 6,173 Markdown files across the Working collections, including drafts. We left out front matter, authored tokens and Markdown link destinations. We found 749 occurrences of *change*, *changes*, *changed* or *changing* in 281 documents. We found 300 occurrences of *transform*, *transforms*, *transformed*, *transforming*, *transformation*, *transformations* or *transformative* in 110 documents.
+
+Between them, **1,049 occurrences in 313 documents**. Even that count misses Pamuk's “Time is transformed into Space”, now in the alt text of the photograph in [*time*](/docs/?collection=concepts&doc=d-20261128-000355-4ed4ae).
+
+For a smaller experiment we took the 14 Context documents and 64 Concepts. Look about 30 words either side of each Concept reference in Context, stopping at a new illustrated section or table row. Does a word from either family occur there and a word from the same family anywhere in the Concept's own prose?
+
+| Context | Concept | Word family at both ends |
+|---|---|---|
+| [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09) | [*vessel*](/docs/?collection=concepts&doc=d-20261128-000355-d571fe) | transform |
+| [*catalogue randomness*](/docs/?collection=context&doc=d-20261113-101744-c4dd8f) | [*chance*](/docs/?collection=concepts&doc=d-20260727-225608-8d753d) | change |
+| [*the happiness of nothing*](/docs/?collection=context&doc=d-20261229-225757-7067d1) | [*beauty*](/docs/?collection=concepts&doc=d-20261129-111733-451669) | change |
+| [*the happiness of nothing*](/docs/?collection=context&doc=d-20261229-225757-7067d1) | [*symbol*](/docs/?collection=concepts&doc=d-20260727-225608-43e86d) | change |
+
+*Vessel* was the only match for *transform* at 15, 30 and 50 words. We tried restoring “things possible” in a copy. The match disappeared. All three links from *doll components* to *vessel* were still there.
+
+Searching for `change` alone missed it too. Where might a search find a reason to suggest *transform*? In the very first sentence of *doll components* the artist describes “a catalyst which had the power to transform without being changed herself”. Try showing that sentence alongside the suggestion. Let the reader follow it or stay with the original word. In *the happiness of nothing* the change concerns a line of a hexagram.
+
+### A vessel inside a vessel
+
+Follow the other two occurrences of *vessel* in the same essay. Read all three together.
+
+| Component | Passage | Concepts beside it |
+|---|---|---|
+| curve | body reduced to simple curves | *vessel*, *line* |
+| angel | doll is prayer, sacrifice and muse | *vessel*, *ghost*, *catalyst* |
+| cell | the cellar was cold and damp / in here, doll transformed | *cell*, *conditions*, *vessel* |
+
+The artist supplied the idea of the vessel as an alchemical object or symbol. The curve suggests its shape. What might we entrust to doll? If doll herself is a vessel, could the cellar be another vessel in which she undergoes transformation?
+
+Further on in that opening paragraph we read “It is possible that doll was both the catalyst *and* the object of transformation.” [*Catalyst*](/docs/?collection=concepts&doc=d-20261128-000355-c1544e) goes one further. “Perhaps doll is herself the alchemist.”
+
+A separate search for `"alchemical vessel"` in the full text of the Library turned up [*Shared memories and collective unconscious*](/docs/?collection=library&doc=d-20261123-220201-b3637a). Here we find “an alchemical vessel (vas) where old material is dissolved and re-formed”. The vessel in that passage is memory.
+
+### What would we see first?
+
+Try offering ten possible connections, with the full list of occurrences still available. Give one result the two short passages above, the picture of *doll cell* and a reason to look. **Three references to vessel. One beside “transformed”.** Open the other two in place. Follow a suggestion, dismiss it or save an observation in the artist's own words with the passages that prompted it.
+
+Try ordering suggestions by proximity, the rarity of the shared language and the number of independent sources. Compare passages that express a similar idea in different words. Let an existing observation help us follow an enquiry further. Leave room for a connection we have never recorded. How far up the list does the cellar come when we start with `change`?
+
+**Search can quantify the evidence. The artist decides the significance.** Three occurrences in one essay give us three readings of one [authored line](Document_Graph.md#what-earns-a-line). The search ranking can disappear with the query. Only the artist can give the relationship a [strength](#seven-lines).
+
+## Atomic operations in a compound search
+
+**What if a search returned a small graph?** A word, a passage or a document found by one operation can become the starting point for the next. We could try this with a local text index and the existing links, without embeddings or a local AI model.
+
+| Atomic operation | Example |
+|---|---|
+| Find words and their variations | Start with `transform`. Include *transformed*, *transformation* and the other forms we counted above. |
+| Find associated identities | Which Concepts contain those words in their prose? We found five, including *vessel*. |
+| Search using a discovered identity | Look for the word *vessel* in the 60 Moments. Three contain it, though none of the three uses the *transform* family. |
+| Compare passages | Which of the three shares *empty*, *open* and *space* with the opening of *vessel*? Only [*little clear vessel*](/docs/?collection=moments&doc=d-20260215-000000-da0340). |
+| Follow existing relationships | Which Works illustrate those passages? Follow the image in *little clear vessel* to [the photocopy, Work 00183](/docs/?collection=catalogue&doc=00183). |
+| Find additional shared vocabulary | Follow *love* from *little clear vessel* to [*we are the vessel*](/docs/?collection=moments&doc=d-20260215-000000-c27a38). Try *shelf* in [*the moment collector*](/docs/?collection=moments&doc=d-20260215-000000-f1b2bb) and [*nerve*](/docs/?collection=texts&doc=d-20261127-100053-b77c4f). |
+| Find converging paths | Search Moments independently for *vessel* and for *cellar*. Both routes lead to *the moment collector*. The cellar here is warm. |
+| Introduce chronology | How early does the idea appear? The Moment *little clear vessel* is dated c. 1992, the photocopy c. 1989–98. Both estimates overlap [the writing of *nerve*](/docs/?collection=context&doc=d-20260801-073846-e0a9ec). Which came first remains open. |
+
+Keep each research result small. Limit how many paths we follow and how far we travel along each. In Manage, select a line to see which operation produced it and the evidence at both ends. Select a node to continue the enquiry from there.
+
 ## What survives a search?
 
 Try lighting up results in the [drawing beside the reader](Document_Graph_Model.md#selection). Choose two results and write down what caught your attention. Clear the search. The lights go out. The observation remains available from either end and its words can turn up in the next search.
 
-Keep observations as private, editable source material with stable references, separate from the [generated graph and saved drawings](Document_Graph_Model.md#working-graph-and-drawing). The local service could prepare a replaceable full-text index and regenerate connections from the selected sources. The browser could explore the results and let the author choose what to keep. Opening a drawing need never involve rereading every document or comparing thousands of photographs.
-
-Regenerating Graph or rebuilding Search must preserve the observations. Keep the research index, private text and source references local, outside Preview and Publish. A deliberate choice to [share a drawing](Document_Graph_Model.md#saved-drawings) would need its own review. The storage format and the way to return to a passage after the writer edits it remain open.
+Keep observations as private, editable source material with stable references, separate from the [generated graph and saved drawings](Document_Graph_Model.md#working-graph-and-drawing). Regenerating Graph or rebuilding the research index must preserve them. The storage format and the way to return to a passage after the writer edits it remain open.
 
 Try the first enquiry again after a few months. Search for *vibrating string*. How far can we now travel through the pictures before we encounter those words a second time?
+
+## Four components
+
+| Component | Proposed technology | Responsibility |
+|---|---|---|
+| Research engine | Python and SQLite FTS5 | Build a replaceable local index of passages and relationships. Combine [atomic operations](#atomic-operations-in-a-compound-search), rank possible connections and show the evidence behind each one. |
+| Graph generator | Python, alongside the existing builders | Prepare lightweight nodes and connections from the existing relationships and the lines the artist has drawn. Reuse the site's publication decisions. |
+| Graph viewer | Shared JavaScript in Docs Viewer | Draw the graph beside the reader. Select a node, explore its neighbours and open a document or Work. Try the same interactions in Manage and Public. |
+| Graph management | Manage and the existing local Docs Viewer service | Run enquiries, compare results, keep private observations and compose drawings. |
+
+Keep the research engine callable independently so we can try an enquiry from the command line. Initially the existing Docs Viewer service could run it for Manage. The [public reader](../reference/Docs_Viewer_Runtime.md#public-execution-path) needs only the prepared graph and the shared viewer.
+
+## A private observation and a public line
+
+**Click and see.** Select *vessel* in Manage or Public. Suppose three Moments appear. Click *the moment collector* and see what else shares its cellar. The reader need never think of a search term.
+
+Arriving at those few nodes might have taken dozens of small graphs. We could follow *transform* to *vessel*, try *empty* and *open*, come back by way of *love* and find the cellar again through *shelf*. The database can do that work locally. A click follows a connection already there.
+
+The aim is to see essentially the same graph in Manage and Public. Give Manage the additional research tools. Let the [existing publication process](../reference/Reader_Discovery_And_Return.md#build-and-publication) carry the graph with the work, without another set of draft flags, a second filtering pass for the artist or a separate Graph publishing step. Try the first [drawing beside the reader](Document_Graph_Model.md#selection) in both places.
+
+Saving “a vessel inside a vessel” as an observation keeps it in Manage. Drawing a line between *doll* and *vessel* gives the reader something to follow when both ends are public. The research index, drafts, private notes and references to their sources stay local. Would anyone arrive at the same reading of the cellar?
+
+*Simplicity hides chaos.*

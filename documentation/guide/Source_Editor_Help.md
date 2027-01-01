@@ -125,13 +125,16 @@ Leave a blank line before and after a heading, list or quotation.
 | --- | --- |
 | Section heading | `## 3 symbols` |
 | Subheading | `### symbols and states` |
+| Centred paragraph | `[[centre]] find a timeless present, some peace and quiet.` |
 | Shaded paragraph | `[[shade]] *boundary → dot → origin*` |
 | Bullet list | `- first item` |
 | Numbered list | `1. first item` |
 | Quotation | `> A line of quoted text.` |
 | Website link | `[link text](https://example.org/)` |
 
-To shade a paragraph, type `[[shade]]` and a space at the start of its first line. The shading follows the text as it wraps and ends with the paragraph. Leave a blank line and repeat the prefix to shade the next paragraph. Italics, bold and links work as usual.
+To centre a paragraph, put the cursor anywhere in it and choose **Centre paragraph** beside **Bold**. Choose it again to remove the centring. You can also type `[[centre]]` and a space at the start of the paragraph. Italics, bold and links work as usual.
+
+To shade a paragraph, type `[[shade]]` and a space at the start of its first line. The shading follows the text as it wraps and ends with the paragraph. Leave a blank line and repeat the prefix to shade the next paragraph. Use `[[centre]] [[shade]]` for both effects.
 
 Use **Insert link** for links to other documents. Put links in the body, including a paragraph beside an image. Image summaries display link syntax literally.
 

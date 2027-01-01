@@ -1,9 +1,6 @@
-import MarkdownIt from "../vendor/markdown-it/markdown-it.mjs";
-import { parseImageToken } from "./image-token-parser.js";
 import { sourceBodyStart } from "./source-buffer.js";
-import { parseCatalogueToken, parseDocumentToken, parseSourceTokens } from "./source-token-parser.js";
+import { markdown, markdownBlocks } from "./source-markdown-blocks.js";
 
-const markdown = new MarkdownIt("commonmark").enable("table");
 const emphasisPositions = new WeakMap();
 const tableRowRanges = new WeakMap();
 
@@ -33,13 +30,6 @@ markdown.block.ruler.at("table", (state, startLine, endLine, silent) => {
   }
   return true;
 }, { alt: tableAlternatives });
-
-function lineOffsets(source) {
-  const starts = [0];
-  for (const newline of source.matchAll(/\n/g)) starts.push(newline.index + 1);
-  starts.push(source.length + 1);
-  return starts;
-}
 
 function textPositions(source, starts, inline) {
   const positions = [];
@@ -100,28 +90,8 @@ function collectBoldSpans(children, positions, spans) {
   }
 }
 
-function maskSourceTokens(body, tokens) {
-  if (!tokens.length) return body;
-  const chunks = [];
-  let offset = 0;
-  for (const token of tokens) {
-    const masked = token.presentation === "image"
-      ? "<!--" + "x".repeat(token.raw.length - 7) + "-->" : "x".repeat(token.raw.length);
-    chunks.push(body.slice(offset, token.start), masked);
-    offset = token.end;
-  }
-  chunks.push(body.slice(offset));
-  return chunks.join("");
-}
-
 function markdownRegions(body, start, end) {
-  const tokens = /\[\[(?:image|catalogue|doc):/.test(body) ? parseSourceTokens(body, (raw, location) =>
-    parseImageToken(raw, location) || parseCatalogueToken(raw, location) || parseDocumentToken(raw, location)) : [];
-  const source = maskSourceTokens(body, tokens);
-  const blocks = [];
-  const environment = {};
-  markdown.block.parse(source, markdown, environment, blocks);
-  const starts = lineOffsets(source);
+  const { tokens, source, blocks, environment, starts } = markdownBlocks(body);
   const spans = [];
   let containingRegion = false;
   let cells = [];

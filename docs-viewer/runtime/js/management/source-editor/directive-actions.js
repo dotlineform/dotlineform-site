@@ -27,6 +27,29 @@ export function insertDirective({ adapter, capture }, text, { inline, blankLines
   });
 }
 
+export async function toggleCentre({ adapter, capture }) {
+  const { value } = adapter.getBufferSnapshot();
+  const { paragraphStart } = await import("./source-markdown-blocks.js");
+  if (!adapter.isCurrent()) return;
+  const paragraph = paragraphStart(value, capture);
+  if (paragraph === null) {
+    adapter.setStatus("Place the cursor or select text within one body paragraph.", true);
+    adapter.focus();
+    return;
+  }
+  const marker = "[[centre]] ";
+  const shade = "[[shade]] ";
+  const start = value.startsWith(shade + marker, paragraph) ? paragraph + shade.length : paragraph;
+  const remove = value.startsWith(marker, start);
+  const text = remove ? marker : "";
+  const edit = { start, end: start + text.length, text, revision: capture.revision };
+  // Keep the cursor or selection on the same words as the prefix is added or removed.
+  const shift = pos => pos < start ? pos : Math.max(start, pos + (remove ? -marker.length : marker.length));
+  if (adapter.replaceCapturedRange(edit, remove ? "" : marker, {
+    start: shift(capture.start), end: shift(capture.end)
+  })) adapter.setStatus("", false);
+}
+
 export function insertIcon(selection) {
   insertDirective(selection, "[[icon:refresh-cw]]", { inline: true, placeholder: "[[icon:".length });
 }
