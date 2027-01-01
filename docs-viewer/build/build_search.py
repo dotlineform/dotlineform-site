@@ -48,7 +48,6 @@ from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_t
 from docs_workspace_config import (  # noqa: E402
     DocsCollectionConfig,
     DocsStageConfig,
-    DocsWorkspaceConfig,
     load_docs_workspace_config,
     select_workspace_stage,
     document_source_path,
@@ -57,7 +56,7 @@ from docs_workspace_config import (  # noqa: E402
     is_manage_only,
 )
 from docs_discovery_selection import (  # noqa: E402
-    DiscoverySelection, read_discovery_galleries, read_discovery_metadata, read_discovery_selection,
+    DiscoverySelection, read_discovery_catalogue, read_discovery_metadata, read_discovery_selection,
 )
 from docs_document_identity import is_immutable_doc_id  # noqa: E402
 from docs_publication_paths import confined  # noqa: E402
@@ -305,15 +304,14 @@ class DocsViewerSearchDataBuilder:
     The index contains document identity and searchable data; readers own routes.
     """
 
-    def __init__(self, *, repo_root: Path, workspace: DocsWorkspaceConfig, config: DocsStageConfig) -> None:
+    def __init__(self, *, repo_root: Path, config: DocsStageConfig) -> None:
         self.repo_root = repo_root
-        self.workspace = workspace
         self.config = config
 
     def run(
         self,
         selection: DiscoverySelection,
-        galleries: dict[str, Any] | None,
+        catalogue: list[dict[str, str]],
         *,
         write: bool,
         force: bool = False,
@@ -326,7 +324,7 @@ class DocsViewerSearchDataBuilder:
         collection_rows = {owner.collection: (owner, rows) for owner, rows in selection.collections}
         concepts = collection_rows["concepts"][1] if "concepts" in collection_rows else {}
         results = {}
-        portfolio = self.portfolio_rows(selection, galleries)
+        portfolio = self.portfolio_rows(selection, catalogue)
         for scope in ("portfolio", *COLLECTION_SEARCH_SCOPES):
             if scope == "portfolio":
                 rows, fields = portfolio, ("title",)
@@ -362,7 +360,7 @@ class DocsViewerSearchDataBuilder:
         payload = build_search_index(documents=rows, search_fields=fields)
         return self.write_payload(generated_search_path(owner), payload, write=write, force=force)
 
-    def portfolio_rows(self, selection: DiscoverySelection, galleries: dict[str, Any] | None) -> list[dict[str, Any]]:
+    def portfolio_rows(self, selection: DiscoverySelection, catalogue: list[dict[str, str]]) -> list[dict[str, Any]]:
         reference_hosts = {owner.report_host_doc_id for owner in self.config.collections
                            if owner.collection not in PORTFOLIO_HOST_COLLECTIONS}
         rows = [
@@ -372,9 +370,7 @@ class DocsViewerSearchDataBuilder:
         for owner, selected in selection.collections:
             if owner.collection in PORTFOLIO_DOCUMENT_COLLECTIONS:
                 rows.extend(self.collection_entry(owner, doc_id, row) for doc_id, row in selected.items())
-        if galleries is not None:
-            rows.extend({"id": gallery_id, "title": title, "kind": "catalogue-gallery"}
-                        for gallery_id, title in galleries["galleries"].items())
+        rows.extend(catalogue)
         return rows
 
     def collection_entry(self, owner: DocsCollectionConfig, doc_id: str, row: Mapping[str, Any]) -> dict[str, Any]:
@@ -505,9 +501,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         workspace = load_docs_workspace_config(repo_root)
         config = select_workspace_stage(workspace, args.stage)
-        builder = DocsViewerSearchDataBuilder(repo_root=repo_root, workspace=workspace, config=config)
+        builder = DocsViewerSearchDataBuilder(repo_root=repo_root, config=config)
         selection = read_discovery_selection(repo_root, config)
-        galleries = read_discovery_galleries(repo_root, workspace, config, selection.ordinary)
+        catalogue = read_discovery_catalogue(repo_root, workspace, config, selection.ordinary)
         if args.write:
             from docs_publication_queue import read_queue, select_shared, save_queue
             pending = read_queue(workspace)
@@ -517,7 +513,7 @@ def main(argv: list[str] | None = None) -> int:
                 save_queue(workspace, pending)
         else:
             on_written = None
-        builder.run(selection, galleries, write=args.write, force=args.force, on_written=on_written)
+        builder.run(selection, catalogue, write=args.write, force=args.force, on_written=on_written)
     except (OSError, ValueError) as exc:
         raise SystemExit(f"Search build failed: {exc}") from exc
     return 0

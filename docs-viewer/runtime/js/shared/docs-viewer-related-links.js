@@ -1,4 +1,50 @@
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
+import { catalogueWorkThumbnail } from "./docs-viewer-catalogue-media.js";
+import { routeFromAnchorHref } from "./docs-viewer-router.js";
+
+// The generated list is already deduplicated and in title order. Move its
+// Work anchors intact so navigation and any disambiguating labels survive.
+function groupRelatedWorks(list) {
+  const doc = list.ownerDocument;
+  const candidates = list.querySelectorAll(':scope > li > a[data-docs-related-link][href*="collection=catalogue"]');
+  if (!candidates.length) return false;
+  const strip = doc.createElement("li");
+  strip.className = "docsViewer__relatedWorks";
+  for (const link of candidates) {
+    const target = routeFromAnchorHref(link.href, { viewerPathname: doc.location.pathname })?.target;
+    if (target?.collection !== "catalogue") continue;
+    const image = doc.createElement("img");
+    link.dataset.docsRelatedWork = target.doc_id;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    link.title = link.textContent;
+    if (!link.hasAttribute("aria-label")) link.setAttribute("aria-label", link.title);
+    link.replaceChildren(image);
+    link.parentElement.remove();
+    strip.append(link);
+  }
+  if (!strip.childElementCount) return false;
+  list.insertBefore(strip, list.querySelector(":scope > li:not(:has(> .docsViewer__titleSymbol))"));
+  return true;
+}
+
+// An early pin shares the pending policy read. Later pins already have the URLs.
+function mountRelatedWorks(list, thumbnailSettings) {
+  if (!thumbnailSettings) return;
+  const strip = list.querySelector(".docsViewer__relatedWorks");
+  const showTitle = image => image.replaceWith(image.parentElement.title);
+  strip.addEventListener("error", event => showTitle(event.target), true);
+  const pending = strip.querySelectorAll("img:not([src])");
+  if (!pending.length) return;
+  thumbnailSettings.then(settings => {
+    if (!strip.isConnected) return;
+    for (const image of pending) {
+      if (settings) image.src = catalogueWorkThumbnail(image.parentElement.dataset.docsRelatedWork, image.parentElement.title, settings).src;
+      else showTitle(image);
+    }
+  });
+}
 
 /**
  * @typedef {Object} RelatedLinksCapture
@@ -6,6 +52,7 @@ import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
  * @property {string} title Captured payload title, used by the panel shell.
  * @property {string} [summaryHtml] Optional builder-rendered Summary paragraphs.
  * @property {HTMLElement} [list] Detached copy of the generated list, with resolved routes and icons.
+ * @property {Promise<Object|null>} [thumbnailSettings] Shared Work thumbnail policy for this document.
  */
 
 /**
@@ -17,6 +64,7 @@ import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
  * @param {Object} options.payload Already loaded by-ID document payload.
  * @param {{collection?: string, doc_id: string}} options.documentTarget Exact mount owner.
  * @param {function(RelatedLinksCapture): void} options.onPin Panel-owned capture action.
+ * @param {function(): Promise<Object>} options.readCatalogueThumbnailSettings Active route's Work thumbnail settings.
  * @param {function(): boolean} [options.isCurrentDocument] Reject stale collection detail mounts.
  */
 export function mountDocsViewerRelatedLinks(options) {
@@ -28,9 +76,19 @@ export function mountDocsViewerRelatedLinks(options) {
   if (!target.doc_id || target.doc_id !== payload.doc_id) {
     throw new Error("Related-links pin requires the exact loaded document target.");
   }
+  let settingsRead;
   content.querySelectorAll("section[data-docs-related-links]").forEach(function (section) {
     var list = section.querySelector(":scope > ul");
     if (!list || !list.querySelector("[data-docs-related-link]") || section.querySelector("[data-docs-related-pin]")) return;
+    let thumbnailSettings;
+    if (groupRelatedWorks(list)) {
+      settingsRead ??= settings.readCatalogueThumbnailSettings().catch(error => {
+        console.warn("docs_viewer: related Work thumbnails unavailable", error);
+        return null;
+      });
+      thumbnailSettings = settingsRead;
+      mountRelatedWorks(list, thumbnailSettings);
+    }
     // Capture the generated controls before Media View adds per-mount feedback and busy state.
     var galleryList = list.querySelector("[data-docs-media-open]") ? list.cloneNode(true) : null;
     var documentRef = content.ownerDocument;
@@ -50,7 +108,8 @@ export function mountDocsViewerRelatedLinks(options) {
         target: Object.freeze({ collection: target.collection || "", doc_id: target.doc_id }),
         title: String(payload.title || ""),
         summaryHtml: payload.summary_html,
-        list: galleryList || list.cloneNode(true)
+        list: galleryList || list.cloneNode(true),
+        thumbnailSettings
       }));
     });
     if (heading) header.appendChild(heading);
@@ -59,7 +118,7 @@ export function mountDocsViewerRelatedLinks(options) {
   });
 }
 
-/** Render the captured summary and list, binding gallery controls for this panel mount. */
+/** Render the captured summary and list, binding Work and Gallery links to this panel mount. */
 export function createDocsViewerRelatedLinksView() {
   var releaseMediaLinks;
   function unmount(context) {
@@ -77,9 +136,14 @@ export function createDocsViewerRelatedLinksView() {
     body.className = "docsViewer__relatedLinksBody";
     if (capture.summaryHtml) body.innerHTML = capture.summaryHtml;
     var list = capture.list && capture.list.cloneNode(true);
-    if (list) body.appendChild(list);
+    if (list) {
+      mountRelatedWorks(list, capture.thumbnailSettings);
+      body.appendChild(list);
+    }
     if (body.childNodes.length) mount.appendChild(body);
-    if (list?.querySelector("[data-docs-media-open]")) releaseMediaLinks = context.mountMediaLinks?.(list);
+    if (list?.querySelector("[data-docs-media-open], [data-docs-related-work]")) {
+      releaseMediaLinks = context.mountMediaLinks?.(list);
+    }
   }
   return {
     mount: render,

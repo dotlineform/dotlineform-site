@@ -149,8 +149,6 @@ export function createDocsViewerWorkspaceProvider(options) {
       }
       return mediaPolicyRead;
     };
-  }
-  if (source && provider.readCatalogueMediaConfig) {
     provider.readCatalogueThumbnailSettings = async function () {
       var policy = await provider.readCatalogueMediaConfig();
       return catalogueThumbnailSettings(policy, routeContext().routeConfig.catalogueWorkThumbnailsBaseUrl);

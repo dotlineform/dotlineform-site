@@ -76,7 +76,7 @@ Use a five-digit Work ID. A Gallery ID has three digits or at least four digits 
 
 **Inline link → Work → This Work’s Catalogue document** writes a document link such as `[[doc:inline:catalogue:00638|3 symbols]]`. A Catalogue document link reopens with the Work selected, so you can switch to Media View. Both choices name the same Work for backlinks, passage assignments and Project Notes. Using both still counts once. [Media View backlinks](Catalogue_Media_View.md#what-links-appear)
 
-**Related Links only → Work** fixes the destination to **This Work’s Catalogue document** and writes `:related=entry` on the Work reference. **Related Links only → Gallery** writes `:related=media` on a direct Gallery reference and opens that Gallery in Media View. The **Row label** supplies the text wherever the source has a `[[links|]]` directive. Both choices retain the association and omit the inline control. Neither supplies a passage target. [Related Links](Related_Links.md#authoring-decision)
+**Related Links only → Work** shows **This Work in Media View**. Source keeps `:related=entry` because the Catalogue document owns the relationship and the thumbnail’s link address. **Related Links only → Gallery** writes `:related=media` on a direct Gallery reference and opens that Gallery in Media View. The **Row label** supplies the thumbnail title or Gallery text wherever the source has a `[[links|]]` directive. Both choices retain the association and omit the inline control. Neither supplies a passage target. [Related Links](Related_Links.md#authoring-decision)
 
 ## Catalogue Image
 

@@ -4,7 +4,7 @@ doc_id: d-20260930-195002-b3417e
 title: Related Links
 added_date: "2026-09-30 19:50:02"
 last_updated: "2027-01-01"
-summary: The Related Links directive, Concept symbol tiles, document and Gallery rows, and the relationship records used to build them.
+summary: The Related Links directive, Concept tiles, Work thumbnails, document and Gallery rows, and the relationship records used to build them.
 parent_id: d-20260419-000000-d2e47b
 ---
 # Related Links
@@ -17,9 +17,9 @@ Put `[[links|]]` on its own line. Choose **Insert related links** on the Source 
 
 If A visibly links to B, B can list A. If B also links visibly to A, both can list each other. To list B on A without waiting for a backlink, add a **Related Links only** occurrence on A. B still appears just once.
 
-Choose **Insert link → Related Links only** and select a document, Work or Gallery. Documents use their current titles. A Work opens its Catalogue document and a Gallery opens Media View. The first deliberate Work or Gallery row label takes precedence over any visible reference to the same destination. For a Concept, the grid also offers **Related Links only**. Save creates the association even without a section.
+Choose **Insert link → Related Links only** and select a document, Work or Gallery. Documents use their current titles. Works and Galleries open in Media View. The first deliberate Work or Gallery row label takes precedence over any visible reference to the same destination. For a Concept, the grid also offers **Related Links only**. Save creates the association even without a section.
 
-Each exact destination appears once. Concept tiles come first in title order, then one alphabetical list with destination icons. A Context essay and a Work with the same title remain separate. The accessible names include the destination type for matching titles. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
+Each exact destination appears once. Manage and Public show Concept tiles first, then Work thumbnails, then document and Gallery links with icons. Each group follows title order. A Context essay and a Work with the same title remain separate. The accessible names include the destination type for matching titles. [Source forms](Document_And_Catalogue_References.md#supported-source-forms) · [Section renderer](../../docs-viewer/build/docs_builder/related_links.py)
 
 In the document body, spacing and a thin divider set off the section, and link rows use the viewer's small text size. The reader adds **Pin related links** to non-empty sections, including heading-free sections. It captures the already loaded title, optional summary and same list. Gallery buttons open Media View from the document displayed at activation. HTML Export retains the list and displays Gallery labels as text. [Info Panel](Info_Panel.md)
 
@@ -38,6 +38,14 @@ Related Links shows one tile per qualifying Concept with a symbol. The tile uses
 At the default 16 px root font size, the symbol is 12 px and the tile’s minimum tap target is **26.4 × 26.4 CSS px**. Adjacent tiles have **12 px** between them, with **7.2 px** below each tile row. In the Concept document, column one uses the same tile, column two uses a 21 px hexagram, and each mark sits 10.8 px from its heading text. [Shared reader stylesheet](../../docs-viewer/static/css/docs-viewer.css)
 
 The 20% increase in tile size and spacing gives adjacent links more room for iPad taps. The final sizing was accepted on iPad on 1 December 2026. Changing both the title and symbol of the *doll* Concept also confirmed that Related Links updates after Save. [Relationship maintenance](Builder.md#document-relationship-maintenance)
+
+## Work Thumbnails
+
+The reader and pinned Info panel show each Work as a 32 px square, even for a single Work. The row wraps to the available width. Hover or use keyboard focus to see the title. Touch screens add space around the image for a 44 px tap target. A missing thumbnail leaves the title as a working link.
+
+Select a thumbnail to open that Work directly in [Media View](Catalogue_Media_View.md#related-works). With two or more Works, **Previous** and **Next** follow the row and wrap at either end. **Back to document** restores the reading position and focus to the opening thumbnail. Use **cat.** in Media View to read the full Catalogue entry, or Command-click or Ctrl-click the thumbnail to open the entry in a new tab.
+
+The [Related Links runtime](../../docs-viewer/runtime/js/shared/docs-viewer-related-links.js) groups the existing Catalogue anchors in the loaded section. Sections with Works share one [thumbnail settings read](../../docs-viewer/runtime/js/shared/docs-viewer-workspace-provider.js) per document mount, including any pinned copy. The browser loads the existing Catalogue thumbnails lazily. Review and HTML Export keep the generated text links.
 
 ## Selected Icons And Collection Configuration
 

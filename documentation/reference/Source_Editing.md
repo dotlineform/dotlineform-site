@@ -57,6 +57,12 @@ A short introduction beside the picture.
 
 The Markdown renderer turns a standalone top-level marker into an empty block with `clear: both`. It adds no heading, visible rule or Search term and leaves Concept passage associations intact. Inline mentions and code examples stay literal.
 
+## Horizontal rules
+
+Place a rule on its own line with a blank line on either side. **Plain** uses Markdown `---`. The other choices use native HTML, for example `<hr data-rule="circle-fade">` for **Circle and fade**. **Short rule**, **Faded ends** and **Open circle** use `short`, `fade` and `circle` respectively.
+
+The [chooser](../../docs-viewer/runtime/js/management/source-editor/horizontal-rule.js) recognises these five forms at the caret or on an exact selection. The samples share the [reader styles](../../docs-viewer/static/css/docs-viewer-panels.css). Each rule starts a new passage for [Concept associations](Related_Links.md#concept-associations). Use `[[clear]]` to end a wrap within the same passage.
+
 ## Math
 
 In the document body or the **Summary** field of a Doc image or Work image, write inline TeX between single dollar signs, such as `$x^2$`. For a display equation in the body, put `$$` on the line above and the line below the TeX. Keep the expression together without an intervening blank line. Escape a literal dollar as `\$`. Use backticks to show the TeX source as inline code.
@@ -71,7 +77,7 @@ The Source toolbar groups buttons by task. Hover over a button to see its name. 
 - **Formatting** includes Bold, Add date and Title.
 - **Media** includes Insert image, Add file and Insert icon.
 - **Links** includes Insert link, Insert Concept link and Insert related links.
-- **Structure** includes Insert panel, Table options and Page break.
+- **Structure** includes Insert panel, Table options, Insert horizontal rule and Page break.
 - **External editor** contains Open in VS Code, which opens the saved file.
 - **Help** opens [Source editor help](../guide/Source_Editor_Help.md) in a new tab. This link leaves the selection and unsaved text in place.
 
@@ -87,6 +93,7 @@ The editor shows **Title** and **Page break** only where supported. A toolbar ac
 | **Insert Concept link** / **Edit Concept link** | Select a Concept and choose **Tile**, **Tile + text**, **Text link**, **Selected text** or **Related Links only**. Place the caret inside a tile, title or Related Links-only Concept reference or select it exactly to change its destination or display. [Concept links](#concept-links) |
 | **Insert panel** / **Edit panel** | Wrap selected Markdown or insert an empty panel. Edit the settings or remove the surrounding markers at the caret. [Panels](#panels) |
 | **Table options** | Edit the selected table’s column widths and text styles, rules, header row, shading, text size and detail view. [Table options](#table-options) |
+| **Insert horizontal rule** / **Edit horizontal rule** | Choose a sample to insert a rule or restyle the one at the caret. [Horizontal rules](#horizontal-rules) |
 | **Insert related links**, **Insert icon** | Insert `[[links|]]` or an editable icon stem. [Related Links](Related_Links.md#authoring-decision) · [Icons](Icon_Tokens.md) |
 | **Title** | Edit the title, optional subtitle and list style, and place the standalone `[[title]]` on the reading page. [Title](#title) |
 | **Page break** | Insert a standalone `[[pagebreak]]` at the caret in Context, Themes, Concepts, Moments, Library or Texts. [Authored page breaks](Reader_Discovery_And_Return.md#authored-page-breaks) |

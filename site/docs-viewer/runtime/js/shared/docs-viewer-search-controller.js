@@ -7,6 +7,10 @@ import {
   collectSearchMatches, normalizeSearchText
 } from "./docs-viewer-search.js";
 
+function isMediaResult(entry) {
+  return entry.kind === "catalogue-gallery" || entry.kind === "catalogue-work";
+}
+
 /** Give Index lists history and URL commands without document-opening or list-reset authority. */
 export function createDocsViewerSearchRouteCommands(context) {
   var settings = context || {};
@@ -160,7 +164,7 @@ export function initDocsViewerSearchController(context) {
     var rows = [];
     var positions = new Map();
     for (const entry of entries) {
-      if (entry.kind === "catalogue-gallery") continue;
+      if (isMediaResult(entry)) continue;
       positions.set(documentTargetKey(entry), rows.length);
       rows.push({ title: entry.title, get href() { return resultHref(entry.doc_id, entry.collection); } });
     }
@@ -179,11 +183,14 @@ export function initDocsViewerSearchController(context) {
   }
 
   function resultEntry(entry) {
-    if (entry.kind === "catalogue-gallery") {
-      return renderResultEntry({ title: entry.title, galleryId: entry.id });
+    var config = context.workspaceConfig.activeConfig;
+    if (isMediaResult(entry)) {
+      return renderResultEntry({
+        title: entry.title, mediaTarget: entry,
+        iconUrl: entry.kind === "catalogue-work" ? config.collectionsById.get("catalogue").iconUrl : ""
+      });
     }
     var docId = entry.doc_id;
-    var config = context.workspaceConfig.activeConfig;
     var collectionId = entry.collection || "";
     var collection = collectionId
       ? config.collectionsById.get(collectionId)
@@ -302,7 +309,7 @@ export function initDocsViewerSearchController(context) {
     var changedQuery = renderedQuery !== query || renderedIndex !== index;
     if (changedQuery) {
       searchMatches = collectSearchMatches(index, query).flatMap(function ({ entry }) {
-        if (entry.kind === "catalogue-gallery") return [entry];
+        if (isMediaResult(entry)) return [entry];
         var row = { doc_id: entry.id, title: entry.title, subtitle: entry.subtitle, subtitle_list_style: entry.subtitle_list_style };
         if (entry.collection) row.collection = entry.collection;
         return deletedResults.has(documentTargetKey(row)) ? [] : [row];
@@ -440,10 +447,11 @@ export function initDocsViewerSearchController(context) {
     if (searchInput) searchInput.addEventListener("keydown", handleResultKeyDown);
     results.addEventListener("keydown", handleResultKeyDown);
     results.addEventListener("click", function (event) {
-      var button = event.target.closest("button[data-result-gallery-id]");
+      var button = event.target.closest("button[data-result-media-id]");
       if (!button) return;
-      context.openGallery(button.dataset.resultGalleryId, button).catch(function (error) {
-        setResultsStatus(error.message || "Gallery could not open.", true);
+      var target = { kind: button.dataset.resultMediaKind, id: button.dataset.resultMediaId };
+      context.openMedia(target, button).catch(function (error) {
+        setResultsStatus(error.message || "Media could not open.", true);
       });
     });
     more.addEventListener("click", function (event) {
@@ -566,7 +574,7 @@ export function initDocsViewerSearchController(context) {
     handleSearchInput: handleSearchInput,
     currentSearchDocuments: function () {
       return renderedView === "search-results" && context.activeIndexViewId() === "search-results"
-        ? searchMatches.filter(entry => entry.kind !== "catalogue-gallery") : [];
+        ? searchMatches.filter(entry => !isMediaResult(entry)) : [];
     },
     showSavedResults: showSavedResults,
     loadedSavedResultsName: function () { return savedResults?.name; },

@@ -34,7 +34,11 @@ Work and Gallery captions group all links together below the title. At the defau
 
 ## Authoring
 
-On the Source toolbar, **Insert image → Work** can open that Work in Media View, its Catalogue document, another Work in Media View or a document. **Insert image → Doc image** can open a Work or Gallery in Media View while keeping the chosen crop or screenshot in the passage. **Insert link → Work** can open that Work, its entry or one of its Galleries. **Related Links only → Work** puts the entry in the generated section and keeps the Work backlink. **Related Links only → Gallery** lists a Gallery by its row label. Both section choices keep the body clear. Save the source to update the reader. [Source forms and editing](Document_And_Catalogue_References.md#supported-source-forms)
+On the Source toolbar, **Insert image → Work** can open that Work in Media View, its Catalogue document, another Work in Media View or a document. **Insert image → Doc image** can open a Work or Gallery in Media View while keeping the chosen crop or screenshot in the passage. **Insert link → Work** can open that Work, its entry or one of its Galleries. **Related Links only → Work** adds a thumbnail to the section and keeps the Work backlink. **Related Links only → Gallery** lists a Gallery by its row label. Both section choices keep the body clear. Save the source to update the reader. [Source forms and editing](Document_And_Catalogue_References.md#supported-source-forms)
+
+## Related Works
+
+The [Related Links thumbnails](Related_Links.md#work-thumbnails) supply an ordered list of Work IDs to Media View. It loads the selected Work directly, with no grid or saved Gallery. A single Work opens on its own. For a longer list the existing Work controls use that order until the reader chooses a Gallery, which supplies its own members and grid. The reader loads each Work on selection and reuses it during the document mount. [Media View runtime](../../docs-viewer/runtime/js/shared/docs-viewer-media-detail.js)
 
 ## Gallery Presentations
 

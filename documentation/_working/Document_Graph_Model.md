@@ -3,12 +3,14 @@ draft: false
 doc_id: d-20261214-230829-0bc494
 title: Document Graph Model
 added_date: "2026-12-14 23:08:29"
-last_updated: "2026-12-15"
+last_updated: "2027-01-01"
 summary: How a selection of material becomes a graph, how one graph can give rise to many drawings and how a saved drawing preserves a particular moment.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
 ---
 # Document Graph Model
+
+The sketches preserve the connections as they stood in December 2026. For a second way into the same model, [start with *form*](Document_Graph.md#a-row-of-thumbnails) and look for two occurrences of the same picture. The [Context writing](Document_Graph.md#what-might-context-change) has already changed where we find *fragment* in the original example.
 
 Start with [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09) at the centre of the graph. Follow [*catalyst*](/docs/?collection=concepts&doc=d-20261128-000355-c1544e) to [*doll*](/docs/?collection=context&doc=d-20260801-212422-3a2da4). There are now [two places in the drawing](#spoke-node) where you can find [*fragment*](/docs/?collection=concepts&doc=d-20260727-225608-3bf2bc). Which one you click determines where its star first appears.
 
@@ -192,6 +194,8 @@ Imagine saving the drawing just as you notice the [two occurrences of *fragment*
 **Publication.** A saved drawing can include drafts and deliberately hidden associations. Saving gives it an identity. Making it public is a separate editorial decision. Silently removing nodes would change the drawing itself.
 
 ## First experiment
+
+Start with the [drawing and reader together](#selection), even with a single star. The [current proposal](Document_Graph.md#where-to-start) suggests trying *form* after working through the Context drafts. The following comparisons need several layers.
 
 Try the journey above twice, choosing a different *fragment* spoke each time. Can you recognise where the two drawings diverge? Then revisit *catalyst*. Can you pick out its original centre as it comes forward and still find the spoke you clicked?
 

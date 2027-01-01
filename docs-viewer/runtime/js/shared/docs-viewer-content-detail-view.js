@@ -68,13 +68,11 @@ export function createDocsViewerContentDetailView(options) {
     delete current.mount.dataset.docsContentDetailActive;
     hideContentDetailControls(context);
     if (!restoreDocumentContext) return;
-    if (current.presentation.invocationControl && current.presentation.invocationControl.isConnected) {
-      current.presentation.invocationControl.focus({ preventScroll: true });
-    }
-    // Toolbar controls are recreated when the document view becomes active again.
-    if (typeof current.presentation.restoreInvocationFocus === "function") {
-      Promise.resolve().then(current.presentation.restoreInvocationFocus);
-    }
+    // The main view host reveals the pinned panel after calling unmount.
+    const control = current.presentation.invocationControl;
+    return Promise.resolve().then(() => {
+      if (control?.isConnected) control.focus({ preventScroll: true });
+    });
   }
 
   function mount(context) {
@@ -120,7 +118,7 @@ export function createDocsViewerContentDetailView(options) {
       mount(context);
     },
     unmount: function (context) {
-      release(context, context.requestReason === "back");
+      return release(context, context.requestReason === "back");
     },
     dispose: function (context) {
       release(context, false);

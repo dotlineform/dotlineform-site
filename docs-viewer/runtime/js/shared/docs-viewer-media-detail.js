@@ -3,7 +3,7 @@ import {
   normalizeDocsViewerMediaPresentation,
   normalizeDocsViewerCatalogueGroupTarget
 } from "./docs-viewer-media-presentation.js";
-import { CATALOGUE_MEDIA_BACKLINK_COLLECTIONS, catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
+import { CATALOGUE_MEDIA_BACKLINK_COLLECTIONS, catalogueMediaTarget, catalogueMediaTargetWorkId } from "./docs-viewer-catalogue-media.js";
 import { catalogueCreditMarkup, catalogueResourceUrl, mountCatalogueAudio, mountCatalogueDocument, pauseCatalogueEntryPlayback } from "./docs-viewer-catalogue-rendering.js";
 import { mountCatalogueVideo } from "./docs-viewer-catalogue-video.js";
 import { mountDocsViewerResponsiveImage } from "./docs-viewer-responsive-image.js";
@@ -83,8 +83,46 @@ export function mountDocsViewerMediaLinks(context) {
   });
 }
 
+// A Related Links row supplies neighbours, without a Gallery identity or grid.
+// Keep the real Catalogue href available for modified clicks and the link menu.
+function mountRelatedWorkStrip(context, strip) {
+  const links = Array.from(strip.querySelectorAll("a[data-docs-related-work]"));
+  const members = links.map(link => ({ target: catalogueMediaTarget(link.dataset.docsRelatedWork) }));
+  const relatedWorks = members.length > 1 ? { members } : null;
+  const status = strip.ownerDocument.createElement("span");
+  status.setAttribute("role", "status");
+  // Keep feedback outside the list copied by Pin.
+  strip.parentElement.after(status);
+  let active = true;
+  const isCurrent = () => active && context.content.contains(strip) && context.isCurrentDocument();
+  async function open(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest("a[data-docs-related-work]");
+    if (!link || !isCurrent()) return;
+    event.preventDefault();
+    status.textContent = "";
+    try {
+      await context.openMediaTarget({
+        mediaTarget: members[links.indexOf(link)].target, relatedWorks,
+        invocationControl: link, documentTarget: context.documentTarget, isCurrentDocument: isCurrent
+      });
+    } catch (error) {
+      if (isCurrent()) status.textContent = (error.message || "Work unavailable.") + " Try again.";
+    }
+  }
+  strip.addEventListener("click", open);
+  return () => {
+    active = false;
+    strip.removeEventListener("click", open);
+    status.remove();
+  };
+}
+
 function mountCatalogueReferences(context) {
   var cleanups = [];
+  context.content.querySelectorAll(".docsViewer__relatedWorks").forEach(strip => {
+    cleanups.push(mountRelatedWorkStrip(context, strip));
+  });
   context.content.querySelectorAll(MEDIA_DETAIL_SELECTOR).forEach(function (marker) {
     var slot = marker.closest("[data-docs-catalogue-ref]");
     if (slot && slot !== context.content) return;
@@ -411,6 +449,7 @@ export function createDocsViewerMediaDetailAdapter() {
         collection: cleanString(target.collection), docId: cleanString(target.docId)
       }),
       isCurrentDocument: context.isCurrentDocument,
+      relatedWorks: context.relatedWorks,
       presentation: presentation,
       dynamic: true
     };
@@ -733,8 +772,10 @@ export function createDocsViewerMediaDetailAdapter() {
         mediaPane.appendChild(imageElement(work.image, "docsViewer__mediaDetailImage"));
         if (work.audioUrl) mediaCleanups.push(mountCatalogueAudio(mediaPane, work.audioUrl, work.label));
       }
-      if (supplied.gallery) {
-        var position = docsViewerMediaGalleryPosition(supplied.gallery, work.target);
+      const sequence = supplied.gallery || record.relatedWorks;
+      if (sequence) {
+        var position = docsViewerMediaGalleryPosition(sequence, work.target);
+        if (supplied.gallery) galleryPage = position.pageIndex;
         mediaPane.appendChild(navigationControls("Work", position.index + 1, position.total,
           position.previous ? function () { selectTarget(position.previous); } : null,
           position.next ? function () { selectTarget(position.next); } : null));
@@ -863,9 +904,6 @@ export function createDocsViewerMediaDetailAdapter() {
     }
 
     function renderPresentation(next) {
-      if (supplied.gallery && next.target.kind === "catalogue-work") {
-        galleryPage = docsViewerMediaGalleryPosition(supplied.gallery, next.target).pageIndex;
-      }
       current = next;
       mediaCleanups.forEach(function (cleanup) { cleanup(); });
       mediaCleanups = [];
@@ -899,7 +937,8 @@ export function createDocsViewerMediaDetailAdapter() {
         viewport.focus({ preventScroll: true });
         return;
       }
-      var member = supplied.gallery && supplied.gallery.members.find(function (entry) {
+      const sequence = supplied.gallery || record.relatedWorks;
+      var member = sequence && sequence.members.find(function (entry) {
         return sameMediaTarget(entry.target, target);
       });
       var groups = current.galleries || [];

@@ -14,14 +14,14 @@ export function leadingNewlines(source, insertionPoint, requiredCount) {
 }
 
 // Insert before the selection and select just the editable part of a placeholder.
-function insertDirective({ adapter, capture }, text, { inline, blankLines, placeholder } = {}) {
+export function insertDirective({ adapter, capture }, text, { inline, blankLines, placeholder } = {}) {
   const { value } = adapter.getBufferSnapshot();
   const leading = inline ? "" : leadingNewlines(value, capture.start, blankLines ? 2 : 1);
   const trailing = inline ? "" : trailingNewlines(value, capture.start);
   const inserted = leading + text + trailing;
   const start = placeholder === undefined ? inserted.length : leading.length + placeholder;
   const end = placeholder === undefined ? start : leading.length + text.length - 2;
-  adapter.replaceCapturedRange(capture, inserted + capture.text, {
+  return adapter.replaceCapturedRange(capture, inserted + capture.text, {
     start: capture.start + start,
     end: capture.start + end
   });

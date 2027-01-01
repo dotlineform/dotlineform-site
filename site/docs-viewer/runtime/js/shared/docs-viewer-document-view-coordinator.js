@@ -169,6 +169,7 @@ export function createDocsViewerDocumentViewCoordinator(options) {
       var available = viewRegistry.resolveView("related-links").available;
       if (!available || documentDisplayModeHost.activeModeId() !== "rendered-document") return;
       mountDocsViewerRelatedLinks(Object.assign({}, context, {
+        readCatalogueThumbnailSettings: settings.collectionProvider.readCatalogueThumbnailSettings,
         onPin: function (capture) {
           if (documentDisplayModeHost.activeModeId() === "rendered-document") infoPanelController.pinRelatedLinks(capture);
         }

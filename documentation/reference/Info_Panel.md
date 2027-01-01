@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260623-000000-c99cef
 title: Info Panel
 added_date: "2026-06-23 00:00:00"
-last_updated: "2026-12-01"
+last_updated: "2027-01-01"
 parent_id: d-20260424-000000-50b63f
 
 ---
@@ -17,7 +17,7 @@ The linked title returns to the pinned document in the current viewer. Following
 
 Manage and Public keep pinned links beneath Index in the left column at wide desktop and landscape tablet sizes. The document keeps its width and horizontal position when Info opens or closes. While pinned, Index can occupy up to half the available sidebar height. Long lists scroll within their panel. In iPad portrait, Info follows Index above the document. At phone widths, Info follows the document. [CSS ownership](CSS_Ownership.md)
 
-Gallery rows keep their Media View controls. Activation uses the document displayed at that moment, so Media View's Back returns there. Closing Info after the Gallery opens leaves the active view usable. Public and Manage share pinning. Export and Docs Review show the static list. [Media View](Catalogue_Media_View.md)
+Work thumbnails and Gallery rows open in Media View. The pinned list supplies the Work order, even after you navigate to another document. **Back to document** returns to the document displayed when you opened Media View and focuses the opening link if it is still available. Public and Manage share pinning. Export and Docs Review show the static list. [Media View](Catalogue_Media_View.md)
 
 ## Data and exact targets
 

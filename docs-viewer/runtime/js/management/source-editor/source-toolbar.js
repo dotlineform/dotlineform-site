@@ -2,6 +2,7 @@ import { DOCS_VIEWER_ACTION_IDS as ACTION_IDS } from "../docs-viewer-action-defi
 import { handleSourceBoldControl } from "./source-editor-bold.js";
 import { handleSourceAddDateControl } from "./source-editor-date.js";
 import { openConceptLinkModal } from "./concept-link-modal.js";
+import { openHorizontalRule } from "./horizontal-rule.js";
 import {
   addFile, insertIcon, insertRelatedLinks,
   insertPageBreak, openPanel, openTableOptions, openTitle, openVsCode
@@ -45,6 +46,8 @@ export const SOURCE_ACTIONS = [
   ...group("Structure", [
     { id: "source-panel", label: "Insert panel", editLabel: "Edit panel", artwork: "panel", dialog: true, handle: openPanel },
     { id: "source-table-options", label: "Table options", artwork: "table", dialog: true, handle: openTableOptions },
+    { id: "source-horizontal-rule", label: "Insert horizontal rule", editLabel: "Edit horizontal rule",
+      edits: token => token.family === "rule", artwork: "line-style", dialog: true, handle: openHorizontalRule },
     { id: "source-page-break", label: "Page break", artwork: "between-horizontal-start", capability: "supportsPageBreaks", handle: insertPageBreak }
   ]),
   ...group("External editor", [

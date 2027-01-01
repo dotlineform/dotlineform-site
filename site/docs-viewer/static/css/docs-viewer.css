@@ -1167,7 +1167,7 @@ body.docs-viewer-service{
 
 .docsViewer__content [data-docs-related-links] > ul > li,
 .docsViewer__relatedLinksBody > ul > li{
-  margin: 0 0 var(--docs-viewer-space-1);
+  margin-block: 0 var(--docs-viewer-space-1);
 
   &:has(> .docsViewer__titleSymbol){
     margin-block-end: calc(var(--docs-viewer-space-1) * 1.2);
@@ -1183,6 +1183,71 @@ body.docs-viewer-service{
 .docsViewer__relatedLinksWithTiles > li:not(:has(> .docsViewer__titleSymbol)){
   flex-basis: 100%;
   min-inline-size: 0;
+}
+
+.docsViewer__relatedWorks{
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Match the 38.4px spacing between the left edges of the Concept tiles. */
+  gap: 6.4px;
+
+  & > a{
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  & > a > img{
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+
+  & > a > img:not([src]){
+    visibility: hidden;
+  }
+
+  & > a:focus-visible:has(img)::after{
+    content: attr(title);
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 0;
+    inset-block-end: calc(100% + 4px);
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: 2px 6px;
+    border: 1px solid var(--docs-viewer-border-strong);
+    border-radius: 4px;
+    background: var(--docs-viewer-panel);
+    color: var(--docs-viewer-text);
+    font-size: var(--docs-viewer-text-xs);
+    line-height: var(--docs-viewer-line-normal);
+    pointer-events: none;
+  }
+}
+
+.docsViewer__relatedLinksBody .docsViewer__relatedWorks:first-child > a:focus-visible::after{
+  inset-block: calc(100% + 4px) auto;
+}
+
+@media (pointer: fine){
+  .docsViewer__relatedLinksWithTiles > li + .docsViewer__relatedWorks{
+    padding-top: 4px;
+  }
+}
+
+@media (pointer: coarse){
+  .docsViewer__relatedWorks{
+    gap: 0;
+    margin-inline: -6px;
+
+    & > a{
+      padding: 6px;
+    }
+  }
 }
 
 .docsViewer__content a.docsViewer__titleSymbol[data-docs-concept-link]{

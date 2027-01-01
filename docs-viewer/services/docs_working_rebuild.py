@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from docs_build_manifest import remove_build_manifest, write_working_build_completion
 from docs_book_tree import book_order_path, read_book_order
-from docs_discovery_selection import read_discovery_galleries, select_built_discovery_documents
+from docs_discovery_selection import read_discovery_catalogue, select_built_discovery_documents
 from docs_discovery_refresh import write_recent
 from docs_document_image_uses import prepare_build_media
 from docs_image_catalogue import image_uses_path, read_image_index
@@ -155,22 +155,22 @@ def rebuild_working_docs_and_search(repo_root: Path) -> dict[str, Any]:
 
         tree = results[""]["index_tree_payload"]["docs"]
         discovery = perform("discovery-selection", lambda: select_built_discovery_documents(config, tree, manifests))
-        galleries = perform("discovery-galleries", lambda: read_discovery_galleries(repo_root, workspace, config, discovery.ordinary))
+        catalogue = perform("discovery-catalogue", lambda: read_discovery_catalogue(repo_root, workspace, config, discovery.ordinary))
 
         payload["diagnostics"]["recent"] = perform("recent", lambda: write_recent(
-            workspace, config, discovery, galleries,
+            workspace, config, discovery, catalogue,
         ))
         if payload["diagnostics"]["recent"]["wrote"]:
             publication.shared("workspace", "recent")
         perform("publication handoff", publication.save)
-        search_builder = DocsViewerSearchDataBuilder(repo_root=repo_root, workspace=workspace, config=config)
+        search_builder = DocsViewerSearchDataBuilder(repo_root=repo_root, config=config)
 
         def select_search(output: str) -> None:
             publication.shared("workspace", output)
             publication.save()
 
         payload["diagnostics"]["search"] = perform("search", lambda: search_builder.run(
-            discovery, galleries, write=True, documents=documents, manifests=manifests, on_written=select_search,
+            discovery, catalogue, write=True, documents=documents, manifests=manifests, on_written=select_search,
         ))
         perform("browser-configuration", lambda: write_browser_config(
             repo_root, workspace, path=DOCS_VIEWER_BROWSER_CONFIG_PATH, label="Docs Viewer browser config",

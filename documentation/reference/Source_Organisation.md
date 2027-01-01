@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260423-000000-8fd731
 title: Source Organisation
 added_date: "2026-04-23 00:00:00"
-last_updated: "2026-12-15"
+last_updated: "2027-01-01"
 summary: Working source and generated storage, one read-only Preview snapshot, and exact collection and media ownership.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -158,7 +158,7 @@ Source Save processes selected pending media. Exact document Rebuild uses ready 
 
 `working/source/recent-exclusions.json` controls every Recent-specific exclusion. It is an editable JSON array of exact targets: ordinary pages use `{ "doc_id": "d-20260426-164043-e14f49" }`; collection documents also name their owner, for example `{ "collection": "context", "doc_id": "d-20260801-212422-df11f3" }`. Use exact configured collection IDs, omit `collection` for ordinary pages, and use `[]` for no exclusions. Duplicate targets collapse into one exact exclusion. Extra fields, invalid identities, missing files and invalid JSON fail visibly. The list may retain valid targets for documents that no longer exist.
 
-Exclusions apply to named document targets in Recent. The current feed takes its document entries from Context, Themes, Concepts and Moments. Manage Recent exposes **Open Recent exclusions in VS Code** through `/docs/open-recent-exclusions` and opens the configured file, including malformed JSON for repair.
+Exclusions apply to named document targets in Recent. These include Context, Themes, Concepts, Moments and eligible standalone Catalogue Works. Use the Work’s five-digit ID with `collection` set to `catalogue`. Gallery entries have their own identities outside the document exclusions. Manage Recent exposes **Open Recent exclusions in VS Code** through `/docs/open-recent-exclusions` and opens the configured file, including malformed JSON for repair.
 
 Save the file, then choose Manage **Refresh Search and Recent** to apply the exclusions; full Working maintenance also updates Recent. Only changed content joins the queue. Publish transfers queued bytes without Recent generation. Ordinary document operations preserve saved Recent. [Generated Data Contracts](Generated_Data_Contracts.md#recent-contract) owns its row fields.
 

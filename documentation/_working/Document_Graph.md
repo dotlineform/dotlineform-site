@@ -3,16 +3,16 @@ draft: false
 doc_id: d-20261213-113129-53428c
 title: Document Graph
 added_date: "2026-12-13 11:31:29"
-last_updated: "2026-12-13"
-summary: Scope for a simple view of the connections across dotlineform, using the watch keeper, doll components and kylie to explore hidden links, emerging centres and Galleries.
+last_updated: "2027-01-01"
+summary: How a row of thumbnails revealed a route between Concepts, what the Context drafts may change and where Six ways in belongs in Graph.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
 ---
 # Document Graph
 
-**Scoping discussion, 13 December 2026.** How can I see the whole pattern of connections I have made, including the ones I have chosen to keep out of sight? How little needs to be on the screen for me to find my way through it?
+**Direction, 1 January 2027.** Suppose we put a Concept at the centre. How far can I travel through the pictures before I need to read another word? What else would I see if I could draw all the connections I have made, including the ones I have chosen to keep out of sight?
 
-**Proposed order.** Keep writing and linking. Establish a graph for the author in Manage before introducing curation that could hide an association at both ends. Resolve [Gallery coverage](Concept_And_Context_Gallery_Coverage.md) as part of deciding what the graph shows. Public access, numerical strength and a particular drawing technology remain open.
+**Before starting Graph.** The intention is to work through the drafts in `projects/_Project Notes/Context/` first. See what the writing introduces before settling the first experiment. [Six ways in](#six-ways-in) and the other Concept diagrams belong in Graph. The Concepts index keeps its grid. Graph remains a proposal, initially for the author in Manage.
 
 ## Dot, line, form
 
@@ -22,7 +22,58 @@ The graph offers a similar opportunity. A **dot** gives a document a place. A **
 
 There are two reasons to look. One is to find key works among thousands. The other is to discover something about a persistent image, a place or an idea that prompts another piece of work. A useful graph should allow someone to set out with the first intention and end up with the second.
 
+## A row of thumbnails
+
+Open [*form*](/docs/?collection=concepts&doc=d-20260727-225608-f3f980). The third of its 17 [Related Links thumbnails](../reference/Related_Links.md#work-thumbnails) is [*body form*](/docs/?collection=catalogue&doc=01633). Open the thumbnail in Media View and choose the *field* tile. At the foot of [*field*](/docs/?collection=concepts&doc=d-20260727-225608-c913bf) the same picture is the first of three. Open it again. This time **Next** takes you to *grid field 9*. What did you see in *body form* the second time?
+
+The original problem was the amount of space taken up by a list of titles. Replacing them with 32 px pictures made it possible to see the selection at a glance. [Media View](../reference/Catalogue_Media_View.md#related-works) lets you look through the pictures in that order and return to your place. Any collection can now give you the experience of looking through a small gallery. The author has made the selection in the course of writing, without creating a Catalogue Gallery.
+
+The reader travelled from *form* to *field*. Here are the two links that made the journey possible.
+
+```text
+form  ─────→  body form  ←─────  field
+Concept       Work 01633        Concept
+```
+
+Try this in the [star and layer model](Document_Graph_Model.md#the-underlying-model). Put *form* at the centre and follow *body form*. Both Concepts now appear around the Work. Follow *field* and the picture becomes a spoke again. Light up the two spokes and the centre together. Each occurrence has its own place and neighbours. There is still only one Work. Drawing a shortcut between the two Concepts would lose the very thing that prompted the journey.
+
+### How far can we go through the pictures?
+
+**62 of the 64 Concepts are connected through shared Works alone.** Start at *form* and you can reach 61 others without using a single direct link between Concepts or passing through a Context essay. Only *harmony* and *intuition* stand apart in this particular drawing. Both have neighbours in the drawing of the [Concept fragments](/docs/?collection=context&doc=d-20261229-201834-f10ca5).
+
+| Direct links from the 64 Concepts in Working, 1 January 2027 | Count |
+|---|---:|
+| Distinct Works | 194 |
+| Works named by one Concept | 54 |
+| Works shared by two Concepts | 130 |
+| Works shared by three Concepts | 10 |
+| Distinct pairs of Concepts sharing at least one Work | 131 |
+
+*Fragment* and *grid* meet in four pictures. *Gesture* and *line*, *particle* and *vessel*, and *reflect* and *surface* each meet in three. Try following a different picture on the way back. How much does the choice affect the reading of the two words?
+
+For this count, take the distinct outgoing Catalogue Work IDs in each Concept's [Working relationship record](../reference/Builder.md#document-relationship-maintenance). Follow the references in either direction. Count a pair once however many Works it shares. This includes pictures in the body and leaves out passage associations contributed by other documents, Gallery membership and links between Concepts. The visible thumbnail rows answer a different question. For instance, *form* names 19 Works and offers 17 thumbnails.
+
+## What might Context change?
+
+In December, [*doll components*](#doll-components) looked like the natural centre of a drawing. We can now start from an idea and see Works from quite different Series together. Context has less work to do in getting us from one picture to another. It can tell us how a particular thing was made, where it happened and what else was going on at the time. The [cellar](#the-watch-keeper) is a good example of something we would be unlikely to discover from the pictures alone.
+
+An essay can even supply a connection on a journey that never visits the essay. In the [December sketches](Document_Graph_Model.md#spoke-node), *fragment* was a spoke of *doll components*. In Working today the passage about what remains of a process associates *fragment* with [*fragment 06*](/docs/?collection=catalogue&doc=01207) and the Gallery *fragments*. The essay gives us a reason for seeing them together. A drawing of the [passage associations](../reference/Related_Links.md#concept-associations) could let us follow the connection and also find the passage that supplied it.
+
+Return to the same pictures after editing the Context drafts. Has an apparently incidental Work given two ideas a new way to meet? Has a place, a process or an event given us a reason to put an essay at the centre again? Keep the earlier drawing available for comparison. There is no permanent rank attached to a collection.
+
+## Six ways in
+
+Keep the [Concept diagrams](Concept_Diagrams.md) as a view in Graph. The grid already answers “Where is *dream*?” A drawing can ask “What changes if we move one entrance from *moment* to *dream*?”
+
+The [*concepts map* essay](/docs/?collection=context&doc=d-20261230-123754-ba0f86) starts with the 81 connections between the 64 fragments. With *vessel*, *element*, *fragment*, *code*, *moment* and *conditions* as entrances, the shortest walks to a nearest entrance total 113 steps. Move the entrance to *dream* and the total stays at 113. In the first drawing *noise* sits alone in the middle. In the second, *beauty* joins it. The choice helped give us the [six Themes](../deliveries/Themes_Index.md).
+
+Try selecting the curve from *unseen* to *dream* and revealing the walk it stands for, *unseen → light → dream*. The curve has left out *light*. In the star view we would want to find it again. Keep the original 81 connections with this study. The curves to the nearest entrances describe the result of a calculation. Neither those curves nor the 131 pairs sharing pictures add links to Working.
+
+Now compare the 81 fragment connections with the [routes through shared Works](#how-far-can-we-go-through-the-pictures). In the first drawing, *intuition* is on the shortest route between *beauty* and *noise*. In the second, its picture gives us no way out. Changing the question changes the drawing even when the writing stays exactly as it was.
+
 ## Three starting points
+
+These sketches describe Working on **13 December 2026**. Keep their original counts and examples as a record of what prompted the proposal. The writing and the way passages contribute associations have both changed since then.
 
 ### The watch keeper
 
@@ -90,6 +141,7 @@ The first question for the global view is how to show the many unlinked Works wi
 | Relationship | Proposed treatment |
 |---|---|
 | Document → document, including a Concept or Catalogue Work | One directed line per exact source and destination. Include hidden references and pictured Works. Repeated occurrences share the line. The destination's incoming record describes the same line. A separately authored reverse link has its own direction. |
+| Concept associated with a Work or Gallery in a passage | Try showing the association with a way to inspect the contributing document and passage. Keep it distinguishable from a link written in the Concept itself. Decide how to show several passages contributing the same association. |
 | Document → Gallery | Include an explicitly chosen opener, visible or hidden, as a distinct Gallery destination. Opening it enters Media View. A paired Work and Gallery contribute both identities. The same Gallery may connect several documents. |
 | Gallery → primary Work, if adopted | A single chosen member could give a Gallery a concrete onward connection. Preserve the route through the Gallery so it can be distinguished from a direct citation of that Work. |
 | Gallery membership | Available when exploring the Gallery. Opening *kylie structures* does not mean the essay independently cited each of its 24 member Works. Explore membership separately if useful. |
@@ -110,7 +162,7 @@ A possible Gallery-wide choice
     kylie ──→ Gallery 084 ──→ Work 00520
 ```
 
-These are alternatives to try. The actual draft currently names Gallery `084` alone. Work `00520` also belongs to *composites (book, 2023)*. If both Galleries chose it, an unexpected meeting point would emerge at a single image. Replacing the primary Work would move the Gallery's line. A direct citation by the writer would stay put.
+These are alternatives to try. On 13 December the draft named Gallery `084` alone. By 1 January it also named Works `00520` and `03058`. Work `00520` also belongs to *composites (book, 2023)*. If both Galleries chose it, an unexpected meeting point would emerge at a single image. Replacing the primary Work would move the Gallery's line. A direct citation by the writer would stay put.
 
 The [primary Work proposal](Concept_And_Context_Gallery_Coverage.md#a-primary-work-for-a-gallery) compares an insertion suggestion with a live route through the Gallery. Decide which should change when a Gallery is edited before assigning any derived links to the document graph.
 
@@ -128,17 +180,17 @@ The scan would suggest passages to reread. Only a link the author chooses would 
 ## Sources and limits
 
 - **Documents.** The [builder](../reference/Builder.md#document-relationship-maintenance) maintains directed relationships by collection and document ID. A Work has a Catalogue document. Use existing outgoing records once, with the incoming view available from the other end. Rendered lists already apply presentation rules and cannot supply the whole graph.
-- **Freshness.** The [saved Links report](../reference/Reports.md#current-reports) is an explicit aggregate. At inspection it held four outgoing links for *doll components* while the current document record held 64. Decide how the author gets a current view. Reusing the existing Refresh operation is a small first option if its effect is clear. Opening a document should never trigger a graph-wide rebuild.
-- **Coverage.** The Links aggregate omits documents without edges. Existing Index and collection inventories can supply identities absent from it. Build already collects Gallery IDs before suppressing hidden references. Context and Texts retain them in manifest metadata. Agree how to carry that information for the remaining owners, including Concepts and ordinary documents, before claiming complete Gallery coverage.
+- **Freshness.** The [saved Links report](../reference/Reports.md#current-reports) is an explicit aggregate. In December it held four outgoing links for *doll components* while the document record held 64. The model proposes an explicit [Generate Graph](Document_Graph_Model.md#working-graph-and-drawing) operation. Opening a document should never trigger a graph-wide rebuild.
+- **Coverage.** The Links report covers document edges. The current per-document records also hold Gallery IDs, passage assignments and contributions grouped by their origin. Use these to distinguish how two things came to be associated. Index and collection inventories can supply isolated identities. The [graph definition](Document_Graph_Model.md#graph-scope) chooses which material participates. Preserve the particular selection and arrangement behind a [saved drawing](Document_Graph_Model.md#saved-drawings).
 - **Browser and builder.** The browser owns focus, navigation, drawing, layout and temporary selections. Python owns generating and persisting the required relationship and Gallery data from the references it already processes. Use the [existing directed pairs](../../docs-viewer/runtime/js/reports/workspace-links-data.js) where they answer the question. Avoid reading every document body to draw the graph.
 - **Access.** Start in Working Manage, including drafts. A public graph would need its own decisions about visible documents, deliberately hidden associations and prepared public data. Authoring a hidden link does not settle its public presentation.
 
 ## Where to start
 
-1. **Resolve Gallery coverage.** Compare *kylie*, *3 symbols* and *doll components* in the reader and the report. Decide how to retain an authored Gallery destination independently of document links, how to identify visible routes and whether an optional primary Work should connect the Gallery to an individual image.
-2. **Try the local view.** Use the sparse Moment, the dense essay and the Gallery-only draft. Check that the author can reach every immediate destination, tell which way the link runs, open it and get back. Try a hidden link in a disposable example before changing a poem.
-3. **Try the whole collection.** Decide how to handle unconnected documents and refresh. Verify that a newly authored connection appears once, survives changes in presentation and disappears when its last reference goes. Can someone move from the overview to a key Work and back without losing their bearings?
-4. **Review the form.** Compare the drawing with the existing Links report. Which connections became easier to see? Which ones did the layout suggest without evidence? Let further Context writing change the answer. Revisit [Related Links curation](Related_Links_And_The_Graph.md#curated-related-links) once the author can inspect the connections it would conceal.
+1. **Write first.** Work through the Context drafts. Compare the new routes with the [1 January count](#how-far-can-we-go-through-the-pictures) using the same selection, then look separately at what the essays contribute through passages. Reconsider which example to start with.
+2. **Try the two panels in Manage.** The [drawing and reader](Document_Graph_Model.md#selection) belong in the first experiment, even if we can draw only one star. Try *form* at the centre. Select *body form* while reading *form*, open it separately and return to the same point. Can we find every neighbour and tell which way the link runs?
+3. **Follow a Work.** When we can draw successive stars, try *form → body form → field*. Compare the repeated picture with the [earlier repeated word](Document_Graph_Model.md#spoke-node). Use *doll components* and *kylie* to test passage associations and [Gallery coverage](Concept_And_Context_Gallery_Coverage.md). Leave a Gallery's possible primary Work as a separate choice.
+4. **Change the view.** Compare the journey with [Six ways in](#six-ways-in) and an overview that includes isolated material. Which connections became easier to see? Which ones did the layout suggest without evidence? Revisit [Related Links curation](Related_Links_And_The_Graph.md#curated-related-links) once the author can inspect the connections it would conceal.
 
 ## Questions to keep open
 

@@ -90,8 +90,9 @@ export function destinations({ subject, kind, selections, savedPair }) {
   }
   if (subject === "document") return [["document", "Selected document"]];
   if (subject === "gallery") return [["gallery", "This Gallery in Media View"]];
-  if (kind === "related") return [["entry", "This Work’s Catalogue document"]];
-  const choices = [["work", "This Work in Media View"], ["entry", "This Work’s Catalogue document"]];
+  const choices = [["work", "This Work in Media View"]];
+  if (kind === "related") return choices;
+  choices.push(["entry", "This Work’s Catalogue document"]);
   const work = selections.work;
   if (!work) return choices;
   for (const gallery of work.galleries) choices.push([gallery.targetId, `Gallery ${gallery.targetId} · ${gallery.title}`]);

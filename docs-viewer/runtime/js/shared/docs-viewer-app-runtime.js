@@ -391,13 +391,13 @@ export function startDocsViewerRuntime(options) {
       });
     }
   };
-  async function openPanelGallery(id, button, panel) {
+  async function openPanelMedia(mediaTarget, button, panel) {
     // The pane remains interactive while the selected note is loading.
     // Bind Media View to the completed document, never its loading element.
     var opening = routeWorkflow.pendingDocumentOpen();
     if (opening && !await opening) return false;
     return settings.mediaDetailAdapter.openPanelTarget({
-      mediaTarget: { kind: "catalogue-gallery", id: id }, invocationControl: button,
+      mediaTarget: mediaTarget, invocationControl: button,
       isCurrentDocument: function () { return panel.isConnected; }
     }, panel, documentController.activeMount);
   }
@@ -410,7 +410,9 @@ export function startDocsViewerRuntime(options) {
     workspaceConfigState: appSession.domains.workspaceConfig,
     managementService: managementService,
     managementDocumentActions: managementDocumentActions,
-    openPanelGallery: openPanelGallery,
+    openPanelGallery: function (id, button, panel) {
+      return openPanelMedia({ kind: "catalogue-gallery", id: id }, button, panel);
+    },
     collectionProvider: collectionProvider,
     viewerUrlForDocument: viewerUrlForDocument,
     setStatus: statusController.setStatus
@@ -552,7 +554,7 @@ export function startDocsViewerRuntime(options) {
     },
     collectionProvider: collectionProvider,
     hideContextMenu: hideContextMenu,
-    openGallery: function (id, button) { return openPanelGallery(id, button, results); },
+    openMedia: function (target, button) { return openPanelMedia(target, button, results); },
     renderControls: renderIndexListControls,
     hasActiveQuery: hasActiveQuery,
     currentDocumentTarget: currentDocumentTarget,

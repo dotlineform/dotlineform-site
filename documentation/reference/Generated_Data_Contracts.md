@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260605-125108-c68916
 title: Generated Data Contracts
 added_date: "2026-06-05 12:51:08"
-last_updated: "2026-12-31"
+last_updated: "2027-01-01"
 summary: Public and manage Docs Viewer payload schemas, registered publication roots, read authority, publishing, and builder ownership contracts.
 parent_id: d-20260331-000000-c313fd
 ---
@@ -95,9 +95,9 @@ The reader loads the active scope. Manage uses `/docs/search` with `search-scope
 
 ## Recent Contract
 
-`docs_recent_v3` carries `schema`, `limit`, `generated_at` and `docs`. It selects up to 20 eligible additions from Context, Themes, Concepts, Moments and Catalogue Galleries with eligible hosts. It applies exact Recent exclusions to document targets. It sorts by addition day with title and identity breaking ties. The reader keeps the saved order. Document rows carry `doc_id`, `title`, `timestamp`, `collection`, `report_doc_id` and `collection_title`. Gallery rows carry `kind: catalogue-gallery`, `id`, `title` and `timestamp`. Both use the addition day as `timestamp`.
+`docs_recent_v3` carries `schema`, `limit`, `generated_at` and `docs`. It selects up to 20 eligible additions from Context, Themes, Concepts, Moments, Catalogue Galleries and Works without direct Gallery membership. Each collection needs an eligible host. It applies exact Recent exclusions to document targets. It sorts by addition day with title and identity breaking ties. The reader keeps the saved order. Document rows carry `doc_id`, `title`, `timestamp`, `collection`, `report_doc_id` and `collection_title`. Media rows carry `kind` (`catalogue-gallery` or `catalogue-work`), `id`, `title` and `timestamp`. Each timestamp is the original addition day. Undated entries stay out of Recent.
 
-**Refresh Search and Recent** uses saved metadata and one Gallery read. Full Working Build supplies metadata it has just generated. An ordinary complete document Build can also generate Recent from saved portfolio collection and Gallery inputs. Targeted document operations preserve it. Changed Recent completion queues the exact file, and Publish copies those bytes. [Recent producer](../../docs-viewer/services/docs_recent_payload.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions) · [Working rebuild](Builder.md#working-rebuild)
+**Refresh Search and Recent** shares one read of the Gallery report and adopted Catalogue manifest between the two lists. Full Working Build supplies metadata it has just generated. An ordinary complete document Build can also generate Recent from saved portfolio collection and Catalogue inputs. Targeted document operations preserve it. Changed Recent completion queues the exact file, and Publish copies those bytes. [Recent producer](../../docs-viewer/services/docs_recent_payload.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions) · [Working rebuild](Builder.md#working-rebuild)
 
 ## Document package inputs
 

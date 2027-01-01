@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260602-160839-6d3cbb
 title: Docs Viewer Search
 added_date: "2026-06-02 16:08:39"
-last_updated: "2026-12-31"
+last_updated: "2027-01-01"
 summary: Index, Search, Recent and collection data, browsing state and return behaviour.
 parent_id: d-20260424-000000-50b63f
 
@@ -19,9 +19,9 @@ In document text, links display their authored labels. For an external website, 
 | Surface | What it reads | What opening an item does |
 | --- | --- | --- |
 | **Index tree** | Working's complete `index-tree.json` or the eligible public tree, in authored sibling order. | Opens the exact ordinary document or ordinary collection host. The tree highlights an ordinary page by ID and a collection detail by its host. |
-| **Index Search** | One saved Search scope on demand. Manage uses `/docs/search` with `search-scope`. Public reads the corresponding deployed file. | A document row opens its exact route and passes the ranked document order. A Gallery row opens Media View over the current document. |
+| **Index Search** | One saved Search scope on demand. Manage uses `/docs/search` with `search-scope`. Public reads the corresponding deployed file. | A document row opens its exact route and passes the ranked document order. A Work or Gallery row opens Media View over the current document. |
 | **Saved results** | Manage opens one named JSON file from Working source. | A document row opens its exact route and passes the file's document order. |
-| **Recent** | The saved `recent.json`. It contains up to 20 eligible additions across Context, Themes, Concepts, Moments and Catalogue Galleries. | A document row opens its exact route. A Gallery row opens Media View over the current document. |
+| **Recent** | The saved `recent.json`. It contains up to 20 eligible additions across Context, Themes, Concepts, Moments, Catalogue Galleries and Works without direct Gallery membership. | A document row opens its exact route. A Work or Gallery row opens Media View over the current document. |
 | **Collection host** | The owner's `manage-manifest.json` in Manage or `manifest.json` in Public. Library and Catalogue read Selected when their star filter is active. Catalogue uses the prepared Gallery report/search data for Gallery matches. | A Work or other document link opens its by-ID payload. Collection links can carry the invoking document order. Gallery results use Media View. |
 
 The app retains the tree independently of the current results list. In the visible tree, it opens the current row's ancestors and moves the row into view when needed. While results cover the tree it tracks the current target without expanding or scrolling it. Clearing Search, closing a saved list or toggling Recent off reveals that target. Manage Index Actions and Position are disabled while results occupy the Index. Main-pane document controls follow their own capability rules. [Workspace provider](../../docs-viewer/runtime/js/shared/docs-viewer-workspace-provider.js) · [Recent payload](Generated_Data_Contracts.md#recent-contract) · [Runtime](Docs_Viewer_Runtime.md#document-action-policy)
@@ -44,12 +44,14 @@ The field names the active scope, and the adjacent icon names the destination of
 
 | Scope | File | Fields and coverage |
 | --- | --- | --- |
-| Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, and Catalogue Galleries, and titles and subtitles of documents in Context, Themes, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
+| Portfolio | `index.json` | Titles of eligible ordinary pages, portfolio hosts, Catalogue Galleries and Works without direct Gallery membership. Titles and subtitles of documents in Context, Themes, Concepts, Moments and Texts. Reference collection hosts stay with their own scope. |
 | Context, Themes, Concepts, Moments | `context.json`, `themes.json`, `concepts.json`, `moments.json` | Title, subtitle, heading, summary, body and code in the selected collection. |
 | Library, Living Memory | `library.json`, `book.json` | Titles, subtitles and summaries. Living Memory uses its web edition. |
 | Project Notes (Manage) | `working/generated/collections/project-notes/search/index.json` | Title, heading, summary, body and code for every note, including drafts. |
 
-Shared discovery prunes Draft and Manage-only branches. Its collection rows require an eligible host and the selected collection's readiness or edition rules. Gallery titles come from prepared Gallery search data when the Catalogue host is eligible. Individual Works are found with Catalogue's dedicated search. Recent uses its own coverage and exact exclusions. Selecting Project Notes opens the private Search scope in Manage. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
+Shared discovery prunes Draft and Manage-only branches. Its collection rows require an eligible host and the selected collection's readiness or edition rules. Recent uses its own coverage and exact exclusions. Selecting Project Notes opens the private Search scope in Manage. [Eligibility owner](../../docs-viewer/services/docs_discovery_selection.py) · [Recent exclusions](Source_Organisation.md#recent-exclusions)
+
+When the Catalogue host is eligible, Portfolio Search and Recent [select the same Catalogue entries](../../docs-viewer/services/docs_discovery_selection.py). They use Gallery titles and direct membership from `galleries/report-search.json` and include a Work from the adopted Catalogue `manifest.json` if its ID has no direct memberships in `gallery_ids_by_work`. Recent uses each entry’s original addition date. A Gallery related through the Series alone leaves the Work eligible. A single-member Gallery supplies its own result. Catalogue's dedicated search still covers every Work. After a membership change, refresh Catalogue, regenerate the affected Works and choose **Refresh Search and Recent**. [Catalogue workflow](../guide/Maintain_The_Catalogue.md)
 
 ## Index Results And Navigation
 
@@ -63,7 +65,7 @@ Search scope and query use `search-scope` and `q` in the URL. Changing them repl
 
 ### Search Previous And Next
 
-Open an Index Search document result in the same tab to get **Previous** and **Next** below the document. They follow all ranked document matches, including those beyond **More**. Gallery results use Media View, and the document links step past them. Collapsing the Index keeps the links available. Browser Back restores them with a retained document while its invoking results are active. [Search order](../../docs-viewer/runtime/js/shared/docs-viewer-search-controller.js) · [Footer projection](../../docs-viewer/runtime/js/shared/docs-viewer-document-controller.js)
+Open an Index Search document result in the same tab to get **Previous** and **Next** below the document. They follow all ranked document matches, including those beyond **More**. Work and Gallery results open in Media View. The document links step past both. Collapsing the Index keeps the links available. Browser Back restores them with a retained document while its invoking results are active. [Search order](../../docs-viewer/runtime/js/shared/docs-viewer-search-controller.js) · [Footer projection](../../docs-viewer/runtime/js/shared/docs-viewer-document-controller.js)
 
 Clearing Search or changing its query or scope ends that navigation and leaves the current document open at its reading position. Switching to Recent, refreshing Search or deleting a matched document also ends the sequence. Select a document in the current results to start a new sequence. A freshly loaded URL opens its exact document and restores any URL query. Selecting a result establishes its sequence in that tab. [Search controller](../../docs-viewer/runtime/js/shared/docs-viewer-search-controller.js)
 
@@ -73,7 +75,7 @@ A multi-term query intersects the normalized matches. Text prefixes start at two
 
 ### Payload Contract
 
-`docs_viewer_search_index_v4` has schema/version/time/count in its header, ordered `fields`, exact `docs` rows and field-specific `terms` postings into the zero-based table. Gallery rows have `kind: catalogue-gallery` and the exact Gallery `id`. Summary text contributes postings rather than result-row text. The content version covers schema, fields, rows and terms. Identical builds can keep the saved bytes and timestamp. The browser constructs result routes. [Search builder](../../docs-viewer/build/build_search.py) · [Scope filenames](../../docs-viewer/services/docs_search_scopes.py)
+`docs_viewer_search_index_v4` has schema/version/time/count in its header, ordered `fields`, exact `docs` rows and field-specific `terms` postings into the zero-based table. Media rows carry `kind: catalogue-work` or `kind: catalogue-gallery` and the exact target `id`. Works use the configured Catalogue icon and open directly. Galleries use the stacked pictures icon and open their grid. Summary text contributes postings rather than result-row text. The content version covers schema, fields, rows and terms. Identical builds can keep the saved bytes and timestamp. The browser constructs result routes. [Search builder](../../docs-viewer/build/build_search.py) · [Scope filenames](../../docs-viewer/services/docs_search_scopes.py)
 
 ### Source Boundary
 
@@ -81,7 +83,7 @@ Text scopes extract their configured fields from selected Markdown. Supported vi
 
 ## Saved Results In Manage
 
-**Saved results** sits after **Recent** in Manage. Its picker shows ten rows and scrolls when more saved lists are available. Select a row to **Load** a list or **Delete** it after confirming its name. **Save as new** captures the complete ranked document matches from a live Search, including rows beyond **More**. Galleries continue to open in Media View from live Search. [Manage modal](../../docs-viewer/runtime/js/management/docs-viewer-saved-searches.js)
+**Saved results** sits after **Recent** in Manage. Its picker shows ten rows and scrolls when more saved lists are available. Select a row to **Load** a list or **Delete** it after confirming its name. **Save as new** captures the complete ranked document matches from a live Search, including rows beyond **More**. Work and Gallery buttons belong to live Search and stay out of saved document lists. [Manage modal](../../docs-viewer/runtime/js/management/docs-viewer-saved-searches.js)
 
 A loaded list keeps its file order through paging and supplies that order to **Previous** and **Next**. Opening a document reads the current Working payload. Use the **X** beside the list name to close it. Closing the list, deleting it or switching the Index to a different view ends the sequence and leaves the displayed document open. A retained Back can restore the arrows while the same list remains active. A new reader session can load the saved list from the modal. [Results controller](../../docs-viewer/runtime/js/shared/docs-viewer-search-controller.js) · [Delivery and acceptance](../deliveries/Docs_Viewer_Saved_Search_Results.md#acceptance-and-release)
 

@@ -1,4 +1,4 @@
-"""Shared metadata selection for Working Search and Recents.
+"""Shared metadata selection for Working Search and Recent.
 
 Ordinary trees inherit exclusions; collection manifests are flat. Selection
 never discovers sources or reads document content, and registration alone does
@@ -13,6 +13,7 @@ import json
 
 from docs_book_toc import edition_rows
 from docs_catalogue_media import read_catalogue_gallery_report_search
+from docs_publication_paths import confined
 from docs_search_scopes import SEARCH_DOCUMENT_COLLECTIONS
 from docs_workspace_config import DocsCollectionConfig, DocsStageConfig, DocsWorkspaceConfig, generated_documents_path, is_curated_book, resolve_workspace_path
 
@@ -25,13 +26,27 @@ class DiscoverySelection:
     collections: list[tuple[DocsCollectionConfig, dict[str, dict[str, Any]]]]
 
 
-def read_discovery_galleries(
+def read_discovery_catalogue(
     repo_root: Path, workspace: DocsWorkspaceConfig, config: DocsStageConfig, ordinary: dict[str, dict[str, Any]],
-) -> dict[str, Any] | None:
-    """Read prepared Galleries once when the Catalogue host is eligible."""
-    if any(owner.collection == "catalogue" and owner.report_host_doc_id in ordinary for owner in config.collections):
-        return read_catalogue_gallery_report_search(repo_root, workspace=workspace.catalogue.working)
-    return None
+) -> list[dict[str, str]]:
+    """Select Galleries and Works without direct membership once for Search and Recent."""
+    owner = next((item for item in config.collections if item.collection == "catalogue"), None)
+    if owner is None or owner.report_host_doc_id not in ordinary:
+        return []
+
+    report = read_catalogue_gallery_report_search(repo_root, workspace=workspace.catalogue.working)
+    dates = report.get("added_dates_by_gallery", {})
+    rows = [
+        {"kind": "catalogue-gallery", "id": gallery_id, "title": title, "added_date": dates.get(gallery_id, "")}
+        for gallery_id, title in report["galleries"].items()
+    ]
+    # Catalogue Regenerate owns the adopted Work list, even during a full Docs build.
+    works = read_discovery_metadata(confined(generated_documents_path(owner), "manifest.json"))["docs"]
+    memberships = report["gallery_ids_by_work"]
+    rows.extend({
+        "kind": "catalogue-work", "id": work["doc_id"], "title": work["title"], "added_date": work["added_date"],
+    } for work in works if not memberships.get(work["doc_id"]))
+    return rows
 
 
 def read_discovery_metadata(path: Path) -> dict[str, Any]:

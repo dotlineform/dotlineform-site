@@ -17,7 +17,7 @@ from .ordinary_metadata import OrdinaryDocumentSummary
 from .related_links import render_related_links
 from .summary_formatting import render_summary_paragraphs
 from .title_directive import render_title
-from docs_discovery_selection import read_discovery_galleries, select_collection_documents, select_ordinary_documents
+from docs_discovery_selection import read_discovery_catalogue, select_collection_documents, select_ordinary_documents
 from docs_recent_exclusions import read_recent_exclusions
 from docs_recent_payload import RECENT_COLLECTIONS, build_recent_payload
 from docs_report_source import project_report_markdown
@@ -178,9 +178,9 @@ class PayloadBuilderMixin:
         """Build Recent from saved portfolio metadata during a standalone ordinary build."""
         ordinary = select_ordinary_documents(tree, self.config.manage_only_root_ids)
         collections = select_collection_documents(self.repo_root, self.config, ordinary, RECENT_COLLECTIONS)
-        galleries = read_discovery_galleries(self.repo_root, self.workspace, self.config, ordinary)
+        catalogue = read_discovery_catalogue(self.repo_root, self.workspace, self.config, ordinary)
         payload = build_recent_payload(
-            collections, galleries, limit=self.workspace.recent_limit, generated_at=utc_timestamp(),
+            collections, catalogue, limit=self.workspace.recent_limit, generated_at=utc_timestamp(),
             exclusions=read_recent_exclusions(self.config),
         )
         comparable = {key: value for key, value in payload.items() if key != "generated_at"}

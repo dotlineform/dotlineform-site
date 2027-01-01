@@ -2,6 +2,51 @@
   clear: both;
 }
 
+/* The rule and its Source sample share one stroke. Keep the circle clear of the
+   line without painting over the page or changing the space between passages. */
+:is(hr, .docsViewerRuleSample)[data-rule]{
+  position: relative;
+  display: block;
+  overflow: visible;
+  height: 1px;
+  border: 0;
+  color: inherit;
+
+  &::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--docs-viewer-border-strong);
+  }
+
+  &[data-rule="short"]::before{
+    inset-inline: 38%;
+  }
+
+  &:is([data-rule="fade"], [data-rule="circle-fade"])::before{
+    --stroke: color-mix(in srgb, currentColor 18%, var(--docs-viewer-border-strong));
+    background: linear-gradient(to right, transparent, var(--stroke) 38% 62%, transparent);
+  }
+
+  &:is([data-rule="circle"], [data-rule="circle-fade"]){
+    &::before{
+      mask-image: linear-gradient(to right, black calc(50% - 13px), transparent 0 calc(50% + 13px), black 0);
+    }
+
+    &::after{
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border: 1px solid color-mix(in srgb, currentColor 42%, var(--docs-viewer-border-strong));
+      border-radius: 50%;
+    }
+  }
+}
+
 /* Extend the tint into the margins so the text keeps its usual measure and alignment. */
 p.docsViewer__shadedParagraph{
   margin-inline: -0.75em;

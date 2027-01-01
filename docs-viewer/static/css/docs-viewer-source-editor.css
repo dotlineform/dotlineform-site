@@ -10,6 +10,17 @@
   mask-image: url("../icons/panel.svg");
 }
 
+.docsViewer__icon--line-style{
+  mask-image: url("../icons/line-style.svg");
+}
+
+.docsViewerRuleOptions > label{
+  display: grid;
+  grid-template-columns: auto 7.5rem minmax(0, 1fr);
+  min-height: 2rem;
+  cursor: pointer;
+}
+
 .docsViewerPanelEditor__choices{
   display: flex;
   flex-wrap: wrap;
