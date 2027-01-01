@@ -1,6 +1,5 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
-import { editThumbnail, showThumbnailCrop } from "/shared/frontend/js/thumbnail-crop.js";
-import { buildWorkPrimaryPreview } from "./catalogue-media-preview.js";
+import { editThumbnail } from "/shared/frontend/js/thumbnail-crop.js";
 import { createStudioIcon } from "./studio-icon.js";
 import { openWorkPaperSizes } from "./catalogue-work-editor-modals.js";
 import { createWorkGalleryPicker, renderWorkGalleryPicker, setWorkGalleryPickerAvailability } from "./catalogue-work-gallery-picker.js";
@@ -402,24 +401,6 @@ function renderProjectMediaDisplayField(field, fieldsNode, state, options) {
     });
     control.appendChild(button);
     state.projectMediaChooseButton = button;
-    const crop = document.createElement("button");
-    crop.type = "button";
-    crop.className = "thumbnailCropButton";
-    crop.setAttribute("aria-label", "Edit thumbnail…");
-    crop.title = "Edit thumbnail…";
-    const preview = document.createElement("img");
-    preview.alt = "";
-    crop.append(preview);
-    crop.addEventListener("click", async () => {
-      const choice = await editThumbnail({
-        src: crop.dataset.source, crop: state.draft.thumbnail_crop, circle: true
-      });
-      if (!choice) return;
-      state.draft.thumbnail_crop = choice.crop;
-      notifyStateChange(options);
-    });
-    control.append(crop);
-    state.thumbnailCropButton = crop;
   }
 
   if (isMediaSource) {
@@ -582,9 +563,39 @@ function renderReadonlyField(field, readonlyNode, state) {
   state.readonlyNodes.set(field.key, value);
 }
 
+function renderThumbnailControls(state, options) {
+  const controls = document.createElement("div");
+  controls.className = "catalogueRecordPreview__actions";
+  controls.hidden = true;
+  async function openCropper() {
+    const choice = await editThumbnail({
+      src: controls.dataset.source, crop: state.draft.thumbnail_crop, circle: true
+    });
+    if (!choice) return;
+    state.draft.thumbnail_crop = choice.crop;
+    notifyStateChange(options);
+  }
+  for (const shape of ["square", "circle"]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "thumbnailCropButton";
+    button.classList.toggle("thumbnailCropButton--circle", shape === "circle");
+    button.setAttribute("aria-label", `Edit thumbnail (${shape} preview)`);
+    button.title = "Edit thumbnail…";
+    const image = document.createElement("img");
+    image.alt = "";
+    button.append(image);
+    button.addEventListener("click", openCropper);
+    controls.append(button);
+  }
+  state.previewNode.after(controls);
+  state.thumbnailControls = controls;
+}
+
 export function renderWorkEditorFields(state, elements, options = {}) {
   EDITABLE_FIELDS.forEach((field) => renderField(field, elements.fieldsNode, state, options));
   READONLY_FIELDS.forEach((field) => renderReadonlyField(field, elements.readonlyNode, state));
+  renderThumbnailControls(state, options);
 }
 
 export function setFieldNodeValue(node, value) {
@@ -686,21 +697,8 @@ export function setModeFieldAvailability(state) {
   }
   if (state.projectMediaChooseButton) {
     state.projectMediaChooseButton.disabled = state.mode === "bulk" || state.isSaving || state.isBuilding || state.isDeleting;
-    const crop = state.thumbnailCropButton;
-    const record = state.currentRecord;
-    const primary = state.imagePreview || !record ? null : buildWorkPrimaryPreview(state.mediaConfig, record.work_id, {
-      mediaVersion: record.media_version, imageStaged: record.image_staged
-    });
-    const src = state.imagePreview?.url || primary?.src;
-    crop.hidden = isBulk || Boolean(state.pendingWorkBatch) || !state.draft.project_filename || !src;
-    crop.disabled = busy;
-    if (!crop.hidden) {
-      crop.dataset.source = primary?.fullSrc || src;
-      const image = crop.firstChild;
-      if (image.getAttribute("src") !== src) image.src = src;
-      showThumbnailCrop(image, state.draft.thumbnail_crop);
-    }
   }
+  for (const button of state.thumbnailControls.children) button.disabled = busy;
   for (const [key, controls] of state.sourceControls) {
     const other = key === "video_source" ? "audio_source" : "video_source";
     controls.wrapper.hidden = isBulk || Boolean(state.draft[other]) || Boolean(state.pendingWorkBatch);

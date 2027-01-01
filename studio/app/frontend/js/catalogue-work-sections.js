@@ -2,6 +2,7 @@ import {
   createRecordList,
   createRecordListActions
 } from "/shared/frontend/js/record-list.js";
+import { showThumbnailCrop } from "/shared/frontend/js/thumbnail-crop.js";
 
 import {
   getWorkEmbeddedItems
@@ -64,8 +65,10 @@ export function formatWorkSelectionList(ids) {
 export function renderWorkCurrentPreview(state) {
   if (!state.previewNode) return;
   const transient = state.imagePreview;
+  const controls = state.thumbnailControls;
   if (state.mode === "bulk" || (!state.currentRecord && !transient)) {
     state.previewNode.innerHTML = "";
+    controls.hidden = true;
     return;
   }
   const record = state.currentRecord;
@@ -113,6 +116,14 @@ export function renderWorkCurrentPreview(state) {
     </figure>
   `;
   bindPreviewImages(state.previewNode);
+  controls.hidden = Boolean(state.pendingWorkBatch) || !state.draft.project_filename || !preview.src;
+  if (!controls.hidden) {
+    controls.dataset.source = preview.fullSrc || preview.src;
+    for (const image of controls.querySelectorAll("img")) {
+      if (image.getAttribute("src") !== preview.src) image.src = preview.src;
+      showThumbnailCrop(image, state.draft.thumbnail_crop);
+    }
+  }
 }
 
 function buildWorkDownloadHref(state, filename) {

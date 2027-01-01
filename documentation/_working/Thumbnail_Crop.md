@@ -24,7 +24,7 @@ For a Context essay, a small detail might identify the subject better than the w
 
 Open **Edit thumbnail…** from either catalogue. Start with the saved framing or the automatic centred square. Drag the image beneath a fixed square frame and adjust the zoom slider. Show a live square preview at thumbnail size. **Cancel** discards the edit. **Reset** restores automatic framing and saving that choice removes the custom crop.
 
-- **Studio → Work Editor.** Place the action beside **Choose image**. Show a [Themes circle](../deliveries/Themes_Index.md#a-way-through-the-pictures) beside the square, both showing the same crop. **Apply** updates the Work draft and preview. **Save** persists the choice.
+- **Studio → Work Editor.** Click the square or the [Themes circle](../deliveries/Themes_Index.md#a-way-through-the-pictures) below the main preview and caption to open the same editor. **Apply** updates the Work draft and both previews. **Save** persists the choice.
 - **Docs → Image Catalogue.** Use the [image row menu](../reference/Media_And_Asset_Handling.md#changing-a-shared-image) alongside **Prepare image…** and **Re-import…**. **Apply** saves the framing for that image. It also updates the prepared square for a raster. An SVG in the text keeps the whole drawing, even at thumbnail width. This is the only place to edit a crop in Docs Viewer.
 
 ## Choosing a document thumbnail
@@ -48,6 +48,8 @@ Each document keeps its own independent copy. Changing the catalogue crop leaves
 - [x] A prepared SVG is enough to save a crop in Image Catalogue. Only **Thumb → Image Catalogue → Apply** renders the framed SVG as a cover. The document keeps one WebP for both light and dark views.
 
 ### Review and evidence
+
+The Studio thumbnail buttons reuse the main preview source and share a single draft crop. Moving them out of the filename field removed the extra preview lookup and the field’s third grid column. In Chromium, both 64 px buttons opened the editor on Work 00625. Applying a 2× zoom updated both previews. Reopening from the circle, cancelling, keyboard activation and resetting were checked without saving. A blank new Work hid both buttons.
 
 The editor keeps positioning local until Apply. Studio selects a full image or just the square once, including a simultaneous folder relink and crop. Removing the second source comparison and timestamp check avoids reselecting work. A crop alone skips the dimension probe and primary encodes. The existing byte comparison controls the Work media version. The full pending image set takes precedence over a later square so a replacement survives Refresh and publication.
 

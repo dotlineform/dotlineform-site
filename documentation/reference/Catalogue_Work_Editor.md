@@ -95,7 +95,7 @@ When **Medium** is **video** or **music**, Studio omits both size lines below th
 
 ### Edit a thumbnail
 
-Click the square beside **Choose image** on a single Work to open **Edit thumbnail…**. Drag the image or use the arrow keys and adjust **Zoom**. Hold Shift for larger steps. The square and the Themes circle show the same framing. **Apply** updates the draft. **Save** prepares the square from the original. **Cancel** discards the edit, and **Reset** followed by **Apply** and **Save** restores the automatic centre crop.
+On a single Work, click either the square or the Themes circle below the main preview and caption to open **Edit thumbnail…**. Drag the image or use the arrow keys and adjust **Zoom**. Hold Shift for larger steps. **Apply** updates both previews in the draft. They share one crop. **Save** prepares the square from the original. **Cancel** discards the edit, and **Reset** followed by **Apply** and **Save** restores the automatic centre crop.
 
 Reconfirming the same image or relinking its folder keeps the crop. Choosing a different image starts with automatic framing. You can adjust it before saving. A crop-only Save leaves the full artwork and primary files alone. Follow the usual [Refresh, Regenerate and Publish](Catalogue_Save_And_Refresh.md#work-media-authoring) sequence. Existing document covers keep their independent copies.
 

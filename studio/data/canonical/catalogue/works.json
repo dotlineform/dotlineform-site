@@ -180,7 +180,12 @@
       "series_id": "168",
       "project_folder": "slaughter",
       "project_filename": "slaughter (composite).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.501159830605253,
+        "y": 0.4869066648680581,
+        "side": 0.5847953216374269
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "slaughter (composite)",
       "width_cm": 21,
@@ -197,7 +202,12 @@
       "series_id": "182",
       "project_folder": "mandala form",
       "project_filename": "prototype for repeating pattern.jpg",
-      "media_version": 2,
+      "thumbnail_crop": {
+        "x": 0.4828625864236331,
+        "y": 0.5371470420631729,
+        "side": 0.6993006993006994
+      },
+      "media_version": 3,
       "image_staged": false,
       "title": "prototype for repeating pattern",
       "width_cm": 21,
@@ -214,7 +224,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "frame (positive).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7518796992481203
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "frame (positive)",
       "width_cm": 21,
@@ -401,7 +416,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "collage 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.507050684443094,
+        "y": 0.463859208045255,
+        "side": 0.6993006993006994
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "collage 2",
       "width_cm": 29.7,
@@ -588,7 +608,12 @@
       "series_id": "168",
       "project_folder": "slaughter",
       "project_filename": "slaughter 7.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4533713400900901,
+        "y": 0.5010164263407805,
+        "side": 0.5617977528089888
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "slaughter 7",
       "width_cm": 21,
@@ -673,7 +698,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "nude frame 11 (surface).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5001512563888391,
+        "y": 0.4626201636238886,
+        "side": 0.5813953488372093
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nude frame 11 (surface)",
       "width_cm": 29.7,
@@ -690,7 +720,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "nude frame 12.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5031249999999997,
+        "y": 0.5690400176143551,
+        "side": 0.8
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nude frame 12",
       "width_cm": 21,
@@ -809,7 +844,12 @@
       "series_id": "168",
       "project_folder": "slaughter",
       "project_filename": "slaughter 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.49883267413755195,
+        "y": 0.19604736811625884,
+        "side": 0.4484304932735426
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "slaughter 1",
       "width_cm": 21,
@@ -860,7 +900,12 @@
       "series_id": "169",
       "project_folder": "perspective",
       "project_filename": "perspective 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5681818181818182
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "perspective 1",
       "width_cm": 29.7,
@@ -911,7 +956,12 @@
       "series_id": "170",
       "project_folder": "internal forms",
       "project_filename": "internal organs of doll.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4668736462552027,
+        "y": 0.07926815254776916,
+        "side": 0.6711409395973155
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "internal organs of doll",
       "width_cm": 21,
@@ -1149,7 +1199,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "nude frame 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4751753706831825,
+        "y": 0.3940532729670264,
+        "side": 0.5813953488372093
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nude frame 2",
       "width_cm": 21,
@@ -1404,7 +1459,12 @@
       "series_id": "165",
       "project_folder": "body series",
       "project_filename": "body series dissected 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5882352941176471
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "body series dissected 1",
       "width_cm": 21,
@@ -1421,7 +1481,12 @@
       "series_id": "165",
       "project_folder": "body series",
       "project_filename": "body series dissected 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6896551724137931
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "body series dissected 2",
       "width_cm": 21,
@@ -1438,7 +1503,12 @@
       "series_id": "165",
       "project_folder": "body series",
       "project_filename": "body series dissected 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5780346820809249
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "body series dissected 3",
       "width_cm": 21,
@@ -1455,7 +1525,12 @@
       "series_id": "165",
       "project_folder": "body series",
       "project_filename": "body series dissected 4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5714285714285714
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "body series dissected 4",
       "width_cm": 21,
@@ -1472,7 +1547,12 @@
       "series_id": "165",
       "project_folder": "body series",
       "project_filename": "body series opened 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4425712010563261,
+        "y": 0.3024315589295453,
+        "side": 0.4366812227074236
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "body series opened 1",
       "width_cm": 21,
@@ -1574,7 +1654,12 @@
       "series_id": "176",
       "project_folder": "healing symbols",
       "project_filename": "healing dissection.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.03030604133545311,
+        "y": 0.6112809502643272,
+        "side": 0.6622516556291391
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "healing dissection",
       "width_cm": 21,
@@ -1591,7 +1676,12 @@
       "series_id": "165",
       "project_folder": "body series",
       "project_filename": "3 elements of a body.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.488119988119988,
+        "y": 0.366438051993959,
+        "side": 0.5235602094240838
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "3 elements of a body",
       "width_cm": 21,
@@ -1778,7 +1868,12 @@
       "series_id": "176",
       "project_folder": "healing symbols",
       "project_filename": "healing symbol.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.47360641891891897,
+        "y": 0.5125118130400856,
+        "side": 0.7462686567164178
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "healing symbol",
       "width_cm": 21,
@@ -1795,7 +1890,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "symbol frame.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.6081642443047276,
+        "side": 1
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "symbol frame",
       "width_cm": 21,
@@ -1880,7 +1980,12 @@
       "series_id": "176",
       "project_folder": "healing symbols",
       "project_filename": "healing symbol joined.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5024355515587527,
+        "y": 0.47671222659351353,
+        "side": 0.6756756756756757
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "healing symbol joined",
       "width_cm": 21,
@@ -2203,7 +2308,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.19667474934612025,
+        "y": 0,
+        "side": 0.7633587786259541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 1",
       "width_cm": 21,
@@ -3007,7 +3117,12 @@
       "series_id": "176",
       "project_folder": "healing symbols",
       "project_filename": "carpet pattern.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.2439579002079003,
+        "y": 0.3989103133626522,
+        "side": 0.8849557522123894
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "carpet pattern",
       "width_cm": 21,
@@ -3229,7 +3344,12 @@
       "series_id": "167",
       "project_folder": "frames",
       "project_filename": "nude frame.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.41591459908406453,
+        "y": 0.7933820786519493,
+        "side": 0.3846153846153846
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nude frame",
       "width_cm": 21,
@@ -3619,7 +3739,12 @@
       "series_id": "103",
       "project_folder": "mother and child",
       "project_filename": "mother and child.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.38418496621621623,
+        "side": 1
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "mother and child",
       "width_cm": 21,
@@ -3959,7 +4084,12 @@
       "series_id": "183",
       "project_folder": "untitled drawings",
       "project_filename": "untitled drawing [00234].jpg",
-      "media_version": 2,
+      "thumbnail_crop": {
+        "x": 0.5000000000000003,
+        "y": 0.4999999999999999,
+        "side": 0.3676470588235294
+      },
+      "media_version": 3,
       "image_staged": false,
       "title": "untitled [00234]",
       "width_cm": 21,
@@ -7680,7 +7810,12 @@
       "series_id": "101",
       "project_folder": "molecules",
       "project_filename": "molecules.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999998,
+        "y": 0.4999999999999998,
+        "side": 0.4329004329004329
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "molecules",
       "width_cm": 81.3,
@@ -7696,7 +7831,12 @@
       "series_id": "101",
       "project_folder": "molecules",
       "project_filename": "molecules symbols.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.48393476035509625,
+        "y": 0.5889392348429511,
+        "side": 0.7299270072992701
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "molecules symbols",
       "width_cm": 50,
@@ -7712,7 +7852,12 @@
       "series_id": "101",
       "project_folder": "molecules",
       "project_filename": "equilibrium.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4930917670387778,
+        "y": 0.6576270564042315,
+        "side": 0.684931506849315
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "equilibrium",
       "width_cm": 30,
@@ -8888,7 +9033,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.7321010914760914,
+        "y": 0.4928638995617041,
+        "side": 0.7936507936507936
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 2",
       "width_cm": 25.4,
@@ -8905,7 +9055,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5358411295911293,
+        "y": 0.44313741401585705,
+        "side": 0.7194244604316548
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 3",
       "width_cm": 27.9,
@@ -8922,7 +9077,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4825531661469163,
+        "y": 0.5406401378781083,
+        "side": 0.5617977528089888
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 4",
       "width_cm": 27.9,
@@ -8956,7 +9116,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 6.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.6341099931453203,
+        "y": 0.46499024992064203,
+        "side": 0.591715976331361
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 6",
       "width_cm": 27.9,
@@ -8973,7 +9138,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 7.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.48462287015276173,
+        "y": 0.4113406775009602,
+        "side": 0.684931506849315
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 7",
       "width_cm": 24.7,
@@ -9007,7 +9177,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 9.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8474576271186441
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 9",
       "width_cm": 24.7,
@@ -9041,7 +9216,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 11.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8849557522123894
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 11",
       "width_cm": 24.7,
@@ -10306,7 +10486,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "k crystals.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999999,
+        "y": 0.4999999999999999,
+        "side": 0.4854368932038835
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals",
       "width_cm": 75,
@@ -10322,7 +10507,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "k crystals (transparent).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4972988190893589,
+        "y": 0.35416476442658884,
+        "side": 0.3105590062111801
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (transparent)",
       "width_cm": 75,
@@ -10338,7 +10528,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "k crystals (squared transparent).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999998,
+        "y": 0.4999999999999998,
+        "side": 0.22831050228310504
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (squared transparent)",
       "width_cm": 75,
@@ -10354,7 +10549,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "k crystals (squared solid).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5000000000000002,
+        "side": 0.4098360655737705
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (squared solid)",
       "width_cm": 75,
@@ -10370,7 +10570,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "k-crystals source.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6172839506172839
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k-crystals source",
       "width_cm": 60,
@@ -10386,7 +10591,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "k-crystals squared source.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5051433645183647,
+        "y": 0.6242257882882879,
+        "side": 0.7194244604316548
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k-crystals squared source",
       "width_cm": 60,
@@ -10402,7 +10612,12 @@
       "series_id": "082",
       "project_folder": "k crystals",
       "project_filename": "group theory.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000007,
+        "y": 0.5000000000000007,
+        "side": 0.2808988764044944
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "group theory",
       "width_cm": 40,
@@ -10418,7 +10633,12 @@
       "series_id": "118",
       "project_folder": "qrnt",
       "project_filename": "quantum random number theory.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6535947712418301
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory",
       "width_cm": 75,
@@ -10451,7 +10671,12 @@
       "series_id": "118",
       "project_folder": "qrnt",
       "project_filename": "quantum random number theory (form).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.9174311926605504
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (form)",
       "width_cm": 75,
@@ -10484,7 +10709,12 @@
       "series_id": "118",
       "project_folder": "qrnt",
       "project_filename": "quantum random number theory (4 circles).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7575757575757576
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (4 circles)",
       "width_cm": 100,
@@ -13141,7 +13371,12 @@
       "series_id": "021",
       "project_folder": "book dna",
       "project_filename": "book dna.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6802721088435374
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "book dna",
       "width_cm": 40,
@@ -13157,7 +13392,12 @@
       "series_id": "021",
       "project_folder": "book dna",
       "project_filename": "book atomic.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7352941176470588
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "book atomic",
       "width_cm": 30,
@@ -13173,7 +13413,12 @@
       "series_id": "021",
       "project_folder": "book dna",
       "project_filename": "book diagrams 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7575757575757576
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "book diagrams 1",
       "width_cm": 40,
@@ -13189,7 +13434,12 @@
       "series_id": "021",
       "project_folder": "book dna",
       "project_filename": "book diagrams 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6493506493506493
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "book diagrams 2",
       "width_cm": 40,
@@ -13205,7 +13455,12 @@
       "series_id": "021",
       "project_folder": "book dna",
       "project_filename": "book dna sequence.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.819672131147541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "book dna sequence",
       "width_cm": 60,
@@ -13333,7 +13588,12 @@
       "series_id": "029",
       "project_folder": "colours",
       "project_filename": "colours 1958-2001.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.9090909090909091
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours 1958-2001",
       "width_cm": 30,
@@ -13349,7 +13609,12 @@
       "series_id": "029",
       "project_folder": "colours",
       "project_filename": "colours belsen.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8849557522123894
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours belsen",
       "width_cm": 30,
@@ -13365,7 +13630,12 @@
       "series_id": "029",
       "project_folder": "colours",
       "project_filename": "colours dachau.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8695652173913044
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours dachau",
       "width_cm": 30,
@@ -13381,7 +13651,12 @@
       "series_id": "029",
       "project_folder": "colours",
       "project_filename": "colours kylie.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6134969325153374
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours kylie",
       "width_cm": 30,
@@ -13397,7 +13672,12 @@
       "series_id": "029",
       "project_folder": "colours",
       "project_filename": "colours marilyn.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6369426751592356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours marilyn",
       "width_cm": 30,
@@ -22745,7 +23025,12 @@
       "series_id": "086",
       "project_folder": "landscape for symbols",
       "project_filename": "landscape for symbols.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7042253521126761
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "landscape for symbols",
       "width_cm": 70,
@@ -23017,7 +23302,12 @@
       "series_id": "093",
       "project_folder": "maps",
       "project_filename": "fur map.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6666666666666666
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "fur map",
       "width_cm": 50,
@@ -23033,7 +23323,12 @@
       "series_id": "093",
       "project_folder": "maps",
       "project_filename": "hudf (black).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.4132231404958678
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "hudf (black)",
       "width_cm": 70,
@@ -23049,7 +23344,12 @@
       "series_id": "093",
       "project_folder": "maps",
       "project_filename": "hudf (white).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5000000000000002,
+        "side": 0.4166666666666667
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "hudf (white)",
       "width_cm": 70,
@@ -23081,7 +23381,12 @@
       "series_id": "093",
       "project_folder": "maps",
       "project_filename": "kylie map.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999998,
+        "y": 0.5,
+        "side": 0.5464480874316939
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "kylie map",
       "width_cm": 100,
@@ -23401,7 +23706,12 @@
       "series_id": "096",
       "project_folder": "memory loss hope",
       "project_filename": "memory loss hope.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4942037625861157,
+        "y": 0.6333755630630628,
+        "side": 0.6622516556291391
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "memory loss hope",
       "width_cm": 75,
@@ -23417,7 +23727,12 @@
       "series_id": "096",
       "project_folder": "memory loss hope",
       "project_filename": "memory loss hope (set theory).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7246376811594204
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "memory loss hope (set theory)",
       "width_cm": 32,
@@ -23497,7 +23812,12 @@
       "series_id": "103",
       "project_folder": "mother and child",
       "project_filename": "mother and child (painting).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.1270692567567568,
+        "side": 1
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "mother and child",
       "width_cm": 48,
@@ -23513,7 +23833,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 1 (2023-10-08 19꞉09).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.78125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 1 (2023-10-08 19꞉09)",
       "width_cm": 30,
@@ -23529,7 +23854,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 2 (2023-10-08 19꞉10).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.819672131147541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 2 (2023-10-08 19꞉10)",
       "width_cm": 30,
@@ -23545,7 +23875,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 3 (2023-10-08 19꞉10).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 3 (2023-10-08 19꞉10)",
       "width_cm": 30,
@@ -23561,7 +23896,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 4 (2023-10-08 19꞉11).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8130081300813008
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 4 (2023-10-08 19꞉11)",
       "width_cm": 30,
@@ -23577,7 +23917,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 5 (2023-10-08 19꞉11).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 5 (2023-10-08 19꞉11)",
       "width_cm": 30,
@@ -23593,7 +23938,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 6 (2023-10-09 21꞉01).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8403361344537815
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 6 (2023-10-09 21꞉01)",
       "width_cm": 30,
@@ -23609,7 +23959,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 7 (2023-10-09 21꞉03).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 7 (2023-10-09 21꞉03)",
       "width_cm": 30,
@@ -23625,7 +23980,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 8 (2023-10-11 18꞉43).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8064516129032259
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 8 (2023-10-11 18꞉43)",
       "width_cm": 30,
@@ -23641,7 +24001,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 9 (2023-10-11 18꞉45).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6993006993006994
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 9 (2023-10-11 18꞉45)",
       "width_cm": 30,
@@ -23657,7 +24022,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 10 (2023-10-11 18꞉46).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.819672131147541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 10 (2023-10-11 18꞉46)",
       "width_cm": 30,
@@ -23673,7 +24043,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 11 (2023-10-11 18꞉46).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7462686567164178
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 11 (2023-10-11 18꞉46)",
       "width_cm": 30,
@@ -23689,7 +24064,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 12 (2023-10-11 18꞉47).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7633587786259541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 12 (2023-10-11 18꞉47)",
       "width_cm": 30,
@@ -23705,7 +24085,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - I - 13 (2023-10-11 18꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8403361344537815
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - I - 13 (2023-10-11 18꞉48)",
       "width_cm": 30,
@@ -23721,7 +24106,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 1 - 1 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8130081300813008
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 1 - 1 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23737,7 +24127,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 1 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7936507936507936
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 1 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23769,7 +24164,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 2 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7751937984496123
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 2 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23785,7 +24185,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 2 - 3 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.78125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 2 - 3 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23801,7 +24206,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 2 - 4 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7936507936507936
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 2 - 4 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23817,7 +24227,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 3 - 1 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.78125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 3 - 1 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23833,7 +24248,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 3 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8403361344537815
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 3 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23849,7 +24269,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 4 - 1 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8474576271186441
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 4 - 1 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23865,7 +24290,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 4 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8333333333333334
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 4 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23881,7 +24311,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 4 - 3 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7299270072992701
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 4 - 3 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23897,7 +24332,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 5 - 1 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6711409395973155
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 5 - 1 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23913,7 +24353,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 5 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5681818181818182
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 5 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23929,7 +24374,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 6 - 1 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7462686567164178
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 6 - 1 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23945,7 +24395,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 6 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7246376811594204
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 6 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23961,7 +24416,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 6 - 3 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7299270072992701
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 6 - 3 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23977,7 +24437,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 7 - 1 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8333333333333334
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 7 - 1 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -23993,7 +24458,12 @@
       "series_id": "107",
       "project_folder": "nothing is missing",
       "project_filename": "nothing is missing - II - 7 - 2 (2023-10-12 19꞉48).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8403361344537815
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "nothing is missing - II - 7 - 2 (2023-10-12 19꞉48)",
       "width_cm": 30,
@@ -24201,7 +24671,12 @@
       "series_id": "111",
       "project_folder": "particles",
       "project_filename": "particles 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5421258861320342,
+        "y": 0.602757566736819,
+        "side": 0.29069767441860467
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particles 1",
       "width_cm": 50,
@@ -24217,7 +24692,12 @@
       "series_id": "111",
       "project_folder": "particles",
       "project_filename": "particles 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.48705511172266547,
+        "y": 0.5806023063336897,
+        "side": 0.2331002331002331
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particles 2",
       "width_cm": 50,
@@ -24713,7 +25193,12 @@
       "series_id": "113",
       "project_folder": "pi particles",
       "project_filename": "pi.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7407407407407407
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "pi",
       "width_cm": 75,
@@ -24729,7 +25214,12 @@
       "series_id": "113",
       "project_folder": "pi particles",
       "project_filename": "pi molecule grid.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8620689655172414
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "pi molecule grid",
       "width_cm": 75,
@@ -24745,7 +25235,12 @@
       "series_id": "113",
       "project_folder": "pi particles",
       "project_filename": "pi circle.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.9433962264150942
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "pi circle",
       "width_cm": 75,
@@ -24761,7 +25256,12 @@
       "series_id": "113",
       "project_folder": "pi particles",
       "project_filename": "all the particles are connected.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999996,
+        "y": 0.4999999999999996,
+        "side": 0.2518891687657431
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "all the particles are connected",
       "width_cm": 50,
@@ -28126,7 +28626,12 @@
       "series_id": "130",
       "project_folder": "sunflower",
       "project_filename": "sunflower forms grid.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000003,
+        "y": 0.5000000000000003,
+        "side": 0.18656716417910446
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "sunflower forms grid",
       "width_cm": 52,
@@ -28142,7 +28647,12 @@
       "series_id": "130",
       "project_folder": "sunflower",
       "project_filename": "sunflower path.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.47661405955373987,
+        "y": 0.7758214916418034,
+        "side": 0.5376344086021505
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "sunflower path",
       "width_cm": 50,
@@ -44883,7 +45393,12 @@
       "project_folder": "molecules",
       "project_subfolder": "versions",
       "project_filename": "molecules (positive).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6172839506172839
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "molecules (positive)",
       "year": 2013,
@@ -48452,7 +48967,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 2 - 001.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.43390491642958645,
+        "y": 0.43314594887319274,
+        "side": 0.7246376811594204
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 2 - 001",
       "year": 1994,
@@ -48693,7 +49213,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "derivation",
       "project_filename": "k crystals bits - detail.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5,
+        "side": 0.4464285714285714
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals bits - detail",
       "year": 2009,
@@ -48738,7 +49263,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "derivation",
       "project_filename": "k crystals bits.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999998,
+        "y": 0.49999999999999994,
+        "side": 0.28901734104046245
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals bits",
       "year": 2009,
@@ -48768,7 +49298,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "details",
       "project_filename": "k crystals (transparent) - detail 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5154639175257733
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (transparent) - detail 1",
       "year": 2009,
@@ -48783,7 +49318,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "details",
       "project_filename": "k crystals (transparent) - detail 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.46313149148067095,
+        "y": 0.6338515935290131,
+        "side": 0.3496503496503497
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (transparent) - detail 2",
       "year": 2009,
@@ -48798,7 +49338,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "details",
       "project_filename": "k crystals (transparent) - detail 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5263157894736842
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (transparent) - detail 3",
       "year": 2009,
@@ -48813,7 +49358,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "details",
       "project_filename": "k crystals (squared transparent) - detail 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5882352941176471
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (squared transparent) - detail 1",
       "year": 2009,
@@ -48828,7 +49378,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "details",
       "project_filename": "k crystals (squared transparent) - detail 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5000000000000001,
+        "side": 0.4504504504504504
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (squared transparent) - detail 2",
       "year": 2009,
@@ -48843,7 +49398,12 @@
       "project_folder": "k crystals",
       "project_subfolder": "details",
       "project_filename": "k crystals (squared transparent) - detail 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5714285714285714
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "k crystals (squared transparent) - detail 3",
       "year": 2009,
@@ -48858,7 +49418,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000001,
+        "y": 0.5000000000000001,
+        "side": 0.4366812227074236
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 1",
       "year": 2009,
@@ -48873,7 +49438,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.49999999999999983,
+        "y": 0.49999999999999983,
+        "side": 0.2557544757033248
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 2",
       "year": 2009,
@@ -48888,7 +49458,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999998,
+        "y": 0.4999999999999998,
+        "side": 0.4424778761061947
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 3",
       "year": 2009,
@@ -48903,7 +49478,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5000000000000002,
+        "side": 0.36101083032490977
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 4",
       "year": 2009,
@@ -48918,7 +49498,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 5.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5649717514124294
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 5",
       "year": 2009,
@@ -48933,7 +49518,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 6.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.4115226337448559
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 6",
       "year": 2009,
@@ -48948,7 +49538,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 7.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999999,
+        "y": 0.4999999999999999,
+        "side": 0.41493775933609955
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 7",
       "year": 2009,
@@ -48963,7 +49558,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 8.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5000000000000002,
+        "side": 0.4273504273504274
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 8",
       "year": 2009,
@@ -48978,7 +49578,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 9.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000001,
+        "y": 0.5000000000000001,
+        "side": 0.3861003861003861
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 9",
       "year": 2009,
@@ -48993,7 +49598,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "versions",
       "project_filename": "quantum random number theory (10,000) 10.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000002,
+        "y": 0.5000000000000002,
+        "side": 0.4566210045662101
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "quantum random number theory (10,000) 10",
       "year": 2009,
@@ -49038,7 +49648,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "install",
       "project_filename": "qrnt - Searching for God exhibition - install 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.5847953216374269
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "qrnt - Searching for God exhibition - install 3",
       "year": 2009,
@@ -49053,7 +49668,12 @@
       "project_folder": "qrnt",
       "project_subfolder": "details",
       "project_filename": "qrnt form (2015-06-06).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000003,
+        "y": 0.5000000000000003,
+        "side": 0.26246719160104987
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "qrnt form (2015-06-06)",
       "year": 2015,
@@ -49128,7 +49748,12 @@
       "project_folder": "qrnt (bits symbols)",
       "project_subfolder": "versions",
       "project_filename": "bits symbols 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7874015748031495
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "bits symbols 2",
       "year": 2009,
@@ -49143,7 +49768,12 @@
       "project_folder": "qrnt (bits symbols)",
       "project_subfolder": "versions",
       "project_filename": "bits symbols 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.6666666666666666
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "bits symbols 3",
       "year": 2009,
@@ -49308,7 +49938,12 @@
       "project_folder": "qrnt (bits symbols)",
       "project_subfolder": "details",
       "project_filename": "bits symbols 4.1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.49999999999999983,
+        "y": 0.49999999999999983,
+        "side": 0.30959752321981426
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "bits symbols 4.1",
       "year": 2009,
@@ -49323,7 +49958,12 @@
       "project_folder": "qrnt (bits symbols)",
       "project_subfolder": "details",
       "project_filename": "bits symbols 4.2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5000000000000001,
+        "y": 0.5000000000000001,
+        "side": 0.33003300330033003
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "bits symbols 4.2",
       "year": 2009,
@@ -49338,7 +49978,12 @@
       "project_folder": "qrnt (bits symbols)",
       "project_subfolder": "details",
       "project_filename": "bits symbols 4.3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999999,
+        "y": 0.4999999999999999,
+        "side": 0.35842293906810035
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "bits symbols 4.3",
       "year": 2009,
@@ -54043,7 +54688,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours 1958-2001.1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours 1958-2001.1",
       "year": 2008,
@@ -54058,7 +54708,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours 1958-2001.2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7936507936507936
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours 1958-2001.2",
       "year": 2008,
@@ -54073,7 +54728,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours 1958-2001.3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7692307692307692
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours 1958-2001.3",
       "year": 2008,
@@ -54088,7 +54748,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours 1958-2001.4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8403361344537815
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours 1958-2001.4",
       "year": 2008,
@@ -54103,7 +54768,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours 1958-2001.5.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours 1958-2001.5",
       "year": 2008,
@@ -54118,7 +54788,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours belsen.1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8333333333333334
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours belsen.1",
       "year": 2008,
@@ -54133,7 +54808,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours dachau.1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8403361344537815
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours dachau.1",
       "year": 2008,
@@ -54148,7 +54828,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours kylie.1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours kylie.1",
       "year": 2008,
@@ -54163,7 +54848,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours kylie.2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours kylie.2",
       "year": 2008,
@@ -54178,7 +54868,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours kylie.3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.819672131147541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours kylie.3",
       "year": 2008,
@@ -54193,7 +54888,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours kylie.4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7874015748031495
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours kylie.4",
       "year": 2008,
@@ -54208,7 +54908,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours kylie.5.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours kylie.5",
       "year": 2008,
@@ -54223,7 +54928,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours marilyn.1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours marilyn.1",
       "year": 2008,
@@ -54238,7 +54948,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours marilyn.2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.78125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours marilyn.2",
       "year": 2008,
@@ -54253,7 +54968,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours marilyn.3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.819672131147541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours marilyn.3",
       "year": 2008,
@@ -54268,7 +54988,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours marilyn.4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.819672131147541
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours marilyn.4",
       "year": 2008,
@@ -54283,7 +55008,12 @@
       "project_folder": "colours",
       "project_subfolder": "versions",
       "project_filename": "colours marilyn.5.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8333333333333334
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "colours marilyn.5",
       "year": 2008,
@@ -66377,7 +67107,12 @@
       "project_folder": "pi particles",
       "project_subfolder": "details",
       "project_filename": "pi - detail 4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8264462809917356
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "pi - detail 4",
       "year": 2012,
@@ -66452,7 +67187,12 @@
       "project_folder": "pi particles",
       "project_subfolder": "details",
       "project_filename": "pi circle - detail 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.9009009009009008
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "pi circle - detail 1",
       "year": 2012,
@@ -70007,7 +70747,12 @@
       "project_folder": "tabula rasa",
       "project_subfolder": "source",
       "project_filename": "tabula rasa - source.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.7246376811594204
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "tabula rasa - source",
       "year": 2008,
@@ -71095,7 +71840,12 @@
       "series_id": "145",
       "project_folder": "particle signals",
       "project_filename": "particle signals stories 1.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4072097738010578,
+        "y": 0.6028560633001432,
+        "side": 0.125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particle signals stories 1",
       "width_cm": 50,
@@ -71110,7 +71860,12 @@
       "series_id": "145",
       "project_folder": "particle signals",
       "project_filename": "particle signals stories 2.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.6606660231660239,
+        "y": 0.4922493363899614,
+        "side": 0.125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particle signals stories 2",
       "width_cm": 50,
@@ -71125,7 +71880,12 @@
       "series_id": "145",
       "project_folder": "particle signals",
       "project_filename": "particle signals stories 3.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4985325168918916,
+        "y": 0.49408029681467175,
+        "side": 0.125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particle signals stories 3",
       "width_cm": 50,
@@ -71140,7 +71900,12 @@
       "series_id": "145",
       "project_folder": "particle signals",
       "project_filename": "particle signals stories 4.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.48304325530888087,
+        "y": 0.8503695101351357,
+        "side": 0.125
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particle signals stories 4",
       "width_cm": 50,
@@ -71155,7 +71920,12 @@
       "series_id": "145",
       "project_folder": "particle signals",
       "project_filename": "particle signals.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4999999999999999,
+        "y": 0.4999999999999999,
+        "side": 0.13679890560875513
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "particle signals",
       "width_cm": 50,
@@ -71314,16 +72084,21 @@
       "series_id": "144",
       "project_folder": "unsolved equations",
       "project_filename": "hi-honey-layers.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.49999999999999983,
+        "side": 0.7692307692307692
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "hi honey",
       "width_cm": 13.5,
       "height_cm": 27.9,
       "year": 2024,
       "year_display": "2024",
+      "medium": "digital c-type print",
       "width_px": 1600,
-      "height_px": 3299,
-      "medium": "digital c-type print"
+      "height_px": 3299
     },
     "04654": {
       "work_id": "04654",
@@ -81354,7 +82129,12 @@
       "series_id": "099",
       "project_folder": "models",
       "project_filename": "model 7 - reverse.jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.4004185711446743,
+        "y": 0.49177630715023274,
+        "side": 0.7462686567164178
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "model 7 - reverse",
       "width_cm": 24.6,
@@ -81514,7 +82294,12 @@
       "series_id": "103",
       "project_folder": "mother and child",
       "project_filename": "mother and child (negative).jpg",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.3953758445945947,
+        "side": 1
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "mother and child (negative)",
       "width_cm": 20,
@@ -82652,16 +83437,12 @@
       "project_folder": "home is where the light is",
       "project_subfolder": "frames",
       "project_filename": "home is a long way away - poster.png",
+      "thumbnail_crop": {
+        "x": 0.49999999999999983,
+        "y": 0.5,
+        "side": 1
+      },
       "video_source": "video/home is a long way away.mp4",
-      "media_version": 1,
-      "image_staged": false,
-      "title": "home is a long way away",
-      "year": 2024,
-      "year_display": "2024",
-      "medium": "video",
-      "duration": "6:04",
-      "width_px": 1920,
-      "height_px": 1080,
       "video_package": {
         "staged": false,
         "files": [
@@ -82730,7 +83511,16 @@
           "720p/segment-0060.m4s",
           "master.m3u8"
         ]
-      }
+      },
+      "media_version": 2,
+      "image_staged": false,
+      "title": "home is a long way away",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "6:04",
+      "width_px": 1920,
+      "height_px": 1080
     },
     "05276": {
       "work_id": "05276",
@@ -82738,7 +83528,12 @@
       "project_folder": "home is where the light is",
       "project_subfolder": "frames",
       "project_filename": "home is where the light is (still) - frames.png",
-      "media_version": 1,
+      "thumbnail_crop": {
+        "x": 0.5,
+        "y": 0.5,
+        "side": 0.8928571428571428
+      },
+      "media_version": 2,
       "image_staged": false,
       "title": "home is where the light is (still)",
       "year": 2024,
@@ -82870,16 +83665,12 @@
       "project_folder": "home is where the light is",
       "project_subfolder": "frames",
       "project_filename": "my home (rain I) - poster.png",
+      "thumbnail_crop": {
+        "x": 1,
+        "y": 0.5,
+        "side": 1
+      },
       "video_source": "video/my home (rain I).mp4",
-      "media_version": 1,
-      "image_staged": false,
-      "title": "my home (rain I)",
-      "year": 2024,
-      "year_display": "2024",
-      "medium": "video",
-      "duration": "4:18",
-      "width_px": 1813,
-      "height_px": 1080,
       "video_package": {
         "staged": false,
         "files": [
@@ -82931,7 +83722,16 @@
           "720p/segment-0043.m4s",
           "master.m3u8"
         ]
-      }
+      },
+      "media_version": 2,
+      "image_staged": false,
+      "title": "my home (rain I)",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "4:18",
+      "width_px": 1813,
+      "height_px": 1080
     },
     "05280": {
       "work_id": "05280",
@@ -82939,16 +83739,12 @@
       "project_folder": "home is where the light is",
       "project_subfolder": "frames",
       "project_filename": "my home - poster.png",
+      "thumbnail_crop": {
+        "x": 0.7460394546332044,
+        "y": 0.5,
+        "side": 1
+      },
       "video_source": "video/my home.mp4",
-      "media_version": 1,
-      "image_staged": false,
-      "title": "my home",
-      "year": 2024,
-      "year_display": "2024",
-      "medium": "video",
-      "duration": "3:21",
-      "width_px": 1920,
-      "height_px": 1080,
       "video_package": {
         "staged": false,
         "files": [
@@ -82990,7 +83786,16 @@
           "720p/segment-0033.m4s",
           "master.m3u8"
         ]
-      }
+      },
+      "media_version": 2,
+      "image_staged": false,
+      "title": "my home",
+      "year": 2024,
+      "year_display": "2024",
+      "medium": "video",
+      "duration": "3:21",
+      "width_px": 1920,
+      "height_px": 1080
     },
     "05281": {
       "work_id": "05281",
