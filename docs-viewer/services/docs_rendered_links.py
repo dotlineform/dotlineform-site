@@ -141,6 +141,8 @@ def parse_docs_target(
         }
         if "catalogue-search" in query:
             target["catalogue_search"] = query["catalogue-search"][0]
+        if "catalogue-view" in query:
+            target["catalogue_view"] = query["catalogue-view"][0]
         return target
 
     if path.endswith(".md"):

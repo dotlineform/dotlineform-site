@@ -1,5 +1,6 @@
 import { mountSearchField } from "/shared/frontend/js/search-field.js";
 import { createDocsViewerToolbarIcon } from "./docs-viewer-toolbar-icon.js";
+import { CATALOGUE_VIEWS } from "./docs-viewer-router.js";
 import { mountDocsViewerPaginationControl } from "./docs-viewer-pagination-control.js";
 import { registerCollectionNavigationLink } from "./docs-viewer-collection-navigation.js";
 import { createDocsCollectionReportState } from "./docs-collection-report-state.js";
@@ -31,11 +32,6 @@ import { catalogueDiscoveryMediaPresentation } from "./docs-viewer-catalogue-med
 const CATALOGUE_LIST_SIZE = 64;
 const CATALOGUE_DISCOVERY_COLUMNS = 8;
 const CATALOGUE_GALLERY_WIDTH = CATALOGUE_DISCOVERY_COLUMNS * 64 + (CATALOGUE_DISCOVERY_COLUMNS - 1) * 8;
-const CATALOGUE_GALLERY_SHORTCUTS = [
-  { galleryId: "362", label: "Painting", marker: "brush" },
-  { galleryId: "363", label: "Video", marker: "video" },
-  { galleryId: "365", label: "Writing", marker: "square-library" }
-];
 
 const alternateSortActions = {
   [COLLECTION_PALACE_SORT]: { icon: "castle", label: "Sort by Palace", returnLabel: "Sort A–Z" },
@@ -67,7 +63,7 @@ const alternateSortActions = {
  * @property {function(*): void} [restoreListState] Restore a previously captured caller state.
  * @property {function(Object): Object} createListManagement Manage-owned data, updates and refresh.
  * @property {boolean} [paginationDefault] Opt into the pagination toggle with this initial mode.
- * @property {function(Object): Object} [mountCatalogueSearchCopy] Manage-only copy control for the Catalogue query.
+ * @property {function(Object): Object} [mountCatalogueLinkCopy] Manage-only menu for Catalogue searches and shortcuts.
  */
 
 var filterIdSequence = 0;
@@ -242,16 +238,23 @@ function contributeDocRow(state, item, doc) {
   if (trailingHost.childNodes.length) row.appendChild(trailingHost);
 }
 
-function bindMediaOpen(state, button, mediaTarget) {
-  button.addEventListener("click", async function () {
+function bindMediaOpen(state, button, mediaTarget, view) {
+  function releaseGallery() {
+    if (state.galleryView !== view) return;
+    state.galleryView = undefined;
+    syncCatalogueRoute(state);
+  }
+  async function open() {
     var isCurrent = function () { return state.mounted && state.root.contains(button); };
     state.statusNode.textContent = "";
     state.statusNode.hidden = true;
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
+    let opened = false;
     try {
-      await state.openMediaTarget({
+      opened = await state.openMediaTarget({
         mediaTarget,
+        onRelease: view ? releaseGallery : undefined,
         invocationControl: button,
         documentTarget: { docId: state.parentDocId },
         isCurrentDocument: isCurrent
@@ -262,10 +265,18 @@ function bindMediaOpen(state, button, mediaTarget) {
         state.statusNode.hidden = false;
       }
     } finally {
+      if (view) {
+        if (opened) {
+          state.galleryView = view;
+          syncCatalogueRoute(state);
+        } else releaseGallery();
+      }
       button.disabled = false;
       button.removeAttribute("aria-busy");
     }
-  });
+  }
+  button.addEventListener("click", open);
+  return open;
 }
 
 function catalogueMarker(name) {
@@ -320,38 +331,53 @@ function renderAlbumList(state) {
   }
 }
 
+function albumsActive(state) {
+  return Boolean(state.albumList && !state.albumList.hidden);
+}
+
+function syncCatalogueRoute(state) {
+  if (!state.catalogueRoute) return;
+  const view = state.galleryView || (albumsActive(state) ? "albums" : undefined);
+  state.catalogueRoute.replace(view ? { view } : { query: catalogueSearchQuery(state).trim() });
+}
+
 function setAlbumsOpen(state, open) {
   state.albumButton.setAttribute("aria-expanded", String(open));
   state.albumButton.classList.toggle("is-active", open);
   state.albumList.hidden = !open;
+  state.tableNode.hidden = open;
   if (open && state.gallerySearch) {
     renderAlbumList(state);
     loadGallerySearch(state, state.gallerySearch);
   }
+  setIndexAction(state, open ? state.toggleAlbums : null);
 }
 
-function mountAlbumList(state, shortcuts) {
-  const albums = document.createElement("button");
-  albums.type = "button";
-  albums.className = "docsViewer__toolbarIconButton";
-  albums.title = "Albums";
-  albums.setAttribute("aria-label", "Albums");
+function mountAlbumList(state, albums, remembered) {
   albums.setAttribute("aria-expanded", "false");
-  albums.appendChild(catalogueMarker("music"));
   const list = document.createElement("ul");
   list.className = "docsViewerReport__rows docsViewerReport__albumList";
   list.id = state.filterInputNode.id + "-albums";
   list.setAttribute("aria-label", "Albums");
   list.hidden = true;
   albums.setAttribute("aria-controls", list.id);
-  albums.addEventListener("click", () => setAlbumsOpen(state, list.hidden));
+  state.toggleAlbums = function () {
+    const entering = list.hidden;
+    if (entering) state.albumPosition = remembered.capturePosition();
+    setAlbumsOpen(state, entering);
+    updateCollectionControls(state);
+    syncCatalogueRoute(state);
+    albums.focus({ preventScroll: true });
+    remembered.applyPosition(entering ? null : state.albumPosition);
+    remembered.save();
+  };
+  albums.addEventListener("click", state.toggleAlbums);
   state.albumButton = albums;
   state.albumList = list;
-  shortcuts.appendChild(albums);
   state.filterToolbarNode.after(list);
 }
 
-function mountCatalogueGalleryShortcuts(state, hasAlbumList) {
+function mountCatalogueGalleryShortcuts(state, hasAlbumList, remembered) {
   var shortcuts = document.createElement("fieldset");
   shortcuts.className = "docsViewerReport__galleryShortcuts";
   shortcuts.disabled = true;
@@ -359,17 +385,23 @@ function mountCatalogueGalleryShortcuts(state, hasAlbumList) {
   legend.className = "visually-hidden";
   legend.textContent = "Catalogue Galleries";
   shortcuts.appendChild(legend);
-  for (const { galleryId, label, marker } of CATALOGUE_GALLERY_SHORTCUTS) {
+  state.galleryOpeners = new Map();
+  for (const { view, galleryId, label, marker } of CATALOGUE_VIEWS) {
+    if (!galleryId && !hasAlbumList) continue;
     var button = document.createElement("button");
     button.type = "button";
     button.className = "docsViewer__toolbarIconButton";
-    button.title = "Open " + label + " Gallery";
+    button.title = galleryId ? "Open " + label + " Gallery" : label;
     button.setAttribute("aria-label", button.title);
     button.appendChild(catalogueMarker(marker));
-    bindMediaOpen(state, button, { kind: "catalogue-gallery", id: galleryId });
+    if (galleryId) {
+      const open = bindMediaOpen(state, button, { kind: "catalogue-gallery", id: galleryId }, view);
+      state.galleryOpeners.set(view, open);
+    } else {
+      mountAlbumList(state, button, remembered);
+    }
     shortcuts.appendChild(button);
   }
-  if (hasAlbumList) mountAlbumList(state, shortcuts);
   state.filterToolbarNode.appendChild(shortcuts);
   return shortcuts;
 }
@@ -554,7 +586,7 @@ function renderShell(context, collection, features) {
 function updateFilterControls(state) {
   if (!state.filterInputNode) return;
   if (state.filterInputNode.value !== state.query) state.filterInputNode.value = state.query;
-  state.searchCopy?.update(catalogueSearchQuery(state));
+  state.linkCopy?.update(catalogueSearchQuery(state));
 }
 
 // Selected Works searches only the Work list. A normal Catalogue link would also return Galleries.
@@ -692,7 +724,7 @@ function loadGallerySearch(state, search) {
   function finish() {
     search.pending = false;
     if (!state.mounted || state.gallerySearch !== search) return;
-    if (state.albumList && !state.albumList.hidden) renderAlbumList(state);
+    if (albumsActive(state)) renderAlbumList(state);
     if (!state.selectionActive && state.root.dataset.reportState === "list"
       && state.searchTimer === null && normalizeDocsCollectionFilterValue(catalogueSearchQuery(state))) {
       var focused = state.rowsNode.contains(document.activeElement) && document.activeElement;
@@ -719,8 +751,9 @@ function gallerySearchPending(state) {
 function bindFilterControls(state) {
   state.filterInputNode?.addEventListener("input", function () {
     if (!state.mounted || state.selectionActive) return;
+    if (albumsActive(state)) setAlbumsOpen(state, false);
     state.query = state.filterInputNode.value;
-    state.searchCopy?.update(catalogueSearchQuery(state));
+    state.linkCopy?.update(catalogueSearchQuery(state));
     cancelCollectionSearch(state);
     state.listNeedsRender = true;
     if (!normalizeDocsCollectionFilterValue(state.query)) {
@@ -756,13 +789,17 @@ function bindCollectionKeyboardNavigation(state) {
         cancelCollectionSearch(state);
         if (!renderListProjectionContained(state, "collection-keyboard-search")) return;
       }
+      if (albumsActive(state)) {
+        state.albumList.querySelector("button")?.focus();
+        return;
+      }
       var rows = state.discoveryGrid && !state.discoveryGrid.hidden ? state.discoveryGrid : state.tableNode;
       rows.querySelector(".docsViewerReport__rows:not([hidden]) .docsViewerReport__collectionButton")?.focus();
       return;
     }
 
     var link = event.target.closest(".docsViewerReport__collectionButton");
-    if (!link || !state.tableNode.contains(link) || (event.key === "Escape" && !state.filterInputNode)) return;
+    if (!link || !(state.tableNode.contains(link) || state.albumList?.contains(link)) || (event.key === "Escape" && !state.filterInputNode)) return;
     event.preventDefault();
     event.stopPropagation();
     if (event.key === "Escape") {
@@ -812,6 +849,8 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   var locked = state.selectionActive;
   var discoveryActive = catalogueDiscoveryActive(state);
   var gallery = catalogueGalleryActive(state);
+  var albums = albumsActive(state);
+  if (state.listToolbarNode) state.listToolbarNode.hidden = albums;
   if (state.filterInputNode) {
     state.filterInputNode.disabled = !state.manifestLoaded || locked || state.starsPending;
     state.filterClearNode.disabled = state.filterInputNode.disabled;
@@ -832,6 +871,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   var selected = Boolean(state.starFilterReturn);
   if (state.starFilterToggle) {
     var star = state.starFilterToggle;
+    star.hidden = albums;
     star.disabled = locked || pending || Boolean(state.shufflePending);
     star.setAttribute("aria-busy", String(state.starsPending));
     if (star.getAttribute("aria-pressed") !== String(selected)) {
@@ -848,30 +888,30 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
     }
   }
   if (state.shuffleNode) {
-    if (state.galleryShortcuts) state.galleryShortcuts.hidden = selected;
-    state.shuffleNode.hidden = selected;
+    if (state.galleryShortcuts) state.galleryShortcuts.hidden = selected && !albums;
+    state.shuffleNode.hidden = selected || albums;
     state.shuffleNode.disabled = locked || pending || state.shufflePending || state.browsingData.rows.length < CATALOGUE_DISCOVERY_SIZE
       || !discoveryActive;
     state.shuffleNode.setAttribute("aria-busy", String(Boolean(state.shufflePending)));
     state.shuffleNode.classList.toggle("is-active", gallery);
   }
   if (state.galleryToggle) {
-    state.galleryToggle.hidden = !discoveryActive || !state.galleryFits;
+    state.galleryToggle.hidden = albums || !discoveryActive || !state.galleryFits;
     state.galleryToggle.disabled = locked || pending || Boolean(state.shufflePending);
     updateGridToggle(state.galleryToggle, gallery, "Gallery");
   }
   if (state.resetDiscoveryList) {
-    state.resetDiscoveryList.hidden = !discoveryActive || gallery;
+    state.resetDiscoveryList.hidden = albums || !discoveryActive || gallery;
     state.resetDiscoveryList.disabled = locked || pending || Boolean(state.shufflePending)
       || !(state.listDiscovery.pass || state.listDiscovery.pendingPass);
   }
   if (state.discoveryMediaNode) {
-    state.discoveryMediaNode.hidden = (!discoveryActive && !state.starFilterReturn) || gallery;
+    state.discoveryMediaNode.hidden = albums || (!discoveryActive && !state.starFilterReturn) || gallery;
     state.discoveryMediaNode.disabled = gallery || pending || state.shufflePending || !state.documentMatches.length;
   }
   var button = state.collectionSortNode;
   if (button) {
-    button.hidden = discoveryActive || Boolean(state.sectionNavigation?.usesTreeRows());
+    button.hidden = albums || discoveryActive || Boolean(state.sectionNavigation?.usesTreeRows());
     button.disabled = button.hidden || locked || pending || Boolean(state.shufflePending);
     if (button.dataset.docsCollectionSort !== state.sortMode) {
       var alternateMode = state.sortMode === state.alternateSort;
@@ -885,7 +925,7 @@ function updateCollectionControls(state, pageIndex = state.pageIndex) {
   }
   if (state.pager) {
     state.pager.update(state.matches.length, pageIndex, locked || pending || gallerySearchPending(state),
-      state.pagedBrowsing && !discoveryActive);
+      state.pagedBrowsing && !discoveryActive && !albums);
   }
 }
 
@@ -1090,6 +1130,12 @@ function renderRows(state, matches, thumbnailLoading, retainList) {
   });
 }
 
+function setIndexAction(state, action) {
+  if (state.indexAction === action) return;
+  state.indexAction = action;
+  if (state.actionContext.state === "list") publishState(state, "list", null, "collection-view");
+}
+
 function publishState(state, reportState, target, reason) {
   if (reportState === "error" || reportState === "unmounted") cancelCollectionSearch(state);
   var active = !["inactive", "unmounted"].includes(reportState);
@@ -1120,7 +1166,7 @@ function renderListProjection(state) {
   state.documentMatches = documents;
   state.readingRows = null;
   renderListPage(state);
-  state.catalogueSearchRoute?.replaceQuery(catalogueSearchQuery(state));
+  syncCatalogueRoute(state);
   state.listNeedsRender = false;
 }
 
@@ -1193,7 +1239,7 @@ function captureListControls(state) {
   var captureContribution = contributionCallback(state.contribution, "captureListState");
   return { query: state.query, ...captureListSort(state),
     ...(state.starFilterReturn ? { starFilterReturn: state.starFilterReturn } : {}),
-    ...(state.albumList && !state.albumList.hidden ? { albumsOpen: true } : {}),
+    ...(albumsActive(state) ? { albumsOpen: true, albumPosition: state.albumPosition } : {}),
     ...(state.showHexagrams ? { hexagrams: true } : {}),
     ...(state.momentsList ? { momentsList: true } : {}),
     ...(state.themeIndex ? { themes: state.themeIndex.capture() } : {}),
@@ -1258,7 +1304,10 @@ function restoreListControls(state, saved) {
   if (JSON.stringify(current) === JSON.stringify(saved)) return;
   cancelCollectionSearch(state);
   if (state.filterInputNode && typeof saved.query === "string") state.query = saved.query;
-  if (state.albumList?.hidden === Boolean(saved.albumsOpen)) setAlbumsOpen(state, Boolean(saved.albumsOpen));
+  if (state.albumList) {
+    state.albumPosition = saved.albumPosition;
+    if (albumsActive(state) !== Boolean(saved.albumsOpen)) setAlbumsOpen(state, Boolean(saved.albumsOpen));
+  }
   if (state.hexagramToggle) setConceptSymbolMode(state, saved.hexagrams === true && Boolean(state.hexagrams));
   if (state.momentsToggle) setMomentsList(state, saved.momentsList === true);
   if (state.tintToggle) setConceptTints(state, saved.tints !== false);
@@ -1301,10 +1350,9 @@ function restoreListControls(state, saved) {
 function renderListView(state) {
   state.root.dataset.reportState = "list";
   state.filterToolbarNode.hidden = false;
-  state.tableNode.hidden = false;
+  state.tableNode.hidden = albumsActive(state);
   publishState(state, "list", null, "list-view");
   if (state.listNeedsRender && !renderListProjectionContained(state, "list-projection-failed")) return false;
-  if (state.listToolbarNode) state.listToolbarNode.hidden = false;
   return true;
 }
 
@@ -1391,7 +1439,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     paginationControl: null,
     thumbnailSettingsRead: null,
     gallerySearch: null,
-    catalogueSearchRoute: context.catalogueSearchRoute,
+    catalogueRoute: context.catalogueRoute,
     shuffleNode: refs.shuffleNode,
     discoveryMediaNode: refs.discoveryMediaNode,
     discoveryGrid: refs.discoveryGrid,
@@ -1453,8 +1501,8 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     resolveThumbnails: resolvePendingThumbnails
   }) : null;
   state.browsingData = state.management ? state.management.data : createCollectionBrowsingData(browsingOptions);
-  state.searchCopy = contributionCallback(contribution, "mountCatalogueSearchCopy")?.({
-    host: state.filterToolbarNode, before: state.collectionSortNode
+  state.linkCopy = contributionCallback(contribution, "mountCatalogueLinkCopy")?.({
+    host: state.filterToolbarNode, before: state.collectionSortNode, catalogueMarker
   });
   if (state.listActionHost) state.listActionHost.className = "docsViewer__collectionActions";
   if (features.pagination) {
@@ -1522,14 +1570,6 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       }
     });
   }
-  if (collectionIdValue === "catalogue" && typeof state.openMediaTarget === "function") {
-    state.galleryShortcuts = mountCatalogueGalleryShortcuts(state, Boolean(readGallerySearch));
-  }
-  updateCollectionControls(state);
-  bindFilterControls(state);
-  var unbindKeyboardNavigation = bindCollectionKeyboardNavigation(state);
-  updateFilterControls(state);
-
   var remembered = createDocsCollectionReportState({
     root: root, collectionId: state.collectionId, hostDocId: state.parentDocId,
     isReady: function () {
@@ -1538,6 +1578,14 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     captureControls: function () { return captureListControls(state); },
     restoreControls: function (saved) { return restoreListControls(state, saved); }
   });
+  if (collectionIdValue === "catalogue" && typeof state.openMediaTarget === "function") {
+    state.galleryShortcuts = mountCatalogueGalleryShortcuts(state, Boolean(readGallerySearch), remembered);
+  }
+  updateCollectionControls(state);
+  bindFilterControls(state);
+  var unbindKeyboardNavigation = bindCollectionKeyboardNavigation(state);
+  updateFilterControls(state);
+
   var viewer = state.discoveryGrid ? root.closest(".docsViewer") : null;
   var infoPanel = viewer?.querySelector(".docsViewer__infoPanel");
   function updateGalleryFit() {
@@ -1583,7 +1631,6 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     restoreListSort(state, previous);
     state.pageIndex = previous.page;
     state.pagedBrowsing = previous.pagination;
-    if (previous.albumsOpen) setAlbumsOpen(state, true);
     return previous.position;
   }
   state.starFilterToggle?.addEventListener("click", async function () {
@@ -1605,12 +1652,10 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
           return;
         }
       }
-      var albumsOpen = Boolean(state.albumList && !state.albumList.hidden);
       state.starFilterReturn = {
         query: state.query, ...captureListSort(state), page: state.pageIndex, pagination: state.pagedBrowsing,
-        albumsOpen, position: remembered.capturePosition()
+        position: remembered.capturePosition()
       };
-      if (albumsOpen) setAlbumsOpen(state, false);
       state.pageIndex = 0;
     }
     if (renderListProjectionContained(state, "collection-star-filter")) {
@@ -1669,7 +1714,8 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
     renderDiscoveryColumns(state);
     state.galleryPreferred = false;
     state.shufflePending = null;
-    lifetime.catalogueSearch = undefined;
+    lifetime.destination = undefined;
+    if (albumsActive(state)) setAlbumsOpen(state, false);
     state.listNeedsRender = true;
     if (!renderListView(state)) throw new Error(state.root.textContent);
     remembered.resetPosition();
@@ -1688,8 +1734,8 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
   });
   async function restoreRememberedList() {
     if (!state.manifestLoaded || !state.mounted || root.dataset.reportState === "error") return;
-    remembered.restore();
-    if (state.starFilterReturn && !state.starredDocIds && lifetime.catalogueSearch === undefined) {
+    const savedPosition = remembered.restore();
+    if (state.starFilterReturn && !state.starredDocIds && lifetime.destination?.query === undefined) {
       await readStars();
       if (!state.mounted) return;
       if (state.starLoadError) leaveStarFilter();
@@ -1699,12 +1745,18 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       if (wasGallery !== catalogueGalleryActive(state)) state.listNeedsRender = true;
       else updateCollectionControls(state);
     }
-    revealRememberedList();
+    revealRememberedList(savedPosition);
   }
-  function revealRememberedList() {
-    var catalogueSearch = lifetime.catalogueSearch;
+  function revealRememberedList(savedPosition) {
+    const { query: catalogueSearch, view } = lifetime.destination || {};
+    lifetime.destination = undefined;
+    const enterAlbums = view === "albums" && state.albumList && !albumsActive(state);
+    if (enterAlbums) {
+      state.albumPosition = savedPosition;
+      setAlbumsOpen(state, true);
+    }
     if (catalogueSearch !== undefined) {
-      lifetime.catalogueSearch = undefined;
+      if (albumsActive(state)) setAlbumsOpen(state, false);
       cancelCollectionSearch(state);
       if (state.starFilterReturn || catalogueSearch !== state.query) {
         state.starFilterReturn = null;
@@ -1715,19 +1767,30 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       state.pageIndex = 0;
       state.listNeedsRender = true;
     }
-    var rendered = renderListView(state);
-    state.catalogueSearchRoute?.replaceQuery(catalogueSearchQuery(state));
-    if (catalogueSearch === undefined) {
-      if (state.galleryPreferred && !state.galleryFits && catalogueDiscoveryActive(state) && state.listDiscovery.position) {
+    // Keep a linked Gallery's URL while the underlying Catalogue renders and the Gallery loads.
+    const openGallery = !root.closest("[hidden]") && state.galleryOpeners?.get(view);
+    if (openGallery) state.galleryView = view;
+    const needsRender = state.listNeedsRender;
+    if (!renderListView(state)) return;
+    if (!needsRender) {
+      syncCatalogueRoute(state);
+      if (enterAlbums) updateCollectionControls(state);
+    }
+    if (enterAlbums) {
+      remembered.resetPosition();
+    } else if (catalogueSearch === undefined) {
+      if (!albumsActive(state) && state.galleryPreferred && !state.galleryFits && catalogueDiscoveryActive(state) && state.listDiscovery.position) {
         remembered.restorePosition(state.listDiscovery.position);
       } else {
         remembered.restorePosition();
       }
     }
-    if (lifetime.focusCatalogueSearch) {
-      lifetime.focusCatalogueSearch = false;
-      if (rendered && !root.closest("[hidden]")) state.filterInputNode?.focus({ preventScroll: true });
+    if (openGallery) openGallery();
+    else if (lifetime.focusCatalogueSearch && !root.closest("[hidden]")) {
+      const control = albumsActive(state) ? state.albumButton : state.filterInputNode;
+      control?.focus({ preventScroll: true });
     }
+    lifetime.focusCatalogueSearch = false;
   }
   function dispose() {
     if (!state.mounted) return;
@@ -1784,11 +1847,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
           if (!state.mounted) return false;
           state.themeIndex = createThemeIndex({
             rows: state.rowsNode, settings, concepts, remembered,
-            setIndexAction(action) {
-              if (state.indexAction === action) return;
-              state.indexAction = action;
-              if (state.actionContext.state === "list") publishState(state, "list", null, "theme-view");
-            },
+            setIndexAction: action => setIndexAction(state, action),
             bindWork: (button, id) => bindMediaOpen(state, button, { kind: "catalogue-work", id })
           });
         }
@@ -1798,7 +1857,7 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
       }
       if (!state.mounted) return false;
       state.gallerySearch = readGallerySearch ? { read: readGallerySearch } : null;
-      if (state.albumList && !state.albumList.hidden) setAlbumsOpen(state, true);
+      if (albumsActive(state)) setAlbumsOpen(state, true);
       state.manifestLoaded = true;
       state.listNeedsRender = true;
       state.management?.inventoryChanged("documents-loaded", true);
@@ -1850,15 +1909,15 @@ function mountResolvedDocsCollectionReport(context, contribution, lifetime) {
 export function mountDocsCollectionReport(context) {
   var root = context && context.reportRoot;
   if (!root) return Promise.resolve(false);
-  var lifetime = { active: true, view: null, catalogueSearch: context.catalogueSearchRoute?.query,
-    focusCatalogueSearch: context.catalogueSearchRoute?.focusOnEntry };
+  var lifetime = { active: true, view: null, destination: context.catalogueRoute?.destination,
+    focusCatalogueSearch: context.catalogueRoute?.focusOnEntry };
   context.registerRetainedView?.({
     id: "collection:" + context.reportMeta.collection,
     dispose: function () { lifetime.active = false; lifetime.view?.dispose(); lifetime.view = null; },
     capture: function () { return lifetime.view?.capture() || null; },
     restore: function () { lifetime.focusCatalogueSearch = false; lifetime.view?.restore(); },
-    resume: function (catalogueSearch, focusCatalogueSearch) {
-      if (catalogueSearch !== undefined) lifetime.catalogueSearch = catalogueSearch;
+    resume: function (destination, focusCatalogueSearch) {
+      if (destination !== undefined) lifetime.destination = destination;
       lifetime.focusCatalogueSearch = focusCatalogueSearch;
       lifetime.view?.resume();
     }

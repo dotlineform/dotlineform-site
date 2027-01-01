@@ -142,6 +142,38 @@ Try ordering suggestions by proximity, the rarity of the shared language and the
 
 **Search can quantify the evidence. The artist decides the significance.** Three occurrences in one essay give us three readings of one [authored line](Document_Graph.md#what-earns-a-line). The search ranking can disappear with the query. Only the artist can give the relationship a [strength](#seven-lines).
 
+## The surprisal of the negative cat
+
+The first picture in [*dream*](/docs/?collection=themes&doc=d-20261215-200610-de1598) is a cat. The last picture in [*element*](/docs/?collection=themes&doc=d-20261217-232511-8e8fd6) is its negative. Select *dream + element* in [Themes](/docs/?doc=d-20261215-200610-d8dcea) and both cats disappear. The two essays use different Works.
+
+On 1 January 2027 we found that five documents referred to the positive cat and only *element* referred to the negative. Of the 194 Works in the wider Themes selection, just one had no link from any of the 64 Concepts. How extraordinary that it should be the negative cat.
+
+We had just added the negative cat.
+
+We had already [illustrated the Concepts](../deliveries/Themes_Index.md#illustrating-the-concepts) with all 193 Works in the previous selection. We knew which picture interested us before we chose the questions that made it look exceptional.
+
+In information theory, the *surprisal* of an event with probability `p` is `−log₂(p)` bits. [Yang Xu, *Technical notes on information theory*, §2](https://www.cs.toronto.edu/~yangxu/information-theory-v3.pdf#page=1)
+
+Suppose we draw one of the 194 Works at random, giving each an equal chance. The chance of drawing a Work with no Concept link is 1 in 194. That gives us about **7.6 bits of surprisal**. How surprised was the person who had just put the cat there?
+
+The 7.6 bits describe the outcome of our imaginary draw. Keep that figure out of the [strength of the relationship](#seven-lines).
+
+### Same Series, same Gallery
+
+Try a question we could ask without knowing about the cat. **Which different Works in the wider Themes selection belong to the same Series and share a Gallery?** We found three pairs.
+
+| One Work | Themes | The other Work | Themes |
+|---|---|---|---|
+| [*10,000 (1)*](/docs/?collection=catalogue&doc=00635) | vessel, element | [*10000 (1) - 44-26 - 10 minute extract*](/docs/?collection=catalogue&doc=05250) | fragment, element |
+| [*saturday night*](/docs/?collection=catalogue&doc=00403) | conditions, vessel | [*I bet you look good on the dancefloor*](/docs/?collection=catalogue&doc=00454) | conditions |
+| [*particles 1*](/docs/?collection=catalogue&doc=01491) | dream | [*particles 1 (negative)*](/docs/?collection=catalogue&doc=05456) | element |
+
+Follow each Work to the documents that use it. Read the passages side by side. In *particles* the Series and Gallery contain exactly the same eight Works, so counting both memberships as independent evidence would give us the same answer twice.
+
+**The artist supplies the special knowledge.** The two cats are versions of the same conceptual work and the relationship between them is strong. Opening and closing the six essays with the two cats is a particular use of that relationship. If the essays were rearranged tomorrow, the relationship would survive.
+
+By the time we draw Graph, the artist may have run out of source material and much of the site may have settled into a fixed arrangement. A rule for inspecting the first and last pictures could go on rediscovering the same two cats indefinitely. Leave their position with this edition and their strength with the artist. What would we notice if we looked at the other two pairs?
+
 ## Atomic operations in a compound search
 
 **What if a search returned a small graph?** A word, a passage or a document found by one operation can become the starting point for the next. We could try this with a local text index and the existing links, without embeddings or a local AI model.
@@ -153,6 +185,7 @@ Try ordering suggestions by proximity, the rarity of the shared language and the
 | Search using a discovered identity | Look for the word *vessel* in the 60 Moments. Three contain it, though none of the three uses the *transform* family. |
 | Compare passages | Which of the three shares *empty*, *open* and *space* with the opening of *vessel*? Only [*little clear vessel*](/docs/?collection=moments&doc=d-20260215-000000-da0340). |
 | Follow existing relationships | Which Works illustrate those passages? Follow the image in *little clear vessel* to [the photocopy, Work 00183](/docs/?collection=catalogue&doc=00183). |
+| Compare Works by membership | Find other Works in the [same Series and Gallery](#same-series-same-gallery). Use each Work in turn to find the documents that refer to it. |
 | Find additional shared vocabulary | Follow *love* from *little clear vessel* to [*we are the vessel*](/docs/?collection=moments&doc=d-20260215-000000-c27a38). Try *shelf* in [*the moment collector*](/docs/?collection=moments&doc=d-20260215-000000-f1b2bb) and [*nerve*](/docs/?collection=texts&doc=d-20261127-100053-b77c4f). |
 | Find converging paths | Search Moments independently for *vessel* and for *cellar*. Both routes lead to *the moment collector*. The cellar here is warm. |
 | Introduce chronology | How early does the idea appear? The Moment *little clear vessel* is dated c. 1992, the photocopy c. 1989–98. Both estimates overlap [the writing of *nerve*](/docs/?collection=context&doc=d-20260801-073846-e0a9ec). Which came first remains open. |

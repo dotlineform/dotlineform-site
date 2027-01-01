@@ -431,7 +431,7 @@ export function startDocsViewerRuntime(options) {
     managementDocumentActions: managementDocumentActions,
     projectDocumentSidePane: projectDocumentSidePane,
     mountDocumentExtras: settings.mountDocumentExtras,
-    replaceCatalogueSearch: function (query) { routeWorkflowCommands.replaceCatalogueSearch(query); },
+    replaceCatalogueRoute: function (route) { routeWorkflowCommands.replaceCatalogueRoute(route); },
     openDocument: async function (target, response) {
       var projectionErrors = response && response.record
         ? collectionProvider.commitDocumentChange({ target: target, record: response.record }) : [];

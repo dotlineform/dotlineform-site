@@ -449,6 +449,7 @@ export function createDocsViewerMediaDetailAdapter() {
         collection: cleanString(target.collection), docId: cleanString(target.docId)
       }),
       isCurrentDocument: context.isCurrentDocument,
+      onRelease: context.onRelease,
       relatedWorks: context.relatedWorks,
       presentation: presentation,
       dynamic: true
@@ -993,6 +994,7 @@ export function createDocsViewerMediaDetailAdapter() {
         section.remove();
         state.presentations.delete(presentation);
         if (record.dynamic) state.records.delete(record.id);
+        record.onRelease?.();
       }
     };
     var initial = docsViewerMediaPresentationForTarget(supplied, supplied.target);

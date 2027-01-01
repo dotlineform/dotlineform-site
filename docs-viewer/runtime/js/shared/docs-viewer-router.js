@@ -1,7 +1,24 @@
 import { documentTarget } from "./docs-viewer-document-target.js";
 
-export const CATALOGUE_SEARCH_PARAM = "catalogue-search";
 export const SEARCH_SCOPE_PARAM = "search-scope";
+
+export const CATALOGUE_VIEWS = [
+  { view: "painting", label: "Painting", marker: "brush", galleryId: "362" },
+  { view: "video", label: "Video", marker: "video", galleryId: "363" },
+  { view: "writing", label: "Writing", marker: "square-library", galleryId: "365" },
+  { view: "albums", label: "Albums", marker: "music" }
+];
+
+export function setCatalogueParams(params, { view, query }) {
+  if (view) params.set("catalogue-view", view);
+  else if (query) params.set("catalogue-search", query);
+}
+
+function catalogueRoute(params) {
+  const view = params.get("catalogue-view");
+  if (CATALOGUE_VIEWS.some(shortcut => shortcut.view === view)) return { view };
+  if (params.has("catalogue-search")) return { query: params.get("catalogue-search").trim() };
+}
 
 /** Construct a destination in the active reader route; callers live only in history. */
 export function buildViewerUrl(options) {
@@ -22,7 +39,7 @@ export function buildViewerUrl(options) {
     url.searchParams.set("q", settings.query.trim());
     if (settings.searchScope) url.searchParams.set(SEARCH_SCOPE_PARAM, settings.searchScope);
   }
-  if (settings.catalogueSearch) url.searchParams.set(CATALOGUE_SEARCH_PARAM, settings.catalogueSearch);
+  if (settings.catalogueRoute) setCatalogueParams(url.searchParams, settings.catalogueRoute);
   url.hash = settings.hash || "";
   return url.pathname + url.search + url.hash;
 }
@@ -44,7 +61,7 @@ export function routeFromAnchorHref(href, options) {
     var target = documentTarget({ doc_id: url.searchParams.get("doc"), collection: url.searchParams.get("collection") || "" }, { review: settings.viewerPathname === "/docs-review/" });
     var rawPage = url.searchParams.get("page");
     var page = /^[1-9]\d*$/.test(rawPage || "") ? Number(rawPage) : undefined;
-    return { target: target, hash: url.hash.slice(1), catalogueSearch: url.searchParams.get(CATALOGUE_SEARCH_PARAM),
+    return { target: target, hash: url.hash.slice(1), catalogueRoute: catalogueRoute(url.searchParams),
       page: Number.isSafeInteger(page) ? page : undefined };
   } catch (error) {
     return { error: error.message };

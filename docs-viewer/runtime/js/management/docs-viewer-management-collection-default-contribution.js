@@ -1,5 +1,6 @@
 import { createDocsViewerToolbarIcon } from "../shared/docs-viewer-toolbar-icon.js";
-import { CATALOGUE_SEARCH_PARAM } from "../shared/docs-viewer-router.js";
+import { CATALOGUE_VIEWS, setCatalogueParams } from "../shared/docs-viewer-router.js";
+import { bindActionMenu, positionActionMenu, rowMenuAction } from "./docs-viewer-row-menu.js";
 import { createDocsViewerEditMenuItem } from "./docs-viewer-management-edit-menu.js";
 import { openSaveResults } from "./docs-viewer-saved-searches.js";
 import { isBookMatter } from "./docs-viewer-book-manifest.js";
@@ -691,31 +692,58 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
       });
   }
 
-  function mountCatalogueSearchCopy({ host, before }) {
+  function mountCatalogueLinkCopy({ host, before, catalogueMarker }) {
     var documentRef = host.ownerDocument;
     var button = documentRef.createElement("button");
     button.type = "button";
     button.className = "docsViewer__toolbarIconButton";
-    button.title = "Copy search link";
+    button.title = "Copy Catalogue link";
     button.setAttribute("aria-label", button.title);
-    button.disabled = true;
+    button.setAttribute("aria-haspopup", "menu");
     button.appendChild(createDocsViewerToolbarIcon(documentRef, "docsViewer__icon--search-check"));
+    const menu = documentRef.createElement("div");
+    menu.className = "docsViewer__contextMenu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", button.title);
+    menu.popover = "auto";
+    button.popoverTargetElement = menu;
+    const current = rowMenuAction("search-check", "Current search");
+    const divider = documentRef.createElement("div");
+    divider.className = "docsViewer__contextDivider";
+    divider.setAttribute("role", "separator");
+    menu.append(current, divider);
+    for (const { view, marker, label } of CATALOGUE_VIEWS) {
+      const item = rowMenuAction(catalogueMarker(marker), label);
+      item.dataset.view = view;
+      menu.appendChild(item);
+    }
     host.insertBefore(button, before);
+    button.after(menu);
     var query = "";
-    button.addEventListener("click", async function () {
-      if (!query) return;
-      var params = new URLSearchParams({ doc: options.catalogueSearchHostId, [CATALOGUE_SEARCH_PARAM]: query });
-      var label = query.replace(/\s+/g, " ").replace(/[\\[\]`*_~<>&!]/g, "\\$&");
+    menu.addEventListener("toggle", function (event) {
+      if (event.newState !== "open") return;
+      const bounds = button.getBoundingClientRect();
+      positionActionMenu(menu, bounds.left, bounds.bottom + 6);
+    });
+    bindActionMenu(menu, async function (item) {
+      menu.hidePopover();
+      button.focus({ preventScroll: true });
+      if (!item) return;
+      const params = new URLSearchParams({ doc: options.catalogueHostId });
+      setCatalogueParams(params, { view: item.dataset.view, query });
+      const label = item === current
+        ? "Catalogue search: " + query.replace(/\s+/g, " ").replace(/[\\[\]`*_~<>&!]/g, "\\$&")
+        : item.textContent.trim();
       try {
-        await writeClipboardText(documentRef, "[Catalogue search: " + label + "](?" + params.toString() + ")");
-        options.setStatus("Catalogue search link copied.", false);
+        await writeClipboardText(documentRef, "[" + label + "](?" + params.toString() + ")");
+        options.setStatus("Catalogue link copied.", false);
       } catch (error) {
-        options.setStatus(error.message || "Copy search link failed.", true);
+        options.setStatus(error.message || "Copy Catalogue link failed.", true);
       }
     });
     return { update: function (value) {
       query = value.trim();
-      button.disabled = !query;
+      current.disabled = !query;
     } };
   }
 
@@ -725,7 +753,7 @@ export function createDocsViewerManagementCollectionDefaultContribution(options 
       var snapshot = selectionOwner.snapshot();
       return bookRowSelection ? { ...snapshot, bookDocId: bookRowSelection.capture() } : snapshot;
     },
-    mountCatalogueSearchCopy: options.catalogueSearchHostId ? mountCatalogueSearchCopy : null,
+    mountCatalogueLinkCopy: options.catalogueHostId ? mountCatalogueLinkCopy : null,
     mountSectionNavigation: bookTools?.mountSectionNavigation,
     readManifest: bookTools?.readManifest,
     restoreListState: function (saved) {

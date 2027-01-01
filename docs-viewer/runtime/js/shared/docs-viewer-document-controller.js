@@ -108,7 +108,7 @@ export function initDocsViewerDocumentController(context) {
       });
     } else handleMissingDoc();
   }
-  async function restoreRetained(target, hash, { catalogueSearch, collectionSequence, paneOrigin, focusCatalogueSearch, page } = {}) {
+  async function restoreRetained(target, hash, { catalogueRoute, collectionSequence, paneOrigin, focusCatalogueSearch, page } = {}) {
     var record = retained.get(documentTargetKey(target));
     if (!record) return false;
     record.readingPages?.setPage(page);
@@ -117,9 +117,9 @@ export function initDocsViewerDocumentController(context) {
     if (!await activate(record)) return false;
     // A list owner may resume its last visible state independently of this entry.
     var resumed = false;
-    record.viewOwners.forEach(function (owner) { if (owner.resume) { owner.resume(catalogueSearch, focusCatalogueSearch); resumed = true; } });
+    record.viewOwners.forEach(function (owner) { if (owner.resume) { owner.resume(catalogueRoute, focusCatalogueSearch); resumed = true; } });
     if (hash || record.readingPages) scrollToHash(hash);
-    else if (!resumed || catalogueSearch !== undefined) window.scrollTo(0, 0);
+    else if (!resumed || catalogueRoute?.query !== undefined) window.scrollTo(0, 0);
     return true;
   }
 
@@ -186,7 +186,7 @@ export function initDocsViewerDocumentController(context) {
     }
   }
 
-  function mountDocumentExtras(doc, payload, mountGeneration, { catalogueSearch, focusCatalogueSearch }) {
+  function mountDocumentExtras(doc, payload, mountGeneration, { catalogueRoute, focusCatalogueSearch }) {
     var mountContent = content;
     var mountedRecord = activeRecord;
     var lifetime = mountedRecord.lifetime;
@@ -234,11 +234,11 @@ export function initDocsViewerDocumentController(context) {
         if (activeRecord === mountedRecord) context.publishCollectionReportState(state);
       },
       openDocument: context.openDocument,
-      catalogueSearchRoute: payload.report?.id === "docs_collection" && payload.report.collection === "catalogue" ? {
-        query: catalogueSearch,
+      catalogueRoute: payload.report?.id === "docs_collection" && payload.report.collection === "catalogue" ? {
+        destination: catalogueRoute,
         focusOnEntry: focusCatalogueSearch,
-        replaceQuery: function (query) {
-          if (lifetime.active && activeRecord === mountedRecord) context.replaceCatalogueSearch(query);
+        replace: function (route) {
+          if (lifetime.active && activeRecord === mountedRecord) context.replaceCatalogueRoute(route);
         }
       } : null,
       commitDeletedDocument: context.commitDeletedDocument,

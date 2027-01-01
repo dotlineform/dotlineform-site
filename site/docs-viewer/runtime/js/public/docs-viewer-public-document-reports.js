@@ -25,7 +25,7 @@ export function mountDocsViewerPublicDocumentExtras(context) {
     viewerBaseUrl: settings.viewerBaseUrl,
     collectionProvider: settings.collectionProvider,
     openDocument: settings.openDocument,
-    catalogueSearchRoute: settings.catalogueSearchRoute,
+    catalogueRoute: settings.catalogueRoute,
     managementContext: false,
     managementService: null,
     payload: payload,

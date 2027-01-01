@@ -174,6 +174,8 @@ The September [Document Link Strength](Document_Link_Strength.md#directed-streng
 
 Treat strength as [optional special knowledge](Graph_Observations_And_Search.md#seven-lines). **Seven judgements among 20,000 connections could be a finished piece of work.** The other 19,993 lines can stay exactly as they are.
 
+Consider [the surprisal of the negative cat](Graph_Observations_And_Search.md#the-surprisal-of-the-negative-cat). A search for Works sharing a Series and a Gallery brings the two cats together. The artist can tell us why the line between them matters even if neither picture ever moves again.
+
 Read each arrow from its own starting point. A strength assigned to A → B belongs to that outgoing relationship, however often A mentions B. We can inspect it from B. Following the backlink tells us how A feels. Only the author can give B a line back to A and decide whether to say how strongly B feels.
 
 If both directions have a strength, try drawing both arrows. One could be hot red and the other cold blue. Keep each value readable on selection, including in a drawing without colour. Cold means weak association. Opposition would be a different observation. Averaging the two values would lose the very thing we set out to see.

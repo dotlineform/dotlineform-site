@@ -177,7 +177,7 @@ export function createDocsViewerManagementCollectionContribution(options) {
   return {
     paginationDefault: defaultContribution.paginationDefault,
     captureListState: defaultContribution.captureListState,
-    mountCatalogueSearchCopy: defaultContribution.mountCatalogueSearchCopy,
+    mountCatalogueLinkCopy: defaultContribution.mountCatalogueLinkCopy,
     mountSectionNavigation: defaultContribution.mountSectionNavigation,
     readManifest: defaultContribution.readManifest,
     restoreListState: defaultContribution.restoreListState,

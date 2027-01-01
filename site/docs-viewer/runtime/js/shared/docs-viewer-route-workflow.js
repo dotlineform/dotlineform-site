@@ -1,4 +1,4 @@
-import { buildViewerUrl, CATALOGUE_SEARCH_PARAM, routeFromAnchorHref, SEARCH_SCOPE_PARAM } from "./docs-viewer-router.js";
+import { buildViewerUrl, routeFromAnchorHref, SEARCH_SCOPE_PARAM } from "./docs-viewer-router.js";
 import { documentTarget, documentTargetKey } from "./docs-viewer-document-target.js";
 import { createDocsViewerNavigation } from "./docs-viewer-navigation.js";
 import { collectionNavigationForLink } from "./docs-viewer-collection-navigation.js";
@@ -12,7 +12,7 @@ export function initDocsViewerRouteWorkflow(context) {
   var selected = context.selectedDocument;
   var search = context.searchRecent;
   var displayedHash = "";
-  var displayedCatalogueSearch = "";
+  var displayedCatalogueRoute;
   var initialized = false;
   var pendingDocumentOpen = null;
   var navigation;
@@ -30,9 +30,9 @@ export function initDocsViewerRouteWorkflow(context) {
     });
     return result;
   }
-  function viewerUrl(docId, hash, query, targetOptions = {}, catalogueSearch = "", page) {
+  function viewerUrl(docId, hash, query, targetOptions = {}, catalogueRoute, page) {
     return buildViewerUrl({ docId: docId, collection: targetOptions.collection || "", hash: hash,
-      query: query, searchScope: search.searchScope, catalogueSearch: catalogueSearch, page: page,
+      query: query, searchScope: search.searchScope, catalogueRoute: catalogueRoute, page: page,
       origin: window.location.origin, preservedQueryParams: preservedQueryParams(),
       viewerBaseUrl: currentValue(context.viewerBaseUrl) });
   }
@@ -50,19 +50,15 @@ export function initDocsViewerRouteWorkflow(context) {
     return Boolean(target && !target.collection && currentValue(context.viewerPathname) !== "/docs-review/"
       && target.doc_id === context.collectionConfig("catalogue")?.reportHostDocId);
   }
-  function catalogueSearchFor(target, query) {
-    return typeof query === "string" && isCatalogueHost(target) ? query.trim() : undefined;
-  }
-  function replaceCatalogueSearch(query) {
-    var target = selected.documentTarget;
-    var next = catalogueSearchFor(target, query);
-    if (next === undefined || next === displayedCatalogueSearch) return;
-    displayedCatalogueSearch = next;
-    navigation.replaceUrl(viewerUrl(target.doc_id, displayedHash, search.searchQuery, target, next));
+  function replaceCatalogueRoute(next) {
+    if (!isCatalogueHost(selected.documentTarget)) return;
+    if (next.view === displayedCatalogueRoute?.view && next.query === displayedCatalogueRoute?.query) return;
+    displayedCatalogueRoute = next;
+    replaceDisplayedUrl(search.searchQuery);
   }
   function replaceDisplayedUrl(query) {
     var target = selected.documentTarget;
-    if (target) navigation.replaceUrl(viewerUrl(target.doc_id, displayedHash, query, target, displayedCatalogueSearch, context.readingPageForUrl()));
+    if (target) navigation.replaceUrl(viewerUrl(target.doc_id, displayedHash, query, target, displayedCatalogueRoute, context.readingPageForUrl()));
   }
   function replaceReadingPage() {
     displayedHash = "";
@@ -79,7 +75,7 @@ export function initDocsViewerRouteWorkflow(context) {
     return positions;
   }
   async function capture() {
-    return { document: context.captureDocument(), hash: displayedHash, catalogueSearch: displayedCatalogueSearch,
+    return { document: context.captureDocument(), hash: displayedHash, catalogueRoute: displayedCatalogueRoute,
       indexExpanded: context.indexDisclosure?.isExpanded(),
       positions: capturePositions(), x: window.scrollX, y: window.scrollY,
       focus: context.root.ownerDocument.activeElement,
@@ -88,7 +84,7 @@ export function initDocsViewerRouteWorkflow(context) {
   async function restore(record) {
     if (!record) throw new Error("This navigation entry is unavailable.");
     displayedHash = record.hash;
-    displayedCatalogueSearch = record.catalogueSearch;
+    displayedCatalogueRoute = record.catalogueRoute;
     context.indexDisclosure?.setExpanded(record.indexExpanded);
     context.clearManagementMessageForDocChange(record.document?.record?.target);
     await context.restoreDocument(record.document);
@@ -106,8 +102,8 @@ export function initDocsViewerRouteWorkflow(context) {
     displayedHash = destination.hash || "";
     var target = destination.target;
     var sameTarget = selected.documentTarget && documentTargetKey(selected.documentTarget) === documentTargetKey(target);
-    displayedCatalogueSearch = destination.catalogueSearch ?? (sameTarget ? displayedCatalogueSearch : "");
-    var viewOptions = { catalogueSearch: destination.catalogueSearch, collectionSequence: destination.collectionSequence,
+    displayedCatalogueRoute = destination.catalogueRoute ?? (sameTarget ? displayedCatalogueRoute : undefined);
+    var viewOptions = { catalogueRoute: destination.catalogueRoute, collectionSequence: destination.collectionSequence,
       paneOrigin: destination.paneOrigin, page: destination.page,
       focusCatalogueSearch: !destination.force && !displayedHash && isCatalogueHost(target) };
     context.clearManagementMessageForDocChange(target);
@@ -161,17 +157,17 @@ export function initDocsViewerRouteWorkflow(context) {
     if (pendingDocumentOpen) return pendingDocumentOpen.key === key ? pendingDocumentOpen.promise : Promise.resolve(null);
     var hash = options.hash || "";
     var page = options.page;
-    var catalogueSearch = catalogueSearchFor(target, options.catalogueSearch);
+    var catalogueRoute = isCatalogueHost(target) ? options.catalogueRoute : undefined;
     var sameTarget = selected.documentTarget && documentTargetKey(target) === documentTargetKey(selected.documentTarget);
     if (sameTarget && !options.force) {
       return (async function () {
         if (!await context.confirmDocumentNavigation()) return null;
         await context.prepareDocumentNavigation();
         displayedHash = hash;
-        displayedCatalogueSearch = catalogueSearch ?? displayedCatalogueSearch;
-        if ((!hash || catalogueSearch !== undefined) && selected.displayedPayload && selected.displayedPayload.report
+        displayedCatalogueRoute = catalogueRoute ?? displayedCatalogueRoute;
+        if ((!hash || catalogueRoute !== undefined) && selected.displayedPayload && selected.displayedPayload.report
           && selected.displayedPayload.report.id === "docs_collection") {
-          await context.restoreRetainedDocument(target, hash, { catalogueSearch: catalogueSearch,
+          await context.restoreRetainedDocument(target, hash, { catalogueRoute: catalogueRoute,
             collectionSequence: options.collectionSequence,
             focusCatalogueSearch: !hash && isCatalogueHost(target) });
         } else {
@@ -184,11 +180,11 @@ export function initDocsViewerRouteWorkflow(context) {
         return target;
       })();
     }
-    var promise = navigation.open({ target: target, hash: hash, catalogueSearch: catalogueSearch, page: page,
+    var promise = navigation.open({ target: target, hash: hash, catalogueRoute: catalogueRoute, page: page,
       linkedTitle: options.linkedTitle,
       collectionSequence: options.collectionSequence, paneOrigin: options.paneOrigin,
       force: options.force === true,
-      url: viewerUrl(target.doc_id, hash, search.searchQuery, target, catalogueSearch ?? (sameTarget ? displayedCatalogueSearch : ""), page)
+      url: viewerUrl(target.doc_id, hash, search.searchQuery, target, catalogueRoute ?? (sameTarget ? displayedCatalogueRoute : undefined), page)
     }, {
       replace: options.historyMode === "replace",
       matchesCaller: options.collectionIndex ? function (caller) {
@@ -234,12 +230,12 @@ export function initDocsViewerRouteWorkflow(context) {
       var target = route.target;
       if (!initialized) {
         initialized = true;
-        var catalogueSearch = catalogueSearchFor(target, new URLSearchParams(window.location.search).get(CATALOGUE_SEARCH_PARAM));
+        var catalogueRoute = isCatalogueHost(target) ? route.catalogueRoute : undefined;
         context.syncIndexRoute(currentQuery(), new URLSearchParams(window.location.search).get(SEARCH_SCOPE_PARAM), target);
-        return await navigation.initialize({ target: target, hash: currentHash(), catalogueSearch: catalogueSearch, page: route.page,
-          url: viewerUrl(target.doc_id, currentHash(), currentQuery(), target, catalogueSearch, route.page) });
+        return await navigation.initialize({ target: target, hash: currentHash(), catalogueRoute: catalogueRoute, page: route.page,
+          url: viewerUrl(target.doc_id, currentHash(), currentQuery(), target, catalogueRoute, route.page) });
       }
-      return await loadDoc(target, { hash: currentHash(), page: route.page, historyMode: "replace", force: true });
+      return await loadDoc(target, { hash: currentHash(), catalogueRoute: route.catalogueRoute, page: route.page, historyMode: "replace", force: true });
     } catch (error) { context.handlePayloadError(error); return null; }
   }
   function replaceIndex(payload) {
@@ -313,7 +309,7 @@ export function initDocsViewerRouteWorkflow(context) {
       // Related Links carry document titles. Prose link labels can be arbitrary text.
       const linkedTitle = anchor.hasAttribute("data-docs-related-link")
         ? anchor.getAttribute("aria-label") || anchor.textContent.trim() : undefined;
-      loadDoc(route.target, { hash: route.hash, catalogueSearch: route.catalogueSearch, page: route.page, linkedTitle, ...linkNavigation })
+      loadDoc(route.target, { hash: route.hash, catalogueRoute: route.catalogueRoute, page: route.page, linkedTitle, ...linkNavigation })
         .then(function (target) {
           if (!target) return;
           if (selectedFromIndex) {
@@ -348,7 +344,7 @@ export function initDocsViewerRouteWorkflow(context) {
     context.hideDocPane();
   }
   var commands = { applyCurrentRoute: applyCurrentRoute, loadDoc: loadDoc, loadIndex: loadIndex,
-    resolveDocId: currentDocId, updateIndexHistory: updateIndexHistory, replaceCatalogueSearch: replaceCatalogueSearch,
+    resolveDocId: currentDocId, updateIndexHistory: updateIndexHistory, replaceCatalogueRoute: replaceCatalogueRoute,
     replaceReadingPage: replaceReadingPage,
     viewerUrl: viewerUrl, viewerUrlForDocument: viewerUrlForDocument,
     openPresentation: openPresentation, returnToDocument: returnToDocument,

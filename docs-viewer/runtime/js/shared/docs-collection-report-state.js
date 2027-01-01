@@ -11,7 +11,7 @@ const snapshots = new Map();
  * @param {string} options.hostDocId Immutable ordinary report host identity.
  * @param {function(): boolean} options.isReady Whether current list controls are ready.
  * @param {function(): Object} options.captureControls JSON-safe control snapshot.
- * @param {function(Object): *} options.restoreControls Reconcile saved controls and return any work the report still needs to do.
+ * @param {function(Object): void} options.restoreControls Reconcile saved controls before restoring the reading position.
  * @returns {Object} Capture/restore owner; dispose releases listeners and pending position restoration.
  */
 export function createDocsCollectionReportState(options) {
@@ -80,7 +80,10 @@ export function createDocsCollectionReportState(options) {
 
   function restore() {
     const saved = read();
-    if (saved && options.isReady()) return options.restoreControls(saved.controls);
+    if (!saved || !options.isReady()) return;
+    const { controls, ...position } = saved;
+    options.restoreControls(controls);
+    return position;
   }
 
   function restorePosition(saved = read()) {

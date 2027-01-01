@@ -80,7 +80,7 @@ class _DocumentRefresh:
         if resolved.get("kind") != "viewer":
             return None
         doc_id, collection = resolved["doc_id"], resolved.get("collection", "")
-        if not collection and doc_id == self.catalogue_host_id and "catalogue_search" in resolved:
+        if not collection and doc_id == self.catalogue_host_id and ("catalogue_search" in resolved or "catalogue_view" in resolved):
             return None
         if collection not in self.owners or not is_document_id(doc_id, collection=collection):
             return None

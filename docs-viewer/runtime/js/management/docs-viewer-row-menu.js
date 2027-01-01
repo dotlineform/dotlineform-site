@@ -4,11 +4,18 @@ export function rowMenuAction(icon, label) {
   button.tabIndex = -1;
   button.className = "docsViewer__contextAction";
   button.setAttribute("role", "menuitem");
-  const symbol = document.createElement("span");
-  symbol.className = "docsViewer__listIcon docsViewer__icon--" + icon;
+  const symbol = typeof icon === "string" ? document.createElement("span") : icon;
+  if (typeof icon === "string") symbol.className = "docsViewer__icon--" + icon;
+  symbol.classList.add("docsViewer__listIcon");
   symbol.setAttribute("aria-hidden", "true");
   button.append(symbol, " " + label);
   return button;
+}
+
+export function positionActionMenu(menu, x, y) {
+  menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + "px";
+  menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + "px";
+  menu.querySelector("button:not([hidden]):enabled").focus({ preventScroll: true });
 }
 
 /** Prepare actions for the row under the pointer or keyboard focus, independent of selection.
@@ -40,9 +47,7 @@ export function mountRowMenu(list, rowSelector, menu, prepare) {
     if (row.hasAttribute("aria-haspopup")) row.setAttribute("aria-expanded", "true");
     menu.showPopover();
     document.addEventListener("pointerdown", dismissOutside, true);
-    menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + "px";
-    menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + "px";
-    menu.querySelector("button:not([hidden])").focus({ preventScroll: true });
+    positionActionMenu(menu, x, y);
   }
 
   list.addEventListener("contextmenu", event => open(event, false));
@@ -63,6 +68,11 @@ export function mountRowMenu(list, rowSelector, menu, prepare) {
     restoreFocus.focus({ preventScroll: true });
     if (item) activate(item);
   }
+  bindActionMenu(menu, close);
+  return () => menu.hidePopover();
+}
+
+export function bindActionMenu(menu, close) {
   menu.addEventListener("click", event => {
     const item = event.target.closest("button");
     if (item) close(item);
@@ -75,12 +85,11 @@ export function mountRowMenu(list, rowSelector, menu, prepare) {
       close();
     } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) {
       event.preventDefault();
-      const items = [...menu.querySelectorAll("button:not([hidden])")];
+      const items = [...menu.querySelectorAll("button:not([hidden]):enabled")];
       const step = key === "ArrowUp" ? -1 : 1;
       const next = key === "Home" ? 0 : key === "End" ? items.length - 1
         : (items.indexOf(event.target) + step + items.length) % items.length;
       items[next].focus();
     }
   });
-  return () => menu.hidePopover();
 }
