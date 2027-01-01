@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import html
 import re
-from urllib.parse import quote, unquote_to_bytes
+from urllib.parse import quote, unquote_to_bytes, urlsplit
 
 from docs_document_identity import CATALOGUE_WORK_DOC_ID_PATTERN, IMMUTABLE_DOC_ID_PATTERN
 from docs_workspace_config import COLLECTION_ID_PATTERN
@@ -51,8 +51,22 @@ class ImageToken:
         return IMAGE_PATH.fullmatch(self.media_path).group("media_type")
 
 
+def valid_image_url(value: str) -> bool:
+    """Accept only absolute HTTP(S) links without credentials in authored image tokens."""
+    if re.search(r"[\s\x00-\x1f\x7f-\x9f\ufeff\\]", value):
+        return False
+    try:
+        url = urlsplit(value)
+        return (url.scheme in {"http", "https"} and bool(url.hostname)
+                and url.username is None and url.port != 0)
+    except ValueError:
+        return False
+
+
 def valid_destination(opens: str, work_id: str) -> bool:
     """Self destinations use the short form. Catalogue documents use entry."""
+    if opens.startswith("url:"):
+        return not work_id and valid_image_url(opens[4:])
     parts = opens.split(":")
     if len(parts) == 1:
         return opens in (("work", "entry") if work_id else ("detail", "none"))

@@ -16,7 +16,7 @@ function defaultSubject(kind) {
 function newDraft(kind, subject) {
   return {
     kind, subject, selections: {}, previousDestinations: {}, summary: "", side: "left", body: "", imageSize: "",
-    title: "", targets: {}, fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false
+    title: "", targets: {}, url: "", fillWidth: true, useWorkTitleCaption: true, batchCaptions: true, expanded: false
   };
 }
 
@@ -38,6 +38,11 @@ export function createReferenceDraft({ token, kind, selectedText }, catalogueTar
     } else {
       draft.selections.work = catalogueTarget;
       draft.useWorkTitleCaption = token.useWorkTitleCaption;
+    }
+    if (token.opens.startsWith("url:")) {
+      draft.destination = "url";
+      draft.url = token.opens.slice(4);
+      return draft;
     }
     const parts = token.opens.split(":");
     draft.destination = parts.length === 1 ? parts[0] : { work: "toWork", entry: "toEntry", doc: "toDoc", gallery: "toGallery" }[parts[0]];
@@ -84,7 +89,7 @@ export function destinations({ subject, kind, selections, savedPair }) {
     const choices = [["detail", "Image detail"], ["none", "No link"]];
     if (!(selections.image?.length > 1)) choices.push(
       ["toWork", "Work in Media View"], ["toEntry", "Work’s Catalogue document"],
-      ["toGallery", "Gallery in Media View"], ["toDoc", "Document"]
+      ["toGallery", "Gallery in Media View"], ["toDoc", "Document"], ["url", "External URL"]
     );
     return choices;
   }
@@ -181,6 +186,7 @@ function imageLayout(draft) {
   } else if (destination === "toWork" || destination === "toEntry") {
     opens = (destination === "toWork" ? "work:" : "entry:") + targets.work.targetId;
   } else if (destination === "toGallery") opens = "gallery:" + targets.gallery.targetId;
+  else if (destination === "url") opens = "url:" + draft.url.trim();
   return {
     title: draft.title, summary, placement: side !== "full" && body ? body + "-" + side : side,
     imageSize, fillWidth: imageSize !== "thumbnail" && draft.fillWidth,

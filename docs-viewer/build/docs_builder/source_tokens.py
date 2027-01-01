@@ -237,9 +237,11 @@ def render_image_reference(
     picture = f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(image.alt, quote=True)}"{detail_attr}{image_attrs}>'
     attrs = ""
     if target:
-        control = f'class="docsViewer__mediaImageLink docsViewerFigure__imageLink" aria-label="Open {html.escape(label)}"'
-        if target["kind"] == "document":
-            href = document_href(DocumentTarget(target["collection"], target["id"]))
+        control = 'class="docsViewer__mediaImageLink docsViewerFigure__imageLink"'
+        if target["kind"] != "url":
+            control += f' aria-label="Open {html.escape(label)}"'
+        if target["kind"] in ("document", "url"):
+            href = target["href"] if target["kind"] == "url" else document_href(DocumentTarget(target["collection"], target["id"]))
             picture = f'<a data-docs-image-link="true" {control} href="{html.escape(href)}">{picture}</a>'
         else:
             attrs = (f' data-docs-content-detail="media" data-docs-media-kind="{target["kind"]}"'
@@ -280,7 +282,9 @@ class SourceTokensMixin:
         review = self.config.stage == "review"
         if review and image.work_id:
             return image_text_only(image)
-        if not review and image.opens not in ("detail", "none"):
+        if not review and image.opens.startswith("url:"):
+            target = {"kind": "url", "href": image.opens[4:]}
+        elif not review and image.opens not in ("detail", "none"):
             destination = token.document_target
             if destination:
                 target = {"kind": "document", "collection": destination.collection, "id": destination.doc_id}
@@ -299,7 +303,7 @@ class SourceTokensMixin:
                 if destination.collection == "catalogue" and target["kind"] == "document":
                     label = "Catalogue entry for " + label
         if not image.work_id:
-            if target and (target["kind"] != "document" or target["collection"] == "catalogue"):
+            if target and (target["kind"].startswith("catalogue-") or target.get("collection") == "catalogue"):
                 # The Doc picture is already in the HTML. Export and Projects need only its target.
                 self.catalogue_references.append({"presentation": "destination", "target": target})
             src, attrs = self.document_image_source(image)

@@ -124,10 +124,13 @@ Consecutive images with **Wrap around image** on the same side share a row in so
 
 ```text
 [[image:docs/img/example.jpg|alt=Evening%20light&placement=full&fill_width=true&opens=detail]]
+[[image:docs/img/real-museums.webp|alt=Wall%20quotation%20by%20Orhan%20Pamuk&placement=full&fill_width=true&opens=url%3Ahttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FOrhan_Pamuk]]
 [[image:docs/collections/context/img/d-20261212-182453-acad09/doll-components-08.webp|alt=Green%20rectangle&title=forest&caption=detail%20from%20forest&placement=column-left&fill_width=true&image_size=third&opens=work%3A00392]]
 ```
 
 Choose an existing picture from the Image Catalogue. Keep [Image detail](Document_Image_Detail.md) to enlarge it, or choose **No link** to keep it static. To show a crop and reveal the whole artwork, choose **Work in Media View**. Choose **Work’s Catalogue document** for its entry. A screenshot can open the corresponding **Gallery in Media View**. For a **Document**, use a page that opens with the picture so readers can recognise where they have arrived.
+
+For one Doc image, **External URL** accepts a complete HTTP or HTTPS address without credentials. Paste the address as it appears in the browser. The editor encodes the entire `url:` destination as one `opens` value, preserving any query string and fragment. The picture opens an ordinary link in the current tab. Its alt text supplies the link name and the reader adds the [external link cue](Reader_Discovery_And_Return.md#reader-discovery-and-return). The URL creates no document or Catalogue association. Standalone Review keeps the picture without the link.
 
 Keep the registered `img` or `svg` path with literal slash separators and an independent alt description. The [shared fields](#shared-image-fields) record the layout and destination. **Thumb** separately assigns [document thumbnails](Media_And_Asset_Handling.md#assigned-document-thumbnails).
 
@@ -139,6 +142,7 @@ Keep the registered `img` or `svg` path with literal slash separators and an ind
 | Gallery in Media View | `gallery:059` followed by the separate `gallery_label` field | — |
 | Ordinary document | `doc:d-20260426-164043-e14f49` | Same |
 | Collection document | `doc:context:d-20260801-212422-df11f3` | Same |
+| External URL | `url:https://en.wikipedia.org/wiki/Orhan_Pamuk` | — |
 
 ## Source editing
 

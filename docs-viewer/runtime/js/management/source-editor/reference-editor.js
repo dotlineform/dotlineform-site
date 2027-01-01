@@ -90,7 +90,10 @@ function editorFields(draft) {
   const target = draft.targets[picker];
   const targetName = selectionText(picker, target);
   const search = { work: "Search Works…", gallery: "Search Galleries…", document: "Search documents…" };
-  const pick = picker && selection ? `<div class="docsViewerReference__selection">
+  const pick = destination === "url" ? `<label class="docsViewerReference__line"><span>URL</span>
+    <input class="docsViewer__fieldInput" type="url" name="url" autocomplete="off" spellcheck="false"
+      placeholder="https://…" value="${escapeHtml(draft.url)}"></label>`
+    : picker && selection ? `<div class="docsViewerReference__selection">
     ${target ? `<strong>${escapeHtml(targetName)}</strong>` : ""}
     <button class="docsViewer__actionButton docsViewer__actionButton--defaultWidth" type="button" data-role="choose-destination">
       ${target ? "Change…" : search[picker]}</button></div>` : "";
@@ -135,7 +138,8 @@ function editDraft(root, adapter, action, draft, returning) {
         const selection = draft.selections[draft.subject];
         const needsLabel = draft.kind === "inline" || (draft.kind === "related" && draft.subject !== "document");
         const picker = destinationPicker(draft);
-        primary.disabled = !selection || (picker && !draft.targets[picker]) || !draft.destination || (needsLabel && !referenceLabel(draft).trim());
+        primary.disabled = !selection || (picker && !draft.targets[picker]) || !draft.destination
+          || (draft.destination === "url" && !draft.url.trim()) || (needsLabel && !referenceLabel(draft).trim());
         if (!token) primary.textContent = draft.subject === "image" && selection?.length > 1 ? `Insert ${selection.length} images` : "Insert";
       }
       function rememberExpansion() {
@@ -178,7 +182,10 @@ function editDraft(root, adapter, action, draft, returning) {
       }
       const source = referenceSource(draft, action);
       if (!source) {
-        api.setStatus("Check the image or link fields before applying.");
+        const url = api.host.querySelector('[name="url"]');
+        url?.focus();
+        api.setStatus(url ? "Enter a full http:// or https:// address without a username or password."
+          : "Check the image or link fields before applying.");
         return false;
       }
       if (!adapter.replaceCapturedRange(capture, source)) {

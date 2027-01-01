@@ -73,6 +73,8 @@ Right-click a row or focus it and press **Shift+F10**. Under **Collection**, cho
 
 In Source, choose **Insert image → Doc image**. Select the picture and set its layout, caption and alt text. Choose **Image detail** to let readers open the largest prepared version from this occurrence. Choose **Insert**, then save the document.
 
+To make the picture open a website, choose **External URL** under **What does it link to?** and paste the full address starting with `https://` or `http://`. This choice is available for a single Doc image. For a picture already on the page, place the caret inside its token and choose **Edit image**.
+
 **Used in** links to saved documents. A new insertion appears there when you save. You can use the same image in several documents, each with its own caption and layout.
 
 ## Delete

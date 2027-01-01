@@ -38,8 +38,8 @@ export function applyDocumentImageTheme(image, theme) {
   image.setAttribute("src", image.dataset.docsThemeSrc + "?theme=" + theme + "#" + theme);
 }
 
-function markExternalTextLink(link, href, ownerDocument) {
-  if (!/^(?:https?:)?\/\//i.test(href.trim()) || !link.textContent.trim()) return;
+function markExternalLink(link, href, ownerDocument) {
+  if (!/^(?:https?:)?\/\//i.test(href.trim()) || !(link.textContent.trim() || link.hasAttribute("data-docs-image-link"))) return;
   var url = URL.parse(href, ownerDocument.baseURI);
   if (!url || url.hostname === ownerDocument.location.hostname || /(^|\.)dotlineform\.com\.?$/.test(url.hostname)) return;
   var cue = ownerDocument.createElement("span");
@@ -101,7 +101,7 @@ export function mountDocsContentHtml(node, htmlText, options) {
         var route = new URL(value, new URL(viewerBaseUrl, node.ownerDocument.baseURI));
         element.setAttribute(attribute, route.href);
       } else if (attribute === "href" && element.tagName === "A") {
-        markExternalTextLink(element, value, node.ownerDocument);
+        markExternalLink(element, value, node.ownerDocument);
       }
     });
   });

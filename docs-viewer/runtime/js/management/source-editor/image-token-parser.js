@@ -3,8 +3,16 @@ import { IMAGE_PLACEMENTS, validImageSize } from "./image-placement.js";
 const workId = /^[0-9]{5}$/;
 const galleryId = /^(?:[0-9]{3}|[1-9][0-9]{3,})$/;
 
+/** A single Doc image may open an absolute web address without credentials. */
+function validImageUrl(value) {
+  if (!/^https?:\/\/[^/?#@]+(?:[/?#]|$)/i.test(value) || /[\s\\\p{Cc}]/u.test(value)) return false;
+  const url = URL.parse(value);
+  return url !== null && url.port !== "0";
+}
+
 function validDestination(opens, pictured) {
   if (typeof opens !== "string") return false;
+  if (opens.startsWith("url:")) return !pictured && validImageUrl(opens.slice(4));
   const parts = opens.split(":");
   if (parts.length === 1) return (pictured ? ["work", "entry"] : ["detail", "none"]).includes(opens);
   const kind = parts[0], id = parts.at(-1);
