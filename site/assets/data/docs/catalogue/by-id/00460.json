@@ -33,7 +33,7 @@
         "alt": "molecules",
         "width_px": 9000,
         "height_px": 9000,
-        "version": 1,
+        "version": 2,
         "default": "00460-primary-800.webp",
         "candidates": [
           {
