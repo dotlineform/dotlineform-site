@@ -71,6 +71,8 @@ Try selecting the curve from *unseen* to *dream* and revealing the walk it stand
 
 Now compare the 81 fragment connections with the [routes through shared Works](#how-far-can-we-go-through-the-pictures). In the first drawing, *intuition* is on the shortest route between *beauty* and *noise*. In the second, its picture gives us no way out. Changing the question changes the drawing even when the writing stays exactly as it was.
 
+[Kylie, Beauty and Noise](Kylie_Beauty_And_Noise.md) turns the drawing round. Put one photograph between the two words and follow six Works out to the six Themes. How did the picture that opens *nerve* find its way into *code*?
+
 ## Three starting points
 
 These sketches describe Working on **13 December 2026**. Keep their original counts and examples as a record of what prompted the proposal. The writing and the way passages contribute associations have both changed since then.
@@ -166,6 +168,16 @@ These are alternatives to try. On 13 December the draft named Gallery `084` alon
 
 The [primary Work proposal](Concept_And_Context_Gallery_Coverage.md#a-primary-work-for-a-gallery) compares an insertion suggestion with a live route through the Gallery. Decide which should change when a Gallery is edited before assigning any derived links to the document graph.
 
+### How does it feel in the other direction?
+
+The September [Document Link Strength](Document_Link_Strength.md#directed-strength) proposal put it rather well. “The documents can have different feelings for each other.”
+
+Treat strength as [optional special knowledge](Graph_Observations_And_Search.md#seven-lines). **Seven judgements among 20,000 connections could be a finished piece of work.** The other 19,993 lines can stay exactly as they are.
+
+Read each arrow from its own starting point. A strength assigned to A → B belongs to that outgoing relationship, however often A mentions B. We can inspect it from B. Following the backlink tells us how A feels. Only the author can give B a line back to A and decide whether to say how strongly B feels.
+
+If both directions have a strength, try drawing both arrows. One could be hot red and the other cold blue. Keep each value readable on selection, including in a drawing without colour. Cold means weak association. Opposition would be a different observation. Averaging the two values would lose the very thing we set out to see.
+
 ## Concept discovery
 
 In the opening sentence of [*doll components*](/docs/?collection=context&doc=d-20261212-182453-acad09), the work was compiled “to reflect the associations I felt”. Linking [*reflect*](/docs/?collection=concepts&doc=d-20261129-111733-93d6eb) while testing the Concept picker led to the idea that we might all be participating in something unreal. How many other ordinary words in the writing might open up a second reading?
@@ -175,7 +187,9 @@ There are two ways we could explore this later.
 - **Across the writing.** Look for the names of the 64 Concepts in the prose of all documents. For each Concept, count occurrences and distinct documents. Which documents mention it without linking to it? Which link to it without ever using the word?
 - **In Source.** On request, highlight matches in the current draft and step through them in context. Try this first with *doll components*. Where a match suggests a connection worth following, use [Insert Concept link → Selected text](../reference/Source_Editing.md#concept-links) to keep the writer’s words. Leave the others alone.
 
-The scan would suggest passages to reread. Only a link the author chooses would add a line to the graph.
+The scan would suggest passages to reread. The author could choose to add a link to the writing or keep an observation in Graph alone.
+
+[Graph Observations and Search](Graph_Observations_And_Search.md) follows a sentence in *code* through ten pictures to a recollection about 3,800 photographs. What can a local search find in unpublished material? What do we want to keep when we clear the search?
 
 ## Sources and limits
 
@@ -198,6 +212,6 @@ Mermaid was tried, and D2 and D3 have been discussed. A bespoke graph is attract
 
 Should the arrangement settle, or remain in almost imperceptible motion? Could adding one link disturb the whole drawing? What would an asymmetric attraction look like? Could quantum randomness influence an initial arrangement, or the hexagrams affect how the drawing behaves? How much movement can a reader tolerate before losing a place they recognise?
 
-[Document Link Strength](Document_Link_Strength.md) remains independent. If explored, preserve separately authored strengths in opposite directions. Frequency, strength, editorial selection and Palace colour have different meanings. None needs to determine the first layout.
+What if *reduce and return* moved towards *nerve forms* whilst *nerve forms* continued on its way? Try changing the attraction in one drawing whilst leaving the [authored strengths](#how-does-it-feel-in-the-other-direction) untouched. The [fading of a star](Document_Graph_Model.md#intensity) records how recently we visited it. Frequency, editorial selection and Palace colour have their own meanings too. The first layout can work without a single assigned strength.
 
 The purpose of making all the connections available is to let someone find enough of them to become interested. One measure of success would be setting out to find a Work and coming back with a reason to write another document.

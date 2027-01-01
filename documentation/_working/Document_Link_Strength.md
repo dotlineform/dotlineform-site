@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260913-152727-aa33b5
 title: Document Link Strength
 added_date: "2026-09-13 15:27:27"
-last_updated: "2026-11-18"
+last_updated: "2027-01-01"
 summary: Save and show an authored numeric strength on each outgoing document link, with independent reciprocal values and a cold-to-hot scale for pills and future directed-link visualisation.
 ui_status: proposed
 parent_id: d-20260902-102745-8379ea
@@ -15,6 +15,8 @@ parent_id: d-20260902-102745-8379ea
 Record how strongly one document is associated with another. The former Studio tags supported numeric weights on tag assignments; the new model places that meaning on an outgoing document-to-document connection. Strength belongs to the source document's relationship to the target. The same concept may therefore have different strengths in relation to different documents.
 
 This idea was captured on 2026-09-13. Outgoing ownership and independent reciprocal strengths are agreed. The numeric scale, authoring persistence mechanics and detailed presentation remain to be designed. There is no implementation or delivery plan yet.
+
+**1 January 2027.** The idea came round again in [Document Graph](Document_Graph.md#how-does-it-feel-in-the-other-direction). [Seven lines](Graph_Observations_And_Search.md#seven-lines) asks what we could learn from the few connections the artist chose to assess. Graph can explore that question independently of the editor and Info panel proposals below.
 
 ## Directed Strength
 
