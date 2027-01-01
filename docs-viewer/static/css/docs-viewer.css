@@ -2068,11 +2068,17 @@ body.docs-viewer-service{
 .docsViewer__content .docsViewerFigure__picture,
 .docsViewer__content .docsViewerFigure__picture :is(img, .docsViewerFigure__imageLink){
   display: block;
-  width: 100%;
   max-width: 100%;
   min-width: 0;
   height: auto;
   margin: 0;
+}
+
+/* Keep the original width attribute for natural sizing before responsive image selection. */
+.docsViewer__content .docsViewerFigure__picture,
+.docsViewer__content .docsViewerFigure__picture .docsViewerFigure__imageLink,
+.docsViewer__content .docsViewerFigure__picture img:not(.docsViewerFigure--natural-width img[width]){
+  width: 100%;
 }
 
 .docsViewerFigure__imageLink > img[data-docs-image-detail]{

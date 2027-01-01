@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2026-12-31"
+last_updated: "2027-01-01"
 summary: Document links, Concept tiles, Catalogue references and images in Source and the reader.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -89,6 +89,8 @@ Section 3 starts with **This Work in Media View** (`opens=work`). Choose **This 
 After the picture identity and pipe, start with `alt` for a Doc image or `use_work_title_caption` for a Work. Write optional `title`, `caption` and `summary` in that order, then `placement`, `fill_width`, optional `image_size` and the required `opens`. Omit blank optional text. Use canonical UTF-8 percent encoding with uppercase escapes in field values, including `%3A` for a colon. A Doc image opening a Gallery also carries its selected `gallery_label` after `opens`. [Source writer](../../docs-viewer/runtime/js/management/source-editor/image-token-parser.js) · [Build grammar](../../docs-viewer/services/docs_image_tokens.py)
 
 Use **50%** (default), **33%** (`image_size=third`) or **Thumbnail** (`image_size=thumbnail`) on either side. Full and half width omit `image_size`. A thumbnail uses `fill_width=false` and hides **Fill available width**. It normally displays at 96 CSS pixels. Changing sides preserves width and body text mode.
+
+**Fill available width** enlarges a small image to fill the space allocated by the layout. Leave it unticked to keep a smaller image at its original width. Larger images shrink to fit in either case.
 
 The caption sits directly under the picture in small italic type at regular weight. Only the picture opens the destination. The optional title uses semibold body text before the summary. It leaves the document outline and paragraph grouping intact. An ordinary heading still ends a column.
 
