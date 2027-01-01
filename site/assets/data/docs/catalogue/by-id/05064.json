@@ -3,7 +3,7 @@
   "title": "mm negative future",
   "added_date": "2026-10-23 23:32:06",
   "last_updated": "2026-10-23 23:32:06",
-  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-169780\" title=\"memory\" aria-label=\"memory\">Mm</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-12c5ee\" title=\"transform\" aria-label=\"transform\">Tf</a></li>\n</ul></section>\n",
+  "content_html": "<div data-docs-catalogue-ref=\"c1\"></div>\n<section data-docs-related-links=\"true\"><h2>context</h2>\n<ul class=\"docsViewer__relatedLinksWithTiles\">\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20261128-000355-4e215f\" title=\"ghost\" aria-label=\"ghost\">Gh</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-169780\" title=\"memory\" aria-label=\"memory\">Mm</a></li>\n<li><a class=\"docsViewer__titleSymbol\" data-docs-related-link=\"true\" href=\"?collection=concepts&amp;doc=d-20260727-225608-12c5ee\" title=\"transform\" aria-label=\"transform\">Tf</a></li>\n</ul></section>\n",
   "catalogue": {
     "schema": "docs_catalogue_presentation_v2",
     "references": [

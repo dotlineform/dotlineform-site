@@ -51,13 +51,7 @@
         ]
       },
       "full_image": "01633-primary-1600.webp",
-      "galleries": [
-        {
-          "id": "382",
-          "label": "body form",
-          "relation": "direct"
-        }
-      ]
+      "galleries": []
     }
   }
 }

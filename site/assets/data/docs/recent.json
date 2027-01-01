@@ -1,7 +1,7 @@
 {
   "schema": "docs_recent_v3",
   "limit": 20,
-  "generated_at": "2026-12-31T18:06:08Z",
+  "generated_at": "2027-01-01T12:22:25Z",
   "docs": [
     {
       "doc_id": "d-20261230-123754-ba0f86",
@@ -68,6 +68,12 @@
       "collection_title": "Themes"
     },
     {
+      "kind": "catalogue-work",
+      "id": "05451",
+      "title": "100 grasping hands",
+      "timestamp": "2026-12-14"
+    },
+    {
       "kind": "catalogue-gallery",
       "id": "386",
       "title": "a lovely residue",
@@ -98,12 +104,6 @@
       "id": "385",
       "title": "lipseyes",
       "timestamp": "2026-12-12"
-    },
-    {
-      "kind": "catalogue-gallery",
-      "id": "382",
-      "title": "body form",
-      "timestamp": "2026-12-10"
     },
     {
       "kind": "catalogue-gallery",

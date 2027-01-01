@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-20eb6339ffbd0672fd4b9ae5bcf6b2a1",
-    "generated_at_utc": "2026-12-30T23:07:29Z",
+    "version": "blake2b-5d0100d3458fd1a53927882ad8a96e09",
+    "generated_at_utc": "2027-01-01T19:06:32Z",
     "count": 64
   },
   "fields": [
@@ -16,8 +16,8 @@
     {
       "id": "d-20260624-204534-ecfc12",
       "title": "nerve",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -25,8 +25,8 @@
     {
       "id": "d-20260727-225608-0d540d",
       "title": "clarity",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -34,8 +34,8 @@
     {
       "id": "d-20260727-225608-0d87ce",
       "title": "body",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -43,8 +43,8 @@
     {
       "id": "d-20260727-225608-124217",
       "title": "surface",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -52,8 +52,8 @@
     {
       "id": "d-20260727-225608-12c5ee",
       "title": "transform",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -61,8 +61,8 @@
     {
       "id": "d-20260727-225608-169780",
       "title": "memory",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -70,8 +70,8 @@
     {
       "id": "d-20260727-225608-2dd29d",
       "title": "space",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -79,8 +79,8 @@
     {
       "id": "d-20260727-225608-31a370",
       "title": "curve",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -88,8 +88,8 @@
     {
       "id": "d-20260727-225608-3bf2bc",
       "title": "fragment",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -97,8 +97,8 @@
     {
       "id": "d-20260727-225608-43e86d",
       "title": "symbol",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -106,8 +106,8 @@
     {
       "id": "d-20260727-225608-51df31",
       "title": "nature",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -115,8 +115,8 @@
     {
       "id": "d-20260727-225608-520788",
       "title": "unknown",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -124,8 +124,8 @@
     {
       "id": "d-20260727-225608-55e44d",
       "title": "emergence",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -133,8 +133,8 @@
     {
       "id": "d-20260727-225608-579c27",
       "title": "absence",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -142,8 +142,8 @@
     {
       "id": "d-20260727-225608-708a9e",
       "title": "repetition",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -151,8 +151,8 @@
     {
       "id": "d-20260727-225608-723889",
       "title": "grid",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -160,8 +160,8 @@
     {
       "id": "d-20260727-225608-7893a2",
       "title": "trace",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -169,8 +169,8 @@
     {
       "id": "d-20260727-225608-85a70e",
       "title": "line",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -178,8 +178,8 @@
     {
       "id": "d-20260727-225608-8be4b8",
       "title": "map",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -187,8 +187,8 @@
     {
       "id": "d-20260727-225608-8d753d",
       "title": "chance",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -196,8 +196,8 @@
     {
       "id": "d-20260727-225608-ba99c7",
       "title": "gesture",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -205,8 +205,8 @@
     {
       "id": "d-20260727-225608-c11b96",
       "title": "signal",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -214,8 +214,8 @@
     {
       "id": "d-20260727-225608-c844db",
       "title": "certainty",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -223,8 +223,8 @@
     {
       "id": "d-20260727-225608-c913bf",
       "title": "field",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -232,8 +232,8 @@
     {
       "id": "d-20260727-225608-cbb3d7",
       "title": "boundary",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -241,8 +241,8 @@
     {
       "id": "d-20260727-225608-ecb7a9",
       "title": "cell",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -250,8 +250,8 @@
     {
       "id": "d-20260727-225608-f3f980",
       "title": "form",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -259,8 +259,8 @@
     {
       "id": "d-20260727-225608-f5791d",
       "title": "rule",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -268,8 +268,8 @@
     {
       "id": "d-20260727-225608-f9d97a",
       "title": "frame",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -277,8 +277,8 @@
     {
       "id": "d-20261128-000355-0197c3",
       "title": "dream",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -286,8 +286,8 @@
     {
       "id": "d-20261128-000355-19fbf0",
       "title": "moment",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -295,8 +295,8 @@
     {
       "id": "d-20261128-000355-232e45",
       "title": "silence",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -304,8 +304,8 @@
     {
       "id": "d-20261128-000355-3926cd",
       "title": "place",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -313,8 +313,8 @@
     {
       "id": "d-20261128-000355-3e656f",
       "title": "balance",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -322,8 +322,8 @@
     {
       "id": "d-20261128-000355-4e215f",
       "title": "ghost",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -331,8 +331,8 @@
     {
       "id": "d-20261128-000355-4ed4ae",
       "title": "time",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -340,8 +340,8 @@
     {
       "id": "d-20261128-000355-70e623",
       "title": "composite",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -349,8 +349,8 @@
     {
       "id": "d-20261128-000355-c1544e",
       "title": "catalyst",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -358,8 +358,8 @@
     {
       "id": "d-20261128-000355-cfb1e3",
       "title": "model",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -367,8 +367,8 @@
     {
       "id": "d-20261128-000355-d571fe",
       "title": "vessel",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -376,8 +376,8 @@
     {
       "id": "d-20261128-234848-86b804",
       "title": "particle",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -385,8 +385,8 @@
     {
       "id": "d-20261129-111733-0374b9",
       "title": "harmony",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -394,8 +394,8 @@
     {
       "id": "d-20261129-111733-0c16df",
       "title": "dot",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -403,8 +403,8 @@
     {
       "id": "d-20261129-111733-186e27",
       "title": "element",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -412,8 +412,8 @@
     {
       "id": "d-20261129-111733-1d46ee",
       "title": "dissection",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -421,8 +421,8 @@
     {
       "id": "d-20261129-111733-2065ec",
       "title": "entangle",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -430,8 +430,8 @@
     {
       "id": "d-20261129-111733-298290",
       "title": "noise",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -439,8 +439,8 @@
     {
       "id": "d-20261129-111733-2e1535",
       "title": "bird",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -448,8 +448,8 @@
     {
       "id": "d-20261129-111733-354b22",
       "title": "feeling",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -457,8 +457,8 @@
     {
       "id": "d-20261129-111733-3cfeb0",
       "title": "residue",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -466,8 +466,8 @@
     {
       "id": "d-20261129-111733-451669",
       "title": "beauty",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -475,8 +475,8 @@
     {
       "id": "d-20261129-111733-4864c2",
       "title": "origin",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -484,8 +484,8 @@
     {
       "id": "d-20261129-111733-621259",
       "title": "conditions",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -493,8 +493,8 @@
     {
       "id": "d-20261129-111733-6a56d5",
       "title": "unseen",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -502,8 +502,8 @@
     {
       "id": "d-20261129-111733-7e802e",
       "title": "waiting",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -511,8 +511,8 @@
     {
       "id": "d-20261129-111733-7f5858",
       "title": "sleep",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -520,8 +520,8 @@
     {
       "id": "d-20261129-111733-8ec968",
       "title": "intuition",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -529,8 +529,8 @@
     {
       "id": "d-20261129-111733-93d6eb",
       "title": "reflect",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -538,8 +538,8 @@
     {
       "id": "d-20261129-111733-93d968",
       "title": "question",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -547,8 +547,8 @@
     {
       "id": "d-20261129-111733-9c61ee",
       "title": "structure",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -556,8 +556,8 @@
     {
       "id": "d-20261129-111733-af73af",
       "title": "code",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -565,8 +565,8 @@
     {
       "id": "d-20261129-111733-b2983d",
       "title": "freedom",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -574,8 +574,8 @@
     {
       "id": "d-20261129-111733-e40146",
       "title": "light",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -583,8 +583,8 @@
     {
       "id": "d-20261129-111733-e40a80",
       "title": "purify",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Concepts",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Concepts",
       "collection": "concepts",
       "report_doc_id": "d-20260624-213316-478639",
       "collection_title": "Concepts"
@@ -605,7 +605,6 @@
         14,
         18,
         34,
-        39,
         41,
         60,
         61
@@ -713,11 +712,6 @@
     "access": {
       "body": [
         14
-      ]
-    },
-    "accessible": {
-      "body": [
-        31
       ]
     },
     "accord": {
@@ -913,7 +907,6 @@
         43,
         52,
         53,
-        58,
         63
       ]
     },
@@ -1141,7 +1134,6 @@
       "body": [
         2,
         14,
-        17,
         20,
         32,
         38,
@@ -1201,7 +1193,6 @@
         11,
         16,
         20,
-        31,
         32,
         37,
         58,
@@ -1234,7 +1225,6 @@
     "anything": {
       "body": [
         0,
-        42,
         45
       ]
     },
@@ -1416,11 +1406,6 @@
         54
       ]
     },
-    "arrow": {
-      "body": [
-        0
-      ]
-    },
     "arrows": {
       "body": [
         0
@@ -1571,11 +1556,6 @@
         50
       ]
     },
-    "axioms": {
-      "body": [
-        11
-      ]
-    },
     "back": {
       "body": [
         3,
@@ -1586,7 +1566,6 @@
         24,
         25,
         29,
-        31,
         33,
         38,
         43,
@@ -1767,7 +1746,6 @@
         31,
         32,
         40,
-        42,
         43,
         45,
         46,
@@ -1929,7 +1907,6 @@
         4,
         6,
         14,
-        20,
         22,
         24,
         25,
@@ -2166,8 +2143,12 @@
     },
     "brought": {
       "body": [
-        41,
-        53
+        41
+      ]
+    },
+    "buddha": {
+      "body": [
+        0
       ]
     },
     "building": {
@@ -2203,6 +2184,7 @@
         12,
         14,
         16,
+        17,
         19,
         20,
         22,
@@ -2344,11 +2326,6 @@
         20
       ]
     },
-    "caption": {
-      "body": [
-        31
-      ]
-    },
     "capture": {
       "body": [
         61
@@ -2356,7 +2333,6 @@
     },
     "care": {
       "body": [
-        20,
         49,
         52,
         58
@@ -2390,8 +2366,6 @@
         5,
         9,
         19,
-        20,
-        21,
         34,
         35,
         51,
@@ -2550,7 +2524,6 @@
         49,
         50,
         51,
-        58,
         59,
         61,
         62,
@@ -2675,8 +2648,7 @@
       "body": [
         1,
         19,
-        28,
-        53
+        28
       ]
     },
     "city": {
@@ -2989,12 +2961,6 @@
         27
       ]
     },
-    "components": {
-      "body": [
-        9,
-        22
-      ]
-    },
     "composed": {
       "body": [
         3
@@ -3005,7 +2971,6 @@
         36
       ],
       "body": [
-        9,
         34,
         36
       ]
@@ -3223,11 +3188,6 @@
         50
       ]
     },
-    "consulting": {
-      "body": [
-        53
-      ]
-    },
     "contact": {
       "body": [
         0,
@@ -3235,11 +3195,6 @@
         53,
         55,
         62
-      ]
-    },
-    "container": {
-      "body": [
-        39
       ]
     },
     "containment": {
@@ -3459,11 +3414,6 @@
     "creation": {
       "body": [
         51
-      ]
-    },
-    "creatures": {
-      "body": [
-        11
       ]
     },
     "crests": {
@@ -3758,8 +3708,6 @@
         38,
         44,
         45,
-        53,
-        54,
         56,
         61
       ]
@@ -3912,7 +3860,6 @@
       "body": [
         14,
         16,
-        20,
         24,
         25,
         36
@@ -3932,7 +3879,6 @@
         22,
         34,
         41,
-        53,
         54,
         58
       ]
@@ -3951,7 +3897,6 @@
     "difficult": {
       "body": [
         4,
-        31,
         36,
         46
       ]
@@ -4028,16 +3973,6 @@
         63
       ]
     },
-    "disclose": {
-      "body": [
-        53
-      ]
-    },
-    "discourse": {
-      "body": [
-        0
-      ]
-    },
     "discover": {
       "body": [
         60
@@ -4052,11 +3987,6 @@
     "disposal": {
       "body": [
         34
-      ]
-    },
-    "disproved": {
-      "body": [
-        11
       ]
     },
     "dispute": {
@@ -4111,8 +4041,7 @@
       "body": [
         13,
         42,
-        51,
-        53
+        51
       ]
     },
     "distant": {
@@ -4209,7 +4138,6 @@
         47,
         49,
         50,
-        54,
         57,
         59,
         62
@@ -4312,8 +4240,7 @@
     "drawing": {
       "body": [
         7,
-        17,
-        53
+        17
       ]
     },
     "drawn": {
@@ -4427,7 +4354,6 @@
     },
     "earlier": {
       "body": [
-        9,
         34,
         35
       ]
@@ -4466,11 +4392,6 @@
     "echo": {
       "body": [
         20
-      ]
-    },
-    "echoes": {
-      "body": [
-        31
       ]
     },
     "eddy": {
@@ -4571,7 +4492,6 @@
         17,
         18,
         20,
-        31,
         34,
         39,
         40,
@@ -4873,11 +4793,6 @@
         17
       ]
     },
-    "event": {
-      "body": [
-        54
-      ]
-    },
     "events": {
       "body": [
         12
@@ -5007,11 +4922,6 @@
     "expand": {
       "body": [
         24
-      ]
-    },
-    "expected": {
-      "body": [
-        54
       ]
     },
     "expects": {
@@ -5316,7 +5226,6 @@
         22,
         28,
         29,
-        31,
         32,
         37,
         39,
@@ -5364,11 +5273,9 @@
     },
     "figure": {
       "body": [
-        31,
         37,
         39,
-        51,
-        53
+        51
       ]
     },
     "filings": {
@@ -5437,6 +5344,7 @@
     },
     "first": {
       "body": [
+        0,
         5,
         6,
         9,
@@ -5532,11 +5440,6 @@
     "flows": {
       "body": [
         42
-      ]
-    },
-    "fluent": {
-      "body": [
-        20
       ]
     },
     "fluid": {
@@ -5843,7 +5746,6 @@
     "further": {
       "body": [
         9,
-        17,
         26,
         43,
         48
@@ -5990,7 +5892,6 @@
         28,
         29,
         30,
-        31,
         34,
         35,
         36,
@@ -6004,9 +5905,7 @@
       "body": [
         1,
         2,
-        11,
-        18,
-        31
+        18
       ]
     },
     "gives": {
@@ -6019,7 +5918,6 @@
         15,
         22,
         25,
-        31,
         36,
         37,
         38,
@@ -6029,7 +5927,6 @@
         45,
         51,
         53,
-        54,
         55,
         57,
         58,
@@ -6104,8 +6001,7 @@
     },
     "going": {
       "body": [
-        7,
-        17
+        7
       ]
     },
     "gone": {
@@ -6316,7 +6212,6 @@
       "body": [
         24,
         45,
-        54,
         61
       ]
     },
@@ -6356,7 +6251,6 @@
       "body": [
         0,
         1,
-        9,
         18,
         22,
         51
@@ -6429,7 +6323,6 @@
         50,
         51,
         53,
-        54,
         58,
         60,
         61,
@@ -6629,7 +6522,8 @@
       "body": [
         1,
         29,
-        30
+        30,
+        39
       ]
     },
     "holds": {
@@ -6736,7 +6630,6 @@
         24,
         26,
         27,
-        31,
         35,
         36,
         37,
@@ -6749,7 +6642,6 @@
         47,
         48,
         49,
-        54,
         60,
         61,
         63
@@ -6825,11 +6717,6 @@
         63
       ]
     },
-    "identify": {
-      "body": [
-        9
-      ]
-    },
     "ideologies": {
       "body": [
         61
@@ -6878,7 +6765,6 @@
       "body": [
         0,
         1,
-        31,
         34,
         37,
         51,
@@ -6903,11 +6789,6 @@
       "body": [
         29,
         62
-      ]
-    },
-    "imagining": {
-      "body": [
-        17
       ]
     },
     "impermanent": {
@@ -7063,14 +6944,8 @@
         36
       ]
     },
-    "inferred": {
-      "body": [
-        31
-      ]
-    },
     "infinite": {
       "body": [
-        17,
         29
       ]
     },
@@ -7159,11 +7034,6 @@
     "inspiration": {
       "body": [
         49
-      ]
-    },
-    "instability": {
-      "body": [
-        48
       ]
     },
     "instant": {
@@ -7265,23 +7135,12 @@
         46
       ]
     },
-    "interpreting": {
-      "body": [
-        53
-      ]
-    },
-    "interruption": {
-      "body": [
-        58
-      ]
-    },
     "interval": {
       "body": [
         5,
         14,
         35,
         42,
-        54,
         61
       ]
     },
@@ -7323,9 +7182,7 @@
         29,
         30,
         33,
-        35,
         38,
-        39,
         40,
         41,
         43,
@@ -7466,7 +7323,8 @@
         59,
         60,
         61,
-        62
+        62,
+        63
       ]
     },
     "itself": {
@@ -7474,7 +7332,6 @@
         15,
         20,
         25,
-        31,
         37,
         45,
         46,
@@ -7683,8 +7540,7 @@
     "language": {
       "body": [
         18,
-        25,
-        31
+        25
       ]
     },
     "languages": {
@@ -7803,7 +7659,6 @@
         26,
         28,
         30,
-        31,
         41,
         48,
         51,
@@ -7815,7 +7670,6 @@
       "body": [
         7,
         14,
-        31,
         34,
         59
       ]
@@ -7835,8 +7689,7 @@
         14,
         16,
         46,
-        50,
-        58
+        50
       ]
     },
     "legible": {
@@ -7854,11 +7707,6 @@
     "lengthen": {
       "body": [
         17
-      ]
-    },
-    "lent": {
-      "body": [
-        31
       ]
     },
     "less": {
@@ -7948,11 +7796,6 @@
         62
       ]
     },
-    "likewise": {
-      "body": [
-        20
-      ]
-    },
     "limit": {
       "body": [
         25
@@ -7978,7 +7821,6 @@
         10,
         16,
         17,
-        20,
         23,
         29,
         42,
@@ -7999,7 +7841,7 @@
         51
       ]
     },
-    "link": {
+    "linked": {
       "body": [
         63
       ]
@@ -8082,11 +7924,6 @@
         45
       ]
     },
-    "listener": {
-      "body": [
-        21
-      ]
-    },
     "little": {
       "body": [
         0,
@@ -8118,8 +7955,7 @@
     "lives": {
       "body": [
         11,
-        15,
-        31
+        15
       ]
     },
     "living": {
@@ -8208,7 +8044,6 @@
     },
     "loose": {
       "body": [
-        33,
         41,
         42,
         44,
@@ -8223,6 +8058,7 @@
     },
     "lose": {
       "body": [
+        33,
         63
       ]
     },
@@ -8335,7 +8171,6 @@
         17,
         18,
         21,
-        31,
         35,
         37,
         39,
@@ -8373,8 +8208,7 @@
         15,
         19,
         36,
-        49,
-        58
+        49
       ]
     },
     "manifests": {
@@ -8478,7 +8312,6 @@
     },
     "mathematical": {
       "body": [
-        11,
         19,
         50
       ]
@@ -8510,7 +8343,6 @@
         1,
         4,
         5,
-        9,
         11,
         14,
         16,
@@ -8556,7 +8388,6 @@
         13,
         20,
         26,
-        31,
         56,
         62
       ]
@@ -8581,8 +8412,6 @@
         1,
         7,
         23,
-        31,
-        53,
         54,
         58
       ]
@@ -8673,7 +8502,6 @@
         5,
         34,
         52,
-        53,
         54,
         63
       ]
@@ -8701,13 +8529,7 @@
     },
     "message": {
       "body": [
-        8,
-        21
-      ]
-    },
-    "met": {
-      "body": [
-        20
+        8
       ]
     },
     "metaphor": {
@@ -8827,6 +8649,11 @@
     "misunderstand": {
       "body": [
         51
+      ]
+    },
+    "mm": {
+      "body": [
+        34
       ]
     },
     "mode": {
@@ -9015,23 +8842,16 @@
         17,
         18,
         30,
-        31,
         36,
         40,
         44,
         46,
-        54,
         58
       ]
     },
     "multiple": {
       "body": [
         36
-      ]
-    },
-    "museums": {
-      "body": [
-        35
       ]
     },
     "music": {
@@ -9174,7 +8994,6 @@
     },
     "neither": {
       "body": [
-        11,
         32,
         54
       ]
@@ -9285,7 +9104,6 @@
     },
     "nor": {
       "body": [
-        11,
         32,
         43,
         54
@@ -9402,11 +9220,6 @@
         14
       ]
     },
-    "obey": {
-      "body": [
-        42
-      ]
-    },
     "object": {
       "body": [
         23,
@@ -9482,8 +9295,7 @@
     },
     "occupies": {
       "body": [
-        8,
-        54
+        8
       ]
     },
     "occupy": {
@@ -9643,9 +9455,7 @@
         12,
         21,
         23,
-        31,
         37,
-        39,
         53,
         59,
         61
@@ -9718,18 +9528,12 @@
     },
     "organising": {
       "body": [
-        15,
-        39
+        15
       ]
     },
     "organism": {
       "body": [
         25
-      ]
-    },
-    "orhan": {
-      "body": [
-        35
       ]
     },
     "origin": {
@@ -9743,8 +9547,7 @@
     },
     "original": {
       "body": [
-        8,
-        58
+        8
       ]
     },
     "originally": {
@@ -9854,7 +9657,6 @@
         37,
         41,
         45,
-        58,
         60
       ]
     },
@@ -9974,11 +9776,6 @@
         20
       ]
     },
-    "pamuk": {
-      "body": [
-        35
-      ]
-    },
     "pane": {
       "body": [
         39
@@ -9994,9 +9791,7 @@
         9,
         15,
         20,
-        21,
         29,
-        31,
         41,
         42,
         49,
@@ -10072,11 +9867,6 @@
       "body": [
         0,
         46
-      ]
-    },
-    "passages": {
-      "body": [
-        53
       ]
     },
     "passes": {
@@ -10199,7 +9989,6 @@
         47,
         48,
         50,
-        53,
         54,
         57,
         60,
@@ -10425,7 +10214,6 @@
     },
     "places": {
       "body": [
-        35,
         50,
         51
       ]
@@ -10466,11 +10254,6 @@
         36,
         41,
         43
-      ]
-    },
-    "poem": {
-      "body": [
-        31
       ]
     },
     "point": {
@@ -10534,13 +10317,11 @@
     },
     "possibilities": {
       "body": [
-        23,
-        53
+        23
       ]
     },
     "possibility": {
       "body": [
-        17,
         61
       ]
     },
@@ -10582,7 +10363,6 @@
     },
     "practice": {
       "body": [
-        20,
         41
       ]
     },
@@ -10636,7 +10416,6 @@
         16,
         31,
         51,
-        54,
         61
       ]
     },
@@ -10748,11 +10527,6 @@
         59
       ]
     },
-    "proved": {
-      "body": [
-        11
-      ]
-    },
     "proves": {
       "body": [
         30
@@ -10844,7 +10618,6 @@
         0,
         20,
         38,
-        39,
         44,
         59
       ]
@@ -10895,7 +10668,6 @@
       "body": [
         20,
         26,
-        31,
         33,
         46,
         55,
@@ -11012,13 +10784,7 @@
     "read": {
       "body": [
         16,
-        20,
-        53
-      ]
-    },
-    "reader": {
-      "body": [
-        31
+        20
       ]
     },
     "reading": {
@@ -11032,8 +10798,7 @@
     "readings": {
       "body": [
         1,
-        11,
-        53
+        11
       ]
     },
     "real": {
@@ -11042,7 +10807,6 @@
         3,
         17,
         19,
-        35,
         38,
         40,
         43,
@@ -11298,7 +11062,6 @@
         45,
         51,
         53,
-        54,
         56
       ]
     },
@@ -11405,11 +11168,6 @@
         63
       ]
     },
-    "removed": {
-      "body": [
-        31
-      ]
-    },
     "removing": {
       "body": [
         47
@@ -11490,11 +11248,6 @@
         46
       ]
     },
-    "reside": {
-      "body": [
-        49
-      ]
-    },
     "residue": {
       "title": [
         49
@@ -11506,18 +11259,12 @@
     },
     "residues": {
       "body": [
-        14,
-        22
+        14
       ]
     },
     "resist": {
       "body": [
         26
-      ]
-    },
-    "resistance": {
-      "body": [
-        20
       ]
     },
     "resolution": {
@@ -11559,7 +11306,6 @@
         12,
         19,
         20,
-        53,
         63
       ]
     },
@@ -11567,11 +11313,6 @@
       "body": [
         20,
         42
-      ]
-    },
-    "retaining": {
-      "body": [
-        53
       ]
     },
     "retains": {
@@ -11631,8 +11372,7 @@
     },
     "rhythm": {
       "body": [
-        28,
-        31
+        28
       ]
     },
     "rhythms": {
@@ -11719,7 +11459,6 @@
       "body": [
         16,
         21,
-        31,
         34,
         35,
         43,
@@ -11833,7 +11572,6 @@
         32,
         40,
         52,
-        53,
         57,
         59,
         63
@@ -11946,7 +11684,6 @@
         26,
         27,
         30,
-        42,
         43,
         44,
         46,
@@ -12025,7 +11762,6 @@
         24,
         25,
         46,
-        58,
         63
       ]
     },
@@ -12037,11 +11773,6 @@
     "self-imposed": {
       "body": [
         25
-      ]
-    },
-    "self-inquiry": {
-      "body": [
-        58
       ]
     },
     "self-referential": {
@@ -12077,7 +11808,6 @@
         14,
         20,
         22,
-        31,
         37,
         38,
         46,
@@ -12115,8 +11845,7 @@
         35,
         38,
         44,
-        50,
-        53
+        50
       ]
     },
     "separated": {
@@ -12161,7 +11890,6 @@
     },
     "set": {
       "body": [
-        11,
         15,
         25,
         27,
@@ -12247,7 +11975,6 @@
         45,
         48,
         53,
-        54,
         57,
         60,
         61,
@@ -12370,8 +12097,7 @@
       "body": [
         9,
         16,
-        27,
-        53
+        27
       ]
     },
     "signal": {
@@ -12390,8 +12116,7 @@
     "significance": {
       "body": [
         19,
-        27,
-        53
+        27
       ]
     },
     "signifiers": {
@@ -12405,7 +12130,6 @@
       ],
       "body": [
         24,
-        31,
         55
       ]
     },
@@ -12421,8 +12145,12 @@
     },
     "similar": {
       "body": [
-        53,
         62
+      ]
+    },
+    "simile": {
+      "body": [
+        0
       ]
     },
     "simple": {
@@ -12496,7 +12224,6 @@
         11,
         20,
         28,
-        53,
         58,
         61
       ]
@@ -12576,7 +12303,6 @@
       "body": [
         3,
         7,
-        11,
         15,
         16,
         27,
@@ -12676,7 +12402,6 @@
         4,
         5,
         6,
-        9,
         12,
         13,
         14,
@@ -12710,7 +12435,6 @@
         21,
         28,
         29,
-        31,
         34,
         38,
         39,
@@ -12763,7 +12487,6 @@
         49,
         50,
         52,
-        54,
         57,
         58,
         59,
@@ -12785,7 +12508,6 @@
         13,
         17,
         29,
-        31,
         34,
         39,
         42,
@@ -12819,7 +12541,6 @@
         10,
         21,
         22,
-        31,
         35,
         59
       ]
@@ -12909,11 +12630,6 @@
     "speaker": {
       "body": [
         37
-      ]
-    },
-    "speaking": {
-      "body": [
-        31
       ]
     },
     "specified": {
@@ -13051,11 +12767,6 @@
         63
       ]
     },
-    "statement": {
-      "body": [
-        11
-      ]
-    },
     "statements": {
       "body": [
         11
@@ -13112,7 +12823,6 @@
         3,
         4,
         7,
-        9,
         14,
         17,
         19,
@@ -13120,7 +12830,6 @@
         32,
         34,
         35,
-        39,
         42,
         45,
         46,
@@ -13229,11 +12938,6 @@
         59
       ]
     },
-    "structured": {
-      "body": [
-        48
-      ]
-    },
     "structureless": {
       "body": [
         59
@@ -13268,7 +12972,7 @@
         50
       ]
     },
-    "submimlates": {
+    "sublimates": {
       "body": [
         63
       ]
@@ -13363,11 +13067,6 @@
         22
       ]
     },
-    "supplied": {
-      "body": [
-        31
-      ]
-    },
     "supplies": {
       "body": [
         62
@@ -13377,7 +13076,6 @@
       "body": [
         2,
         9,
-        31,
         34
       ]
     },
@@ -13430,7 +13128,6 @@
     "surroundings": {
       "body": [
         1,
-        21,
         56
       ]
     },
@@ -13684,11 +13381,6 @@
         56
       ]
     },
-    "text": {
-      "body": [
-        53
-      ]
-    },
     "than": {
       "body": [
         1,
@@ -13758,7 +13450,6 @@
         45,
         46,
         51,
-        53,
         59
       ]
     },
@@ -13885,7 +13576,6 @@
         46,
         50,
         51,
-        54,
         57,
         58,
         59
@@ -13945,7 +13635,6 @@
         12,
         14,
         16,
-        17,
         20,
         26,
         44,
@@ -14112,7 +13801,6 @@
         4,
         20,
         28,
-        31,
         35,
         40,
         41,
@@ -14131,8 +13819,7 @@
       "body": [
         3,
         31,
-        43,
-        53
+        43
       ]
     },
     "timing": {
@@ -14295,15 +13982,15 @@
         36
       ]
     },
+    "transformation": {
+      "body": [
+        39
+      ]
+    },
     "transformations": {
       "body": [
         12,
         14
-      ]
-    },
-    "transformed": {
-      "body": [
-        35
       ]
     },
     "translation": {
@@ -14451,6 +14138,7 @@
         4,
         10,
         12,
+        23,
         30,
         32,
         35,
@@ -14460,7 +14148,6 @@
         45,
         49,
         50,
-        53,
         56,
         57
       ]
@@ -14688,11 +14375,6 @@
         8
       ]
     },
-    "unsaid": {
-      "body": [
-        31
-      ]
-    },
     "unseen": {
       "title": [
         53
@@ -14805,7 +14487,7 @@
         41
       ]
     },
-    "usefulolding": {
+    "useful": {
       "body": [
         39
       ]
@@ -14955,7 +14637,6 @@
         45,
         49,
         51,
-        58,
         62
       ]
     },
@@ -15132,7 +14813,6 @@
         48,
         51,
         52,
-        53,
         57,
         59,
         60
@@ -15143,7 +14823,6 @@
         1,
         10,
         11,
-        39,
         48,
         49
       ]
@@ -15179,7 +14858,6 @@
         35,
         37,
         38,
-        39,
         40,
         43,
         46,
@@ -15288,13 +14966,11 @@
         28,
         29,
         30,
-        31,
         32,
         33,
         34,
         36,
         38,
-        39,
         41,
         42,
         43,
@@ -15369,7 +15045,6 @@
         31,
         33,
         34,
-        35,
         37,
         39,
         54,
@@ -15415,7 +15090,6 @@
         49,
         50,
         51,
-        53,
         57,
         59,
         61,
@@ -15439,7 +15113,6 @@
         31,
         35,
         37,
-        39,
         40,
         44,
         45,
@@ -15447,7 +15120,6 @@
         48,
         50,
         52,
-        53,
         54,
         56,
         57,
@@ -15479,7 +15151,6 @@
         16,
         23,
         29,
-        31,
         34,
         41,
         44,
@@ -15503,7 +15174,6 @@
         8,
         9,
         16,
-        17,
         18,
         21,
         22,
@@ -15658,11 +15328,6 @@
         58
       ]
     },
-    "wording": {
-      "body": [
-        58
-      ]
-    },
     "words": {
       "body": [
         0,
@@ -15681,14 +15346,12 @@
     "work": {
       "body": [
         1,
-        9,
         16,
         19,
         23,
         35,
         43,
         49,
-        53,
         61,
         63
       ]
@@ -15762,8 +15425,7 @@
     },
     "writing": {
       "body": [
-        17,
-        31
+        17
       ]
     },
     "written": {
@@ -15796,7 +15458,6 @@
         29,
         31,
         49,
-        54,
         61,
         63
       ]

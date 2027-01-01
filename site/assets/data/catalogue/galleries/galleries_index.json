@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_galleries_index_v3",
-    "generated_at_utc": "2026-12-14T21:58:10Z"
+    "generated_at_utc": "2027-01-01T12:11:52Z"
   },
   "galleries": {
     "001": {
@@ -843,10 +843,6 @@
     "381": {
       "gallery_id": "381",
       "title": "what do we do now?"
-    },
-    "382": {
-      "gallery_id": "382",
-      "title": "body form"
     },
     "383": {
       "gallery_id": "383",
