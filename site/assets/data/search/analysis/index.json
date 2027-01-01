@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-a372389aada1b70dc608d4b7cae0c206",
-    "generated_at_utc": "2027-01-01T19:06:31Z",
+    "version": "blake2b-01946b3d8b851f946c2316f9f1f74aa9",
+    "generated_at_utc": "2027-01-01T22:20:20Z",
     "count": 380
   },
   "fields": [
@@ -2435,8 +2435,8 @@
     {
       "id": "d-20261217-232511-8e8fd6",
       "title": "element",
-      "last_updated": "2026-12-30",
-      "display_meta": "2026-12-30 • Themes",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Themes",
       "collection": "themes",
       "report_doc_id": "d-20261215-200610-d8dcea",
       "collection_title": "Themes"
@@ -2453,8 +2453,8 @@
     {
       "id": "d-20261230-123754-ba0f86",
       "title": "concepts map",
-      "last_updated": "2026-12-31",
-      "display_meta": "2026-12-31 • Context",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"

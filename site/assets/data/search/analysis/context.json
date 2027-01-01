@@ -1,8 +1,8 @@
 {
   "header": {
     "schema": "docs_viewer_search_index_v4",
-    "version": "blake2b-afe4c1f0cf52d5c8d9c42deed4e0e976",
-    "generated_at_utc": "2026-12-31T18:06:08Z",
+    "version": "blake2b-470df474a0c1f95b32947322d1bfee52",
+    "generated_at_utc": "2027-01-01T22:20:20Z",
     "count": 9
   },
   "fields": [
@@ -88,8 +88,8 @@
     {
       "id": "d-20261230-123754-ba0f86",
       "title": "concepts map",
-      "last_updated": "2026-12-31",
-      "display_meta": "2026-12-31 • Context",
+      "last_updated": "2027-01-01",
+      "display_meta": "2027-01-01 • Context",
       "collection": "context",
       "report_doc_id": "d-20260801-073826-8865a8",
       "collection_title": "Context"

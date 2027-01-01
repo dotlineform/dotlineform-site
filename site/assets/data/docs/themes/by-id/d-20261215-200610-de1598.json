@@ -31,7 +31,7 @@
           "alt": "particles 1",
           "width_px": 5906,
           "height_px": 5906,
-          "version": 1,
+          "version": 2,
           "default": "01491-primary-800.webp",
           "candidates": []
         }
@@ -85,7 +85,7 @@
           "alt": "forest memories 1-48",
           "width_px": 14173,
           "height_px": 5906,
-          "version": 1,
+          "version": 2,
           "default": "00464-primary-800.webp",
           "candidates": []
         }
@@ -166,7 +166,7 @@
           "alt": "memory loss hope",
           "width_px": 8858,
           "height_px": 8858,
-          "version": 1,
+          "version": 2,
           "default": "01441-primary-800.webp",
           "candidates": []
         }

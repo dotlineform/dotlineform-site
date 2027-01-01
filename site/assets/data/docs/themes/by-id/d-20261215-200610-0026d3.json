@@ -58,7 +58,7 @@
           "alt": "kylie map",
           "width_px": 11811,
           "height_px": 5906,
-          "version": 1,
+          "version": 2,
           "default": "01421-primary-800.webp",
           "candidates": []
         }
@@ -85,7 +85,7 @@
           "alt": "memory loss hope",
           "width_px": 8858,
           "height_px": 8858,
-          "version": 1,
+          "version": 2,
           "default": "01441-primary-800.webp",
           "candidates": []
         }
@@ -139,7 +139,7 @@
           "alt": "molecules",
           "width_px": 9000,
           "height_px": 9000,
-          "version": 1,
+          "version": 2,
           "default": "00460-primary-800.webp",
           "candidates": []
         }

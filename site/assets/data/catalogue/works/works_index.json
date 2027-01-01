@@ -1,7 +1,7 @@
 {
   "header": {
     "schema": "catalogue_works_index_v3",
-    "generated_at_utc": "2026-12-14T21:58:10Z"
+    "generated_at_utc": "2027-01-01T19:18:27Z"
   },
   "works": {
     "00001": {
@@ -21547,6 +21547,10 @@
     "05455": {
       "work_id": "05455",
       "title": "a lovely residue (life form)"
+    },
+    "05456": {
+      "work_id": "05456",
+      "title": "particles 1 (negative)"
     }
   }
 }

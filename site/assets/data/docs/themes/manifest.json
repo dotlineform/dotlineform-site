@@ -58,16 +58,17 @@
       "doc_id": "d-20261217-232511-8e8fd6",
       "title": "element",
       "added_date": "2026-12-17",
-      "last_updated": "2026-12-30",
+      "last_updated": "2027-01-01",
       "has_thumbnail": true,
       "catalogue_targets": {
         "work_ids": [
           "01364",
           "01048",
           "00553",
+          "01418",
           "00635",
           "01498",
-          "01491"
+          "05456"
         ],
         "gallery_ids": []
       }
@@ -174,7 +175,7 @@
           "00553",
           "00635",
           "01498",
-          "01491"
+          "05456"
         ]
       }
     ],
@@ -1501,7 +1502,14 @@
         "series_id": "111",
         "title": "particles 1",
         "theme_ids": [
-          "d-20261215-200610-de1598",
+          "d-20261215-200610-de1598"
+        ]
+      },
+      {
+        "work_id": "05456",
+        "series_id": "111",
+        "title": "particles 1 (negative)",
+        "theme_ids": [
           "d-20261217-232511-8e8fd6"
         ]
       },
