@@ -14,8 +14,16 @@ from markdown_renderer import normalize_markdown_blank_lines
 
 OPEN = "[[margin]]"
 CLOSE = "[[/margin]]"
-PLAIN_TEXT = "A margin note needs plain text paragraphs without formatting, links, images or other tokens."
+NOTE_CONTENT = "Use paragraphs with optional italics or bold in margin notes. Keep links, images and other formatting in the body."
 ATTACHMENT = "Place the margin note immediately before a body paragraph."
+INLINE_HTML = {
+    "softbreak": "<br>",
+    "hardbreak": "<br>",
+    "em_open": "<em>",
+    "em_close": "</em>",
+    "strong_open": "<strong>",
+    "strong_close": "</strong>",
+}
 
 
 class MarginNote(NamedTuple):
@@ -25,7 +33,10 @@ class MarginNote(NamedTuple):
 
     def html(self) -> str:
         def paragraph(token: Token) -> str:
-            text = "".join(escape(child.content) if child.type == "text" else "<br>" for child in token.children)
+            text = "".join(
+                escape(child.content) if child.type == "text" else INLINE_HTML[child.type]
+                for child in token.children
+            )
             return f"<p>{text}</p>"
 
         return '<aside class="docsViewer__marginNote">' + "".join(map(paragraph, self.paragraphs)) + "</aside>"
@@ -54,24 +65,24 @@ def _body_paragraph(tokens: list[Token], index: int) -> bool:
     return not text.startswith("[[") or text.startswith(("[[icon:", "[[doc:", "[[catalogue:media:"))
 
 
-def _plain_paragraphs(tokens: list[Token], lines: list[str], first: int, end: int) -> list[Token]:
+def _note_paragraphs(tokens: list[Token], lines: list[str], first: int, end: int) -> list[Token]:
     paragraphs = []
     cursor = first
     for token in tokens:
         if token.type in ("paragraph_open", "paragraph_close"):
             continue
         if token.type != "inline" or token.level != 1:
-            raise ValueError(PLAIN_TEXT)
+            raise ValueError(NOTE_CONTENT)
         start, after = token.map
         # Reference definitions can disappear during Markdown parsing.
         if any(line.strip() for line in lines[cursor:start]) or "[[" in "".join(lines[start:after]):
-            raise ValueError(PLAIN_TEXT)
-        if any(child.type not in ("text", "softbreak", "hardbreak") for child in token.children):
-            raise ValueError(PLAIN_TEXT)
+            raise ValueError(NOTE_CONTENT)
+        if any(child.type != "text" and child.type not in INLINE_HTML for child in token.children):
+            raise ValueError(NOTE_CONTENT)
         paragraphs.append(token)
         cursor = after
     if not paragraphs or any(line.strip() for line in lines[cursor:end]):
-        raise ValueError(PLAIN_TEXT)
+        raise ValueError(NOTE_CONTENT)
     return paragraphs
 
 
@@ -105,7 +116,7 @@ def parse_marginalia(markdown: str) -> tuple[list[str], list[MarginNote]]:
             raise ValueError("Found [[/margin]] without [[margin]].")
         start = tokens[opening].map[0]
         end = token.map[0]
-        paragraphs = _plain_paragraphs(tokens[opening + 1:index], lines, start + 1, end)
+        paragraphs = _note_paragraphs(tokens[opening + 1:index], lines, start + 1, end)
         if not _body_paragraph(tokens, index + 1):
             raise ValueError(ATTACHMENT)
         notes.append(MarginNote(start, end + 1, paragraphs))

@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20261213-113129-53428c
 title: Document Graph
 added_date: "2026-12-13 11:31:29"
-last_updated: "2027-01-01"
+last_updated: "2027-01-02"
 summary: How a row of thumbnails revealed a route between Concepts, what the Context drafts may change and where Six ways in belongs in Graph.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
@@ -192,6 +192,8 @@ There are two ways we could explore this later.
 The scan would suggest passages to reread. The author could choose to add a link to the writing or keep an observation in Graph alone.
 
 [Graph Observations and Search](Graph_Observations_And_Search.md) follows a sentence in *code* through ten pictures to a recollection about 3,800 photographs. What can a local search find in unpublished material? What do we want to keep when we clear the search?
+
+[Graph and Image Analysis](Graph_Image_Analysis.md) starts with a shelf visible in *memory loss*. Could we find our way from there to *a doll story* without knowing what either picture was called?
 
 ## Sources and limits
 

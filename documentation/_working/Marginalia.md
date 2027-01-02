@@ -4,7 +4,7 @@ doc_id: d-20270101-224709-4a8579
 title: Marginalia
 added_date: "2027-01-01 22:47:09"
 last_updated: "2027-01-02"
-summary: Try a 30% right margin for quiet, plain-text notes in dream.
+summary: Try a 25% right margin for quiet notes in dream.
 ui_status: active
 parent_id: d-20261118-235100-64ad2e
 ---
@@ -16,8 +16,8 @@ In [*dream*](/docs/?collection=themes&doc=d-20261215-200610-de1598), a heading o
 
 ## First version
 
-- In Source, select one or more plain-text paragraphs and choose **Margin** to wrap them in `[[margin]]` and `[[/margin]]`. Choose it again to unwrap them in place. Preserve paragraph and line breaks. Keep images, links, formatting and other tokens in the body.
-- At 44rem or wider, reserve a 30% right margin throughout a document containing notes. Leave the space empty between them. Use smaller, upright text without boxes, rules or numbers.
+- In Source, select one or more paragraphs and choose **Margin** to wrap them in `[[margin]]` and `[[/margin]]`. Choose it again to unwrap them in place. Preserve paragraph and line breaks, italics and bold. Keep images, links, other formatting and document tokens in the body.
+- At 44rem or wider, give the body 72% of the reading pane, the gutter 3% and the right margin 25% throughout a document containing notes. Leave the space empty between notes. Use smaller text, upright by default, without boxes, rules or numbers.
 - Let the prose flow continuously. If notes meet, move the later note down. Keep the footer below both columns.
 
 ## Where marginalia appears
@@ -46,4 +46,4 @@ Manage and public preview agreed at nine Chromium sizes, including panes of 703p
 
 The [review](../development/Development_Checklist.md#redundancy-and-defensive-behavior-review) kept validation before Save and at the independent Markdown build boundary. Both use the same grammar. Search skips note HTML generation. No migration or separate note storage is needed. Source lint, `bin/site-code-update --check` and `bin/site-validate` passed.
 
-The remaining check is editorial. Try the note in *dream* on the iPad and read the paragraph sequence with and without it. The original essay is unchanged.
+The remaining check is editorial. Try *dream* on the iPad and read the paragraph sequence with and without the parallel fragments.

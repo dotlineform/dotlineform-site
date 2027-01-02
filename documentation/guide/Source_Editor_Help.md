@@ -140,7 +140,7 @@ Use **Insert link** for links to other documents. Put links in the body, includi
 
 ## Margin notes
 
-Select one or more complete plain text paragraphs just before the paragraph they accompany. Choose **Margin** beside **Centre paragraph**. Choose it again with the words still selected, or with the cursor anywhere inside the note, to return the text to the body.
+Select one or more complete paragraphs just before the paragraph they accompany. Choose **Margin** beside **Centre paragraph**. Choose it again with the words still selected, or with the cursor anywhere inside the note, to return the text to the body.
 
 ```text
 [[margin]]
@@ -150,7 +150,9 @@ memories reveal our purpose in this world
 but this is not a negative thing when we realise that our present moments become these memories and that we create our present.
 ```
 
-Move the whole block to change its attachment. If a picture comes before the paragraph, put the note between the picture and the paragraph. Keep images, links and formatting in the body. Use one note per paragraph, outside panels and paired Concept readings.
+Use `*italics*` or `**bold**` within a note. You can add emphasis before or after choosing **Margin**. Keep images, links, other formatting and document tokens in the body.
+
+Move the whole block to change its attachment. If a picture comes before the paragraph, put the note between the picture and the paragraph. Use one note per paragraph, outside panels and paired Concept readings.
 
 The first note reserves a right margin throughout the document. Narrow reading panes omit the notes completely, so the essay should still make sense without them. Notes stay in the saved and published document. Ordinary Search omits them at the next refresh.
 

@@ -3,8 +3,9 @@ import { isBodyParagraph, markdown, markdownBlocks } from "./source-markdown-blo
 
 const open = "[[margin]]";
 const close = "[[/margin]]";
-const select = { error: "Select one or more complete plain text paragraphs, or place the cursor inside a margin note." };
+const select = { error: "Select one or more complete paragraphs, or place the cursor inside a margin note." };
 const attachment = { error: "Place the margin note immediately before a body paragraph." };
+const noteTokens = new Set(["text", "softbreak", "hardbreak", "em_open", "em_close", "strong_open", "strong_close"]);
 
 /** Keep the words selected so another press removes the two surrounding lines. */
 export function marginEdit(value, capture, panel) {
@@ -51,8 +52,8 @@ export function marginEdit(value, capture, panel) {
     const raw = value.slice(from(block), to(block));
     const inline = markdown.parseInline(raw, parsed.environment)[0].children;
     if (raw.includes("[[") || /\$[^\s$][^$\n]*\$/.test(raw) ||
-        inline.some(part => !["text", "softbreak", "hardbreak"].includes(part.type))) {
-      return { error: "Keep formatting, links, images and other tokens in the body." };
+        inline.some(part => !noteTokens.has(part.type))) {
+      return { error: "Use paragraphs with optional italics or bold in margin notes. Keep links, images and other formatting in the body." };
     }
   }
   const position = start + open.length + 1;

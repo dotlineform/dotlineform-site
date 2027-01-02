@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20270101-145220-afdb55
 title: Graph Observations and Search
 added_date: "2027-01-01 14:52:20"
-last_updated: "2027-01-01"
+last_updated: "2027-01-02"
 summary: How one word in vessel brought doll back to the cellar, what a local search could help us notice and how a private observation might shape a public drawing.
 ui_status: proposed
 parent_id: d-20261118-235100-64ad2e
@@ -186,6 +186,7 @@ By the time we draw Graph, the artist may have run out of source material and mu
 | Compare passages | Which of the three shares *empty*, *open* and *space* with the opening of *vessel*? Only [*little clear vessel*](/docs/?collection=moments&doc=d-20260215-000000-da0340). |
 | Follow existing relationships | Which Works illustrate those passages? Follow the image in *little clear vessel* to [the photocopy, Work 00183](/docs/?collection=catalogue&doc=00183). |
 | Compare Works by membership | Find other Works in the [same Series and Gallery](#same-series-same-gallery). Use each Work in turn to find the documents that refer to it. |
+| Search within pictures | [Graph and Image Analysis](Graph_Image_Analysis.md#what-did-the-picture-add) follows a shelf from *memory loss* to *a doll story*. Which other pictures show stones above glass vessels? |
 | Find additional shared vocabulary | Follow *love* from *little clear vessel* to [*we are the vessel*](/docs/?collection=moments&doc=d-20260215-000000-c27a38). Try *shelf* in [*the moment collector*](/docs/?collection=moments&doc=d-20260215-000000-f1b2bb) and [*nerve*](/docs/?collection=texts&doc=d-20261127-100053-b77c4f). |
 | Find converging paths | Search Moments independently for *vessel* and for *cellar*. Both routes lead to *the moment collector*. The cellar here is warm. |
 | Introduce chronology | How early does the idea appear? The Moment *little clear vessel* is dated c. 1992, the photocopy c. 1989–98. Both estimates overlap [the writing of *nerve*](/docs/?collection=context&doc=d-20260801-073846-e0a9ec). Which came first remains open. |

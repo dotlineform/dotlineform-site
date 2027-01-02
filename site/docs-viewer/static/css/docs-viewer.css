@@ -1051,7 +1051,7 @@ body.docs-viewer-service{
   container: docs-marginalia / inline-size;
   display: flex;
   align-items: flex-start;
-  column-gap: min(4%, 1.875rem);
+  column-gap: 3%;
 }
 
 .docsViewer__marginBody{
@@ -1068,7 +1068,7 @@ body.docs-viewer-service{
   .docsViewer__marginNotes{
     display: flex;
     flex-direction: column;
-    flex: 0 0 30%;
+    flex: 0 0 25%;
     min-width: 0;
     color: var(--docs-viewer-muted);
     font-size: var(--docs-viewer-font-small);
