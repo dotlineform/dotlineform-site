@@ -16,7 +16,9 @@ parent_id: d-20261118-235100-64ad2e
 
 ## Dot, line, form
 
-The site itself is a developing conceptual artwork. The origin of the [quantum random numbers used by Catalogue Shuffle](../reference/Catalogue_Shuffle_Randomness.md) matters even if nobody looking at the resulting order could tell where the numbers came from. The hexagrams give the Concepts a structure whose implications can be explored long after the initial assignments.
+**[Graph is the artwork](Graph_As_Artwork.md).** The site is the work in progress. The Catalogue supplies the material. On screen a reader can follow one connection at a time. For [the complete print](Graph_As_Artwork.md#the-complete-print), we need to be able to draw every connection at once and save the result locally as a single print-ready file.
+
+The origin of the [quantum random numbers used by Catalogue Shuffle](../reference/Catalogue_Shuffle_Randomness.md) matters even if nobody looking at the resulting order could tell where the numbers came from. The hexagrams give the Concepts a structure whose implications can be explored long after the initial assignments.
 
 The graph offers a similar opportunity. A **dot** gives a document a place. A **line** records an association. What **form** emerges as the writing continues?
 
