@@ -1,4 +1,5 @@
 import { documentTokenSource } from "./document-link.js";
+import { supportsBodyLayout } from "./image-placement.js";
 import { serializeImageToken } from "./image-token-parser.js";
 import { serializeCatalogueMediaToken } from "./source-token-parser.js";
 
@@ -188,7 +189,7 @@ function imageLayout(draft) {
   } else if (destination === "toGallery") opens = "gallery:" + targets.gallery.targetId;
   else if (destination === "url") opens = "url:" + draft.url.trim();
   return {
-    title: draft.title, summary, placement: side !== "full" && body ? body + "-" + side : side,
+    title: draft.title, summary, placement: supportsBodyLayout(side) && body ? body + "-" + side : side,
     imageSize, fillWidth: imageSize !== "thumbnail" && draft.fillWidth,
     opens, galleryLabel: destination === "toGallery" ? targets.gallery.title : ""
   };

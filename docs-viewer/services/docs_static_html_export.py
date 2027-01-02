@@ -708,7 +708,7 @@ main img {
 }
 
 @media (min-width: 36rem) {
-  .docsViewerFigure:not(.docsViewerFigure--full-column) .docsViewerFigure__picture {
+  .docsViewerFigure:not(.docsViewerFigure--full-column, .docsViewerFigure--image-centre) .docsViewerFigure__picture {
     float: left;
     max-width: calc((100% - 1em) / 2);
     margin-right: 1em;

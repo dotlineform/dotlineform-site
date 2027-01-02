@@ -50,6 +50,10 @@ Write the hexagram reading here.
 
 The Concept title and hexagram heading come from the document. Continue the essay after `[[/concepts_titles]]` for full-width body text.
 
+### Centre an image
+
+Choose **Insert image**, then **Centre** under **Layout**. Pick **50%**, **33%** or **Thumbnail**. Text starts below the picture and its caption. To centre an existing image, put the caret inside its token and choose **Edit image**.
+
 ### Text beside an image
 
 Choose **Insert image** (the picture button), then **Left** or **Right** and **In a column**. Put the image token on its own line, leave a blank line and write your paragraphs. No column markers are needed.

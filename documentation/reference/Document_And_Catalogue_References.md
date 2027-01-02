@@ -88,7 +88,9 @@ Section 3 starts with **This Work in Media View** (`opens=work`). Choose **This 
 
 After the picture identity and pipe, start with `alt` for a Doc image or `use_work_title_caption` for a Work. Write optional `title`, `caption` and `summary` in that order, then `placement`, `fill_width`, optional `image_size` and the required `opens`. Omit blank optional text. Use canonical UTF-8 percent encoding with uppercase escapes in field values, including `%3A` for a colon. A Doc image opening a Gallery also carries its selected `gallery_label` after `opens`. [Source writer](../../docs-viewer/runtime/js/management/source-editor/image-token-parser.js) · [Build grammar](../../docs-viewer/services/docs_image_tokens.py)
 
-Use **50%** (default), **33%** (`image_size=third`) or **Thumbnail** (`image_size=thumbnail`) on either side. Full and half width omit `image_size`. A thumbnail uses `fill_width=false` and hides **Fill available width**. It normally displays at 96 CSS pixels. Changing sides preserves width and body text mode.
+Use **50%** (default), **33%** (`image_size=third`) or **Thumbnail** (`image_size=thumbnail`) with **Left**, **Centre** or **Right**. Full and half width omit `image_size`. A thumbnail uses `fill_width=false` and hides **Fill available width**. It normally displays at 96 CSS pixels.
+
+**Centre** (`placement=centre`) centres the picture and its caption together at the chosen width, including on narrow screens. The title, summary and body follow below. Switching back to either side before applying restores the previous **Body text** choice.
 
 **Fill available width** enlarges a small image to fill the space allocated by the layout. Leave it unticked to keep a smaller image at its original width. Larger images shrink to fit in either case.
 

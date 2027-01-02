@@ -14,6 +14,7 @@ from docs_workspace_config import COLLECTION_ID_PATTERN
 FIGURE_PLACEMENT_CLASSES = {
     "full": "docsViewerFigure--full-column",
     "left": "docsViewerFigure--image-left",
+    "centre": "docsViewerFigure--image-centre",
     "right": "docsViewerFigure--image-right",
     "wrap-left": "docsViewerFigure--wrap-left",
     "wrap-right": "docsViewerFigure--wrap-right",

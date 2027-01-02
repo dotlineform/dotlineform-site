@@ -1,6 +1,7 @@
 import { escapeHtml, openDocsViewerManagementModal } from "../docs-viewer-management-modal-shell.js";
 import { conceptAssociationChoices } from "./document-link.js";
 import { workCaption } from "./catalogue-media-targets.js";
+import { supportsBodyLayout } from "./image-placement.js";
 import {
   changeReference, createReferenceDraft, destinationPicker, destinations, referenceLabel, references, referenceSource, selectImages, subjects
 } from "./reference-draft.js";
@@ -61,14 +62,14 @@ function imageFields(draft) {
   } else if (single) {
     caption = textField("caption", "Caption", draft.caption);
   }
-  const layout = choices("side", "Layout", [["full", "Full"], ["left", "Left"], ["right", "Right"]], draft.side);
+  const layout = choices("side", "Layout", [["full", "Full"], ["left", "Left"], ["centre", "Centre"], ["right", "Right"]], draft.side);
   const width = choices("imageSize", "Image width", [["", "50%"], ["third", "33%"], ["thumbnail", "Thumbnail"]], draft.imageSize);
   const body = choices("body", "Body text", [["", "Below image"], ["wrap", "Wrap around image"], ["column", "In a column"]], draft.body);
   return `${multiple ? "" : textField("title", "Title", draft.title)}${caption}
     <div class="docsViewerReference__line"><span>Layout</span><div class="docsViewerReference__choices">
       ${layout}${thumbnail ? "" : check("fillWidth", "Fill available width", draft.fillWidth)}</div></div>
     ${draft.side !== "full" ? `<div class="docsViewerReference__line"><span>Image width</span>${width}</div>` : ""}
-    ${draft.side === "full" ? "" : `<div class="docsViewerReference__line"><span>Body text</span>${body}</div>`}
+    ${supportsBodyLayout(draft.side) ? `<div class="docsViewerReference__line"><span>Body text</span>${body}</div>` : ""}
     <details${draft.expanded ? " open" : ""}>
       <summary>${single ? "Alt text and summary" : "Summary"}</summary>
       ${single ? textField("alt", "Alt text", images[0].alt) : ""}

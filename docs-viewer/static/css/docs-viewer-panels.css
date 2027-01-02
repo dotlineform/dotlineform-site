@@ -52,6 +52,23 @@ p.docsViewer__centredParagraph{
   text-align: center;
 }
 
+/* Match the side layouts' picture widths in the reader and HTML exports. */
+.docsViewerFigure.docsViewerFigure--image-centre{
+  clear: both;
+
+  & > .docsViewerFigure__picture{
+    margin-inline: auto;
+  }
+
+  &:not(.docsViewerFigure--thumbnail) > .docsViewerFigure__picture{
+    max-width: calc((100% - var(--docs-viewer-space-5, 1em)) / 2);
+  }
+
+  &.docsViewerFigure--third > .docsViewerFigure__picture{
+    max-width: calc((100% - var(--docs-viewer-space-5, 1em)) / 3);
+  }
+}
+
 /* Extend the tint into the margins so the text keeps its usual measure and alignment. */
 p.docsViewer__shadedParagraph{
   margin-inline: -0.75em;
