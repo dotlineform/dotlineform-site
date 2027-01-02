@@ -3,6 +3,7 @@ import { mountDocsContentHtml } from "./docs-viewer-asset-url.js";
 import { createCollectionNavigation, registerBookTocLinks } from "./docs-viewer-collection-navigation.js";
 import { mountDocsViewerReadingPages } from "./docs-viewer-reading-pages.js";
 import { groupDocumentImages } from "./docs-viewer-image-rows.js";
+import { mountMarginalia } from "./docs-viewer-marginalia.js";
 import { pauseCatalogueEntryPlayback } from "./docs-viewer-catalogue-rendering.js";
 
 export function initDocsViewerDocumentController(context) {
@@ -552,6 +553,8 @@ export function initDocsViewerDocumentController(context) {
     releaseImageDetails();
     const mountResponsiveImages = mountDocumentContent(content, payload);
     record.readingPages = mountDocsViewerReadingPages(content, context.replaceReadingPage);
+    const releaseMargins = mountMarginalia(content);
+    if (releaseMargins) record.lifetime.unsubscribers.push(releaseMargins);
     groupDocumentImages(content, payload.catalogue?.references || []);
     record.readingPages?.setPage(readingPage);
     projectReadingNavigation(true);

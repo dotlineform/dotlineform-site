@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260725-153656-516b61
 title: Semantic Tokens
 added_date: "2026-07-25 15:36:56"
-last_updated: "2027-01-01"
+last_updated: "2027-01-02"
 summary: Document links, Concept tiles, Catalogue references and images in Source and the reader.
 parent_id: d-20260424-000000-50b63f
 ---
@@ -114,7 +114,7 @@ With **In a column**, write as many paragraphs as you need, including source cre
 
 ### Wrap Body Text
 
-With **Wrap around image** selected, prose flows beside a single 96px thumbnail in reading columns at least 18rem wide. In a paired Concept, each passage supplies its own reading width. A single left or right image set to **33%** in a Concept passage also wraps at 18rem and takes one third of the passage width after the gutter. Below 18rem the prose starts underneath. The other wrapped layouts use a 36rem threshold. [Concept paired readings](Source_Editing.md#concept-paired-readings)
+With **Wrap around image** selected, prose flows beside a single 96px thumbnail in reading columns at least 18rem wide. In a [paired Concept](Source_Editing.md#concept-paired-readings), each passage supplies its own reading width. A single left or right image set to **33%** in a Concept passage also wraps at 18rem and takes one third of the passage width after the gutter. Below 18rem the prose starts underneath. A single **33%** image also keeps wrapping while [margin notes](Source_Editing.md#margin-notes) narrow the body. The other wrapped layouts use a 36rem threshold.
 
 To give each image its own description, put one or more paragraphs after each wrapped image. Long descriptions continue below the image. The next wrapped image and its text start together below the preceding image, caption and prose. No manual break is needed. The **Related Links** section and **Previous** and **Next** navigation span the full reading width below the final image and text.
 

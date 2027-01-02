@@ -39,6 +39,7 @@ from docs_document_media_ownership import compare_document_media, parse_body_med
 from docs_source_media_adoption import prepare_source_media_adoption  # noqa: E402
 from docs_report_source import ReportDescriptor  # noqa: E402
 from docs_builder.page_break_directive import PAGE_BREAK_COLLECTIONS  # noqa: E402
+from docs_builder.marginalia import parse_marginalia  # noqa: E402
 from docs_concept_symbols import validate_concept_symbols  # noqa: E402
 from docs_subtitles import TITLE_DIRECTIVE_COLLECTIONS, validate_subtitle_fields  # noqa: E402
 
@@ -164,6 +165,7 @@ def prepare_source_candidate(
     next_metadata = {key: value for key, value in front_matter.items() if key not in removed}
     next_metadata.update(updates)
     next_source_body = normalize_source_body_for_write(parts.body)
+    parse_marginalia(next_source_body)
     report = source_model.parse_collection_document_report(
         repo_root, resolved.parent_config, resolved.document_config,
         parts.prefix + next_source_body, front_matter=next_metadata, body=next_source_body, source_name=source_name,

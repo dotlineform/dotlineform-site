@@ -1047,6 +1047,40 @@ body.docs-viewer-service{
   margin: 0 0 var(--docs-viewer-space-3);
 }
 
+.docsViewer__marginLayout{
+  container: docs-marginalia / inline-size;
+  display: flex;
+  align-items: flex-start;
+  column-gap: min(4%, 1.875rem);
+}
+
+.docsViewer__marginBody{
+  flex: 1;
+  min-width: 0;
+  container: docs-image-layout / inline-size;
+}
+
+.docsViewer__marginNotes{
+  display: none;
+}
+
+@container docs-marginalia (min-width: 44rem){
+  .docsViewer__marginNotes{
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 30%;
+    min-width: 0;
+    color: var(--docs-viewer-muted);
+    font-size: var(--docs-viewer-font-small);
+    line-height: 1.57;
+    overflow-wrap: anywhere;
+  }
+
+  .docsViewer__marginNote{
+    padding-block-start: 0.15em;
+  }
+}
+
 .docsViewer__content :where(ul, ol){
   margin: 0 0 var(--docs-viewer-space-3);
   padding-inline-start: 1.2em;
@@ -2270,7 +2304,7 @@ body.docs-viewer-service{
 }
 
 /* Resolve image and table layouts against their own reading passage. */
-:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel):has(
+:is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__marginBody, .docsViewer__conceptPassage, .docsViewerPanel):has(
   > .docsViewerTableLayout,
   > .docsViewerImageColumns,
   > .docsViewerImageRow,
@@ -2370,7 +2404,7 @@ body.docs-viewer-service{
 
 /* Float the picture with its caption. Keep the title and summary ahead of the prose. */
 @container docs-image-layout (min-width: 36rem){
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel){
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__marginBody, .docsViewer__conceptPassage, .docsViewerPanel){
     & > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right),
     & > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right){
       display: block;
@@ -2402,8 +2436,36 @@ body.docs-viewer-service{
 @container docs-image-layout (18rem <= width < 36rem){
   .docsViewer__conceptPassage > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
   .docsViewer__conceptPassage > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel) > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail,
-  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__conceptPassage, .docsViewerPanel) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail{
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__marginBody, .docsViewer__conceptPassage, .docsViewerPanel) > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail,
+  :is(.docsViewer__documentMount, .docsViewer__readingPage, .docsViewer__marginBody, .docsViewer__conceptPassage, .docsViewerPanel) > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--thumbnail{
+    display: block;
+    clear: both;
+    margin: 0;
+
+    & > .docsViewerFigure__picture{
+      float: left;
+      max-width: var(--docs-viewer-wrapped-image-width);
+      margin: 0.45em var(--docs-viewer-space-5) var(--docs-viewer-space-3) 0;
+    }
+
+    &.docsViewerFigure--wrap-right > .docsViewerFigure__picture{
+      float: right;
+      margin-inline: var(--docs-viewer-space-5) 0;
+    }
+
+    & > .docsViewerFigure__copy{
+      padding-top: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    &.docsViewerFigure--wrap-right .docsViewerFigure__summary{ text-align: right; }
+  }
+}
+
+/* The margin can take an otherwise wide passage below the usual wrapping threshold. */
+@container docs-marginalia (min-width: 44rem){
+  .docsViewer__marginBody > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third,
+  .docsViewer__marginBody > [data-docs-catalogue-ref] > :is(.docsViewerFigure--wrap-left, .docsViewerFigure--wrap-right).docsViewerFigure--third{
     display: block;
     clear: both;
     margin: 0;

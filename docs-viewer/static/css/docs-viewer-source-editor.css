@@ -10,6 +10,10 @@
   mask-image: url("../icons/text-align-center.svg");
 }
 
+.docsViewer__icon--margin{
+  mask-image: url("../icons/margin.svg");
+}
+
 .docsViewer__icon--panel{
   mask-image: url("../icons/panel.svg");
 }

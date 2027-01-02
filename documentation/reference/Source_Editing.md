@@ -3,7 +3,7 @@ draft: false
 doc_id: d-20260607-222033-704641
 title: Source Editor Scripts
 added_date: "2026-06-07 22:20:33"
-last_updated: "2027-01-01"
+last_updated: "2027-01-02"
 parent_id: d-20260607-222033-647b52
 ---
 # Source editing
@@ -41,6 +41,14 @@ The button is disabled with no selection. After a change, Source focuses the edi
 Place the caret or select text within one body paragraph and choose **Centre paragraph** beside **Bold**. The button adds or removes `[[centre]]` and a space on the first line, keeping the caret or selection on the same words. [Source block detection](../../docs-viewer/runtime/js/management/source-editor/source-markdown-blocks.js) uses the same Markdown blocks as Bold and leaves front matter, headings, tables and code blocks alone.
 
 The [Markdown renderer](../../studio/shared/python/markdown_renderer.py) applies the alignment to the paragraph before parsing inline formatting. Search reads the text without the prefix. The [shared styles](../../docs-viewer/static/css/docs-viewer-panels.css) centre the text within its available width. Combine `[[centre]]` and `[[shade]]` in either order. [Source example](../guide/Source_Editor_Help.md#body-text)
+
+## Margin notes
+
+The [Margin button](../../docs-viewer/runtime/js/management/source-editor/source-margin.js) wraps one or more complete plain paragraphs in standalone `[[margin]]` and `[[/margin]]` lines. The following body paragraph anchors the note. A second press removes the markers in place. [Source example](../guide/Source_Editor_Help.md#margin-notes)
+
+[Source Save](../../docs-viewer/services/docs_management_source_service.py) checks the complete candidate before writing. The [same parser](../../docs-viewer/build/docs_builder/marginalia.py) checks direct builds before token resolution. Keep notes outside panels and paired Concept passages. A note cannot contain formatting, links, images or other directives, or cross a page break. Fenced examples stay literal. Reader HTML and static HTML exports retain each note once. [Search](../../docs-viewer/build/build_search.py) excludes the whole block on refresh.
+
+The [reader](../../docs-viewer/runtime/js/shared/docs-viewer-marginalia.js) separates notes before grouping images. At a reading width of 44rem or more, a document with notes reserves 30% on the right, including pages without notes. A long note displaces the next note while the body flows continuously. Related Links and page navigation clear both columns. Below 44rem the margin disappears and prose regains the full width. [Image wrapping](Document_And_Catalogue_References.md#wrap-body-text)
 
 ## Shaded paragraphs
 
@@ -80,7 +88,7 @@ In a table cell, use `\lvert` or `\rvert` for vertical bars so the Markdown tabl
 The Source toolbar groups buttons by task. Hover over a button to see its name. When the toolbar needs another row, each group stays together.
 
 - **Document** includes Return to doc, Return to collection when available, and Save Markdown source. A Book chapter uses Table of contents for the collection button.
-- **Formatting** includes Bold, Centre paragraph, Add date and Title.
+- **Formatting** includes Bold, Centre paragraph, [Margin](#margin-notes), Add date and Title.
 - **Media** includes Insert image, Add file and Insert icon.
 - **Links** includes Insert link, Insert Concept link and Insert related links.
 - **Structure** includes Insert panel, Table options, Insert horizontal rule and Page break.

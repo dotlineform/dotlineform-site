@@ -50,6 +50,21 @@ export async function toggleCentre({ adapter, capture }) {
   })) adapter.setStatus("", false);
 }
 
+export async function toggleMargin({ adapter, capture }) {
+  const { value } = adapter.getBufferSnapshot();
+  const { marginEdit } = await import("./source-margin.js");
+  if (!adapter.isCurrent()) return;
+  const edit = marginEdit(value, capture, adapter.panelAtSelection(capture));
+  if (edit.error) {
+    adapter.setStatus(edit.error, true);
+    adapter.focus();
+    return;
+  }
+  const { start, end, replacement, selection } = edit;
+  const range = { start, end, text: value.slice(start, end), revision: capture.revision };
+  if (adapter.replaceCapturedRange(range, replacement, selection)) adapter.setStatus("", false);
+}
+
 export function insertIcon(selection) {
   insertDirective(selection, "[[icon:refresh-cw]]", { inline: true, placeholder: "[[icon:".length });
 }

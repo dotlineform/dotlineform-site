@@ -44,6 +44,7 @@ from docs_builder.source_tokens import SourceTokenOccurrence, replace_source_tok
 from docs_builder.source import DocRecord  # noqa: E402
 from docs_builder.concept_readings import PAIR_OPEN, PAIR_TOKEN, install_concept_pair_rule  # noqa: E402
 from docs_builder.panels import PANEL_OPEN, PANEL_TOKEN, install_panel_rule  # noqa: E402
+from docs_builder.marginalia import project_marginalia  # noqa: E402
 from docs_builder.title_directive import TITLE_DIRECTIVE, TITLE_TOKEN, install_title_rule  # noqa: E402
 from docs_workspace_config import (  # noqa: E402
     DocsCollectionConfig,
@@ -109,6 +110,7 @@ def searchable_token_text(token: SourceTokenOccurrence, concepts: Mapping[str, d
 
 def omit_search_directives(markdown: str, *, page_breaks: bool, title_directives: bool = False, concept_pairs: bool = False) -> str:
     """Omit reading-layout markers while preserving literal examples."""
+    markdown = project_marginalia(markdown, omit=True)
     has_page_break = page_breaks and PAGE_BREAK_DIRECTIVE in markdown
     has_title = title_directives and TITLE_DIRECTIVE in markdown
     has_pair = concept_pairs and PAIR_OPEN in markdown

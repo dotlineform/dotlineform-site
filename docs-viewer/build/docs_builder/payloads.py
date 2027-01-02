@@ -11,6 +11,7 @@ from .common import (
 )
 from .rendering import add_missing_image_titles
 from .concept_readings import render_pair_marker
+from .marginalia import project_marginalia
 from .page_break_directive import PAGE_BREAK_COLLECTIONS
 from .source import DocRecord, DocumentIdentity
 from .ordinary_metadata import OrdinaryDocumentSummary
@@ -64,7 +65,7 @@ class PayloadBuilderMixin:
                 include_host=True,
             )
             resolved = self.resolve_content_tokens(
-                projected_markdown,
+                project_marginalia(projected_markdown),
                 document_id=doc.doc_id,
                 reader_symbols=reader_symbols,
             )

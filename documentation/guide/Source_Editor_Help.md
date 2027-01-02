@@ -1,6 +1,6 @@
 # Source editor help
 
-[Inline formatting](#inline-formatting) · [Links and Concepts](#links-and-concepts) · [Columns](#columns) · [Panels](#panels) · [Lines and spaces](#lines-and-spaces) · [Horizontal rules](#horizontal-rules) · [Body text](#body-text) · [Tables](#tables) · [Maths](#maths)
+[Inline formatting](#inline-formatting) · [Links and Concepts](#links-and-concepts) · [Columns](#columns) · [Panels](#panels) · [Lines and spaces](#lines-and-spaces) · [Horizontal rules](#horizontal-rules) · [Body text](#body-text) · [Margin notes](#margin-notes) · [Tables](#tables) · [Maths](#maths)
 
 ## Inline formatting
 
@@ -137,6 +137,22 @@ To centre a paragraph, put the cursor anywhere in it and choose **Centre paragra
 To shade a paragraph, type `[[shade]]` and a space at the start of its first line. The shading follows the text as it wraps and ends with the paragraph. Leave a blank line and repeat the prefix to shade the next paragraph. Use `[[centre]] [[shade]]` for both effects.
 
 Use **Insert link** for links to other documents. Put links in the body, including a paragraph beside an image. Image summaries display link syntax literally.
+
+## Margin notes
+
+Select one or more complete plain text paragraphs just before the paragraph they accompany. Choose **Margin** beside **Centre paragraph**. Choose it again with the words still selected, or with the cursor anywhere inside the note, to return the text to the body.
+
+```text
+[[margin]]
+memories reveal our purpose in this world
+[[/margin]]
+
+but this is not a negative thing when we realise that our present moments become these memories and that we create our present.
+```
+
+Move the whole block to change its attachment. If a picture comes before the paragraph, put the note between the picture and the paragraph. Keep images, links and formatting in the body. Use one note per paragraph, outside panels and paired Concept readings.
+
+The first note reserves a right margin throughout the document. Narrow reading panes omit the notes completely, so the essay should still make sense without them. Notes stay in the saved and published document. Ordinary Search omits them at the next refresh.
 
 ## Tables
 
