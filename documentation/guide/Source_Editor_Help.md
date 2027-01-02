@@ -131,10 +131,13 @@ Leave a blank line before and after a heading, list or quotation.
 | Subheading | `### symbols and states` |
 | Centred paragraph | `[[centre]] find a timeless present, some peace and quiet.` |
 | Shaded paragraph | `[[shade]] *boundary → dot → origin*` |
-| Bullet list | `- first item` |
+| Open circle bullets | `- first item` |
+| Filled circle bullets | `* first item` |
 | Numbered list | `1. first item` |
 | Quotation | `> A line of quoted text.` |
 | Website link | `[link text](https://example.org/)` |
+
+Use the same bullet marker for each item in a list. Switching from `-` to `*` starts a new list. A nested list can use either style.
 
 To centre a paragraph, put the cursor anywhere in it and choose **Centre paragraph** beside **Bold**. Choose it again to remove the centring. You can also type `[[centre]]` and a space at the start of the paragraph. Italics, bold and links work as usual.
 

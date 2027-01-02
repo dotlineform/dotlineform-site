@@ -50,6 +50,10 @@ The [Margin button](../../docs-viewer/runtime/js/management/source-editor/source
 
 The [reader](../../docs-viewer/runtime/js/shared/docs-viewer-marginalia.js) separates notes before grouping images. At a reading width of 44rem or more, a document with notes reserves 25% for the right margin and 3% for the gutter, including pages without notes. A long note displaces the next note while the body flows continuously. Related Links and page navigation clear both columns. Below 44rem the margin disappears and prose regains the full width. [Image wrapping](Document_And_Catalogue_References.md#wrap-body-text)
 
+## Bullet lists
+
+The [Markdown renderer](../../studio/shared/python/markdown_renderer.py) uses the marker that starts each unordered list to set a class on its `<ul>`. Each list, including a nested list, has its own style. The [shared styles](../../docs-viewer/static/css/docs-viewer-panels.css) give `-` the same open circle as a horizontal rule and `*` a filled disc. The `+` marker keeps the browser’s default. [Source examples](../guide/Source_Editor_Help.md#body-text)
+
 ## Shaded paragraphs
 
 Type `[[shade]]` followed by a space at the start of a body paragraph. The [Markdown renderer](../../studio/shared/python/markdown_renderer.py) removes the prefix from the paragraph before parsing inline formatting and adds a class to the existing `<p>`. The same pass gives Search the paragraph text without the marker. Mid-paragraph mentions, headings and code examples stay literal.

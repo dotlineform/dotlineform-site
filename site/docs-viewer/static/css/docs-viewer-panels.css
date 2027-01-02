@@ -39,13 +39,34 @@
       position: absolute;
       inset: 50% auto auto 50%;
       transform: translate(-50%, -50%);
-      box-sizing: border-box;
-      width: 8px;
-      height: 8px;
-      border: 1px solid color-mix(in srgb, currentColor 42%, var(--docs-viewer-border-strong));
-      border-radius: 50%;
     }
   }
+}
+
+/* The rule and open bullets use the same ring, independent of the text font. */
+:is(hr, .docsViewerRuleSample)[data-rule]::after,
+.docsViewer__openBullets > li::before{
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid color-mix(in srgb, currentColor 42%, var(--docs-viewer-border-strong));
+  border-radius: 50%;
+}
+
+.docsViewer__openBullets > li{
+  list-style-type: "";
+
+  /* Follow the first line around wrapped pictures without taking up text width. */
+  &::before{
+    content: "";
+    float: inline-start;
+    margin-inline-start: calc(-0.9em - 4px);
+    margin-block-start: calc(0.5lh - 4px);
+  }
+}
+
+.docsViewer__filledBullets{
+  list-style-type: disc;
 }
 
 p.docsViewer__centredParagraph{

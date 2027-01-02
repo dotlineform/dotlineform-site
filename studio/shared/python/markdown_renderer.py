@@ -10,6 +10,7 @@ import re
 from typing import Any, Dict, List
 
 from markdown_it import MarkdownIt
+from markdown_it.renderer import RendererHTML
 from markdown_it.rules_core import StateCore
 from markdown_it.token import Token
 
@@ -29,6 +30,7 @@ FENCED_CODE_OPEN_PATTERN = re.compile(r"^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,}
 PRE_OPEN_PATTERN = re.compile(r"<pre(?:\s[^>]*)?>", re.IGNORECASE)
 PRE_CLOSE_PATTERN = re.compile(r"</pre\s*>", re.IGNORECASE)
 MARKDOWN_LINE_ENDING_PATTERN = re.compile(r"(\r\n|\r|\n|\u2028|\u2029)")
+BULLET_STYLES = {"-": "docsViewer__openBullets", "*": "docsViewer__filledBullets"}
 PARAGRAPH_STYLES = {
     "[[shade]]": "docsViewer__shadedParagraph",
     "[[centre]]": "docsViewer__centredParagraph",
@@ -501,6 +503,13 @@ def collapse_blank_lines(lines: List[str]) -> List[str]:
     return result
 
 
+def _render_bullet_list_open(renderer: RendererHTML, tokens: list[Token], index: int, options: Any, env: Any) -> str:
+    token = tokens[index]
+    if style := BULLET_STYLES.get(token.markup):
+        token.attrSet("class", style)
+    return renderer.renderToken(tokens, index, options, env)
+
+
 def build_markdown_renderer(options: MarkdownRenderOptions | None = None) -> MarkdownIt:
     render_options = options or DEFAULT_MARKDOWN_RENDER_OPTIONS
     renderer = MarkdownIt(
@@ -514,6 +523,7 @@ def build_markdown_renderer(options: MarkdownRenderOptions | None = None) -> Mar
         renderer.disable("html_inline")
     renderer.core.ruler.after("block", "table_directives", project_table_directives)
     renderer.core.ruler.before("inline", "paragraph_layout", project_paragraph_layout)
+    renderer.add_render_rule("bullet_list_open", _render_bullet_list_open)
     return renderer
 
 
